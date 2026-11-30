@@ -1,0 +1,11 @@
+{
+  "deck_name": "Kukkiri",
+  "wk_lock_enabled": true,
+  "guru_interval_days": 5,
+  "require_both_meaning_and_reading": true,
+  "count_mature_other_decks": false,
+  "other_deck_mature_days": 21,
+  "auto_enable_twin_picker_on_lapses": true,
+  "twin_picker_lapse_threshold": 2,
+  "auto_sync_on_review_end": true
+}

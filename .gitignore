@@ -1,0 +1,7 @@
+data/
+build/
+__pycache__/
+*.pyc
+.DS_Store
+*.anki2*
+*.part

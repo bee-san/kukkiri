@@ -1,0 +1,203 @@
+"""Pure Anki Collection engine for Kukkiri Gate (Kanji->Vocab unlock & Twin Picker remediation)."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from typing import Any
+
+KANJI_RE = re.compile(r"[\u4e00-\u9fff\u3400-\u4dbf]")
+LOCK_TAG = "kukkiri::locked"
+TWIN_REM_TAG = "kukkiri::twin_remediation"
+
+DEFAULT_CONFIG: dict[str, Any] = {
+    "deck_name": "Kukkiri",
+    "wk_lock_enabled": True,
+    "guru_interval_days": 5,
+    "require_both_meaning_and_reading": True,
+    "count_mature_other_decks": False,
+    "other_deck_mature_days": 21,
+    "auto_enable_twin_picker_on_lapses": True,
+    "twin_picker_lapse_threshold": 2,
+    "auto_sync_on_review_end": True,
+}
+
+
+@dataclass
+class GateReport:
+    guru_kanji_count: int = 0
+    total_kanji_count: int = 0
+    vocab_unlocked_now: int = 0
+    vocab_locked_now: int = 0
+    vocab_still_locked: int = 0
+    twin_pickers_activated: int = 0
+
+
+def merge_config(raw: dict[str, Any] | None) -> dict[str, Any]:
+    cfg = dict(DEFAULT_CONFIG)
+    if raw:
+        cfg.update(raw)
+    return cfg
+
+
+def extract_kanji(text: str) -> set[str]:
+    return set(KANJI_RE.findall(text or ""))
+
+
+def _collect_mature_other_kanji(col, deck_name: str, mature_days: int) -> set[str]:
+    known: set[str] = set()
+    cids = col.find_cards(f'-deck:"{deck_name}" is:review prop:ivl>={int(mature_days)}')
+    seen_nids = set()
+    for cid in cids:
+        card = col.get_card(cid)
+        if card.nid in seen_nids:
+            continue
+        seen_nids.add(card.nid)
+        note = col.get_note(card.nid)
+        if note.fields:
+            known.update(extract_kanji(note.fields[0]))
+    return known
+
+
+def sync_gate(col, raw_config: dict[str, Any] | None = None) -> GateReport:
+    """
+    Synchronize WaniKani-style kanji->vocab locks and lapse-triggered Twin Picker remediation.
+    Safe & idempotent:
+      - Never touches `kukkiri::intro` cards.
+      - Only suspends NEW (type == 0) vocab cards, tagging them with `kukkiri::locked`.
+      - Only unsuspends vocab cards carrying `kukkiri::locked` (never overrides manual suspends).
+      - Automatically sets `EnableTwinPicker = 1` on kanji notes with lapses >= threshold.
+    """
+    cfg = merge_config(raw_config)
+    report = GateReport()
+    deck_name = cfg["deck_name"]
+    guru_ivl = int(cfg["guru_interval_days"])
+    req_both = bool(cfg["require_both_meaning_and_reading"])
+
+    kanji_nids = col.find_notes(f'deck:"{deck_name}" tag:kukkiri::kanji')
+    if not kanji_nids:
+        return report
+
+    guru_kanji: set[str] = set()
+    if cfg.get("count_mature_other_decks"):
+        guru_kanji.update(
+            _collect_mature_other_kanji(col, deck_name, int(cfg["other_deck_mature_days"]))
+        )
+
+    twins_to_activate: list[int] = []
+    lapse_thresh = int(cfg["twin_picker_lapse_threshold"])
+    auto_twins = bool(cfg["auto_enable_twin_picker_on_lapses"])
+
+    for nid in kanji_nids:
+        note = col.get_note(nid)
+        if not note.fields:
+            continue
+        kanji_ch = note.fields[0].strip()
+        if not kanji_ch:
+            continue
+        report.total_kanji_count += 1
+        cards = note.cards()
+
+        meaning_ok = False
+        reading_ok = False
+        max_lapses = 0
+
+        for c in cards:
+            if c.ord == 0:
+                if c.queue == 2 and c.ivl >= guru_ivl:
+                    meaning_ok = True
+                max_lapses = max(max_lapses, c.lapses)
+            elif c.ord == 1:
+                if c.queue == 2 and c.ivl >= guru_ivl:
+                    reading_ok = True
+                max_lapses = max(max_lapses, c.lapses)
+
+        is_guru = (meaning_ok and reading_ok) if req_both else (meaning_ok or reading_ok)
+        if is_guru:
+            guru_kanji.add(kanji_ch)
+
+        has_twins = "HasTwins" in note and bool(note["HasTwins"].strip())
+        twin_enabled = "EnableTwinPicker" in note and bool(note["EnableTwinPicker"].strip())
+        if (
+            auto_twins
+            and has_twins
+            and not twin_enabled
+            and max_lapses >= lapse_thresh
+            and not note.has_tag(TWIN_REM_TAG)
+        ):
+            twins_to_activate.append(nid)
+
+    report.guru_kanji_count = len(guru_kanji)
+
+    if twins_to_activate:
+        for nid in twins_to_activate:
+            note = col.get_note(nid)
+            note["EnableTwinPicker"] = "1"
+            note.add_tag(TWIN_REM_TAG)
+            col.update_note(note)
+            for c in note.cards():
+                if c.ord == 2 and c.type == 0:
+                    c.due = 5  # right after intro cards, front of new queue
+                    col.update_card(c)
+        report.twin_pickers_activated = len(twins_to_activate)
+
+    vocab_nids = col.find_notes(f'deck:"{deck_name}" tag:kukkiri::vocab')
+    if not vocab_nids:
+        return report
+
+    lock_enabled = bool(cfg["wk_lock_enabled"])
+    to_suspend: list[tuple[int, int]] = []
+    to_unsuspend: list[tuple[int, int]] = []
+
+    for nid in vocab_nids:
+        note = col.get_note(nid)
+        if not note.fields:
+            continue
+        expr_kanji = extract_kanji(note.fields[0])
+        is_locked_tag = note.has_tag(LOCK_TAG)
+        cards = note.cards()
+        if not cards:
+            continue
+        c = cards[0]
+
+        if not lock_enabled:
+            if is_locked_tag and c.queue == -1:
+                to_unsuspend.append((c.id, nid))
+            continue
+
+        all_ready = bool(expr_kanji) and expr_kanji.issubset(guru_kanji)
+        if all_ready:
+            if is_locked_tag and c.queue == -1:
+                to_unsuspend.append((c.id, nid))
+        else:
+            if c.type == 0 and c.queue == 0:
+                to_suspend.append((c.id, nid))
+            elif is_locked_tag and c.queue == -1:
+                report.vocab_still_locked += 1
+
+    if to_suspend:
+        col.sched.suspend_cards([cid for cid, _ in to_suspend])
+        for _, nid in to_suspend:
+            note = col.get_note(nid)
+            note.add_tag(LOCK_TAG)
+            col.update_note(note)
+        report.vocab_locked_now = len(to_suspend)
+        report.vocab_still_locked += len(to_suspend)
+
+    if to_unsuspend:
+        col.sched.unsuspend_cards([cid for cid, _ in to_unsuspend])
+        for _, nid in to_unsuspend:
+            note = col.get_note(nid)
+            note.remove_tag(LOCK_TAG)
+            col.update_note(note)
+        report.vocab_unlocked_now = len(to_unsuspend)
+
+    return report
+
+
+def unlock_all_vocab(col, raw_config: dict[str, Any] | None = None) -> int:
+    """Release all Kukkiri Gate managed `kukkiri::locked` vocab cards."""
+    cfg = merge_config(raw_config)
+    cfg["wk_lock_enabled"] = False
+    rep = sync_gate(col, cfg)
+    return rep.vocab_unlocked_now

@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""Unit tests for kiku_typed_kanji JS grading, romaji conversion, and lookalike trap detection."""
+
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import templates
+
+TEST_JS = (
+    """
+globalThis.window = globalThis;
+"""
+    + templates.SHARED_KANA_JS
+    + "\n"
+    + templates.SHARED_KWK_CORE_JS
+    + r"""
+const assert = require("assert");
+const K = window.__kwk;
+
+// 1. Romaji <-> Kana tests
+assert.strictEqual(window.__tmwKana("matsu", true), "まつ");
+assert.strictEqual(window.__tmwKana("choku", true), "ちょく");
+assert.strictEqual(window.__tmwKana("shun", true), "しゅん");
+assert.strictEqual(window.__tmwKana("gakkou", true), "がっこう");
+assert.strictEqual(window.__tmwKana("マ", true), "ま");
+assert.strictEqual(window.__ktRomaji("しゅん"), "shun");
+assert.strictEqual(window.__ktRomaji("ちょく"), "choku");
+assert.strictEqual(window.__ktRomaji("がっこう"), "gakkou");
+
+// Sample twin config for 待 (wait)
+const waitTwins = [
+  { k: "持", kw: "have", ms: ["have", "hold"], r: "も", rs: ["も", "じ", "もつ"], note: "待 has 彳 step; 持 has 扌 hand" },
+  { k: "時", kw: "time", ms: ["time", "hour"], r: "じ", rs: ["じ", "とき"], note: "時 has 日 sun" },
+  { k: "特", kw: "special", ms: ["special"], r: "とく", rs: ["とく"], note: "特 has 牜 cow" },
+];
+const waitMeanings = ["wait", "depend on", "expect"];
+const waitReadings = ["ま", "たい", "まつ"];
+
+// 2. Meaning grading tests
+let r = K.gradeMeaning("wait", waitMeanings, waitReadings, waitTwins);
+assert.strictEqual(r.status, "good");
+assert.strictEqual(r.fuzzy, false);
+
+r = K.gradeMeaning("  To Wait! ", waitMeanings, waitReadings, waitTwins);
+assert.strictEqual(r.status, "good");
+assert.strictEqual(r.fuzzy, false);
+
+r = K.gradeMeaning("depend on", waitMeanings, waitReadings, waitTwins);
+assert.strictEqual(r.status, "good");
+assert.strictEqual(r.matchIdx, 1);
+
+// Typo forgiveness
+r = K.gradeMeaning("wiat", waitMeanings, waitReadings, waitTwins);
+assert.strictEqual(r.status, "good");
+assert.strictEqual(r.fuzzy, true);
+assert.strictEqual(r.matched, "wait");
+
+// Lookalike trap (exact twin meaning)
+r = K.gradeMeaning("have", waitMeanings, waitReadings, waitTwins);
+assert.strictEqual(r.status, "trap");
+assert.strictEqual(r.twin.k, "持");
+
+r = K.gradeMeaning("hold", waitMeanings, waitReadings, waitTwins);
+assert.strictEqual(r.status, "trap");
+assert.strictEqual(r.twin.k, "持");
+
+// Lookalike trap beats fuzzy forgiveness when twin keyword is close! (e.g. "bold" vs "hold" or "not" vs "now")
+const closeTwins = [{ k: "持", kw: "hold", ms: ["hold"], r: "も", rs: ["も"] }];
+r = K.gradeMeaning("hold", ["cold", "chill"], ["れい"], closeTwins);
+assert.strictEqual(r.status, "trap", "Exact twin match MUST trigger trap before fuzzy forgiveness!");
+assert.strictEqual(r.twin.k, "持");
+
+// Wrong mode (typed reading on meaning card)
+r = K.gradeMeaning("matsu", waitMeanings, waitReadings, waitTwins);
+assert.strictEqual(r.status, "wrong_mode");
+assert.strictEqual(r.kana, "まつ");
+
+r = K.gradeMeaning("たい", waitMeanings, waitReadings, waitTwins);
+assert.strictEqual(r.status, "wrong_mode");
+
+// Empty & regular miss
+assert.strictEqual(K.gradeMeaning("", waitMeanings, waitReadings, waitTwins).status, "none");
+assert.strictEqual(K.gradeMeaning("banana", waitMeanings, waitReadings, waitTwins).status, "bad");
+
+// 3. Reading grading tests
+r = K.gradeReading("ま", waitReadings, waitMeanings, waitTwins, "");
+assert.strictEqual(r.status, "good");
+
+r = K.gradeReading("tai", waitReadings, waitMeanings, waitTwins, "");
+assert.strictEqual(r.status, "good");
+assert.strictEqual(r.typed, "たい");
+
+r = K.gradeReading("matsu", waitReadings, waitMeanings, waitTwins, "");
+assert.strictEqual(r.status, "good");
+
+// Lookalike reading trap (typing 持's reading も on 待!)
+r = K.gradeReading("も", waitReadings, waitMeanings, waitTwins, "");
+assert.strictEqual(r.status, "trap");
+assert.strictEqual(r.twin.k, "持");
+
+r = K.gradeReading("とく", waitReadings, waitMeanings, waitTwins, "");
+assert.strictEqual(r.status, "trap");
+assert.strictEqual(r.twin.k, "特");
+
+// Wrong mode (typed English meaning on reading card)
+r = K.gradeReading("わいt", waitReadings, waitMeanings, waitTwins, "wait");
+assert.strictEqual(r.status, "wrong_mode");
+
+// 4. Mock #typeans DOM extraction (Desktop & AnkiDroid shapes)
+// Exact match shape: no #typearrow, .typeGood spans
+const mockExact = {
+  tagName: "CODE",
+  querySelector: () => null,
+  querySelectorAll: () => [{ textContent: "wait" }],
+};
+assert.strictEqual(K.extractTypedFromCode(mockExact), "wait");
+
+// Mismatch shape: child nodes before #typearrow, skipping BR and typeMissed
+const arrowNode = { nodeType: 1, tagName: "SPAN", id: "typearrow", className: "", textContent: "↓" };
+const n3 = { nodeType: 1, tagName: "BR", className: "", nextSibling: arrowNode };
+const n2 = { nodeType: 1, tagName: "SPAN", className: "typeMissed", textContent: "--", nextSibling: n3 };
+const n1 = { nodeType: 1, tagName: "SPAN", className: "typeBad", textContent: "have", nextSibling: n2 };
+const mockMismatch = {
+  tagName: "CODE",
+  firstChild: n1,
+  querySelector: (sel) => (sel === "#typearrow" ? arrowNode : null),
+};
+assert.strictEqual(K.extractTypedFromCode(mockMismatch), "have");
+
+// Empty answer shape (only typeMissed before arrow)
+const mockEmpty = {
+  tagName: "CODE",
+  firstChild: n2,
+  querySelector: (sel) => (sel === "#typearrow" ? arrowNode : null),
+};
+assert.strictEqual(K.extractTypedFromCode(mockEmpty), "");
+
+console.log("ALL TEMPLATE JS UNIT TESTS PASSED!");
+"""
+)
+
+res = subprocess.run(["node", "-e", TEST_JS], capture_output=True, text=True)
+print(res.stdout, end="")
+if res.returncode != 0:
+    print(res.stderr, file=sys.stderr)
+    sys.exit(res.returncode)
