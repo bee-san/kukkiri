@@ -15,6 +15,8 @@ globalThis.window = globalThis;
     + templates.SHARED_KANA_JS
     + "\n"
     + templates.SHARED_KWK_CORE_JS
+    + "\n"
+    + templates.KUKKIRI_TRACKER_JS
     + r"""
 const assert = require("assert");
 const K = window.__kwk;
@@ -145,6 +147,21 @@ assert.deepStrictEqual(K.getVisionRealm("35"), { tier: 4, jp: "はっきり", ma
 assert.deepStrictEqual(K.getVisionRealm("45"), { tier: 5, jp: "くっきり", max: false });
 assert.deepStrictEqual(K.getVisionRealm("55"), { tier: 6, jp: "ばっちり", max: false });
 assert.deepStrictEqual(K.getVisionRealm("60"), { tier: 6, jp: "ばっちり", max: true });
+
+// 6. Goal Date Calculator & Level Duration Formatter tests
+const T = window.__kwkTracker;
+assert.strictEqual(T.formatDuration(30 * 1000), "under a minute");
+assert.strictEqual(T.formatDuration(45 * 60 * 1000), "45 mins");
+assert.strictEqual(T.formatDuration((3 * 60 + 15) * 60 * 1000), "3 hrs 15 min");
+assert.strictEqual(T.formatDuration((4 * 24 + 6) * 3600 * 1000), "4 days, 6 hrs");
+assert.strictEqual(T.formatDuration(20 * 24 * 3600 * 1000), "20 days");
+
+const fixedNow = new Date(2026, 0, 1, 12, 0, 0).getTime();
+const pace1Yr = T.calcDailyPace("2027-01-01", 11397, 60, fixedNow);
+assert.strictEqual(pace1Yr.valid, true);
+assert.strictEqual(pace1Yr.newPerDay, 32);
+const pacePast = T.calcDailyPace("2025-01-01", 11397, 60, fixedNow);
+assert.strictEqual(pacePast.valid, false);
 
 console.log("ALL TEMPLATE JS UNIT TESTS PASSED!");
 """

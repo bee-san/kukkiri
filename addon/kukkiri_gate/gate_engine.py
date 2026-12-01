@@ -225,3 +225,86 @@ def unlock_all_vocab(col, raw_config: dict[str, Any] | None = None) -> int:
     cfg["wk_lock_enabled"] = False
     rep = sync_gate(col, cfg)
     return rep.vocab_unlocked_now
+
+
+def compute_level_pace(col, raw_config: dict[str, Any] | None = None) -> dict[str, Any]:
+    """
+    Compute cross-device per-level progress and elapsed times directly from Anki's
+    synced `revlog` table (works across Desktop + AnkiDroid).
+    """
+    cfg = merge_config(raw_config)
+    deck_name = cfg["deck_name"]
+    guru_ivl = int(cfg["guru_interval_days"])
+    req_both = bool(cfg["require_both_meaning_and_reading"])
+
+    level_stats: list[dict[str, Any]] = []
+    first_overall_ms: int | None = None
+    last_completed_lvl = 0
+    total_guru = 0
+    total_kanji = 0
+
+    for lvl in range(1, 61):
+        nids = col.find_notes(f'deck:"{deck_name}" tag:kukkiri::kanji tag:kukkiri::level::{lvl:02d}')
+        if not nids:
+            continue
+        lvl_total = len(nids)
+        lvl_started = 0
+        lvl_guru = 0
+        cids_all: list[int] = []
+        for nid in nids:
+            note = col.get_note(nid)
+            m_ok = r_ok = False
+            any_seen = False
+            for c in note.cards():
+                if c.ord in (0, 1):
+                    cids_all.append(c.id)
+                    if c.type != 0:
+                        any_seen = True
+                    if c.ord == 0 and c.queue == 2 and c.ivl >= guru_ivl:
+                        m_ok = True
+                    elif c.ord == 1 and c.queue == 2 and c.ivl >= guru_ivl:
+                        r_ok = True
+            if any_seen:
+                lvl_started += 1
+            if (m_ok and r_ok) if req_both else (m_ok or r_ok):
+                lvl_guru += 1
+
+        total_kanji += lvl_total
+        total_guru += lvl_guru
+
+        min_ts = max_ts = None
+        if cids_all:
+            placeholders = ",".join("?" for _ in cids_all)
+            row = col.db.first(
+                f"SELECT MIN(id), MAX(id) FROM revlog WHERE cid IN ({placeholders})",
+                *cids_all,
+            )
+            if row and row[0] is not None:
+                min_ts, max_ts = int(row[0]), int(row[1])
+                if first_overall_ms is None or min_ts < first_overall_ms:
+                    first_overall_ms = min_ts
+
+        if lvl_started == lvl_total and lvl_total > 0:
+            last_completed_lvl = lvl
+
+        level_stats.append(
+            {
+                "level": lvl,
+                "total": lvl_total,
+                "started": lvl_started,
+                "guru": lvl_guru,
+                "min_ts": min_ts,
+                "max_ts": max_ts,
+            }
+        )
+
+    rank, l60_done = get_vision_rank(total_guru, total_kanji)
+    return {
+        "vision_rank": rank,
+        "level60_complete": l60_done,
+        "total_kanji": total_kanji,
+        "total_guru": total_guru,
+        "last_completed_level": last_completed_lvl,
+        "first_review_ms": first_overall_ms,
+        "levels": level_stats,
+    }

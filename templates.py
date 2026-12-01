@@ -28,7 +28,108 @@ KUKKIRI_INTRO_FRONT = """<!-- kukkiri_intro: Onboarding Slide Front -->
 </div>
 """
 
-KUKKIRI_INTRO_BACK = r"""<!-- kukkiri_intro: Onboarding / Milestone Slide Back -->
+KUKKIRI_TRACKER_JS = r"""
+(function () {
+  var KEY = "kukkiri_tracker_v1";
+  var TOTAL_STUDY_CARDS = 11397; // 4,454 Kanji cards + 6,943 Vocab cards
+  var DAY_MS = 86400000;
+
+  function loadState() {
+    try {
+      var raw = window.localStorage && window.localStorage.getItem(KEY);
+      if (raw) {
+        var obj = JSON.parse(raw);
+        if (obj && typeof obj === "object") {
+          if (!obj.done || typeof obj.done !== "object") obj.done = {};
+          return obj;
+        }
+      }
+    } catch (e) {}
+    return { startTs: null, goalDate: "", done: {} };
+  }
+
+  function saveState(st) {
+    try {
+      if (window.localStorage) window.localStorage.setItem(KEY, JSON.stringify(st));
+    } catch (e) {}
+  }
+
+  function formatDuration(ms) {
+    if (!ms || ms < 60000) return "under a minute";
+    var mins = Math.round(ms / 60000);
+    if (mins < 60) return mins + (mins === 1 ? " min" : " mins");
+    var hrs = Math.floor(mins / 60);
+    var remM = mins % 60;
+    if (hrs < 24) {
+      return hrs + (hrs === 1 ? " hr" : " hrs") + (remM ? " " + remM + " min" : "");
+    }
+    var days = Math.floor(hrs / 24);
+    var remH = hrs % 24;
+    if (days < 14 && remH > 0) {
+      return days + (days === 1 ? " day, " : " days, ") + remH + (remH === 1 ? " hr" : " hrs");
+    }
+    return days + (days === 1 ? " day" : " days");
+  }
+
+  function parseDateStr(str) {
+    if (!str || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return null;
+    var parts = str.split("-");
+    return new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10), 23, 59, 59).getTime();
+  }
+
+  function toDateInputStr(ts) {
+    var d = new Date(ts);
+    var y = d.getFullYear();
+    var m = d.getMonth() + 1;
+    var day = d.getDate();
+    return y + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+  }
+
+  function formatShortDate(ts) {
+    try {
+      return new Date(ts).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+    } catch (e) {
+      return toDateInputStr(ts);
+    }
+  }
+
+  function calcDailyPace(goalDateStr, remainingCards, remainingLevels, nowMs) {
+    var now = nowMs != null ? nowMs : Date.now();
+    var targetMs = parseDateStr(goalDateStr);
+    if (!targetMs) return { valid: false, reason: "Select a target date." };
+    var daysLeft = Math.ceil((targetMs - now) / DAY_MS);
+    if (daysLeft <= 0) return { valid: false, reason: "Pick a date in the future." };
+    var cards = Math.max(0, remainingCards);
+    var lvls = Math.max(1, remainingLevels);
+    var newPerDay = cards === 0 ? 0 : Math.max(1, Math.ceil(cards / daysLeft));
+    var kanjiPerDay = Math.max(1, Math.round((newPerDay * 2227) / TOTAL_STUDY_CARDS));
+    var vocabPerDay = Math.max(1, Math.round((newPerDay * 6943) / TOTAL_STUDY_CARDS));
+    var daysPerLevel = (daysLeft / lvls).toFixed(1);
+    return {
+      valid: true,
+      daysLeft: daysLeft,
+      newPerDay: newPerDay,
+      kanjiPerDay: kanjiPerDay,
+      vocabPerDay: vocabPerDay,
+      daysPerLevel: daysPerLevel,
+      targetMs: targetMs
+    };
+  }
+
+  window.__kwkTracker = {
+    loadState: loadState,
+    saveState: saveState,
+    formatDuration: formatDuration,
+    toDateInputStr: toDateInputStr,
+    formatShortDate: formatShortDate,
+    calcDailyPace: calcDailyPace,
+    TOTAL_STUDY_CARDS: TOTAL_STUDY_CARDS
+  };
+})();
+"""
+
+KUKKIRI_INTRO_BACK = (
+    r"""<!-- kukkiri_intro: Onboarding / Milestone Slide Back -->
 <div class="kwk-wrap kwk-intro-wrap" data-side="back">
   <div class="kwk-topbar">
     <span class="kwk-lvl">KUKKIRI · くっきり</span>
@@ -38,39 +139,150 @@ KUKKIRI_INTRO_BACK = r"""<!-- kukkiri_intro: Onboarding / Milestone Slide Back -
     <div class="kwk-intro-title kwk-intro-title-sm">{{Title}}</div>
     <div class="kwk-intro-body">{{BackHtml}}</div>
   </div>
-  <div class="kwk-intro-cta">Press <strong>Easy</strong> (or <strong>Suspend</strong>) to move on</div>
+  <div class="kwk-intro-cta">Press <strong>Suspend (@)</strong> or <strong>Easy</strong> to move on</div>
 </div>
 <script>
+"""
+    + KUKKIRI_TRACKER_JS
+    + r"""
 (function () {
+  var T = window.__kwkTracker;
+
+  // 1. Gentle sakura burst on milestone / completion cards
   var stage = document.getElementById("kwk-confetti-stage");
-  if (!stage) return;
-  var burstMode = stage.getAttribute("data-burst") || "mini";
-  var glyphs = burstMode === "full"
-    ? ["🌸", "✨", "💮", "🌸", "✨"]
-    : ["🌸", "✨", "💮"];
-  function launchBurst(count) {
-    stage.innerHTML = "";
-    for (var i = 0; i < count; i++) {
-      var p = document.createElement("span");
-      p.className = "kwk-confetti-p";
-      p.textContent = glyphs[i % glyphs.length];
-      p.style.left = (4 + Math.random() * 92).toFixed(1) + "%";
-      p.style.animationDelay = (Math.random() * 0.7).toFixed(2) + "s";
-      p.style.animationDuration = (1.8 + Math.random() * 1.4).toFixed(2) + "s";
-      p.style.fontSize = (14 + Math.floor(Math.random() * 11)) + "px";
-      stage.appendChild(p);
+  if (stage) {
+    var burstMode = stage.getAttribute("data-burst") || "mini";
+    var glyphs = burstMode === "full"
+      ? ["🌸", "✨", "💮", "🌸", "✨"]
+      : ["🌸", "✨", "💮"];
+    function launchBurst(count) {
+      stage.innerHTML = "";
+      for (var i = 0; i < count; i++) {
+        var p = document.createElement("span");
+        p.className = "kwk-confetti-p";
+        p.textContent = glyphs[i % glyphs.length];
+        p.style.left = (4 + Math.random() * 92).toFixed(1) + "%";
+        p.style.animationDelay = (Math.random() * 0.7).toFixed(2) + "s";
+        p.style.animationDuration = (1.8 + Math.random() * 1.4).toFixed(2) + "s";
+        p.style.fontSize = (14 + Math.floor(Math.random() * 11)) + "px";
+        stage.appendChild(p);
+      }
+    }
+    launchBurst(burstMode === "full" ? 28 : 12);
+    var replayBtn = document.getElementById("kwk-confetti-btn");
+    if (replayBtn) {
+      replayBtn.addEventListener("click", function () {
+        launchBurst(burstMode === "full" ? 32 : 16);
+      });
     }
   }
-  launchBurst(burstMode === "full" ? 28 : 12);
-  var replayBtn = document.getElementById("kwk-confetti-btn");
-  if (replayBtn) {
-    replayBtn.addEventListener("click", function () {
-      launchBurst(burstMode === "full" ? 32 : 16);
-    });
+
+  // 2. Interactive Goal Date -> New Cards / Day Calculator (Intro 1/4)
+  var goalCalc = document.getElementById("kwk-goal-calc");
+  if (goalCalc && T) {
+    var st = T.loadState();
+    var now = Date.now();
+    if (!st.startTs) { st.startTs = now; T.saveState(st); }
+    var dateInput = document.getElementById("kwk-goal-date");
+    var outBox = document.getElementById("kwk-goal-out");
+    var presetBtns = goalCalc.querySelectorAll(".kwk-goal-preset");
+
+    function renderGoal(dateStr, persist) {
+      var res = T.calcDailyPace(dateStr, T.TOTAL_STUDY_CARDS, 60, now);
+      if (!res.valid) {
+        outBox.innerHTML = '<div class="kwk-goal-err">' + res.reason + '</div>';
+        return;
+      }
+      if (persist) {
+        st.goalDate = dateStr;
+        st.goalNewPerDay = res.newPerDay;
+        T.saveState(st);
+      }
+      var note = res.newPerDay > 35
+        ? "Ambitious pace — expect a heavy daily review load."
+        : res.newPerDay >= 20
+          ? "Steady focused pace — solid balance of progress and reviews."
+          : "Comfortable sustainable pace — great for pairing with immersion.";
+      outBox.innerHTML =
+        '<div class="kwk-goal-big">You will need to do <span>' + res.newPerDay + ' new cards / day</span></div>' +
+        '<div class="kwk-goal-sub">~' + res.kanjiPerDay + ' new kanji + ~' + res.vocabPerDay + ' vocab / day · ~' + res.daysPerLevel + ' days per level (' + res.daysLeft + ' days to ' + T.formatShortDate(res.targetMs) + ')</div>' +
+        '<div class="kwk-goal-note">' + note + (persist ? ' <strong>✓ Goal saved</strong>' : '') + '</div>';
+    }
+
+    var initDate = st.goalDate || T.toDateInputStr(now + 548 * 86400000);
+    if (dateInput) {
+      dateInput.value = initDate;
+      dateInput.min = T.toDateInputStr(now + 30 * 86400000);
+      dateInput.addEventListener("change", function () {
+        for (var j = 0; j < presetBtns.length; j++) presetBtns[j].classList.remove("is-active");
+        renderGoal(dateInput.value, true);
+      });
+    }
+    for (var b = 0; b < presetBtns.length; b++) {
+      presetBtns[b].addEventListener("click", function (ev) {
+        var btn = ev.currentTarget;
+        var days = parseInt(btn.getAttribute("data-days"), 10) || 548;
+        var ds = T.toDateInputStr(now + days * 86400000);
+        if (dateInput) dateInput.value = ds;
+        for (var k = 0; k < presetBtns.length; k++) presetBtns[k].classList.remove("is-active");
+        btn.classList.add("is-active");
+        renderGoal(ds, true);
+      });
+    }
+    renderGoal(initDate, Boolean(st.goalDate));
+  }
+
+  // 3. Per-Level Elapsed Time & Goal Pace Tracker (L01..L60 checkpoints)
+  var tracker = document.getElementById("kwk-lvl-tracker");
+  if (tracker && T) {
+    var lvl = parseInt(tracker.getAttribute("data-lvl"), 10) || 1;
+    var remCards = parseInt(tracker.getAttribute("data-rem"), 10) || 0;
+    var st2 = T.loadState();
+    var now2 = Date.now();
+    if (!st2.startTs) st2.startTs = now2;
+    if (!st2.done[lvl]) {
+      st2.done[lvl] = now2;
+      T.saveState(st2);
+    }
+    var doneTs = st2.done[lvl];
+    var prevTs = (lvl > 1 && st2.done[lvl - 1]) ? st2.done[lvl - 1] : st2.startTs;
+    var lvlMs = Math.max(0, doneTs - prevTs);
+    var totalMs = Math.max(0, doneTs - st2.startTs);
+    var pad = (lvl < 10 ? "0" : "") + lvl;
+
+    var mainLine = "";
+    if (lvl === 60) {
+      mainLine = totalMs >= 3600000
+        ? "Total time from Level 01 to Level 60: <strong>" + T.formatDuration(totalMs) + "</strong>"
+        : "Level 60 completion recorded!";
+    } else if (lvlMs >= 60000) {
+      mainLine = "It took you <strong>" + T.formatDuration(lvlMs) + "</strong> to complete Level " + pad + "!";
+    } else {
+      mainLine = "Level " + pad + " timer logged — future level times will be tracked automatically on this device.";
+    }
+
+    var subParts = [];
+    if (lvl < 60 && totalMs >= 3600000) {
+      var avgMs = totalMs / lvl;
+      var etaTs = doneTs + avgMs * (60 - lvl);
+      subParts.push("Avg: <strong>" + T.formatDuration(avgMs) + "/level</strong>");
+      subParts.push("Est. Level 60: <strong>" + T.formatShortDate(etaTs) + "</strong>");
+    }
+    if (lvl < 60 && st2.goalDate) {
+      var pace = T.calcDailyPace(st2.goalDate, remCards, 60 - lvl, doneTs);
+      if (pace.valid) {
+        subParts.push("For your <strong>" + T.formatShortDate(pace.targetMs) + "</strong> goal: <strong>" + pace.newPerDay + " new/day</strong>");
+      }
+    }
+
+    tracker.innerHTML =
+      '<div class="kwk-time-main">⏱ ' + mainLine + '</div>' +
+      (subParts.length ? '<div class="kwk-time-sub">' + subParts.join(' · ') + '</div>' : '');
   }
 })();
 </script>
 """
+)
 
 KUKKIRI_INTRO_CSS = r"""@charset "UTF-8";
 :root {
@@ -133,9 +345,10 @@ body, .card {
 .kwk-intro-jp { font-family: var(--kwk-font-serif); font-size: clamp(2.1rem, 7vw, 2.8rem); color: var(--kwk-pink); line-height: 1.2; margin-bottom: 8px; }
 .kwk-intro-sub { font-size: 1rem; color: var(--kwk-muted); max-width: 34rem; margin: 0 auto; }
 .kwk-intro-list { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
-.kwk-intro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 10px; margin-top: 12px; }
+.kwk-intro-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+@media (max-width: 520px) { .kwk-intro-grid { grid-template-columns: 1fr; } }
 .kwk-intro-tile { background: var(--kwk-card); border: 1px solid var(--kwk-border); border-radius: 12px; padding: 12px; text-align: left; font-size: 14px; }
-.kwk-intro-tile strong { display: block; margin-bottom: 4px; }
+.kwk-intro-tile > strong:first-child { display: block; margin-bottom: 4px; color: var(--kwk-pink); }
 .kwk-intro-demo { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
 .kwk-demo-box { background: var(--kwk-card); border: 1px solid var(--kwk-border); border-radius: 12px; padding: 10px 18px; text-align: center; }
 .kwk-demo-k { font-family: var(--kwk-font-serif); font-size: 2.6rem; line-height: 1.1; }
@@ -233,6 +446,76 @@ body, .card {
 .kwk-edict-jp { font-family: var(--kwk-font-serif); font-size: 17px; font-weight: 700; color: var(--kwk-text); }
 .kwk-edict-en { font-size: 13px; color: var(--kwk-muted); margin-top: 3px; font-style: italic; }
 
+/* Goal Calculator, Progress Bar & Per-Level Time Tracker */
+.kwk-goal-calc {
+  margin-top: 14px;
+  background: var(--kwk-card);
+  border: 1.5px solid var(--kwk-border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  text-align: center;
+}
+.kwk-goal-head { font-size: 15px; font-weight: 800; color: var(--kwk-text); margin-bottom: 10px; }
+.kwk-goal-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px; margin-bottom: 10px; }
+.kwk-goal-preset {
+  border: 1px solid var(--kwk-border);
+  background: var(--kwk-surface);
+  color: var(--kwk-text);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.kwk-goal-preset.is-active, .kwk-goal-preset:hover {
+  border-color: var(--kwk-pink);
+  background: var(--kwk-pink-soft);
+  color: var(--kwk-pink);
+}
+.kwk-goal-date {
+  border: 1.5px solid var(--kwk-border);
+  background: var(--kwk-surface);
+  color: var(--kwk-text);
+  border-radius: 9px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-family: var(--kwk-font-sans);
+}
+.kwk-goal-out { padding-top: 4px; }
+.kwk-goal-big { font-size: 16px; font-weight: 700; color: var(--kwk-text); }
+.kwk-goal-big span { color: var(--kwk-pink); font-weight: 800; font-size: 19px; }
+.kwk-goal-sub { font-size: 12px; color: var(--kwk-muted); margin-top: 4px; }
+.kwk-goal-note { font-size: 12px; color: var(--kwk-teal); margin-top: 4px; }
+.kwk-goal-err { font-size: 13px; color: #c0392b; font-weight: 700; }
+
+.kwk-time-box {
+  background: var(--kwk-card);
+  border: 1.5px solid var(--kwk-border);
+  border-radius: 12px;
+  padding: 11px 14px;
+  margin-bottom: 11px;
+  text-align: center;
+}
+.kwk-time-main { font-size: 15px; color: var(--kwk-text); }
+.kwk-time-main strong { color: var(--kwk-pink); }
+.kwk-time-sub { font-size: 12px; color: var(--kwk-muted); margin-top: 4px; }
+
+.kwk-prog-wrap { margin: 10px 0 12px; }
+.kwk-prog-labels { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--kwk-muted); margin-bottom: 5px; }
+.kwk-prog-bar { height: 9px; background: var(--kwk-surface); border: 1px solid var(--kwk-border); border-radius: 999px; overflow: hidden; }
+.kwk-prog-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #e94b89, #6d4ec4); }
+
+.kwk-lvl-kanji-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; }
+.kwk-lvl-kchip {
+  font-family: var(--kwk-font-serif);
+  font-size: 20px;
+  padding: 2px 9px;
+  border-radius: 8px;
+  background: var(--kwk-surface);
+  border: 1px solid var(--kwk-border);
+  color: var(--kwk-text);
+}
+
 /* Confetti / Sakura Burst Layer */
 .kwk-confetti-stage {
   position: absolute;
@@ -271,15 +554,27 @@ KUKKIRI_INTRO_CARDS = [
         ),
         "BackHtml": (
             '<ul class="kwk-intro-list">'
-            '<li><strong>What you will learn:</strong> <strong>2,227 kanji</strong> (all 2,136 Jōyō + 91 high-frequency immersion kanji like 嘘・嬉・噂・覗・繋) paired with <strong>~6,900 modern vocabulary words</strong> across <strong>60 levels</strong>.</li>'
+            '<li><strong>What you will learn:</strong> <strong>2,227 kanji</strong> (all 2,136 Jōyō + 91 high-frequency immersion kanji like 嘘・嬉・噂・覗・繋) paired with <strong>6,943 modern vocabulary words</strong> (<strong>11,397 study cards</strong> across <strong>60 levels</strong>).</li>'
             '<li><strong>How it is ordered:</strong> Strict <strong>mini-waves of 4 kanji &rarr; their unlocked real words</strong>, frequency-first (Jiten + Manabi + JPDB). You will <strong>never</strong> see a vocab word containing a kanji you have not studied yet.</li>'
             '<li><strong>Recommended Anki Deck Options:</strong>'
             '<div class="kwk-intro-grid">'
             '<div class="kwk-intro-tile"><strong>Gather Order</strong>Ascending position (keeps Kanji before Vocab)</div>'
             '<div class="kwk-intro-tile"><strong>Sibling Burying</strong>Bury new &amp; review siblings: ON</div>'
-            '<div class="kwk-intro-tile"><strong>Scheduler</strong><code>RWKV-Instant</code> + <code>Curve</code> fallback (via <strong>JSchoreels/anki</strong>) — or FSRS ON · 15–20 new/day</div>'
+            '<div class="kwk-intro-tile"><strong>Scheduler</strong><code>RWKV-Instant</code> + <code>Curve</code> fallback (via <strong>JSchoreels/anki</strong>) — or FSRS ON</div>'
+            '<div class="kwk-intro-tile"><strong>Suspended Cards</strong>Keep <em>Study suspended under new limit</em> <strong>OFF</strong> (in JSchoreels/anki). Suspend intro/milestone cards &amp; already-known vocab freely!</div>'
             '</div></li>'
             '</ul>'
+            '<div id="kwk-goal-calc" class="kwk-goal-calc">'
+            '<div class="kwk-goal-head">📅 When do you want to finish Level 60?</div>'
+            '<div class="kwk-goal-controls">'
+            '<button type="button" class="kwk-goal-preset" data-days="365">1 year</button>'
+            '<button type="button" class="kwk-goal-preset is-active" data-days="548">1.5 years</button>'
+            '<button type="button" class="kwk-goal-preset" data-days="730">2 years</button>'
+            '<button type="button" class="kwk-goal-preset" data-days="1095">3 years</button>'
+            '<input type="date" id="kwk-goal-date" class="kwk-goal-date" aria-label="Target completion date">'
+            '</div>'
+            '<div id="kwk-goal-out" class="kwk-goal-out"></div>'
+            '</div>'
         ),
     },
     {
@@ -367,166 +662,163 @@ KUKKIRI_INTRO_CARDS = [
             '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t6">L51–60</span> ばっちり · Full Literacy</span><span class="kwk-milestone-counts">2,227 kanji · 6,943 words</span></div>'
             '<strong>100% of Jōyō kanji + ~98–99%+ anime coverage &amp; ~95–98%+ VN/LN coverage</strong> — ready for <em>Steins;Gate</em>, <em>Clannad</em>, <em>Bakemonogatari</em>, novels, and news.</div>'
 
-            '<div class="kwk-intro-tip">Progress checkpoints appear after Levels <strong>1, 5, 10, 20, 30, 40, 50</strong>, and <strong>60</strong> showing what you can watch and read next. Press <strong>Easy</strong> to begin Level 01!</div>'
+            '<div class="kwk-intro-tip">After <strong>every level (L01–L60)</strong>, a completion card tracks how long the level took, compares against your target finish date, and shows what you can understand now. Press <strong>Suspend (@)</strong> or <strong>Easy</strong> to begin Level 01!</div>'
         ),
     },
 ]
 
-# 7 real-media progress checkpoint cards (after L01, L05, L10, L20, L30, L40, L50)
-KUKKIRI_MILESTONE_CARDS = [
-    {
-        "after_level": 1,
-        "Step": "MILESTONE · LEVEL 01",
-        "Title": "Level 1 Complete — Your First Anime Coverage",
-        "FrontHtml": (
-            '<div class="kwk-intro-jp">38 Kanji · 138 Words</div>'
-            '<div class="kwk-res-strip"><span class="kwk-res-pill kwk-res-t1">LEVEL 01 CLEAR</span></div>'
-            '<div class="kwk-intro-sub">You finished your first level! Tap Show Answer to see how much anime kanji you already recognize.</div>'
-        ),
-        "BackHtml": (
-            '<div id="kwk-confetti-stage" class="kwk-confetti-stage" data-burst="mini"></div>'
-            '<div class="kwk-milestone kwk-ms-t1">'
-            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl">What You Can Already Recognize</span><span class="kwk-milestone-counts">38 kanji · 138 words</span></div>'
-            'Because Kukkiri is frequency-ordered, these first 38 kanji already account for roughly <strong>20–25% of all kanji occurrences</strong> in everyday anime subtitles like <em>Naruto</em>, <em>K-On!</em>, and <em>Spy × Family</em> — including core words like <strong>人</strong>, <strong>見る</strong>, <strong>言う</strong>, <strong>時間</strong>, <strong>自分</strong>, and <strong>大切</strong>.</div>'
-            '<div class="kwk-intro-tip"><strong>Next checkpoint: Level 5</strong> (186 kanji) — where nearly half of casual slice-of-life kanji becomes recognizable.</div>'
-        ),
-    },
-    {
-        "after_level": 5,
-        "Step": "MILESTONE · LEVEL 05",
-        "Title": "Level 5 Complete — Everyday Basics Online",
-        "FrontHtml": (
-            '<div class="kwk-intro-jp">186 Kanji · 677 Words</div>'
-            '<div class="kwk-res-strip"><span class="kwk-res-pill kwk-res-t1">LEVEL 05 CLEAR</span></div>'
-            '<div class="kwk-intro-sub">Five levels down. Tap Show Answer for your updated media coverage.</div>'
-        ),
-        "BackHtml": (
-            '<div id="kwk-confetti-stage" class="kwk-confetti-stage" data-burst="mini"></div>'
-            '<div class="kwk-milestone kwk-ms-t1">'
-            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl">Current Media Coverage</span><span class="kwk-milestone-counts">186 kanji · 677 words</span></div>'
-            '<strong>~45–50% of kanji occurrences</strong> in beginner-friendly slice-of-life (<em>Yotsuba&amp;!</em>, <em>Chi\'s Sweet Home</em>, <em>K-On!</em>) and <strong>~40%</strong> in shōnen dialogue like <em>Naruto</em> and <em>Chainsaw Man</em>. Everyday verbs, feelings, family, school, and time expressions are already in your vocabulary.</div>'
-            '<div class="kwk-intro-tip"><strong>Next checkpoint: Level 10</strong> (372 kanji) — the slice-of-life Japanese-subtitles milestone.</div>'
-        ),
-    },
-    {
-        "after_level": 10,
-        "Step": "MILESTONE · LEVEL 10",
-        "Title": "Level 10 Complete — Entering うっすら (L11–20)",
-        "FrontHtml": (
-            '<div class="kwk-intro-jp">ぼんやり &rarr; うっすら</div>'
-            '<div class="kwk-res-strip">'
-            '<span class="kwk-res-pill kwk-res-t1">L01–10 CLEAR</span><span class="kwk-res-arrow">&rarr;</span>'
-            '<span class="kwk-res-pill kwk-res-t2">L11–20 うっすら</span>'
-            '</div>'
-            '<div class="kwk-intro-sub">372 kanji &amp; 1,316 words learned. Tap Show Answer to see what opens up now.</div>'
-        ),
-        "BackHtml": (
-            '<div id="kwk-confetti-stage" class="kwk-confetti-stage" data-burst="mini"></div>'
-            '<div class="kwk-milestone kwk-ms-t2">'
-            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl">What You Can Understand Now</span><span class="kwk-milestone-counts">372 kanji · 1,316 words</span></div>'
-            'Roughly <strong>65% of kanji occurrences</strong> in slice-of-life anime &amp; manga (<em>Yotsuba&amp;!</em>, <em>K-On!</em>, <em>Shirokuma Cafe</em>) and <strong>55–60%</strong> in mainstream shōnen (<em>Naruto</em>, <em>Spy × Family</em>). '
-            'This is a great point to start watching slice-of-life episodes with Japanese subtitles and a pop-up dictionary.</div>'
-            '<div class="kwk-fun-actions"><button type="button" class="kwk-fun-btn" id="kwk-confetti-btn">🌸 Celebrate</button></div>'
-        ),
-    },
-    {
-        "after_level": 20,
-        "Step": "MILESTONE · LEVEL 20",
-        "Title": "Level 20 Complete — Entering すっきり (L21–30)",
-        "FrontHtml": (
-            '<div class="kwk-intro-jp">うっすら &rarr; すっきり</div>'
-            '<div class="kwk-res-strip">'
-            '<span class="kwk-res-pill kwk-res-t2">L11–20 CLEAR</span><span class="kwk-res-arrow">&rarr;</span>'
-            '<span class="kwk-res-pill kwk-res-t3">L21–30 すっきり</span>'
-            '</div>'
-            '<div class="kwk-intro-sub">743 kanji &amp; 2,496 words learned — one-third of the deck complete.</div>'
-        ),
-        "BackHtml": (
-            '<div id="kwk-confetti-stage" class="kwk-confetti-stage" data-burst="mini"></div>'
-            '<div class="kwk-milestone kwk-ms-t3">'
-            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl">What You Can Understand Now</span><span class="kwk-milestone-counts">743 kanji · 2,496 words</span></div>'
-            '<strong>~80–85% of kanji occurrences</strong> in slice-of-life &amp; school anime (for reference, <em>K-On!</em> S1 uses 860 unique kanji total, <em>Chainsaw Man</em> uses 951, and <em>Bocchi the Rock!</em> uses 1,094) and <strong>~75–80%</strong> in <em>Naruto</em> and <em>Spy × Family</em>. Everyday conversations are now largely readable with quick compound lookups.</div>'
-            '<div class="kwk-fun-actions"><button type="button" class="kwk-fun-btn" id="kwk-confetti-btn">🌸 Celebrate</button></div>'
-        ),
-    },
-    {
-        "after_level": 30,
-        "Step": "MILESTONE · LEVEL 30",
-        "Title": "Halfway Complete — Entering はっきり (L31–40)",
-        "FrontHtml": (
-            '<div class="kwk-intro-jp">すっきり &rarr; はっきり</div>'
-            '<div class="kwk-res-strip">'
-            '<span class="kwk-res-pill kwk-res-t3">L21–30 CLEAR</span><span class="kwk-res-arrow">&rarr;</span>'
-            '<span class="kwk-res-pill kwk-res-t4">L31–40 はっきり</span>'
-            '</div>'
-            '<div class="kwk-intro-sub">1,114 kanji &amp; 3,612 words learned — officially halfway to Level 60.</div>'
-        ),
-        "BackHtml": (
-            '<div id="kwk-confetti-stage" class="kwk-confetti-stage" data-burst="mini"></div>'
-            '<div class="kwk-milestone kwk-ms-t4">'
-            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl">What You Can Understand Now</span><span class="kwk-milestone-counts">1,114 kanji · 3,612 words</span></div>'
-            '<strong>~88–92% of kanji occurrences</strong> across mainstream anime (<em>Naruto</em>, <em>Spy × Family</em>, <em>Toradora!</em>, <em>Attack on Titan</em>, <em>Clannad</em>) and <strong>~75%</strong> in visual novels. '
-            'Shows like <em>K-On!</em>, <em>Bocchi the Rock!</em>, <em>Chainsaw Man</em>, <em>Spy × Family</em>, and <em>Naruto</em> are comfortably watchable with Japanese subtitles.</div>'
-            '<div class="kwk-fun-actions"><button type="button" class="kwk-fun-btn" id="kwk-confetti-btn">🌸 Celebrate</button></div>'
-        ),
-    },
-    {
-        "after_level": 40,
-        "Step": "MILESTONE · LEVEL 40",
-        "Title": "Level 40 Complete — Entering くっきり (L41–50)",
-        "FrontHtml": (
-            '<div class="kwk-intro-jp">はっきり &rarr; くっきり</div>'
-            '<div class="kwk-res-strip">'
-            '<span class="kwk-res-pill kwk-res-t4">L31–40 CLEAR</span><span class="kwk-res-arrow">&rarr;</span>'
-            '<span class="kwk-res-pill kwk-res-t5">L41–50 くっきり</span>'
-            '</div>'
-            '<div class="kwk-intro-sub">1,485 kanji &amp; 4,725 words learned — two-thirds of the deck complete.</div>'
-        ),
-        "BackHtml": (
-            '<div id="kwk-confetti-stage" class="kwk-confetti-stage" data-burst="mini"></div>'
-            '<div class="kwk-milestone kwk-ms-t5">'
-            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl">What You Can Understand Now</span><span class="kwk-milestone-counts">1,485 kanji · 4,725 words</span></div>'
-            '<strong>~94–96% of kanji occurrences</strong> in mainstream anime and <strong>~85%</strong> in visual novels &amp; light novels — you have now passed the total unique kanji counts of <em>Death Note</em> (1,387), <em>Frieren</em> (1,361), <em>Jujutsu Kaisen</em> (1,411), and <em>Re:Zero</em> S1 (1,467), including high-frequency non-Jōyō kanji (嘘・嬉・噂・覗・繋・喋).</div>'
-            '<div class="kwk-fun-actions"><button type="button" class="kwk-fun-btn" id="kwk-confetti-btn">🌸 Celebrate</button></div>'
-        ),
-    },
-    {
-        "after_level": 50,
-        "Step": "MILESTONE · LEVEL 50",
-        "Title": "Level 50 Complete — Entering ばっちり (L51–60)",
-        "FrontHtml": (
-            '<div class="kwk-intro-jp">くっきり &rarr; ばっちり</div>'
-            '<div class="kwk-res-strip">'
-            '<span class="kwk-res-pill kwk-res-t5">L41–50 CLEAR</span><span class="kwk-res-arrow">&rarr;</span>'
-            '<span class="kwk-res-pill kwk-res-t6">L51–60 ばっちり</span>'
-            '</div>'
-            '<div class="kwk-intro-sub">1,856 kanji &amp; 5,836 words learned — only 10 levels remaining.</div>'
-        ),
-        "BackHtml": (
-            '<div id="kwk-confetti-stage" class="kwk-confetti-stage" data-burst="mini"></div>'
-            '<div class="kwk-milestone kwk-ms-t6">'
-            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl">What You Can Understand Now</span><span class="kwk-milestone-counts">1,856 kanji · 5,836 words</span></div>'
-            '<strong>~97–98% of kanji occurrences</strong> across anime, manga, JRPGs, and light novels, plus <strong>~92%+</strong> in dense visual novels like <em>Clannad</em>, <em>Steins;Gate</em>, and <em>Persona</em>. The final 10 levels finish off every remaining Jōyō kanji for full literacy.</div>'
-            '<div class="kwk-fun-actions"><button type="button" class="kwk-fun-btn kwk-fun-btn-gold" id="kwk-confetti-btn">🌸 Celebrate</button></div>'
-        ),
-    },
+_STAGE_META = [
+    (10, 1, "ぼんやり", "Foundations"),
+    (20, 2, "うっすら", "Everyday Dialogue"),
+    (30, 3, "すっきり", "Mainstream Anime"),
+    (40, 4, "はっきり", "Plot-Heavy & Immersion"),
+    (50, 5, "くっきり", "Visual Novels & Light Novels"),
+    (60, 6, "ばっちり", "Full Literacy"),
 ]
+
+_ANIME_COV_ANCHORS = [
+    (0, 0.0), (38, 22.0), (100, 38.0), (186, 48.0), (372, 65.0),
+    (557, 74.0), (743, 82.0), (930, 87.0), (1114, 91.0), (1300, 93.5),
+    (1485, 95.5), (1670, 97.0), (1856, 98.0), (2040, 98.8), (2227, 99.4),
+]
+
+_LANDMARK_MEDIA_NOTES = {
+    1: "Your first 38 kanji already cover roughly <strong>20–25% of kanji occurrences</strong> in everyday anime subtitles like <em>Naruto</em>, <em>K-On!</em>, and <em>Spy × Family</em> — core words like 人, 見る, 言う, 時間, 自分, and 大切.",
+    2: "About <strong>~30–32%</strong> of kanji occurrences in casual anime dialogue. Basic actions, directions, and everyday time expressions are clicking into place.",
+    3: "Nearly <strong>~40%</strong> of kanji occurrences in slice-of-life dialogue — including key visual-twin sets like 時・持・待 now cleanly separated.",
+    5: "<strong>~45–50% of kanji occurrences</strong> in slice-of-life (<em>Yotsuba&amp;!</em>, <em>Chi's Sweet Home</em>, <em>K-On!</em>) and <strong>~40%</strong> in shōnen like <em>Naruto</em> and <em>Chainsaw Man</em>.",
+    10: "<strong>~65% of kanji occurrences</strong> in slice-of-life anime &amp; manga (<em>Yotsuba&amp;!</em>, <em>K-On!</em>, <em>Shirokuma Cafe</em>) and <strong>~55–60%</strong> in <em>Naruto</em> &amp; <em>Spy × Family</em>. Great point to try slice-of-life episodes with Japanese subtitles + Yomitan.",
+    15: "<strong>~74%</strong> across everyday anime dialogue — simple manga bubbles and slice-of-life subtitles need far fewer lookups now.",
+    20: "<strong>~80–85% of kanji occurrences</strong> in slice-of-life &amp; school anime (<em>K-On!</em> S1 uses 860 unique kanji, <em>Chainsaw Man</em> 951, <em>Bocchi the Rock!</em> 1,094) and <strong>~75–80%</strong> in <em>Naruto</em> &amp; <em>Spy × Family</em>.",
+    25: "<strong>~87%</strong> in mainstream anime — everyday conversations across school romance and shōnen series feel noticeably smoother.",
+    30: "<strong>Halfway to Level 60!</strong> <strong>~88–92% of kanji occurrences</strong> across mainstream anime (<em>Naruto</em>, <em>Spy × Family</em>, <em>Toradora!</em>, <em>Attack on Titan</em>, <em>Clannad</em>) and <strong>~75%</strong> in visual novels.",
+    35: "<strong>~93–94%</strong> in mainstream anime — surpassing the unique kanji counts of <em>Attack on Titan</em> (1,277), <em>Clannad</em> anime (1,301), and <em>Toradora!</em> (1,318).",
+    40: "<strong>~94–96%</strong> in anime &amp; <strong>~85%</strong> in VNs/light novels — surpassing <em>Death Note</em> (1,387), <em>Frieren</em> (1,361), <em>Jujutsu Kaisen</em> (1,411), and <em>Re:Zero</em> S1 (1,467), plus common non-Jōyō kanji (嘘・嬉・噂・覗・繋・喋).",
+    45: "<strong>~97%</strong> in anime &amp; manga and <strong>~89%</strong> in visual novels — light novels and JRPG stories read steadily with occasional dictionary taps.",
+    50: "<strong>~97–98%</strong> across anime, manga, JRPGs &amp; light novels, and <strong>~92%+</strong> in dense visual novels like <em>Clannad</em>, <em>Steins;Gate</em>, and <em>Persona</em>. Only 10 levels left!",
+    55: "<strong>~99%</strong> in anime &amp; <strong>~95%+</strong> in dense novels and VNs — wrapping up the rarest remaining Jōyō kanji for full literacy.",
+}
+
+
+def _stage_for_level(level: int) -> tuple[int, str, str]:
+    for max_lvl, tier, jp, en in _STAGE_META:
+        if level <= max_lvl:
+            return tier, jp, en
+    return 6, "ばっちり", "Full Literacy"
+
+
+def _estimate_anime_coverage(cum_kanji: int) -> float:
+    for (x0, y0), (x1, y1) in zip(_ANIME_COV_ANCHORS, _ANIME_COV_ANCHORS[1:]):
+        if x0 <= cum_kanji <= x1:
+            t = (cum_kanji - x0) / (x1 - x0)
+            return y0 + t * (y1 - y0)
+    return 99.4
+
+
+def build_level_milestone_card(
+    level: int,
+    lvl_kanji: list[str],
+    lvl_vocab_count: int,
+    cum_kanji: int,
+    cum_vocab: int,
+    rem_study_cards: int,
+    next_kanji: list[str],
+) -> dict:
+    """Build a clean, motivating Level Complete card for any Level 1..59."""
+    tier, stage_jp, stage_en = _stage_for_level(level)
+    next_tier, next_jp, _ = _stage_for_level(level + 1)
+    stage_changed = next_tier != tier
+    cov_pct = _estimate_anime_coverage(cum_kanji)
+    prog_pct = (cum_kanji / 2227.0) * 100.0
+    pad = f"{level:02d}"
+    next_pad = f"{level + 1:02d}"
+
+    sample_chips = "".join(f'<span class="kwk-lvl-kchip">{k}</span>' for k in lvl_kanji[:8])
+    next_preview = "・".join(next_kanji[:6]) if next_kanji else ""
+
+    if stage_changed:
+        front_jp = f"{stage_jp} &rarr; {next_jp}"
+        front_strip = (
+            f'<div class="kwk-res-strip">'
+            f'<span class="kwk-res-pill kwk-res-t{tier}">L{pad} CLEAR</span>'
+            f'<span class="kwk-res-arrow">&rarr;</span>'
+            f'<span class="kwk-res-pill kwk-res-t{next_tier}">L{next_pad} {next_jp}</span>'
+            f'</div>'
+        )
+        title = f"Congrats! Level {pad} Complete — Entering {next_jp}"
+    else:
+        front_jp = f"Level {pad} Clear"
+        front_strip = (
+            f'<div class="kwk-res-strip">'
+            f'<span class="kwk-res-pill kwk-res-t{tier}">{stage_jp} · {cum_kanji:,} / 2,227 KANJI</span>'
+            f'</div>'
+        )
+        title = f"Congrats! Level {pad} Complete"
+
+    landmark_note = _LANDMARK_MEDIA_NOTES.get(level)
+    if landmark_note:
+        cov_body = landmark_note
+    else:
+        cov_body = (
+            f"You now recognize roughly <strong>~{cov_pct:.1f}% of kanji occurrences</strong> in everyday anime subtitles "
+            f"(<strong>{cum_kanji:,} kanji</strong> and <strong>{cum_vocab:,} words</strong> total across <em>{stage_jp} · {stage_en}</em>)."
+        )
+
+    front_html = (
+        f'<div class="kwk-intro-jp">{front_jp}</div>'
+        f'{front_strip}'
+        f'<div class="kwk-intro-sub">+{len(lvl_kanji)} kanji &amp; +{lvl_vocab_count} vocab unlocked · ~{cov_pct:.1f}% anime kanji coverage.<br>'
+        f'Tap <strong>Show Answer</strong> to check your level time &amp; progress.</div>'
+    )
+
+    back_html = (
+        '<div id="kwk-confetti-stage" class="kwk-confetti-stage" data-burst="mini"></div>'
+        f'<div id="kwk-lvl-tracker" class="kwk-time-box" data-lvl="{level}" data-rem="{rem_study_cards}"></div>'
+        '<div class="kwk-prog-wrap">'
+        f'<div class="kwk-prog-labels"><span>Level {pad} / 60 ({prog_pct:.1f}%)</span><span>~{cov_pct:.1f}% anime kanji</span></div>'
+        f'<div class="kwk-prog-bar"><div class="kwk-prog-fill" style="width:{prog_pct:.1f}%"></div></div>'
+        '</div>'
+        f'<div class="kwk-milestone kwk-ms-t{next_tier if stage_changed else tier}">'
+        f'<div class="kwk-milestone-head"><span class="kwk-milestone-lvl">What You Can Understand Now</span>'
+        f'<span class="kwk-milestone-counts">{cum_kanji:,} kanji · {cum_vocab:,} words</span></div>'
+        f'{cov_body}</div>'
+        '<div class="kwk-milestone" style="text-align:center">'
+        f'<div class="kwk-milestone-counts" style="margin-bottom:4px">Highlights from Level {pad} (+{len(lvl_kanji)} kanji · +{lvl_vocab_count} words)</div>'
+        f'<div class="kwk-lvl-kanji-row">{sample_chips}</div>'
+        '</div>'
+        + (
+            f'<div class="kwk-intro-tip"><strong>Up next — Level {next_pad} ({next_jp}):</strong> {next_preview}… '
+            f'Suspend this card (<code>@</code>) or press <strong>Easy</strong> to continue!</div>'
+            if next_preview
+            else ""
+        )
+    )
+
+    return {
+        "after_level": level,
+        "Step": f"LEVEL {pad} COMPLETE",
+        "Title": title,
+        "FrontHtml": front_html,
+        "BackHtml": back_html,
+    }
+
 
 # Level 60 Completion Card (very last card in the entire deck, after Level 60!)
 KUKKIRI_FINALE_CARD = {
     "Step": "LEVEL 60 COMPLETE ★",
-    "Title": "Kukkiri Complete — All 60 Levels",
+    "Title": "Congrats! Kukkiri Complete — All 60 Levels",
     "FrontHtml": (
         '<div class="kwk-intro-jp">ばっちり</div>'
         '<div class="kwk-res-strip"><span class="kwk-res-pill kwk-res-t6">2,227 KANJI · 6,943 WORDS</span></div>'
         '<div class="kwk-intro-sub">All 2,136 Jōyō kanji + 91 immersion kanji complete.<br>'
-        'Tap <strong>Show Answer</strong> to view your Level 60 summary and reading list.</div>'
+        'Tap <strong>Show Answer</strong> to view your total time and Level 60 reading list.</div>'
     ),
     "BackHtml": (
         '<div id="kwk-confetti-stage" class="kwk-confetti-stage" data-burst="full"></div>'
         '<div class="kwk-cert">'
         '<div class="kwk-cert-kicker">卒業証書 · Level 60 Completion</div>'
         '<div class="kwk-cert-title">くっきり全60レベル修了</div>'
+        '<div id="kwk-lvl-tracker" class="kwk-time-box" data-lvl="60" data-rem="0"></div>'
         '<div class="kwk-intro-sub" style="margin-bottom:12px">'
         'You have completed <strong>2,227 kanji</strong> (100% of Jōyō + 91 immersion kanji) and <strong>6,943 vocabulary words</strong>.</div>'
         '<div class="kwk-milestone kwk-ms-t5" style="text-align:left">'
@@ -1129,6 +1421,13 @@ SHARED_KWK_CORE_JS = r"""
       }
     }
   }
+
+  // Ensure Level 1 start timer is seeded even if user skipped Intro 1/4
+  try {
+    if (window.localStorage && !window.localStorage.getItem("kukkiri_tracker_v1")) {
+      window.localStorage.setItem("kukkiri_tracker_v1", JSON.stringify({ startTs: Date.now(), goalDate: "", done: {} }));
+    }
+  } catch (e) {}
 
   window.__kwk = {
     esc: esc,

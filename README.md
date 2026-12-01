@@ -46,7 +46,7 @@ Most Japanese learners hit the same three walls:
 - **6,943 modern vocabulary words** strictly **kanji-locked**: you *never* encounter a vocabulary card containing a kanji you haven't already studied (**0** leaks across all 6,943 words).
 - **100% typed active recall** matching your exact [`kiku_typed`](https://github.com/youyoumu/kiku) notetype (merges cleanly on import with **zero** `kiku_typed+` duplicate notetypes).
 - **Five layers of anti-kanji-blindness engineering** inspired by [Kani](https://github.com/bee-san/kanji_anki): component prerequisites, lookalike spacing, Lookalike-Trap grading, Component Diff + inline **⚡ Drill Twins**, and lapse-triggered **Twin Picker** SRS.
-- **Built-in onboarding & media milestones:** **4 intro cards** right at the front of the deck, **6 Japanese clarity stages (`ぼんやり → ばっちり`)**, **7 progress checkpoints** (after Levels 1, 5, 10, 20, 30, 40, and 50) showing real anime/manga/VN coverage, and a **Level 60 Completion card**.
+- **Built-in onboarding, goal planner & per-level checkpoints:** **4 intro cards** (including an interactive **Target Completion Date → New Cards/Day calculator**), **6 Japanese clarity stages (`ぼんやり → ばっちり`)**, **60 per-level completion cards (`L01–L60`)** that track how long each level took you and show real anime/manga/VN coverage as you climb.
 
 ---
 
@@ -69,13 +69,21 @@ Download **[`Kukkiri.apkg`](../../releases/latest)** from [GitHub Releases](../.
 > | **RWKV Model Size** | **`Small`** *(default)* or **`Tiny`** | `Small` gives top accuracy; `Tiny` replays ~40% faster within ~0.6% of Small's accuracy |
 > | **New card gather order** | **`Ascending position`** | Preserves `Intro 1–4 → 4 Kanji → unlocked Vocab` mini-waves |
 > | **Bury new & review siblings** | **`ON`** | Splits `Kanji Meaning` and `Kanji Reading` across consecutive days (RWKV respects sibling burying and uses sibling history as a feature) |
-> | **New cards / day** | **`15–20`** | Smooth steady climb without review avalanche |
+> | **New cards / day** | **Use Intro 1/4's Goal Calculator** *(typically `15–25`)* | Pick your target Level 60 finish date on Intro 1/4 to calculate the exact daily new-card pace needed (`11,397` total study cards) |
 > | **New cards ignore minimum reviews** *(Daily Limits, if using `Minimum reviews per day`)* | **`ON`** | Prevents pulled-forward RWKV-Instant reviews from starving your daily new Kanji/Vocab waves |
+> | **Study suspended cards under your new-card limit** *(`JSchoreels/anki`)* | **`OFF`** | **Important:** `Kukkiri Gate` locks unready vocab by suspending them (`kukkiri::locked`). Turning this ON would pull locked vocab ahead of their kanji! |
 > | **Same-day reviews** *(optional)* | **Allow same-day `(re)learning` / Skip learning queues with FSRS/RWKV** | Lets RWKV/FSRS schedule sub-day relearning intervals automatically |
 >
-> *Using stock official Anki instead?* Turn **FSRS ON** and keep `Ascending position` + sibling burying `ON` + `15–20` new cards/day.
+> *Using stock official Anki instead?* Turn **FSRS ON** and keep `Ascending position` + sibling burying `ON`.
 
-The first 4 cards in the deck are onboarding slides explaining the layout, grading rules, anti-kanji-blindness tools, and real anime/VN coverage milestones — press **Easy** (or **Suspend**) on each to jump straight into **Level 01 (`人`, `一`, `目`, `見`)**.
+> [!IMPORTANT]
+> **Should I suspend cards in Kukkiri?**
+> - **Intro & Level-Complete milestone cards:** **Yes — press Suspend (`@` / `Shift+2`)** (or Easy) once you've read them so they stay out of your daily review queue.
+> - **Vocab words you already know effortlessly:** **Yes — suspend freely.** `Kukkiri Gate` only manages cards tagged `kukkiri::locked` and will **never** unsuspend a card you suspended manually.
+> - **Kanji you already know well:** If using `Kukkiri Gate`, either let the kanji reach Guru (`ivl ≥ 5d`) before suspending it, or turn on `"count_mature_other_decks": true` in `Kukkiri Gate` config so vocab depending on that kanji still unlocks. Do **not** suspend unlearned kanji prematurely.
+> - **`JSchoreels/anki` setting:** Keep **Study suspended cards under your new-card limit** set to **`OFF`** on the `Kukkiri` deck so manually suspended cards and `Kukkiri Gate`-locked vocab stay suspended.
+
+The first 4 cards in the deck are onboarding slides — **Intro 1/4** lets you pick your target Level 60 finish date and immediately calculates how many new cards/day you need, then saves your goal so every per-level completion card tracks your pace!
 
 ### 2. Optional: Install `Kukkiri Gate` (Anki Desktop)
 
@@ -105,8 +113,8 @@ flowchart LR
     E --> D
     B -. "Lapsed ≥ 2×<br/>(has visual twins)" .-> F["⚡ Auto-Spawn<br/>Twin Picker SRS"]
     F -. "Re-trains radical<br/>discrimination" .-> B
-    D --> G["Progress Checkpoints<br/>L01, L05, L10–L50"]
-    G --> H["Level 60 Complete<br/>Full Media Reading List"]
+    D --> G["After Every Level (L01–L59)<br/>Congrats + Level Time + Coverage"]
+    G --> H["Level 60 Complete<br/>Total Time & Reading List"]
 ```
 
 ### Real Card Screenshots (Light & Dark Mode)
@@ -208,17 +216,30 @@ Kukkiri's 60 levels are grouped into six clean Japanese clarity stages (`ぼん�
 | **After L50** | **くっきり** *(L41–50)* | 1,856 kanji · 5,836 words | **~97–98%** in anime, manga & JRPGs and **~92%+** in dense visual novels (*Clannad*, *Steins;Gate*, *Persona*). |
 | **After L60** | **ばっちり** *(L51–60)* | **2,227 kanji · 6,943 words** | **100% of Jōyō kanji + ~98–99%+ anime coverage & ~95–98%+ VN/LN coverage** — ready for *Death Note*, *Frieren*, *Attack on Titan*, *Clannad* VN (2,222 unique kanji), *Steins;Gate* VN (2,116), *Bakemonogatari* (1,969), novels, and news. |
 
-### In-Deck Progress Checkpoints & Level 60 Completion
+### Per-Level Completion Cards, Goal Pace & Level 60 Summary
 
+- **Interactive Goal Date Calculator (Intro 1/4):** Pick a preset (`1 yr`, `1.5 yrs`, `2 yrs`, `3 yrs`) or any custom date and Kukkiri immediately tells you **"You will need to do X new cards / day"** (with kanji/vocab split and days-per-level) and saves your goal.
+- **Per-Level Celebration Cards (`L01–L59`):** After **every single level**, a clean completion card congratulates you, displays **"It took you X to complete Level NN!"** (plus average pace, projected Level 60 finish date, and required daily pace for your saved goal), shows a visual progress bar, updated anime kanji coverage %, and highlight kanji from the level you just finished.
 - **Clean Stage Pills:** Every kanji card subtly tints its level pill across the six stages (`L01 · ぼんやり` → `L41 · くっきり` → `L60 · ばっちり ★`).
-- **7 Media Coverage Checkpoints:** Automatically appear after Levels **1, 5, 10, 20, 30, 40, and 50** to celebrate your progress and show concrete anime, manga, and VN coverage you've reached.
-- **Level 60 Completion Card (`卒業証書`):** Waits at the very end of the deck with your final totals, crimson `くっきり済` completion seal, gentle sakura celebration button, and full list of anime, visual novels, and light novels you can now read comfortably.
+- **Level 60 Completion Card (`卒業証書`):** Waits at the very end of the deck with your total journey time, final totals, crimson `くっきり済` seal, gentle sakura celebration button, and full list of anime, visual novels, and light novels you can now read comfortably.
 
 <table>
   <tr>
     <td align="center" width="50%">
+      <strong>Intro 1/4: Goal Date → New Cards/Day Calculator</strong><br>
+      <sub>Pick a target finish date + suspended-cards &amp; RWKV setup guide</sub><br><br>
+      <img src="docs/images/card-intro-goal.png" alt="Intro 1/4 — Deck Options and Target Completion Date Calculator" width="100%">
+    </td>
+    <td align="center" width="50%">
+      <strong>After Every Level: Level 01 Complete Card</strong><br>
+      <sub>Live elapsed level time · goal pace · progress bar · anime coverage</sub><br><br>
+      <img src="docs/images/card-level01-complete.png" alt="Level 01 Complete card showing elapsed time, Naruto and K-On coverage, and highlight kanji" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
       <strong>Intro 4/4: Level 1 → Level 60 Media Coverage</strong><br>
-      <sub>Built right into the first 4 onboarding slides of the deck</sub><br><br>
+      <sub>Real anime, manga &amp; VN milestones across all 6 stages</sub><br><br>
       <img src="docs/images/card-intro-realms.png" alt="Intro 4/4 — What You Will Understand Level 1 to Level 60" width="100%">
     </td>
     <td align="center" width="50%">
@@ -231,7 +252,7 @@ Kukkiri's 60 levels are grouped into six clean Japanese clarity stages (`ぼん�
 
 <p align="center">
   <strong>Level 60 Completion Card (very last card in the deck):</strong><br><br>
-  <img src="docs/images/card-level60-finale.png" alt="Level 60 Completion Card showing anime, visual novel, and light novel coverage" width="76%">
+  <img src="docs/images/card-level60-finale.png" alt="Level 60 Completion Card showing total journey time and anime, visual novel, and light novel coverage" width="76%">
 </p>
 
 ---
@@ -250,7 +271,7 @@ Kukkiri's 60 levels are grouped into six clean Japanese clarity stages (`ぼん�
 | Typed Meaning/Reading + Lookalike Traps + inline `⚡ Drill Twins` | ✅ | ✅ |
 | True WaniKani Guru-gating (locks New vocab until kanji `ivl ≥ 5d`) | — | ✅ |
 | Auto-spawns `Twin Picker` SRS cards after `≥ 2` lapses | Manual (`EnableTwinPicker = 1`) | ✅ Automatic |
-| Live Vision Rank tooltips & one-time Level 60 completion popup | — | ✅ |
+| Live stage tooltips, synced `revlog` Level Pace & ETA dialog, and Level 60 popup | — | ✅ |
 | Optional credit for mature kanji already known in other decks | — | ✅ (`count_mature_other_decks`) |
 
 ### Safety Guarantees

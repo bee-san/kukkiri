@@ -206,12 +206,40 @@ def build_apkg(curriculum_path: Path = DEFAULT_CURRICULUM_PATH, out_path: Path |
             for intro_card in templates.KUKKIRI_INTRO_CARDS:
                 add_slide_note(intro_card, ["kukkiri", "kukkiri::intro"])
 
-            milestones_by_lvl = {m["after_level"]: m for m in templates.KUKKIRI_MILESTONE_CARDS}
+            # Precompute per-level kanji/vocab totals for all 59 per-level completion cards (L01..L59)
+            lvl_kanji_map: dict[int, list[str]] = {}
+            lvl_vocab_counts: dict[int, int] = {}
+            for x in items:
+                lv = x["level"]
+                if x["kind"] == "kanji":
+                    lvl_kanji_map.setdefault(lv, []).append(x["kanji"])
+                else:
+                    lvl_vocab_counts[lv] = lvl_vocab_counts.get(lv, 0) + 1
+
+            total_study_cards = sum(2 if x["kind"] == "kanji" else 1 for x in items)
+            milestones_by_lvl: dict[int, dict] = {}
+            cum_k = 0
+            cum_v = 0
+            for lv in range(1, 60):
+                lk = lvl_kanji_map.get(lv, [])
+                lv_cnt = lvl_vocab_counts.get(lv, 0)
+                cum_k += len(lk)
+                cum_v += lv_cnt
+                rem_cards = max(0, total_study_cards - (cum_k * 2 + cum_v))
+                milestones_by_lvl[lv] = templates.build_level_milestone_card(
+                    level=lv,
+                    lvl_kanji=lk,
+                    lvl_vocab_count=lv_cnt,
+                    cum_kanji=cum_k,
+                    cum_vocab=cum_v,
+                    rem_study_cards=rem_cards,
+                    next_kanji=lvl_kanji_map.get(lv + 1, []),
+                )
             emitted_milestones: set[int] = set()
 
             print(
                 f"2. Adding {len(templates.KUKKIRI_INTRO_CARDS)} intro cards, "
-                f"{len(templates.KUKKIRI_MILESTONE_CARDS)} Rank-Up checkpoints, "
+                f"{len(milestones_by_lvl)} per-level completion cards (L01–L59), "
                 f"1 Level 60 Finale card, and {len(items)} curriculum notes into `{DECK_NAME}`..."
             )
             kanji_notes_added = 0
@@ -220,7 +248,7 @@ def build_apkg(curriculum_path: Path = DEFAULT_CURRICULUM_PATH, out_path: Path |
 
             for item in items:
                 cur_lvl = item["level"]
-                # Emit realm Rank-Up checkpoint strictly between 10-level realms (L10->11, ..., L50->51)
+                # Emit per-level completion card strictly between Level N and Level N+1
                 if prev_lvl in milestones_by_lvl and cur_lvl > prev_lvl and prev_lvl not in emitted_milestones:
                     add_slide_note(
                         milestones_by_lvl[prev_lvl],
@@ -387,8 +415,8 @@ def verify_import_addon_and_i1(apkg_path: Path) -> None:
             print("   Verified first 4 cards are Intro 1/4..4/4, followed by Kanji #1:", first_cards[4][1].split("\x1f")[0])
 
             milestone_cids = col.find_cards(f'deck:"{DECK_NAME}" tag:kukkiri::milestone')
-            expected_ms = len(templates.KUKKIRI_MILESTONE_CARDS) + 1
-            assert len(milestone_cids) == expected_ms, f"Expected {expected_ms} milestone cards, got {len(milestone_cids)}"
+            expected_ms = 60
+            assert len(milestone_cids) == expected_ms, f"Expected {expected_ms} level completion cards (L01–L60), got {len(milestone_cids)}"
             last_card_row = col.db.first(
                 "SELECT c.id, n.mid, n.flds FROM cards c JOIN notes n ON c.nid=n.id WHERE c.did=? ORDER BY c.due DESC LIMIT 1",
                 did,
@@ -397,9 +425,15 @@ def verify_import_addon_and_i1(apkg_path: Path) -> None:
             assert "LEVEL 60 COMPLETE" in last_card_row[2], "Last card should be the Level 60 Completion card!"
             fin_card = col.get_card(last_card_row[0])
             fin_q, fin_a = fin_card.question(), fin_card.answer()
-            assert "kwk-confetti-stage" in fin_a and "Clannad" in fin_a
+            assert "kwk-confetti-stage" in fin_a and "kwk-lvl-tracker" in fin_a and "Clannad" in fin_a
             assert "Invalid template" not in fin_q and "Invalid template" not in fin_a
-            print(f"   Verified {len(templates.KUKKIRI_MILESTONE_CARDS)} Progress Checkpoints + Level 60 Completion card at the very end!")
+            # Also verify Intro 1/4 Goal Calculator & Level 01 Complete card render cleanly
+            intro1_cid = col.find_cards(f'deck:"{DECK_NAME}" tag:kukkiri::intro "Step:INTRO 1 / 4"')[0]
+            assert "kwk-goal-calc" in col.get_card(intro1_cid).answer()
+            lvl1_cid = col.find_cards(f'deck:"{DECK_NAME}" tag:kukkiri::milestone tag:kukkiri::level::01')[0]
+            lvl1_a = col.get_card(lvl1_cid).answer()
+            assert "kwk-lvl-tracker" in lvl1_a and "Naruto" in lvl1_a
+            print("   Verified Intro 1/4 Goal Calculator + all 60 Per-Level Completion cards (L01–L60)!")
 
             # Verify ZERO Kanji-before-Vocab due violations
             kanji_max_due: dict[str, int] = {}

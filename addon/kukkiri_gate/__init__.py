@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import time
+
 from aqt import gui_hooks, mw
 from aqt.qt import QAction, QMenu
 from aqt.utils import showInfo, tooltip
 
-from .gate_engine import merge_config, sync_gate, unlock_all_vocab
+from .gate_engine import compute_level_pace, merge_config, sync_gate, unlock_all_vocab
 
 
 def _get_cfg() -> dict:
@@ -88,11 +90,53 @@ def _on_auto_hook(*_args, **_kwargs) -> None:
         run_sync(silent=True)
 
 
+def show_level_pace() -> None:
+    if not mw.col:
+        return
+    cfg = _get_cfg()
+    info = compute_level_pace(mw.col, cfg)
+    if not info["total_kanji"]:
+        showInfo("No Kukkiri kanji notes found in deck: " + cfg["deck_name"])
+        return
+
+    lines = [
+        f"Stage: {info['vision_rank']}",
+        f"Guru kanji: {info['total_guru']} / {info['total_kanji']}",
+        f"Levels cleared (all kanji started): {info['last_completed_level']} / 60",
+    ]
+    if info["first_review_ms"] and info["last_completed_level"] > 0:
+        now_ms = int(time.time() * 1000)
+        elapsed_days = max(0.1, (now_ms - info["first_review_ms"]) / 86_400_000)
+        avg_days = elapsed_days / info["last_completed_level"]
+        rem_days = avg_days * (60 - info["last_completed_level"])
+        eta_str = time.strftime("%b %d, %Y", time.localtime(time.time() + rem_days * 86400))
+        lines.append(f"Average pace: {avg_days:.1f} days / level")
+        if info["last_completed_level"] < 60:
+            lines.append(f"Projected Level 60 finish: {eta_str}")
+
+    recent = [lv for lv in info["levels"] if lv["started"] > 0][-5:]
+    if recent:
+        lines.append("\nRecent Levels:")
+        for lv in recent:
+            dur = ""
+            if lv["min_ts"] and lv["max_ts"] and lv["max_ts"] > lv["min_ts"]:
+                d_days = (lv["max_ts"] - lv["min_ts"]) / 86_400_000
+                dur = f" ({d_days:.1f}d span)" if d_days >= 1 else f" ({d_days * 24:.1f}h span)"
+            lines.append(
+                f"  L{lv['level']:02d}: {lv['started']}/{lv['total']} started · {lv['guru']}/{lv['total']} Guru{dur}"
+            )
+    showInfo("\n".join(lines), title="Kukkiri Gate — Level Pace & ETA")
+
+
 def _setup_menu() -> None:
     menu = QMenu("Kukkiri Gate", mw)
     act_sync = QAction("Sync Kanji Unlocks Now", mw)
     act_sync.triggered.connect(lambda: run_sync(silent=False))
     menu.addAction(act_sync)
+
+    act_pace = QAction("View Level Pace & ETA", mw)
+    act_pace.triggered.connect(show_level_pace)
+    menu.addAction(act_pace)
 
     act_toggle = QAction("Toggle Vocab Auto-Lock (On/Off)", mw)
     act_toggle.triggered.connect(toggle_gate_mode)
