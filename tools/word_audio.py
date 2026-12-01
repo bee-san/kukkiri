@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""
+Gives each vocab word its recording from Anki's Local Audio Server add-on.
+
+Looks each word up in the add-on's `entries.db` by its spelling and its card's reading,
+copies the recording it picks into `--media-dir`, and names it in the curriculum. The
+add-on's files are only read. Run it after `tools/apply_i1_sentences.py`, which starts
+from a curriculum without word audio.
+
+A recording is filed under a reading that isn't always what it says: NHK files ユク under
+いく, ニッポン under にほん, and phrases under their first word. So where a recording says
+how it's pronounced, that must be the card's reading too. One filed under no reading
+(Forvo's) is used only when nothing else is, and only when every reading the word is
+filed under, if any, is the card's.
+
+The recordings are other people's work, and for your own study only. See LICENSE.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import shutil
+import sqlite3
+from collections import Counter
+from pathlib import Path
+
+# The add-on's own order (its default_config.json): the dictionaries, then the rest.
+SOURCES = ["nhk16", "shinmeikai8", "daijisen", "taas", "forvo", "forvo_ext", "forvo_ext2", "jpod", "ozk5"]
+# The mark that makes か a nasal が in NHK's labels, as a combining character or on its own.
+NASAL = re.compile(f"([カキクケコかきくけこ])[{chr(0x309A)}{chr(0x309C)}]")
+VOICED = dict(zip("カキクケコかきくけこ", "ガギグゲゴがぎぐげご"))
+NOT_KANA = re.compile("[^ぁ-ゖー]")
+SAME_SOUND = str.maketrans("をぢづ", "おじず")
+ROWS = {
+    "あ": "あかがさざただなはばぱまやらわゃぁ",
+    "い": "いきぎしじちにひびぴみりぃ",
+    "う": "うくぐすずつぬふぶぷむゆるゅぅゔ",
+    "え": "えけげせぜてねへべぺめれぇ",
+    "お": "おこごそぞとどのほぼぽもよろょぉ",
+}
+VOWEL = {kana: vowel for vowel, row in ROWS.items() for kana in row}
+
+
+def spoken(text: str) -> str:
+    """Kana as it sounds, so that オビフー and おびふう are the same."""
+    text = NASAL.sub(lambda m: VOICED[m[1]], text)
+    text = "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in text)
+    out, vowel = "", ""
+    for c in NOT_KANA.sub("", text).translate(SAME_SOUND):
+        if c == vowel or (c, vowel) in (("う", "お"), ("い", "え")):
+            c = "ー"
+        elif c != "ー":
+            vowel = VOWEL.get(c, "")
+        out += c
+    return out
+
+
+def choose(rows: list[tuple], reading: str) -> tuple[str, str] | None:
+    """The source and file of a word's best recording, from its (source, reading, display, file) rows."""
+    wanted = spoken(reading)
+    ranked = sorted((r for r in rows if r[0] in SOURCES), key=lambda r: SOURCES.index(r[0]))
+    for source, filed, display, file in ranked:
+        # Forvo's label is who's speaking.
+        says = "" if source == "forvo" else spoken(display or "")
+        if filed and spoken(filed) == wanted and says in ("", wanted):
+            return source, file
+    if all(spoken(filed) == wanted for _, filed, _, _ in ranked if filed):
+        return next(((source, file) for source, filed, _, file in ranked if not filed), None)
+    return None
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Give each vocab word its recording from Anki's Local Audio Server add-on.")
+    parser.add_argument("--curriculum", type=Path, default=Path("build/curriculum_i1.json"), help="Updated in place")
+    parser.add_argument("--local-audio", type=Path, required=True, help="The add-on's user_files folder")
+    parser.add_argument("--media-dir", type=Path, default=Path("data/media"))
+    args = parser.parse_args()
+
+    curriculum = json.loads(args.curriculum.read_text(encoding="utf-8"))
+    args.media_dir.mkdir(parents=True, exist_ok=True)
+    # Immutable: the database is read without a lock, and nothing is written beside it.
+    db = sqlite3.connect((args.local_audio / "entries.db").resolve().as_uri() + "?immutable=1", uri=True)
+    used: Counter[str] = Counter()
+    without = []
+    for item in curriculum["items"]:
+        if item["kind"] != "vocab":
+            continue
+        rows = db.execute("SELECT source, reading, display, file FROM entries WHERE expression = ? ORDER BY id", (item["expr"],)).fetchall()
+        best = choose(rows, item["primary_reading"])
+        item["expression_audio"] = ""
+        if best is None:
+            without.append(item["expr"])
+            continue
+        source, file = best
+        file = file.replace("\\", "/")
+        name = f"kukkiri_word_{hashlib.sha1(f'{source}|{file}'.encode()).hexdigest()[:12]}{Path(file).suffix}"
+        if not (args.media_dir / name).exists():
+            shutil.copyfile(args.local_audio / f"{source}_files" / file, args.media_dir / name)
+        item["expression_audio"] = f"[sound:{name}]"
+        used[source] += 1
+    db.close()
+    args.curriculum.write_text(json.dumps(curriculum, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    print(f"{sum(used.values())} of {sum(used.values()) + len(without)} words have a recording")
+    for source in SOURCES:
+        print(f"  {source}: {used[source]}")
+    print(f"{len(without)} without one: {'、'.join(without)}")
+
+
+if __name__ == "__main__":
+    main()
