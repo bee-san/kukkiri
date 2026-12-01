@@ -54,7 +54,7 @@ RARE_RANK = 40000
 # Place names, which are what 媛 and 栃 are mostly used for
 KEPT_WORDS = {"愛媛", "栃木県"}
 
-# What the potential form of a verb ends in before る, and what the verb ends in: 使え(る) is 使う
+# What the potential form of a verb ends in before る, and what the verb ends in: 言え(る) is 言う
 POTENTIAL = dict(zip("えけげせてねべめれ", "うくぐすつぬぶむる"))
 
 # Left out after reading every word by hand. Manabi's words stay, whatever is here
@@ -64,13 +64,16 @@ LEFT_OUT = set(
     "もう無理 悪くなる 意味ない 食べられる 次に 家を出る 落ち着いた 信じられない 絶対に 死んでも 真の 始めて 足りない 助けて "
     "急いで 呼ばれる 自由に 平気で 頑張れ 幸せにする 良く 普通に ごく普通 困った 疲れた 奴め 流石 逆に 静かに 興味ない "
     "乾いた 痩せた 尖った 偶然にも 稼げる お仕事 お別れ お部屋 お電話 お友達 お断り お呼び お言葉 お約束 お似合い お花 "
-    "ご迷惑 ご案内 ご協力 ご苦労 お名前 お家 娘さん あの娘 子たち 困ったこと 冷静になる 彼奴 "
+    "ご迷惑 ご案内 ご協力 ご苦労 お名前 お家 娘さん あの娘 子たち 困ったこと 冷静になる 彼奴 行ける 手を握る 唯 "
     # A rare or old use of the kanji, a name, or a word for baseball fans
     "田家 画 皇 阿 荘 滝川 小杉 吾妻 黒い霧 犠打 犠飛 頒つ".split()
 )
 
 # The meaning to show first, where JMdict starts with one this spelling is rarely used for
 FIRST_MEANING = {
+    "懸ける": "to risk",
+    "締まる": "to tighten",
+    "臭う": "to stink",
     "兼ねる": "to serve two or more functions or roles simultaneously",
     "旨い": "delicious",
     "掴まる": "to hold on to",
@@ -78,6 +81,9 @@ FIRST_MEANING = {
     "核": "core (of an organization, team, etc.)",
     "岬角": "promontory",
 }
+
+# Where the reading could be shared out in more than one way, and the first is wrong
+FURIGANA = {"掌の上": "掌[てのひら]の 上[うえ]"}
 
 NUM_LEVELS = 60
 # Kanji in a wave. Its words come after them
@@ -668,6 +674,8 @@ def normalize_manabi_expr(expr: str, primary_reading: str) -> str | None:
 
 def make_furigana(expr: str, reading: str) -> str:
     """Align kanji expression with hiragana reading into Kiku's `漢字[かんじ]` ruby format."""
+    if expr in FURIGANA:
+        return FURIGANA[expr]
     if not any(is_kanji(c) or c == "々" for c in expr):
         return expr
     # Split expr into alternating (is_kanji_chunk, text) segments
@@ -1095,7 +1103,7 @@ def parse_jmdict(target_kanji: set[str], manabi: dict, jiten: dict):
                 "manabi_notes": m["notes"],
             }
 
-    # A verb's potential form isn't a word of its own: 使える is 使う. 切れる is, as it doesn't only mean “can cut”.
+    # A verb's potential form isn't a word of its own: 言える is 言う. 切れる is, as it doesn't only mean “can cut”.
     for expr in [
         e for e, rec in vocab_map.items()
         if not rec["in_manabi"] and (e in LEFT_OUT or is_potential_form(e, rec, vocab_map))

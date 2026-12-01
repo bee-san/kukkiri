@@ -31,7 +31,7 @@ KUKKIRI_INTRO_FRONT = """<!-- kukkiri_intro: Onboarding Slide Front -->
 KUKKIRI_TRACKER_JS = r"""
 (function () {
   var KEY = "kukkiri_tracker_v1";
-  var TOTAL_STUDY_CARDS = 11447; // 4,454 Kanji cards + 6,993 Vocab cards
+  var TOTAL_STUDY_CARDS = 11424; // 4,454 Kanji cards + 6,970 Vocab cards
   var DAY_MS = 86400000;
 
   function loadState() {
@@ -103,7 +103,7 @@ KUKKIRI_TRACKER_JS = r"""
     var lvls = Math.max(1, remainingLevels);
     var newPerDay = cards === 0 ? 0 : Math.max(1, Math.ceil(cards / daysLeft));
     var kanjiPerDay = Math.max(1, Math.round((newPerDay * 2227) / TOTAL_STUDY_CARDS));
-    var vocabPerDay = Math.max(1, Math.round((newPerDay * 6993) / TOTAL_STUDY_CARDS));
+    var vocabPerDay = Math.max(1, Math.round((newPerDay * 6970) / TOTAL_STUDY_CARDS));
     var daysPerLevel = (daysLeft / lvls).toFixed(1);
     return {
       valid: true,
@@ -554,7 +554,7 @@ KUKKIRI_INTRO_CARDS = [
         ),
         "BackHtml": (
             '<ul class="kwk-intro-list">'
-            '<li><strong>What you will learn:</strong> <strong>2,227 kanji</strong> (all 2,136 Jōyō + 91 high-frequency immersion kanji like 嘘・嬉・噂・覗・繋) paired with <strong>6,993 modern vocabulary words</strong> (<strong>11,447 study cards</strong> across <strong>60 levels</strong>).</li>'
+            '<li><strong>What you will learn:</strong> <strong>2,227 kanji</strong> (all 2,136 Jōyō + 91 high-frequency immersion kanji like 嘘・嬉・噂・覗・繋) paired with <strong>6,970 modern vocabulary words</strong> (<strong>11,424 study cards</strong> across <strong>60 levels</strong>).</li>'
             '<li><strong>How it is ordered:</strong> Strict <strong>mini-waves of 4 kanji &rarr; their unlocked real words</strong>, frequency-first (Jiten + Manabi). You will <strong>never</strong> see a vocab word containing a kanji you have not studied yet.</li>'
             '<li><strong>Recommended Anki Deck Options:</strong>'
             '<div class="kwk-intro-grid">'
@@ -631,35 +631,35 @@ KUKKIRI_INTRO_CARDS = [
             '<span class="kwk-res-pill kwk-res-t5">くっきり</span><span class="kwk-res-arrow">&rarr;</span>'
             '<span class="kwk-res-pill kwk-res-t6">ばっちり</span>'
             '</div>'
-            '<div class="kwk-intro-sub">How 2,227 frequency-ordered kanji and 6,993 words translate into real anime, manga, and visual novel coverage.</div>'
+            '<div class="kwk-intro-sub">How 2,227 frequency-ordered kanji and 6,970 words translate into real anime, manga, and visual novel coverage.</div>'
         ),
         "BackHtml": (
             '<div class="kwk-milestone kwk-ms-t1">'
-            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t1">L01</span> After Level 1</span><span class="kwk-milestone-counts">24 kanji · 135 words</span></div>'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t1">L01</span> After Level 1</span><span class="kwk-milestone-counts">24 kanji · 145 words</span></div>'
             '<strong>~18% of kanji occurrences</strong> in anime subtitles (most shows 14–22%) — core words like 人, 見る, 言う, 何, 思う, and 行く.</div>'
 
             '<div class="kwk-milestone kwk-ms-t1">'
-            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t1">L01–10</span> ぼんやり · Foundations</span><span class="kwk-milestone-counts">297 kanji · 1,308 words</span></div>'
-            '<strong>~65% of kanji occurrences</strong> in anime subtitles (most shows 59–70%) — a good point to try slice-of-life with Japanese subtitles.</div>'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t1">L01–10</span> ぼんやり · Foundations</span><span class="kwk-milestone-counts">284 kanji · 1,341 words</span></div>'
+            '<strong>~64% of kanji occurrences</strong> in anime subtitles (most shows 58–69%) — a good point to try slice-of-life with Japanese subtitles.</div>'
 
             '<div class="kwk-milestone kwk-ms-t2">'
-            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t2">L11–20</span> うっすら · Everyday Dialogue</span><span class="kwk-milestone-counts">655 kanji · 2,507 words</span></div>'
-            '<strong>~82% of kanji occurrences</strong> in anime subtitles (most shows 77–86%) — everyday dialogue needs far fewer lookups.</div>'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t2">L11–20</span> うっすら · Everyday Dialogue</span><span class="kwk-milestone-counts">635 kanji · 2,533 words</span></div>'
+            '<strong>~82% of kanji occurrences</strong> in anime subtitles (most shows 76–85%) — everyday dialogue needs far fewer lookups.</div>'
 
             '<div class="kwk-milestone kwk-ms-t3">'
-            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t3">L21–30</span> すっきり · Mainstream Anime</span><span class="kwk-milestone-counts">1,031 kanji · 3,652 words</span></div>'
-            '<strong>~91% of kanji occurrences</strong> in anime subtitles (most shows 88–94%) — comfortable subtitle reading with light lookups.</div>'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t3">L21–30</span> すっきり · Mainstream Anime</span><span class="kwk-milestone-counts">1,015 kanji · 3,686 words</span></div>'
+            '<strong>~91% of kanji occurrences</strong> in anime subtitles (most shows 87–94%) — comfortable subtitle reading with light lookups.</div>'
 
             '<div class="kwk-milestone kwk-ms-t4">'
-            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t4">L31–40</span> はっきり · Plot-Heavy &amp; Immersion</span><span class="kwk-milestone-counts">1,419 kanji · 4,799 words</span></div>'
-            '<strong>~96% of kanji occurrences</strong> in anime subtitles (most shows 94–98%) — more kanji than <em>Frieren</em> (1,361), <em>Death Note</em> (1,387) and <em>Jujutsu Kaisen</em> (1,411) each use, plus common non-Jōyō kanji (嘘・嬉・噂・覗・繋・喋).</div>'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t4">L31–40</span> はっきり · Plot-Heavy &amp; Immersion</span><span class="kwk-milestone-counts">1,398 kanji · 4,815 words</span></div>'
+            '<strong>~96% of kanji occurrences</strong> in anime subtitles (most shows 94–98%) — more kanji than <em>Frieren</em> (1,361) and <em>Death Note</em> (1,387) each use, plus common non-Jōyō kanji (嘘・嬉・噂・覗・繋・喋).</div>'
 
             '<div class="kwk-milestone kwk-ms-t5">'
-            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t5">L41–50</span> くっきり · Visual Novels &amp; Light Novels</span><span class="kwk-milestone-counts">1,806 kanji · 5,920 words</span></div>'
-            '<strong>~98% of kanji occurrences</strong> in anime subtitles (most shows 96–99%) — more kanji than <em>Re:Zero</em> S1 uses (1,467).</div>'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t5">L41–50</span> くっきり · Visual Novels &amp; Light Novels</span><span class="kwk-milestone-counts">1,794 kanji · 5,937 words</span></div>'
+            '<strong>~98% of kanji occurrences</strong> in anime subtitles (most shows 96–99%) — more kanji than <em>Jujutsu Kaisen</em> (1,411) and <em>Re:Zero</em> S1 (1,467) each use.</div>'
 
             '<div class="kwk-milestone kwk-ms-t6">'
-            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t6">L51–60</span> ばっちり · Full Literacy</span><span class="kwk-milestone-counts">2,227 kanji · 6,993 words</span></div>'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t6">L51–60</span> ばっちり · Full Literacy</span><span class="kwk-milestone-counts">2,227 kanji · 6,970 words</span></div>'
             '<strong>~99% of kanji occurrences</strong> in anime subtitles (most shows 97–100%) and 100% of Jōyō kanji — more kanji than <em>Steins;Gate</em> (2,116) and <em>Clannad</em> (2,222) use.</div>'
 
             '<div class="kwk-intro-tip">After <strong>every level (L01–L60)</strong>, a completion card tracks how long the level took, compares against your target finish date, and shows what you can understand now. Press <strong>Suspend (@)</strong> or <strong>Easy</strong> to begin Level 01!</div>'
@@ -678,27 +678,27 @@ _STAGE_META = [
 
 # Measured over the subtitles of 3,047 episodes of anime: (kanji learned, % of all the kanji in them)
 _ANIME_COV_ANCHORS = [
-    (0, 0.0), (24, 18.0), (54, 29.8), (79, 35.8), (140, 46.9),
-    (297, 64.9), (474, 75.2), (655, 82.2), (841, 87.4), (1031, 91.2),
-    (1225, 94.2), (1419, 95.8), (1609, 97.4), (1806, 98.1), (2005, 98.5),
+    (0, 0.0), (24, 18.0), (50, 28.5), (75, 34.9), (132, 45.8),
+    (284, 64.0), (458, 74.3), (635, 81.7), (825, 87.0), (1015, 90.9),
+    (1208, 94.0), (1398, 95.7), (1595, 97.3), (1794, 98.0), (2000, 98.5),
     (2227, 98.6),
 ]
 
 _LANDMARK_MEDIA_NOTES = {
     1: "<strong>~18% of kanji occurrences</strong> in anime subtitles (most shows 14–22%) — core words like 人, 見る, 言う, 何, 思う, and 行く.",
-    2: "<strong>~30% of kanji occurrences</strong> in anime subtitles (most shows 25–33%). Basic actions and everyday expressions are clicking into place.",
-    3: "<strong>~36% of kanji occurrences</strong> in anime subtitles (most shows 31–40%) — 時 and 持 are in place, and their lookalike 待 comes next.",
-    5: "<strong>~47% of kanji occurrences</strong> in anime subtitles (most shows 42–52%).",
-    10: "<strong>~65% of kanji occurrences</strong> in anime subtitles (most shows 59–70%). A good point to try slice-of-life episodes with Japanese subtitles + Yomitan.",
-    15: "<strong>~75% of kanji occurrences</strong> in anime subtitles (most shows 70–80%) — simple manga and slice-of-life subtitles need far fewer lookups now.",
-    20: "<strong>~82% of kanji occurrences</strong> in anime subtitles (most shows 77–86%) — everyday dialogue is getting easier to read.",
+    2: "<strong>~29% of kanji occurrences</strong> in anime subtitles (most shows 24–32%). Basic actions and everyday expressions are clicking into place.",
+    3: "<strong>~35% of kanji occurrences</strong> in anime subtitles (most shows 30–39%) — 時 and 持 are in place, and their lookalike 待 comes next.",
+    5: "<strong>~46% of kanji occurrences</strong> in anime subtitles (most shows 41–51%).",
+    10: "<strong>~64% of kanji occurrences</strong> in anime subtitles (most shows 58–69%). A good point to try slice-of-life episodes with Japanese subtitles + Yomitan.",
+    15: "<strong>~74% of kanji occurrences</strong> in anime subtitles (most shows 68–79%) — simple manga and slice-of-life subtitles need far fewer lookups now.",
+    20: "<strong>~82% of kanji occurrences</strong> in anime subtitles (most shows 76–85%) — everyday dialogue is getting easier to read.",
     25: "<strong>~87% of kanji occurrences</strong> in anime subtitles (most shows 83–91%) — conversations across school romance and shōnen series feel noticeably smoother.",
-    30: "<strong>Halfway to Level 60!</strong> <strong>~91% of kanji occurrences</strong> in anime subtitles (most shows 88–94%).",
+    30: "<strong>Halfway to Level 60!</strong> <strong>~91% of kanji occurrences</strong> in anime subtitles (most shows 87–94%).",
     35: "<strong>~94% of kanji occurrences</strong> in anime subtitles (most shows 92–97%) — more kanji than <em>K-On!</em> S1 (860), <em>Chainsaw Man</em> (951) and <em>Bocchi the Rock!</em> (1,094) each use.",
-    40: "<strong>~96% of kanji occurrences</strong> in anime subtitles (most shows 94–98%) — more kanji than <em>Attack on Titan</em> (1,277), <em>Clannad</em> (1,301), <em>Toradora!</em> (1,318), <em>Frieren</em> (1,361), <em>Death Note</em> (1,387) and <em>Jujutsu Kaisen</em> (1,411) each use, plus common non-Jōyō kanji (嘘・嬉・噂・覗・繋・喋).",
-    45: "<strong>~97% of kanji occurrences</strong> in anime subtitles (most shows 96–99%) — more kanji than <em>Re:Zero</em> S1 uses (1,467).",
+    40: "<strong>~96% of kanji occurrences</strong> in anime subtitles (most shows 94–98%) — more kanji than <em>Attack on Titan</em> (1,277), <em>Clannad</em> (1,301), <em>Toradora!</em> (1,318), <em>Frieren</em> (1,361) and <em>Death Note</em> (1,387) each use, plus common non-Jōyō kanji (嘘・嬉・噂・覗・繋・喋).",
+    45: "<strong>~97% of kanji occurrences</strong> in anime subtitles (most shows 96–99%) — more kanji than <em>Jujutsu Kaisen</em> (1,411) and <em>Re:Zero</em> S1 (1,467) each use.",
     50: "<strong>~98% of kanji occurrences</strong> in anime subtitles (most shows 96–99%). Only 10 levels left!",
-    55: "<strong>~98% of kanji occurrences</strong> in anime subtitles (most shows 97–100%) — the last Jōyō kanji are the rarest.",
+    55: "<strong>~99% of kanji occurrences</strong> in anime subtitles (most shows 97–100%) — the last Jōyō kanji are the rarest.",
 }
 
 
@@ -811,7 +811,7 @@ KUKKIRI_FINALE_CARD = {
     "Title": "Congrats! Kukkiri Complete — All 60 Levels",
     "FrontHtml": (
         '<div class="kwk-intro-jp">ばっちり</div>'
-        '<div class="kwk-res-strip"><span class="kwk-res-pill kwk-res-t6">2,227 KANJI · 6,993 WORDS</span></div>'
+        '<div class="kwk-res-strip"><span class="kwk-res-pill kwk-res-t6">2,227 KANJI · 6,970 WORDS</span></div>'
         '<div class="kwk-intro-sub">All 2,136 Jōyō kanji + 91 immersion kanji complete.<br>'
         'Tap <strong>Show Answer</strong> to view your total time and Level 60 reading list.</div>'
     ),
@@ -822,7 +822,7 @@ KUKKIRI_FINALE_CARD = {
         '<div class="kwk-cert-title">くっきり全60レベル修了</div>'
         '<div id="kwk-lvl-tracker" class="kwk-time-box" data-lvl="60" data-rem="0"></div>'
         '<div class="kwk-intro-sub" style="margin-bottom:12px">'
-        'You have completed <strong>2,227 kanji</strong> (100% of Jōyō + 91 immersion kanji) and <strong>6,993 vocabulary words</strong>.</div>'
+        'You have completed <strong>2,227 kanji</strong> (100% of Jōyō + 91 immersion kanji) and <strong>6,970 vocabulary words</strong>.</div>'
         '<div class="kwk-milestone kwk-ms-t5" style="text-align:left">'
         '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl">Anime (~99% kanji coverage)</span></div>'
         '<em>Death Note</em> (1,387) · <em>Frieren</em> (1,361) · <em>Attack on Titan</em> (1,277) · <em>Jujutsu Kaisen</em> (1,411) · <em>Re:Zero</em> (1,467) · <em>Naruto</em> · <em>Spy × Family</em> · <em>Toradora!</em> · <em>Bocchi the Rock!</em> · <em>Chainsaw Man</em></div>'
