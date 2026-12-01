@@ -23,6 +23,8 @@ import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from jiten import load_jiten_vocab_freq
+
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 OUT_DIR = BASE_DIR / "build"
@@ -43,6 +45,12 @@ JPDB_ZIP_PATH = DATA_DIR / "jpdb_freq.zip"
 
 KANJI_RE = re.compile(r"[\u4e00-\u9fff\u3400-\u4dbf]")
 KANA_RE = re.compile(r"^[\u3040-\u309f\u30a0-\u30ffー]+$")
+
+# Every word JPDB ranks this high gets a card, however many words its kanji already have
+COMMON_RANK = 3000
+
+# Readings JPDB and Jiten can't settle, or get wrong: both rank 妃 as ひ, as in 王妃, but alone it's きさき
+READING_FIXES = {"菌": "きん", "擦りつける": "こすりつける", "剝ぐ": "はぐ", "阿": "あ", "妃": "きさき", "戦": "いくさ"}
 
 # Human-friendly English names for radical variants and non-keyword components
 RADICAL_NAMES = {
@@ -825,7 +833,9 @@ def load_jpdb_freq():
     return kanji_freq, expr_best_freq, expr_kana_freq
 
 
-def parse_jmdict(target_kanji: set[str], manabi: dict, jpdb_pair: dict, jpdb_expr: dict, jpdb_kana: dict):
+def parse_jmdict(
+    target_kanji: set[str], manabi: dict, jpdb_pair: dict, jpdb_expr: dict, jpdb_kana: dict, jiten_pair: dict
+):
     """
     Parse JMdict_e.gz and extract clean modern candidate vocabulary words whose kanji
     are 100% contained in `target_kanji`.
@@ -845,8 +855,8 @@ def parse_jmdict(target_kanji: set[str], manabi: dict, jpdb_pair: dict, jpdb_exp
 
     # Map expr -> best aggregated candidate record
     vocab_map = {}
-    # Map expr -> every entry's meaning for it, in JMdict order
-    meanings = defaultdict(list)
+    # Map expr -> every entry for it, in JMdict order
+    entries_by_expr = defaultdict(list)
 
     with gzip.open(JMDICT_GZ_PATH, "rb") as gz:
         context = ET.iterparse(gz, events=("end",))
@@ -1001,14 +1011,16 @@ def parse_jmdict(target_kanji: set[str], manabi: dict, jpdb_pair: dict, jpdb_exp
                 # codes in BAD_KE_INF, BAD_MISC and the checks for "uk" and "ok" never match, but
                 # making them match would change which words are chosen. Ateji spellings are normal.
                 is_irregular = bool(ke_infs - {"ateji (phonetic) reading"})
-                meanings[keb].append(
+                entries_by_expr[keb].append(
                     {
+                        "primary_reading": primary_rdg,
                         "readings": valid_rdgs,
                         "is_irregular": is_irregular,
                         "tier": tier,
                         "eff_freq": eff_freq,
                         "main_def": main_def,
                         "glossary": full_glossary,
+                        "pos": pos_tags[:2],
                     }
                 )
 
@@ -1048,9 +1060,23 @@ def parse_jmdict(target_kanji: set[str], manabi: dict, jpdb_pair: dict, jpdb_exp
 
     # Entries can share a spelling: 虹 (にじ) is also a search-only form of 二次 ("second").
     # Take the meaning from an entry with the word's reading, then one where the spelling is
-    # regular, if there is one. This comes after the readings are chosen, and changes nothing else.
-    for expr, entries in meanings.items():
+    # regular, if there is one.
+    for expr, entries in entries_by_expr.items():
         rec = vocab_map[expr]
+        # An entry whose reading JPDB doesn't rank takes the rank of its spelling, so 響き (どよめき)
+        # ties with 響き (ひびき) and comes first. Another reading takes its place only if JPDB and
+        # Jiten both rank it higher: JPDB alone would make 如く しく, and Jiten alone 翻す こぼす.
+        # Words are still chosen by the first reading, as changing that would drop published words.
+        rec["choice_reading"] = rec["primary_reading"]
+        top = min((e["tier"], e["eff_freq"]) for e in entries)
+        ranks = {
+            e["primary_reading"]: [pair.get((expr, e["primary_reading"]), float("inf")) for pair in (jpdb_pair, jiten_pair)]
+            for e in entries
+            if (e["tier"], e["eff_freq"]) == top
+        }
+        first = ranks[rec["primary_reading"]]
+        higher = [r for r, (jpdb, jiten) in ranks.items() if jpdb < first[0] and jiten < first[1]]
+        rec["primary_reading"] = READING_FIXES.get(expr) or min(higher, key=ranks.get, default=rec["primary_reading"])
         reading = manabi[expr]["primary_reading"] if expr in manabi else rec["primary_reading"]
         best = min(
             entries,
@@ -1058,6 +1084,7 @@ def parse_jmdict(target_kanji: set[str], manabi: dict, jpdb_pair: dict, jpdb_exp
         )
         rec["main_def"] = best["main_def"]
         rec["glossary"] = best["glossary"]
+        rec["pos"] = best["pos"]
 
     # Overlay Manabi's clean meanings & readings where present
     for expr, m in manabi.items():
@@ -1078,7 +1105,7 @@ def parse_jmdict(target_kanji: set[str], manabi: dict, jpdb_pair: dict, jpdb_exp
                 if r not in merged_r:
                     merged_r.append(r)
             rec["readings"] = merged_r
-            rec["primary_reading"] = merged_r[0]
+            rec["primary_reading"] = rec["choice_reading"] = merged_r[0]
             if m["furigana"]:
                 rec["manabi_furigana"] = m["furigana"]
             if m["notes"]:
@@ -1088,6 +1115,7 @@ def parse_jmdict(target_kanji: set[str], manabi: dict, jpdb_pair: dict, jpdb_exp
             vocab_map[expr] = {
                 "expr": expr,
                 "primary_reading": m["primary_reading"],
+                "choice_reading": m["primary_reading"],
                 "readings": list(m["readings"]),
                 "main_def": m["meaning"],
                 "glossary": m["meaning"],
@@ -1551,7 +1579,7 @@ def select_vocab_per_kanji(ordered_kanji: list[str], kanji_pos: dict, kanji_info
                 len_pen += 3000
 
             # Reading coverage bonus: reward covering a major reading of `k` not yet covered!
-            rdg = rec["primary_reading"]
+            rdg = rec["choice_reading"]
             rdg_bonus = 0
             matched_r = None
             for idx, tr in enumerate(target_rdgs):
@@ -1583,7 +1611,7 @@ def select_vocab_per_kanji(ordered_kanji: list[str], kanji_pos: dict, kanji_info
                 if c["tier"] >= 3 and len(chosen) >= 2:
                     continue
                 # Avoid picking 2 words with identical primary reading (homophones) on same kanji
-                if any(c["primary_reading"] == x["primary_reading"] for x in chosen) and len(remaining) > 2:
+                if any(c["choice_reading"] == x["choice_reading"] for x in chosen) and len(remaining) > 2:
                     continue
                 key, mr = word_score(c, covered_rdgs)
                 if best_key is None or key < best_key:
@@ -1652,6 +1680,38 @@ def select_vocab_per_kanji(ordered_kanji: list[str], kanji_pos: dict, kanji_info
     return selected_by_kanji_pos, kanji_word_count
 
 
+def add_common_words(selected_by_pos: dict, kanji_pos: dict, vocab_map: dict) -> dict[int, list[dict]]:
+    """
+    The common words the limit on words per kanji leaves out (何, 時, 思い出す), by unlock position:
+    every Manabi word, and the rest of JPDB's top COMMON_RANK. Another spelling of a word that has
+    a card gets none, nor does a phrase, as its words are taught on their own.
+    """
+    kanji_by_reading = defaultdict(list)
+    used = set()
+    for words in selected_by_pos.values():
+        for w in words:
+            used.add(w["expr"])
+            kanji_by_reading[w["primary_reading"]].append(set(w["kanji"]))
+
+    def is_common(rec):
+        if rec["in_manabi"]:
+            return True
+        is_phrase = any(p.startswith("expressions") for p in rec["pos"])
+        return rec["tier"] <= 1 and not is_phrase and (rec["jpdb_rank"] or float("inf")) <= COMMON_RANK
+
+    common = [rec for expr, rec in vocab_map.items() if expr not in used and rec["kanji"] and is_common(rec)]
+    added = defaultdict(list)
+    for rec in sorted(common, key=lambda r: (not r["in_manabi"], r["manabi_rank"] or r["jpdb_rank"])):
+        ks = set(rec["kanji"])
+        others = kanji_by_reading[rec["primary_reading"]]
+        if any(ks <= o or o <= ks for o in others):
+            continue
+        others.append(ks)
+        rec["furigana"] = rec.get("manabi_furigana") or make_furigana(rec["expr"], rec["primary_reading"])
+        added[max(kanji_pos[k] for k in ks)].append(rec)
+    return added
+
+
 def compute_component_diff(k: str, twin: str, kanji_info: dict, kiku: dict, kd_all: dict):
     """Compute exact shared vs differentiating components between `k` and `twin`."""
     c_self = kanji_info[k]["components"]
@@ -1691,6 +1751,9 @@ def main():
     kd_all, kiku, sim_tsv = load_kanji_sources()
     manabi, manabi_kanji = load_manabi()
     jpdb_pair, jpdb_expr, jpdb_kana = load_jpdb_freq()
+    jiten_pair, _ = load_jiten_vocab_freq()
+    if not jiten_pair:
+        raise SystemExit("data/jiten_freq_global.zip is missing. Run fetch_datasets.py first.")
 
     joyo = {k for k, v in kd_all.items() if v["grade"] in (1, 2, 3, 4, 5, 6, 8)}
     # Replace non-BMP Joyo variant 𠮟 (U+20B9F) with standard modern Joyo form 叱 (U+53F1)
@@ -1744,18 +1807,19 @@ def main():
     )
 
     print("4. Parsing JMdict + Manabi + JPDB frequency...")
-    vocab_map = parse_jmdict(target_kanji, manabi, jpdb_pair, jpdb_expr, jpdb_kana)
+    vocab_map = parse_jmdict(target_kanji, manabi, jpdb_pair, jpdb_expr, jpdb_kana, jiten_pair)
     print(f"   Clean kanji-only candidate vocab words: {len(vocab_map)}")
 
     print("5. Selecting kanji-locked i+1 vocabulary words per kanji...")
     selected_by_pos, kanji_word_count = select_vocab_per_kanji(
         ordered_kanji, kanji_pos, kanji_info, vocab_map
     )
+    common_by_pos = add_common_words(selected_by_pos, kanji_pos, vocab_map)
 
-    total_vocab = sum(len(v) for v in selected_by_pos.values())
+    total_vocab = sum(len(v) for by_pos in (selected_by_pos, common_by_pos) for v in by_pos.values())
     covered_kanji = sum(1 for k in ordered_kanji if kanji_word_count[k] > 0)
     manabi_included = sum(
-        1 for vs in selected_by_pos.values() for w in vs if w["in_manabi"]
+        1 for by_pos in (selected_by_pos, common_by_pos) for vs in by_pos.values() for w in vs if w["in_manabi"]
     )
     print(f"   Selected vocab words: {total_vocab} (Manabi core included: {manabi_included})")
     print(f"   Kanji with >=1 anchor word: {covered_kanji}/{len(ordered_kanji)}")
@@ -1824,7 +1888,7 @@ def main():
             # 2. Emit all vocab unlocked by this mini-wave's kanji
             for k in chunk:
                 p = kanji_pos[k]
-                for w in selected_by_pos.get(p, []):
+                for w in selected_by_pos.get(p, []) + common_by_pos.get(p, []):
                     if not all(ck in seen_kanji_stream for ck in w["kanji"]):
                         i_plus_one_violations += 1
                     stream.append(

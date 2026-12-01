@@ -291,6 +291,22 @@ def find_in_tokens(tokens: list[dict], exprs: set[str], longest: int) -> list[tu
     return found
 
 
+def left_out_words(
+    tokens: list[dict], words: list[tuple[str, int, int]], found: list[tuple[str, int, int]]
+) -> list[tuple[str, int, int]]:
+    """The words a line writes with kanji that Telly keeps no headword for (何): the longest deck word found
+    there, or IPADIC's dictionary form. Numbers and people's names aren't words to teach."""
+    out = []
+    for t in tokens:
+        if not KANJI_RE.search(t["surface"]) or t["pos2"] == "数" or t["pos3"] == "人名":
+            continue
+        if any(start < t["end"] and t["start"] < end for _, start, end in words):
+            continue
+        over = [w for w in found if w[1] <= t["start"] and t["end"] <= w[2]]
+        out.append(max(over, key=lambda w: w[2] - w[1]) if over else (t["base"], t["start"], t["end"]))
+    return list(dict.fromkeys(out))
+
+
 def split_ruby(surface: str, reading: str) -> list[tuple[str, str]]:
     """A word cut into kana and the kanji each part of its reading belongs to:
     思い出し (おもいだし) is 思 (おも), い, 出 (だ) and し."""
@@ -364,6 +380,9 @@ def furigana_segments(text: str, tokens: list[dict], deck_spans: list[tuple[str,
             continue
         # 来る is read く, き or こ by what follows it, which IPADIC knows and the card doesn't.
         if surface != expr and expr.endswith("来る") and not surface.endswith("来る"):
+            continue
+        # So is 何: なに or なん.
+        if expr == "何":
             continue
         laid = lay_reading(surface, parse_furigana(deck.vocab[expr]["furigana"]))
         if laid is None:
@@ -510,7 +529,9 @@ def main() -> None:
             words = [(sokuon_verbs(head, text[s:e], deck)[0] if head in deck.vocab else head, s, e) for head, s, e in words]
             # Telly finds a word however it's written; a card for its kanji wants them on the page.
             found = [w for w in words if w[0] in deck.exprs and kanji_of(text[w[1]:w[2]]) == kanji_of(w[0])]
-            found += find_in_tokens(tokens, deck.exprs, longest)
+            in_tokens = find_in_tokens(tokens, deck.exprs, longest)
+            found += in_tokens
+            left_out = left_out_words(tokens, words, in_tokens)
             # A word found both ways is one word, and a piece of a longer run of kanji is none.
             # Nor is a form that could be two verbs an example of either.
             spans: dict[tuple[str, int], tuple[str, int, int]] = {}
@@ -528,7 +549,7 @@ def main() -> None:
             for expr, a, b in targets:
                 item = deck.vocab[expr]
                 # The words the line writes with kanji, besides the one it's a candidate for.
-                others = [head for head, s, e in words if KANJI_RE.search(text[s:e]) and (e <= a or s >= b)]
+                others = [head for head, s, e in words + left_out if KANJI_RE.search(text[s:e]) and (e <= a or s >= b)]
                 needs = [deck_lemma(w, deck.exprs) for w in others]
                 never = sum(1 for w in needs if w is None) + sum(1 for k in kanji if k not in deck.kanji_pos)
                 levels = [deck.vocab[w]["level"] for w in needs if w] + [deck.kanji_level[k] for k in kanji if k in deck.kanji_level]

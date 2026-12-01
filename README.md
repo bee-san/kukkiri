@@ -5,7 +5,7 @@
 <p>
   <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/bee-san/kukkiri?color=d82b73&label=download&style=flat-square" alt="Latest Release"></a>
   <img src="https://img.shields.io/badge/kanji-2%2C227-e94b89?style=flat-square" alt="2,227 Kanji">
-  <img src="https://img.shields.io/badge/vocab-6%2C943-1f8a78?style=flat-square" alt="6,943 Vocab">
+  <img src="https://img.shields.io/badge/vocab-7%2C241-1f8a78?style=flat-square" alt="7,241 Vocab">
   <img src="https://img.shields.io/badge/levels-60-6d4ec4?style=flat-square" alt="60 Levels">
 </p>
 
@@ -23,7 +23,7 @@
 
 **Kukkiri** (*くっきり* — standing out in sharp visual relief) is a WaniKani-style Kanji + Vocabulary deck for Anki, built for typed recall and designed specifically for learners who struggle with kanji blindness.
 
-It covers all **2,136 Jōyō kanji** plus **91 common non-Jōyō kanji** that constantly show up in anime, manga, and visual novels (`嘘`, `嬉`, `噂`, `覗`, `繋`, `喋`, `騙`), paired with **6,943 vocabulary words** across 60 levels.
+It covers all **2,136 Jōyō kanji** plus **91 common non-Jōyō kanji** that constantly show up in anime, manga, and visual novels (`嘘`, `嬉`, `噂`, `覗`, `繋`, `喋`, `騙`), paired with **7,241 vocabulary words** across 60 levels.
 
 ---
 
@@ -111,7 +111,7 @@ A few small details that make daily reviews nicer:
 
 With kanji blindness, your eyes scan the overall outline of a character instead of the one component that makes it different. Kukkiri attacks this from two directions: keeping lookalikes apart while you first learn them, and forcing direct comparison once they start colliding.
 
-1. **Pieces before compounds:** Common building-block kanji (`目` before `見`, `口` before `言`, `寺` before `時/持/待/特`) are scheduled first, without dragging obscure filler characters into Level 1.
+1. **Pieces before compounds:** Common building-block kanji (`目` before `見`, `口` before `言`) are scheduled first, without dragging obscure filler characters into Level 1.
 2. **Lookalikes are spaced far apart:** Over **99.5%** of visually similar pairs are separated by at least **25 kanji** (median gap: **583 kanji**). You get comfortable with `時` in Level 1 before `持` shows up in Level 2 and `待` in Level 3.
 3. **Lookalike-Trap feedback:** Confusing a twin triggers a specific alert naming the other kanji and isolating the differing component.
 4. **Component Diff & inline Drill Twins:** Every kanji with lookalikes shows its twins side-by-side on the back, with a 1-click **Drill Twins** mini-quiz whenever you want to sharpen the difference right after a miss.
@@ -138,14 +138,14 @@ Because the deck is ordered by media frequency rather than school grades, you st
 
 | Checkpoint | Stage | Totals | Rough Kanji Coverage & Media Reference |
 | :---: | :--- | :---: | :--- |
-| **After L01** | **ぼんやり** | 38 kanji · 138 words | **~20–25%** of kanji occurrences in everyday anime subtitles (*Naruto*, *K-On!*, *Spy × Family*) — core words like 人, 見る, 言う, 時間, 自分, 大切. |
-| **After L05** | **ぼんやり** | 186 kanji · 677 words | **~45–50%** in slice-of-life (*Yotsuba&!*, *Chi's Sweet Home*, *K-On!*) and **~40%** in shōnen (*Naruto*, *Chainsaw Man*). |
-| **After L10** | **ぼんやり** | 372 kanji · 1,316 words | **~65%** in slice-of-life (*Yotsuba&!*, *K-On!*, *Shirokuma Cafe*) and **~55–60%** in *Naruto* & *Spy × Family*. Good point to try slice-of-life with JP subtitles. |
-| **After L20** | **うっすら** | 743 kanji · 2,496 words | **~80–85%** in casual/school anime (*K-On!* S1 uses 860 unique kanji, *Chainsaw Man* 951, *Bocchi the Rock!* 1,094) and **~75–80%** in *Naruto* & *Spy × Family*. |
-| **After L30** | **すっきり** | 1,114 kanji · 3,612 words | **~88–92%** across mainstream anime (*Naruto*, *Spy × Family*, *Toradora!*, *Attack on Titan*, *Clannad*) and **~75%** in visual novels. |
-| **After L40** | **はっきり** | 1,485 kanji · 4,725 words | **~94–96%** in anime & **~85%** in VNs/light novels — past the unique kanji counts of *Death Note* (1,387), *Frieren* (1,361), *Jujutsu Kaisen* (1,411), and *Re:Zero* S1 (1,467), plus common non-Jōyō kanji (`嘘・嬉・噂・覗・繋・喋`). |
-| **After L50** | **くっきり** | 1,856 kanji · 5,836 words | **~97–98%** in anime, manga & JRPGs and **~92%+** in dense visual novels (*Clannad*, *Steins;Gate*, *Persona*). |
-| **After L60** | **ばっちり** | **2,227 kanji · 6,943 words** | **100% of Jōyō + ~98–99%+ anime coverage & ~95–98%+ VN/LN coverage** — ready for *Clannad* VN (2,222 unique kanji), *Steins;Gate* VN (2,116), *Bakemonogatari* (1,969), novels, and news. |
+| **After L01** | **ぼんやり** | 38 kanji · 205 words | **~20–25%** of kanji occurrences in everyday anime subtitles (*Naruto*, *K-On!*, *Spy × Family*) — core words like 人, 見る, 言う, 時間, 自分, 大切. |
+| **After L05** | **ぼんやり** | 186 kanji · 882 words | **~45–50%** in slice-of-life (*Yotsuba&!*, *Chi's Sweet Home*, *K-On!*) and **~40%** in shōnen (*Naruto*, *Chainsaw Man*). |
+| **After L10** | **ぼんやり** | 372 kanji · 1,579 words | **~65%** in slice-of-life (*Yotsuba&!*, *K-On!*, *Shirokuma Cafe*) and **~55–60%** in *Naruto* & *Spy × Family*. Good point to try slice-of-life with JP subtitles. |
+| **After L20** | **うっすら** | 743 kanji · 2,791 words | **~80–85%** in casual/school anime (*K-On!* S1 uses 860 unique kanji, *Chainsaw Man* 951, *Bocchi the Rock!* 1,094) and **~75–80%** in *Naruto* & *Spy × Family*. |
+| **After L30** | **すっきり** | 1,114 kanji · 3,910 words | **~88–92%** across mainstream anime (*Naruto*, *Spy × Family*, *Toradora!*, *Attack on Titan*, *Clannad*) and **~75%** in visual novels. |
+| **After L40** | **はっきり** | 1,485 kanji · 5,023 words | **~94–96%** in anime & **~85%** in VNs/light novels — past the unique kanji counts of *Death Note* (1,387), *Frieren* (1,361), *Jujutsu Kaisen* (1,411), and *Re:Zero* S1 (1,467), plus common non-Jōyō kanji (`嘘・嬉・噂・覗・繋・喋`). |
+| **After L50** | **くっきり** | 1,856 kanji · 6,134 words | **~97–98%** in anime, manga & JRPGs and **~92%+** in dense visual novels (*Clannad*, *Steins;Gate*, *Persona*). |
+| **After L60** | **ばっちり** | **2,227 kanji · 7,241 words** | **100% of Jōyō + ~98–99%+ anime coverage & ~95–98%+ VN/LN coverage** — ready for *Clannad* VN (2,222 unique kanji), *Steins;Gate* VN (2,116), *Bakemonogatari* (1,969), novels, and news. |
 
 ### Goal Planner & Per-Level Progress
 

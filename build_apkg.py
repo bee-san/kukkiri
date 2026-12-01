@@ -23,6 +23,8 @@ from pathlib import Path
 
 from anki.collection import Collection, ExportAnkiPackageOptions, ImportAnkiPackageRequest
 
+from jiten import JITEN_FREQ_ZIP, kata_to_hira as _kata_to_hira, load_jiten_vocab_freq
+
 BASE_DIR = Path(__file__).resolve().parent
 DEFAULT_CURRICULUM_PATH = BASE_DIR / "build" / "curriculum.json"
 DIST_DIR = BASE_DIR / "dist"
@@ -31,7 +33,6 @@ ADDON_SRC_DIR = BASE_DIR / "addon" / "kukkiri_gate"
 
 LIVE_ANKI_COL = Path("/home/bee/.local/share/Anki2/User 1/collection.anki2")
 CACHED_KIKU_TYPED_JSON = BASE_DIR / "kiku_typed_model.json"
-JITEN_FREQ_ZIP = BASE_DIR / "data" / "jiten_freq_global.zip"
 KANJIUM_ACCENTS_TXT = BASE_DIR / "data" / "kanjium_accents.txt"
 
 KIKU_TYPED_ID = 1793694075827
@@ -190,46 +191,6 @@ def create_vocab_notetype(col: Collection) -> dict:
         templates.KUKKIRI_VOCAB_TEMPLATES,
         templates.KUKKIRI_VOCAB_CSS,
     )
-
-
-def _kata_to_hira(text: str) -> str:
-    return "".join(chr(ord(c) - 0x60) if 0x30A1 <= ord(c) <= 0x30F6 else c for c in (text or ""))
-
-
-@functools.lru_cache(maxsize=2)
-def load_jiten_vocab_freq(path: Path = JITEN_FREQ_ZIP) -> tuple[dict[tuple[str, str], int], dict[str, int]]:
-    """Load Jiten.moe Global word frequency ranks from a Yomitan zip if present."""
-    by_pair: dict[tuple[str, str], int] = {}
-    by_expr: dict[str, int] = {}
-    if not path.is_file():
-        return by_pair, by_expr
-    with zipfile.ZipFile(path) as zf:
-        for name in zf.namelist():
-            if not name.startswith("term_meta_bank_") or not name.endswith(".json"):
-                continue
-            for row in json.loads(zf.read(name)):
-                if len(row) < 3 or row[1] != "freq":
-                    continue
-                expr, meta = row[0], row[2]
-                if not isinstance(meta, dict):
-                    continue
-                reading = ""
-                if "frequency" in meta and isinstance(meta["frequency"], dict):
-                    reading = _kata_to_hira(meta.get("reading", ""))
-                    val = meta["frequency"].get("value")
-                else:
-                    val = meta.get("value")
-                if not isinstance(val, int) or val <= 0:
-                    continue
-                prev = by_expr.get(expr)
-                if prev is None or val < prev:
-                    by_expr[expr] = val
-                if reading:
-                    key = (expr, reading)
-                    prev_p = by_pair.get(key)
-                    if prev_p is None or val < prev_p:
-                        by_pair[key] = val
-    return by_pair, by_expr
 
 
 @functools.lru_cache(maxsize=2)

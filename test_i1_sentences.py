@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
 from apply_i1_sentences import KANJI_RE, apply_i1_sentences, deck_lemma
+from telly_candidates import left_out_words
 
 
 def kanji(char: str, level: int) -> dict:
@@ -80,5 +81,17 @@ for item in out["items"]:
         seen.add(item["kanji"])
     else:
         assert seen.issuperset(item["kanji"]), item["expr"]
+
+
+# 8. A word Telly keeps no headword for still has to be taught. A number or a person's name doesn't,
+#    and a longer deck word counts as itself: 何人 isn't 何 and 人
+def token(surface: str, start: int, base: str = "", pos2: str = "一般", pos3: str = "*") -> dict:
+    return {"surface": surface, "start": start, "end": start + len(surface), "base": base or surface, "pos2": pos2, "pos3": pos3}
+
+
+line = [token("何", 0, pos2="代名詞"), token("を", 1), token("言っ", 2, "言う"), token("た", 4)]
+assert left_out_words(line, [("言う", 2, 5)], [("言う", 2, 5)]) == [("何", 0, 1)]
+assert left_out_words([token("二", 0, pos2="数"), token("山田", 1, pos3="人名"), token("は", 3)], [], []) == []
+assert left_out_words([token("何", 0), token("人", 1, pos2="接尾")], [], [("何人", 0, 2), ("何", 0, 1)]) == [("何人", 0, 2)]
 
 print("ALL i+1 SENTENCE MATCHER TESTS PASSED!")
