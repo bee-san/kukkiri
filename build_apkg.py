@@ -35,8 +35,16 @@ KUKKIRI_KANJI_ID = 1796100420001
 KUKKIRI_INTRO_ID = 1796100420002
 DECK_NAME = "Kukkiri"
 
+SOUND_RE = re.compile(r"\[sound:([^\]]+)\]")
+IMG_RE = re.compile(r"""<img[^>]*\bsrc=["']([^"']+)["']""")
+
 sys.path.insert(0, str(BASE_DIR))
 import templates
+
+
+def media_names(fields: str) -> list[str]:
+    """The sound and picture files a note's fields name."""
+    return SOUND_RE.findall(fields) + IMG_RE.findall(fields)
 
 
 def safe_json_for_script(obj) -> str:
@@ -157,7 +165,7 @@ def format_vocab_glossary(item: dict, kanji_kw_map: dict) -> str:
     return "".join(blocks)
 
 
-def build_apkg(curriculum_path: Path = DEFAULT_CURRICULUM_PATH, out_path: Path | None = None) -> Path:
+def build_apkg(curriculum_path: Path = DEFAULT_CURRICULUM_PATH, out_path: Path | None = None, media_dir: Path | None = None) -> Path:
     data = json.loads(curriculum_path.read_text(encoding="utf-8"))
     items = data["items"]
     kanji_kw_map = {x["kanji"]: x["keyword"] for x in items if x["kind"] == "kanji"}
@@ -244,6 +252,7 @@ def build_apkg(curriculum_path: Path = DEFAULT_CURRICULUM_PATH, out_path: Path |
             )
             kanji_notes_added = 0
             vocab_notes_added = 0
+            media: set[str] = set()
             prev_lvl = 0
 
             for item in items:
@@ -306,6 +315,8 @@ def build_apkg(curriculum_path: Path = DEFAULT_CURRICULUM_PATH, out_path: Path |
                     note["SentenceAudio"] = item.get("sentence_audio", "")
                     note["Picture"] = item.get("picture", "")
                     note["SentenceTranslation"] = item.get("sentence_translation", "")
+                    for field in ("ExpressionAudio", "SentenceAudio", "Picture"):
+                        media.update(media_names(note[field]))
 
                     jpdb_r = item.get("jpdb_rank")
                     note["Frequency"] = f"JPDB #{jpdb_r} · L{lvl_str}" if jpdb_r else f"L{lvl_str}"
@@ -343,13 +354,28 @@ def build_apkg(curriculum_path: Path = DEFAULT_CURRICULUM_PATH, out_path: Path |
                 f"and {vocab_notes_added} vocab notes."
             )
 
+            # Bundle only the media the vocab notes name, and never a deck with a link to nothing.
+            if media:
+                if media_dir is None:
+                    raise SystemExit(f"The curriculum names {len(media)} media files. Say where they are with --media-dir.")
+                missing = sorted(name for name in media if not (media_dir / name).is_file())
+                if missing:
+                    raise SystemExit(
+                        f"{len(missing)} of {len(media)} media files are missing from {media_dir}: "
+                        + ", ".join(missing[:10]) + (" …" if len(missing) > 10 else "")
+                    )
+                for name in sorted(media):
+                    stored = col.media.add_file(str(media_dir / name))
+                    assert stored == name, f"Anki stored {name} as {stored}"
+                print(f"   Bundled {len(media)} media files from {media_dir}")
+
             print(f"3. Exporting {apkg_path}...")
             col.export_anki_package(
                 out_path=str(apkg_path),
                 options=ExportAnkiPackageOptions(
                     with_scheduling=False,
                     with_deck_configs=False,
-                    with_media=False,
+                    with_media=bool(media),
                     legacy=False,
                 ),
                 limit=None,
@@ -459,6 +485,21 @@ def verify_import_addon_and_i1(apkg_path: Path) -> None:
             assert due_violations == 0, f"Found {due_violations} due violations!"
             print("   Strict Kanji-before-Vocab due violations: 0")
 
+            # Verify every sound and picture a vocab note names came in with the deck
+            imported_media = Path(col.media.dir())
+            named = {
+                name
+                for flds in col.db.list(
+                    "SELECT n.flds FROM cards c JOIN notes n ON c.nid=n.id WHERE c.did=? AND n.mid=?",
+                    did,
+                    KIKU_TYPED_ID,
+                )
+                for name in media_names(flds)
+            }
+            dangling = sorted(name for name in named if not (imported_media / name).is_file())
+            assert not dangling, f"{len(dangling)} media files are named but missing after import: {dangling[:10]}"
+            print(f"   Media files named by vocab notes: {len(named)} (0 missing after import)")
+
             # Verify all 4 base templates render cleanly (Intro, Kanji Meaning, Kanji Reading, Vocab)
             sample_cids = col.db.list(
                 "SELECT MIN(c.id) FROM cards c JOIN notes n ON c.nid=n.id WHERE c.did=? GROUP BY n.mid, c.ord",
@@ -543,10 +584,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--curriculum", type=Path, default=DEFAULT_CURRICULUM_PATH)
     parser.add_argument("--out", type=Path, default=None)
+    parser.add_argument("--media-dir", type=Path, default=None, help="Folder holding the audio and pictures the curriculum names")
     parser.add_argument("--skip-verify", action="store_true")
     args = parser.parse_args()
 
-    apkg_path = build_apkg(args.curriculum, args.out)
+    apkg_path = build_apkg(args.curriculum, args.out, args.media_dir)
     package_addon()
     if not args.skip_verify and LIVE_ANKI_COL.exists():
         verify_import_addon_and_i1(apkg_path)
