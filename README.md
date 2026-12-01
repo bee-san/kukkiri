@@ -270,7 +270,7 @@ The deck's structure targets five specific bottlenecks in learning to read kanji
 
 ## Roadmap & Building From Source
 
-- **Example sentences & audio (`i+1`):** The tools in [`tools/`](tools/) give each vocab card an `i+1` sentence and its audio from your own anime, through [Telly](https://github.com/bee-san/telly), without breaking kanji locks or lookalike spacing (steps below). A sentence is strict `i+1` for a word when every kanji in it has been taught and every other word it writes with kanji is one the deck has already taught. The published deck stays without sentences: **a deck built with them is for your own study and must not be published** (see [LICENSE](LICENSE)). Pictures, word audio and translations are still open in [Issue #1](../../issues/1).
+- **Example sentences & audio (`i+1`):** The tools in [`tools/`](tools/) give each vocab card an `i+1` sentence and its audio from your own anime, through [Telly](https://github.com/bee-san/telly), without breaking kanji locks or lookalike spacing (steps below). Word audio comes from Anki's Local Audio Server add-on. A sentence is strict `i+1` for a word when every kanji in it has been taught and every other word it writes with kanji is one the deck has already taught. The published deck stays without sentences: **a deck built with sentences or audio is for your own study and must not be published** (see [LICENSE](LICENSE)). Pictures and translations are still open in [Issue #1](../../issues/1).
 
 <details>
 <summary>Rebuilding from source & Kukkiri Gate config options</summary>
@@ -282,6 +282,7 @@ python3 fetch_datasets.py     # Fetch JMdict, Manabi v1.9.1, JPDB v2.2
 python3 build_curriculum.py   # Build curriculum JSON
 python3 test_templates.py     # Run template JS unit + syntax tests
 python3 test_i1_sentences.py  # Run the i+1 sentence matcher's tests
+python3 test_word_audio.py    # Run the word audio tool's tests
 python3 test_reimport.py      # Check a newer deck updates an older one's notes
 python3 build_apkg.py         # Package dist/Kukkiri.apkg & dist/kukkiri_gate.ankiaddon
 ```
@@ -309,12 +310,15 @@ python3 tools/sentence_audio.py \
 python3 tools/check_audio.py --sentences data/i1_candidates.jsonl \
   --whisper path/to/whisper-cli --model path/to/ggml-small.bin
 
-# 6. Build your own deck into build/, which git ignores
+# 6. Give each word its recording from Anki's Local Audio Server add-on (its files are only read)
+python3 tools/word_audio.py --local-audio path/to/addons21/1045800357/user_files
+
+# 7. Build your own deck into build/, which git ignores
 python3 build_apkg.py --curriculum build/curriculum_i1.json --media-dir data/media --out build/Kukkiri-i1.apkg
 ```
 
 > [!CAUTION]
-> **Don't publish a deck built this way.** Its sentences and audio are lines from copyrighted shows, and Nadeshiko's terms forbid sharing what its API returns. `data/` and `build/` are ignored by git, and `dist/Kukkiri.apkg` stays the deck without sentences. See [LICENSE](LICENSE).
+> **Don't publish a deck built this way.** Its sentences and audio are lines from copyrighted shows, and Nadeshiko's terms forbid sharing what its API returns. The word recordings are copyrighted too. `data/` and `build/` are ignored by git, and `dist/Kukkiri.apkg` stays the deck without sentences or audio. See [LICENSE](LICENSE).
 
 ### Kukkiri Gate Options (`addon/kukkiri_gate/config.json`)
 

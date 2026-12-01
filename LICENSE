@@ -1,23 +1,24 @@
-Kukkiri: sentences and sentence audio must not be published
+Kukkiri: sentences, sentence audio and word audio must not be published
 
-Kukkiri's tools can give each vocabulary card an example sentence and its audio:
-tools/telly_candidates.py, tools/nadeshiko_candidates.py,
-tools/apply_i1_sentences.py and tools/sentence_audio.py.
+Kukkiri's tools can give each vocabulary card an example sentence, its audio and
+a recording of the word: tools/telly_candidates.py, tools/nadeshiko_candidates.py,
+tools/apply_i1_sentences.py, tools/sentence_audio.py and tools/word_audio.py.
 
 Those sentences and clips are other people's work. They are lines from anime and
 dramas, cut from your own copies of them or served by Nadeshiko, whose terms allow
 what its API returns for personal study only and forbid sharing or distributing it
-(https://nadeshiko.co/en/terms-and-conditions).
+(https://nadeshiko.co/en/terms-and-conditions). The word recordings come from
+dictionaries, Forvo and others, through Anki's Local Audio Server add-on.
 
 So a deck built with them is for the person who built it, and nobody else.
 
 - Do not commit it to this repository, attach it to a release, upload it to
   AnkiWeb's shared decks, or put it anywhere else others can get it.
 - The same goes for what it is built from: the candidate files and audio in
-  data/, and the curriculum with sentences in build/. Git ignores both folders.
+  data/, and the curriculum with sentences or audio in build/. Git ignores both folders.
   Leave them ignored.
 - dist/Kukkiri.apkg and the releases hold the deck without sentences or audio.
-  Keep them that way: never build a deck with sentences into dist/.
+  Keep them that way: never build a deck with either into dist/.
 
 This notice covers that material only. It grants no rights to it, and it is not a
 licence for the rest of this repository.
