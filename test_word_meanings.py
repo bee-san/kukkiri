@@ -119,6 +119,17 @@ assert not {"３人", "二社", "読める", "画"} & set(words), set(words)
 assert build_curriculum.make_furigana("遥か昔", "はるかむかし") == "遥[はる]か 昔[むかし]"
 assert build_curriculum.make_furigana("掌の上", "てのひらのうえ") == "掌[てのひら]の 上[うえ]"
 
+# 11. Manabi's slips are put right as its list is loaded
+MANABI_ROWS = """一生懸命,いっしょけんめい,一[いっ]生[しょう]懸[けん]命[めい],,with all effort
+格好いい,かっこいい,格[かっ]好[こう]いい,,cool
+"""
+with tempfile.TemporaryDirectory(prefix="kukkiri_manabi_") as tmp:
+    build_curriculum.MANABI_CSV_PATH = Path(tmp) / "manabi.csv"
+    build_curriculum.MANABI_CSV_PATH.write_text(MANABI_ROWS, encoding="utf-8")
+    manabi = build_curriculum.load_manabi()[0]
+assert manabi["一生懸命"]["primary_reading"] == "いっしょうけんめい", manabi["一生懸命"]
+assert manabi["格好いい"]["furigana"] == "格好[かっこ]いい", manabi["格好いい"]
+
 
 def word(
     expr: str, reading: str, kanji: str, rank: int | None, manabi_rank: int | None = None, pos: str = "noun", marked: bool = False
@@ -129,7 +140,7 @@ def word(
     }
 
 
-# 11. Every Manabi word and every one in Jiten's top 4,000 gets a card once its kanji are known, but another
+# 12. Every Manabi word and every one in Jiten's top 4,000 gets a card once its kanji are known, but another
 #    spelling of a word that has one doesn't, nor does a phrase. 再開 isn't another spelling of 再会.
 known = [word("何か", "なにか", "何", None, 9), word("気付く", "きづく", "気付", 450), word("再会", "さいかい", "再会", 5000)]
 common = [
@@ -143,7 +154,7 @@ added = build_curriculum.add_common_words(
 assert {pos: [w["expr"] for w in ws] for pos, ws in added.items()} == {0: ["何"], 1: ["気"], 6: ["再開"]}, added
 assert added[0][0]["furigana"] == "何[なに]", added[0][0]
 
-# 12. A word Jiten doesn't rank in its top 40,000 goes, the rarest first, but never so that a kanji has fewer than two
+# 13. A word Jiten doesn't rank in its top 40,000 goes, the rarest first, but never so that a kanji has fewer than two
 def left(*words: dict, readings: list[dict] = []) -> list[str]:
     by_pos = {0: list(words)}
     info = {k: {"display_readings": readings} for w in words for k in w["kanji"]}
@@ -156,18 +167,18 @@ assert left(a, b, word("人夫", "にんぷ", "人", 60000), word("人語", "じ
 assert left(a, word("人夫", "にんぷ", "人", 60000), word("人語", "じんご", "人", 70000)) == ["人", "人夫"]
 assert left(a, b, word("人夫", "にんぷ", "人", 40000)) == ["人", "人々", "人夫"]
 
-# 13. It stays if it's one of Manabi's, JMdict marks it as common, or it's in KEPT_WORDS
+# 14. It stays if it's one of Manabi's, JMdict marks it as common, or it's in KEPT_WORDS
 assert left(a, b, word("人夫", "にんぷ", "人", None, manabi_rank=9)) == ["人", "人々", "人夫"]
 assert left(a, b, word("人夫", "にんぷ", "人", None, marked=True)) == ["人", "人々", "人夫"]
 assert left(a, b, word("愛媛", "えひめ", "人", None)) == ["人", "人々", "愛媛"]
 
-# 14. So does a kanji's most common word, and the only word with one of its main readings
+# 15. So does a kanji's most common word, and the only word with one of its main readings
 rare = [word("媼", "おうな", "媼", 60000), word("老媼", "ろうおう", "媼", 70000), word("媼心", "おうなごころ", "媼", 80000)]
 assert left(*rare) == ["媼", "老媼"]
 assert left(a, b, word("人夫", "にんぷ", "人", None), readings=[{"reading": "にん", "pct": 34}]) == ["人", "人々", "人夫"]
 assert left(a, b, word("人夫", "にんぷ", "人", None), readings=[{"reading": "にん", "pct": 9}]) == ["人", "人々"]
 
-# 15. Levels have about the same number of cards, however many each wave has, and every level has some
+# 16. Levels have about the same number of cards, however many each wave has, and every level has some
 waves = [30 + 20 * (i < 50) for i in range(600)]
 levels = build_curriculum.balance_levels(waves)
 cards = [sum(size for size, level in zip(waves, levels) if level == n) for n in range(1, 61)]

@@ -82,6 +82,12 @@ FIRST_MEANING = {
     "岬角": "promontory",
 }
 
+# Slips in Manabi's list: 一生懸命 has the う in its furigana but not its reading, and 格好いい isn't かっこういい
+MANABI_FIXES = {
+    "一生懸命": {"primary_reading": "いっしょうけんめい", "readings": ["いっしょうけんめい", "いっしょけんめい"]},
+    "格好いい": {"furigana": "格好[かっこ]いい"},
+}
+
 # Where the reading could be shared out in more than one way, and the first is wrong
 FURIGANA = {"掌の上": "掌[てのひら]の 上[うえ]"}
 
@@ -822,6 +828,8 @@ def load_manabi():
                         "rank": row_idx + 1,
                         "notes": notes,
                     }
+    for expr, fix in MANABI_FIXES.items():
+        manabi[expr].update(fix)
     return manabi, manabi_kanji
 
 
