@@ -260,7 +260,7 @@ def sokuon_verbs(expr: str, surface: str, deck: Deck) -> list[str]:
         return verb[-1] != "る" or deck.vocab[verb]["primary_reading"][-2:-1] not in I_AND_E_ROWS
 
     verbs = [stem + end for end in "うつるく" if stem + end in deck.vocab and has_form(stem + end)]
-    return sorted(verbs, key=lambda v: deck.vocab[v].get("jpdb_rank") or float("inf")) or [expr]
+    return sorted(verbs, key=lambda v: deck.vocab[v].get("jiten_rank") or float("inf")) or [expr]
 
 
 def find_in_tokens(tokens: list[dict], exprs: set[str], longest: int) -> list[tuple[str, int, int]]:

@@ -555,7 +555,7 @@ KUKKIRI_INTRO_CARDS = [
         "BackHtml": (
             '<ul class="kwk-intro-list">'
             '<li><strong>What you will learn:</strong> <strong>2,227 kanji</strong> (all 2,136 Jōyō + 91 high-frequency immersion kanji like 嘘・嬉・噂・覗・繋) paired with <strong>6,993 modern vocabulary words</strong> (<strong>11,447 study cards</strong> across <strong>60 levels</strong>).</li>'
-            '<li><strong>How it is ordered:</strong> Strict <strong>mini-waves of 4 kanji &rarr; their unlocked real words</strong>, frequency-first (Jiten + Manabi + JPDB). You will <strong>never</strong> see a vocab word containing a kanji you have not studied yet.</li>'
+            '<li><strong>How it is ordered:</strong> Strict <strong>mini-waves of 4 kanji &rarr; their unlocked real words</strong>, frequency-first (Jiten + Manabi). You will <strong>never</strong> see a vocab word containing a kanji you have not studied yet.</li>'
             '<li><strong>Recommended Anki Deck Options:</strong>'
             '<div class="kwk-intro-grid">'
             '<div class="kwk-intro-tile"><strong>Gather Order</strong>Ascending position (keeps Kanji before Vocab)</div>'

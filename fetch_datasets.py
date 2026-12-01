@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch open-source Japanese vocab & frequency datasets into ./data/."""
+"""Fetch open-source Japanese word and pitch datasets into ./data/. Put Jiten's frequency_list_global.csv there yourself."""
 
 import json
 import os
@@ -96,34 +96,6 @@ def fetch_manabi():
         print(f"[err] Manabi fetch failed: {e}")
 
 
-def fetch_jpdb_freq():
-    dest = DATA_DIR / "jpdb_freq.zip"
-    if dest.exists() and dest.stat().st_size > 100_000:
-        print(f"[skip] {dest.name} already exists")
-        return
-    try:
-        rel = fetch_json("https://api.github.com/repos/MarvNC/jpdb-freq-list/releases/latest")
-        assets = rel.get("assets", [])
-        # Prefer standard JPDB v2.2 freq zip (non-kana-only if possible)
-        chosen = None
-        for a in assets:
-            n = a["name"].lower()
-            if n.endswith(".zip") and "kana" not in n:
-                chosen = a
-                break
-        if not chosen:
-            for a in assets:
-                if a["name"].lower().endswith(".zip"):
-                    chosen = a
-                    break
-        if chosen:
-            download_file(chosen["browser_download_url"], dest, max_mb=30)
-            return
-        print("[warn] No zip asset found in MarvNC/jpdb-freq-list:", [a["name"] for a in assets])
-    except Exception as e:
-        print(f"[err] JPDB freq fetch failed: {e}")
-
-
 def fetch_kaishi():
     # Try to find a lightweight word list in donkuri/kaishi (tree or release without huge media)
     try:
@@ -160,19 +132,6 @@ def fetch_grammar_dict():
         print(f"[warn] Bee's Ultimate Grammar Dictionary fetch failed: {e}")
 
 
-def fetch_jiten_freq():
-    """Fetch Jiten.moe Global word frequency list (CC BY-SA 4.0) for Yomitan/CSV."""
-    dest = DATA_DIR / "jiten_freq_global.zip"
-    if dest.exists() and dest.stat().st_size > 100_000:
-        print(f"[skip] {dest.name} already exists")
-        return
-    url = "https://api.jiten.moe/api/frequency-list/download?downloadType=yomitan"
-    try:
-        download_file(url, dest, max_mb=40)
-    except Exception as e:
-        print(f"[warn] Jiten global frequency fetch failed: {e}")
-
-
 def fetch_kanjium_pitch():
     """Fetch Kanjium open-source pitch accent dictionary (CC BY-SA 4.0)."""
     dest = DATA_DIR / "kanjium_accents.txt"
@@ -189,8 +148,6 @@ def fetch_kanjium_pitch():
 def main():
     fetch_jmdict()
     fetch_manabi()
-    fetch_jpdb_freq()
-    fetch_jiten_freq()
     fetch_kanjium_pitch()
     fetch_kaishi()
     fetch_grammar_dict()

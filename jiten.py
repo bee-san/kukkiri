@@ -1,13 +1,14 @@
-"""Jiten.moe's Global word frequency ranks: they settle which reading a word gets, and show on its card."""
+"""Jiten.moe's global word frequency list: what words, readings and rare words are chosen by, and the rank on each card."""
 
 from __future__ import annotations
 
+import csv
 import functools
-import json
-import zipfile
 from pathlib import Path
 
-JITEN_FREQ_ZIP = Path(__file__).resolve().parent / "data" / "jiten_freq_global.zip"
+# Jiten's global frequency list as a CSV (Word, Form, Rank). A word's forms are its readings, and
+# each spelling is ranked with each of them, so the kana for 此処 doesn't count as 此処.
+JITEN_CSV = Path(__file__).resolve().parent / "data" / "frequency_list_global.csv"
 
 
 def kata_to_hira(text: str) -> str:
@@ -15,36 +16,11 @@ def kata_to_hira(text: str) -> str:
 
 
 @functools.lru_cache(maxsize=2)
-def load_jiten_vocab_freq(path: Path = JITEN_FREQ_ZIP) -> tuple[dict[tuple[str, str], int], dict[str, int]]:
-    """Load Jiten.moe Global word frequency ranks from a Yomitan zip if present."""
-    by_pair: dict[tuple[str, str], int] = {}
-    by_expr: dict[str, int] = {}
-    if not path.is_file():
-        return by_pair, by_expr
-    with zipfile.ZipFile(path) as zf:
-        for name in zf.namelist():
-            if not name.startswith("term_meta_bank_") or not name.endswith(".json"):
-                continue
-            for row in json.loads(zf.read(name)):
-                if len(row) < 3 or row[1] != "freq":
-                    continue
-                expr, meta = row[0], row[2]
-                if not isinstance(meta, dict):
-                    continue
-                reading = ""
-                if "frequency" in meta and isinstance(meta["frequency"], dict):
-                    reading = kata_to_hira(meta.get("reading", ""))
-                    val = meta["frequency"].get("value")
-                else:
-                    val = meta.get("value")
-                if not isinstance(val, int) or val <= 0:
-                    continue
-                prev = by_expr.get(expr)
-                if prev is None or val < prev:
-                    by_expr[expr] = val
-                if reading:
-                    key = (expr, reading)
-                    prev_p = by_pair.get(key)
-                    if prev_p is None or val < prev_p:
-                        by_pair[key] = val
-    return by_pair, by_expr
+def load_jiten(path: Path = JITEN_CSV) -> dict[tuple[str, str], int]:
+    """The rank of each (spelling, reading in hiragana)."""
+    ranks: dict[tuple[str, str], int] = {}
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            # The list is in order, so the first rank is the best
+            ranks.setdefault((row["Word"], kata_to_hira(row["Form"])), int(row["Rank"]))
+    return ranks

@@ -23,7 +23,7 @@ from pathlib import Path
 
 from anki.collection import Collection, ExportAnkiPackageOptions, ImportAnkiPackageRequest
 
-from jiten import JITEN_FREQ_ZIP, kata_to_hira as _kata_to_hira, load_jiten_vocab_freq
+from jiten import kata_to_hira as _kata_to_hira, load_jiten
 
 BASE_DIR = Path(__file__).resolve().parent
 DEFAULT_CURRICULUM_PATH = BASE_DIR / "build" / "curriculum.json"
@@ -398,7 +398,7 @@ def build_apkg(
     vocab_map = {x["expr"]: x for x in items if x["kind"] == "vocab"}
     kanji_kw_map = {k: v["keyword"] for k, v in kanji_map.items()}
     kanji_hover_cache = {k: format_kanji_hover_entry(v) for k, v in kanji_map.items()}
-    jiten_pair, jiten_expr = load_jiten_vocab_freq()
+    jiten = load_jiten()
     pitch_pair = load_kanjium_pitch()
 
     unlock_counts: dict[str, int] = {}
@@ -564,17 +564,12 @@ def build_apkg(
                     for field in ("ExpressionAudio", "SentenceAudio", "Picture"):
                         media.update(media_names(note[field]))
 
-                    jiten_r = (
-                        item.get("jiten_rank")
-                        or jiten_pair.get((expr, rdg_hira))
-                        or jiten_expr.get(expr)
-                    )
+                    jiten_r = jiten.get((expr, rdg_hira))
 
                     if legacy_kiku:
                         note["Glossary"] = format_vocab_glossary(item, kanji_kw_map)
-                        rank_v = jiten_r or item.get("jpdb_rank")
                         note["Frequency"] = f"Jiten #{jiten_r}" if jiten_r else (f"Level {cur_lvl}")
-                        note["FreqSort"] = str(rank_v if rank_v else 999999)
+                        note["FreqSort"] = str(jiten_r if jiten_r else 999999)
                         uk = item["unlock_kanji"]
                         uk_kw = kanji_kw_map.get(uk, "")
                         note["MiscInfo"] = f"Level {cur_lvl} · {uk} ({uk_kw})"
@@ -804,8 +799,7 @@ def verify_import_addon_and_i1(apkg_path: Path, legacy_kiku: bool = False) -> No
                 assert "Level 4" in mq and "kv-front-word" in mq
                 assert "kv-hero-row" in ma and "kv-j-kanji" in ma and "kv-j-confs" in ma
                 assert "持つ" in ma  # Lookalike twin word wired into ConfusablesJson!
-                if JITEN_FREQ_ZIP.is_file():
-                    assert "Jiten #" in ma
+                assert "Jiten #" in ma
             print(f"   Rendered {len(sample_cids)} base card templates cleanly (0 template errors)!")
 
             # Verify Kukkiri Gate add-on engine end-to-end
