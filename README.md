@@ -280,6 +280,7 @@ The deck's structure targets five specific bottlenecks in learning to read kanji
 ```bash
 python3 fetch_datasets.py     # Fetch JMdict, Manabi v1.9.1, JPDB v2.2, Bee's Grammar Dictionary index
 python3 build_curriculum.py   # Build curriculum JSON
+python3 test_word_meanings.py # Run the tests of which JMdict meaning a word takes
 python3 test_templates.py     # Run template JS unit + syntax tests
 python3 test_i1_sentences.py  # Run the i+1 sentence matcher's tests
 python3 test_grammar_breakdown.py  # Run the sentence grammar breakdown tests
