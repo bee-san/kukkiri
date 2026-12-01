@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Unit tests for tools/apply_i1_sentences.py: which sentence a word gets, and when a word is held back."""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
+from apply_i1_sentences import KANJI_RE, apply_i1_sentences, deck_lemma
+
+
+def kanji(char: str, level: int) -> dict:
+    return {"kind": "kanji", "kanji": char, "level": level}
+
+
+def vocab(expr: str, level: int) -> dict:
+    return {"kind": "vocab", "expr": expr, "level": level, "kanji": KANJI_RE.findall(expr)}
+
+
+def cand(expr: str, sentence: str, *words: str) -> dict:
+    return {"Expression": expr, "Sentence": sentence, "Words": [expr, *words]}
+
+
+# Three levels, each one wave: its kanji, then the words they unlock.
+CURRICULUM = {
+    "items": [
+        kanji("人", 1), kanji("見", 1), vocab("人", 1), vocab("見る", 1),
+        kanji("言", 2), kanji("前", 2), vocab("言う", 2), vocab("前", 2),
+        kanji("話", 3), vocab("話す", 3),
+    ]
+}
+
+
+def run(candidates: list[dict], **options) -> tuple[list[dict], dict]:
+    by_expr: dict[str, list[dict]] = {}
+    for c in candidates:
+        by_expr.setdefault(c["Expression"], []).append(c)
+    out, stats = apply_i1_sentences(CURRICULUM, by_expr, **options)
+    return [x for x in out["items"] if x["kind"] == "vocab"], stats
+
+
+def order(words: list[dict]) -> list[str]:
+    return [w["expr"] for w in words]
+
+
+# 1. The sentence whose other words are known wins, whichever comes first
+words, stats = run([cand("見る", "宇宙船を<b>見る</b>", "宇宙船"), cand("見る", "人を<b>見る</b>", "人")])
+assert words[1]["sentence"] == "人を<b>見る</b>"
+assert stats["strict_i1_full"] == 1 and stats["with_sentence"] == 1
+
+# 2. Words in kana are known, and a potential form is its verb: 言える is 言う
+assert deck_lemma("言える", {"言う"}) == "言う" and deck_lemma("見える", {"見る"}) is None
+words, stats = run([cand("前", "<b>前</b>にそう言えた", "言える", "そう")])
+assert stats["strict_i1_full"] == 1 and order(words) == ["人", "見る", "言う", "前"] + ["話す"]
+
+# 3. A word whose sentence waits on a later word is held back until that word, and takes its level
+words, stats = run([cand("人", "<b>人</b>の前", "前")])
+assert order(words) == ["見る", "言う", "前", "人", "話す"]
+assert words[3]["level"] == 2 and stats["deferred"] == 1 and stats["strict_i1_full"] == 1
+
+# 4. ...but never for longer than it's allowed
+words, stats = run([cand("人", "<b>人</b>と話す", "話す")], max_defer_levels=1)
+assert order(words)[0] == "人" and stats["deferred"] == 0 and stats["strict_i1_full"] == 0
+words, stats = run([cand("人", "<b>人</b>の前", "前")], reorder_vocab=False)
+assert order(words)[0] == "人" and stats["deferred"] == 0 and stats["with_sentence"] == 1 and stats["strict_i1_kanji"] == 0
+
+# 5. Nor for a sentence that can never be i+1: 宇宙船 isn't in the deck
+words, stats = run([cand("人", "宇宙船の<b>人</b>", "宇宙船")])
+assert order(words)[0] == "人" and words[0]["sentence"] and stats["deferred"] == 0
+
+# 6. Two words don't share a sentence when one of them has another just as good
+shared = "<b>人</b>を<b>見る</b>"
+words, _ = run([cand("人", shared), cand("見る", shared, "人"), cand("見る", "人が<b>見る</b>もの", "人")])
+assert words[0]["sentence"] == shared and words[1]["sentence"] == "人が<b>見る</b>もの"
+
+# 7. Every word still comes after its kanji
+seen: set[str] = set()
+out, _ = apply_i1_sentences(CURRICULUM, {"人": [cand("人", "<b>人</b>の前", "前")]})
+for item in out["items"]:
+    if item["kind"] == "kanji":
+        seen.add(item["kanji"])
+    else:
+        assert seen.issuperset(item["kanji"]), item["expr"]
+
+print("ALL i+1 SENTENCE MATCHER TESTS PASSED!")

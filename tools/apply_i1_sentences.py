@@ -2,34 +2,38 @@
 """
 Kukkiri i+1 Sentence Matcher & Constrained Reorderer.
 
-Use this tool later when attaching anime example sentences, audio, and GIFs/images
-(e.g. from Telly or subtitle mining) to Kukkiri's vocabulary cards.
+Attaches example sentences, audio and pictures to Kukkiri's vocabulary cards from a
+pool of candidates (see `tools/telly_candidates.py` and `tools/nadeshiko_candidates.py`).
 
 Why i+1 sentences affect order — and how this tool solves it cleanly:
-  1. For each vocab card, picks the candidate sentence whose kanji (and optionally
-     tokenized words) have the FEWEST unknowns relative to what you have ALREADY learned
-     by that point in the deck (0 unknown kanji / strict i+1 preferred).
-  2. With `--reorder-vocab`, re-sequences unlocked vocabulary cards within/across waves
-     to maximize strict i+1 sentence coverage WHILE NEVER VIOLATING:
+  1. For each vocab card, picks the candidate sentence with the FEWEST unknowns relative
+     to what you have ALREADY learned by that point in the deck. A sentence is strict
+     i+1 when every kanji in it has been taught and every other word it writes with
+     kanji is a word the deck has already taught. Words written in kana count as known.
+  2. Unless `--no-reorder` is given, holds a vocab card back (by at most
+     `--max-defer-levels` levels) while a sentence of its own is still waiting on a
+     later kanji or word, WITHOUT EVER VIOLATING:
        - Kanji-before-Vocab lock (every constituent kanji strictly precedes every word)
-       - Visual-twin anti-interference spacing
-       - Already-reviewed cards (only untouched curriculum/new ordering moves)
-  3. Outputs a sentence-enriched curriculum JSON ready for `build_apkg.py --curriculum ...`,
-     so your rebuilt Kukkiri.apkg has strict i+1 anime sentences + audio + GIFs in optimal order!
+       - The kanji order, and with it visual-twin anti-interference spacing
+  3. Outputs a sentence-enriched curriculum JSON ready for `build_apkg.py --curriculum ...`.
 
 Input candidate sentence JSONL/JSON format (one or many candidate sentences per expression):
   [
     {
       "Expression": "見る",
-      "Sentence": "あの<b>人</b>を<b>見る</b>",
-      "SentenceFurigana": "あの<b>人[ひと]</b>を<b>見[み]る</b>",
+      "Sentence": "あの人を<b>見る</b>",
+      "SentenceFurigana": "あの 人[ひと]を<b>見[み]る</b>",
       "SentenceAudio": "[sound:clip.opus]",
       "ExpressionAudio": "[sound:word.ogg]",
       "Picture": "<img src=\"clip.avif\">",
       "SentenceTranslation": "Look at that person.",
-      "Words": ["あの人", "見る"]
+      "Words": ["人", "見る"]
     }
   ]
+
+`Words` holds the dictionary forms of the words the sentence writes with kanji. Several
+candidate files can be given; where two candidates are equally good, the one read
+first wins.
 """
 
 from __future__ import annotations
@@ -42,6 +46,20 @@ from pathlib import Path
 
 KANJI_RE = re.compile(r"[\u4e00-\u9fff\u3400-\u4dbf]")
 TAG_RE = re.compile(r"<[^>]+>")
+SOUND_RE = re.compile(r"\[sound:([^\]]+)\]")
+
+# A る-verb whose stem ends in one of these may be the potential form of a う-verb: 言える → 言う.
+POTENTIAL = dict(zip("えけげせてねべめれ", "うくぐすつぬぶむる"))
+
+# A candidate's key → the curriculum key build_apkg.py reads.
+FIELDS = {
+    "Sentence": "sentence",
+    "SentenceFurigana": "sentence_furigana",
+    "SentenceAudio": "sentence_audio",
+    "ExpressionAudio": "expression_audio",
+    "Picture": "picture",
+    "SentenceTranslation": "sentence_translation",
+}
 
 
 def strip_html(s: str) -> str:
@@ -52,175 +70,246 @@ def sentence_kanji(sentence: str) -> set[str]:
     return set(KANJI_RE.findall(strip_html(sentence)))
 
 
-def load_candidates(path: Path) -> dict[str, list[dict]]:
-    raw = path.read_text(encoding="utf-8").strip()
-    if raw.startswith("["):
-        rows = json.loads(raw)
-    else:
-        rows = [json.loads(line) for line in raw.splitlines() if line.strip()]
+def deck_lemma(word: str, deck: set[str]) -> str | None:
+    """The deck word a sentence's word stands for: itself, or the verb it is the potential form of."""
+    if word in deck:
+        return word
+    if len(word) >= 3 and word[-1] == "る" and word[-2] in POTENTIAL:
+        base = word[:-2] + POTENTIAL[word[-2]]
+        if base in deck:
+            return base
+    return None
+
+
+def load_candidates(paths: Path | list[Path]) -> dict[str, list[dict]]:
     by_expr: dict[str, list[dict]] = defaultdict(list)
-    for r in rows:
-        expr = (r.get("Expression") or r.get("expr") or "").strip()
-        if expr:
-            by_expr[expr].append(r)
+    for path in [paths] if isinstance(paths, Path) else paths:
+        raw = path.read_text(encoding="utf-8").strip()
+        if raw.startswith("["):
+            rows = json.loads(raw)
+        else:
+            rows = [json.loads(line) for line in raw.splitlines() if line.strip()]
+        for r in rows:
+            expr = (r.get("Expression") or r.get("expr") or "").strip()
+            if expr:
+                by_expr[expr].append(r)
     return by_expr
 
 
-def score_sentence(cand: dict, target_expr: str, known_kanji: set[str], known_vocab: set[str]) -> tuple:
-    """Lower tuple is better: (unknown_kanji, unknown_words, length_penalty)."""
-    sent = cand.get("Sentence") or cand.get("sentence") or ""
-    s_kanji = sentence_kanji(sent)
-    target_k = sentence_kanji(target_expr)
-    unknown_k = len(s_kanji - known_kanji - target_k)
+class Candidate:
+    """A candidate sentence, read once: its kanji, the deck words it needs, and its text."""
 
-    words = cand.get("Words") or cand.get("words")
-    if isinstance(words, list) and words:
-        unknown_w = sum(
-            1
-            for w in words
-            if w != target_expr and sentence_kanji(w) and w not in known_vocab
-        )
-    else:
-        # Fallback proxy when pre-tokenized Words list isn't supplied:
-        # count distinct kanji chunks outside target expression not yet seen as known vocab
-        unknown_w = unknown_k
+    def __init__(self, raw: dict, target: str, deck: set[str]):
+        self.raw = raw
+        sentence = raw.get("Sentence") or raw.get("sentence") or ""
+        self.text = strip_html(sentence)
+        self.kanji = sentence_kanji(sentence) - sentence_kanji(target)
+        words = raw.get("Words") or raw.get("words")
+        # None stands for a word the deck never teaches.
+        self.words: list[str | None] | None = None
+        if isinstance(words, list) and words:
+            self.words = [deck_lemma(w, deck) for w in words if w != target and KANJI_RE.search(w)]
+        # Prefer crisp natural dialogue lines (8-32 chars)
+        self.length_penalty = 0 if 8 <= len(self.text) <= 32 else abs(len(self.text) - 20)
 
-    clean_len = len(strip_html(sent))
-    # Prefer crisp natural dialogue lines (8-32 chars)
-    len_pen = 0 if 8 <= clean_len <= 32 else abs(clean_len - 20)
-    return (unknown_k, unknown_w, len_pen)
+    def score(self, known_kanji: set[str], known_vocab: set[str], used: set[str]) -> tuple:
+        """Lower is better: (unknown_kanji, unknown_words, already_used, length_penalty)."""
+        unknown_k = len(self.kanji - known_kanji)
+        if self.words is None:
+            # Without a Words list, the kanji stand in for the words.
+            unknown_w = unknown_k
+        else:
+            unknown_w = sum(1 for w in self.words if w not in known_vocab)
+        return (unknown_k, unknown_w, int(self.text in used), self.length_penalty)
+
+    def ready_by(self, kanji_level: dict[str, int], vocab_level: dict[str, int]) -> float:
+        """The first level at which everything this sentence needs has been unlocked."""
+        if None in (self.words or []) or not self.kanji <= kanji_level.keys():
+            return float("inf")
+        levels = [kanji_level[k] for k in self.kanji] + [vocab_level[w] for w in self.words or []]
+        return max(levels, default=0)
+
+
+def waves(items: list[dict]) -> list[tuple[list[dict], list[dict]]]:
+    """The curriculum as its mini-waves: a run of kanji, then the vocab that follows it."""
+    out: list[tuple[list[dict], list[dict]]] = []
+    for item in items:
+        if item["kind"] == "kanji":
+            if not out or out[-1][1]:
+                out.append(([], []))
+            out[-1][0].append(item)
+        else:
+            if not out:
+                out.append(([], []))
+            out[-1][1].append(item)
+    return out
 
 
 def apply_i1_sentences(
     curriculum: dict,
     candidates_by_expr: dict[str, list[dict]],
     reorder_vocab: bool = True,
+    max_defer_levels: int = 2,
 ) -> tuple[dict, dict]:
     """
     Attach best i+1 sentences to curriculum items.
-    If `reorder_vocab=True`, greedily pulls newly-unlocked vocab words whose candidate
-    sentences are already strict i+1 (0 unknown kanji & 0 unknown words) ahead of
-    vocab words whose sentences still wait on later words — strictly preserving
-    Kanji-before-Vocab lock and Kanji visual-twin spacing!
+    If `reorder_vocab=True`, a vocab word whose sentences still wait on a later kanji or
+    word is held back until one of them is strict i+1 (0 unknown kanji & 0 unknown
+    words), for at most `max_defer_levels` levels — strictly preserving the
+    Kanji-before-Vocab lock and the kanji order!
     """
     items = curriculum["items"]
-    kanji_order = [x for x in items if x["kind"] == "kanji"]
     vocab_all = [x for x in items if x["kind"] == "vocab"]
-
-    kanji_pos = {k["kanji"]: idx for idx, k in enumerate(kanji_order)}
-
-    # Group vocab by the latest kanji they depend on
-    unlocked_at: dict[int, list[dict]] = defaultdict(list)
-    for v in vocab_all:
-        upos = max(kanji_pos[k] for k in v["kanji"] if k in kanji_pos)
-        unlocked_at[upos].append(dict(v))
+    deck = {v["expr"] for v in vocab_all}
+    kanji_level = {x["kanji"]: x["level"] for x in items if x["kind"] == "kanji"}
+    vocab_level = {v["expr"]: v["level"] for v in vocab_all}
+    cands = {
+        v["expr"]: [Candidate(c, v["expr"], deck) for c in candidates_by_expr.get(v["expr"], [])]
+        for v in vocab_all
+    }
 
     new_stream: list[dict] = []
     known_kanji: set[str] = set()
     known_vocab: set[str] = set()
-    pending_vocab: list[dict] = []
+    used: set[str] = set()
 
     stats = {
         "total_vocab": len(vocab_all),
         "with_candidates": 0,
-        "strict_i1_kanji": 0,
+        "with_sentence": 0,
+        "with_sentence_audio": 0,
+        "with_expression_audio": 0,
+        "with_picture": 0,
         "strict_i1_full": 0,
+        "strict_i1_kanji": 0,
+        "near_i1": 0,
+        "avg_sentence_length": 0.0,
+        "deferred": 0,
     }
+    total_length = 0
 
-    WAVE_SIZE = 4
+    def best_for(v: dict) -> tuple[Candidate | None, tuple]:
+        options = cands[v["expr"]]
+        if not options:
+            return None, (99, 99, 0, 999)
+        best = min(options, key=lambda c: c.score(known_kanji, known_vocab, used))
+        return best, best.score(known_kanji, known_vocab, used)
 
-    def attach_best(v: dict) -> tuple[dict, tuple]:
-        cands = candidates_by_expr.get(v["expr"], [])
-        if not cands:
-            return v, (99, 99, 999)
-        best = min(cands, key=lambda c: score_sentence(c, v["expr"], known_kanji, known_vocab))
-        sc = score_sentence(best, v["expr"], known_kanji, known_vocab)
+    def can_wait(v: dict, lvl: int) -> bool:
+        """Whether holding `v` back could still get it a strict sentence."""
+        limit = v["level"] + max_defer_levels
+        return lvl < limit and any(c.ready_by(kanji_level, vocab_level) <= limit for c in cands[v["expr"]])
+
+    def emit_vocab(v: dict, lvl: int, best: Candidate | None, sc: tuple) -> None:
+        nonlocal total_length
         v2 = dict(v)
-        v2["sentence"] = best.get("Sentence") or best.get("sentence") or ""
-        v2["sentence_furigana"] = best.get("SentenceFurigana") or best.get("sentence_furigana") or ""
-        v2["sentence_audio"] = best.get("SentenceAudio") or best.get("sentence_audio") or ""
-        v2["expression_audio"] = best.get("ExpressionAudio") or best.get("expression_audio") or ""
-        v2["picture"] = best.get("Picture") or best.get("picture") or ""
-        v2["sentence_translation"] = best.get("SentenceTranslation") or best.get("sentence_translation") or ""
-        return v2, sc
-
-    def emit_vocab(v: dict, lvl: int) -> None:
-        v2, sc = attach_best(v)
-        v2["level"] = lvl
-        if candidates_by_expr.get(v["expr"]):
+        if lvl != v["level"]:
+            v2["level"] = lvl
+            stats["deferred"] += 1
+        if best is not None:
+            for key, field in FIELDS.items():
+                v2[field] = best.raw.get(key) or best.raw.get(field) or ""
+            used.add(best.text)
+            total_length += len(best.text)
             stats["with_candidates"] += 1
-            if sc[0] == 0:
-                stats["strict_i1_kanji"] += 1
-            if sc[0] == 0 and sc[1] == 0:
-                stats["strict_i1_full"] += 1
+            stats["with_sentence"] += bool(v2["sentence"])
+            stats["with_sentence_audio"] += bool(v2["sentence_audio"])
+            stats["with_expression_audio"] += bool(v2["expression_audio"])
+            stats["with_picture"] += bool(v2["picture"])
+            stats["strict_i1_full"] += sc[0] == 0 and sc[1] == 0
+            stats["strict_i1_kanji"] += sc[0] == 0
+            stats["near_i1"] += sc[0] == 0 and sc[1] <= 1
         new_stream.append(v2)
         known_vocab.add(v["expr"])
 
-    for w_start in range(0, len(kanji_order), WAVE_SIZE):
-        chunk = kanji_order[w_start : w_start + WAVE_SIZE]
-        lvl = chunk[-1]["level"]
-        for k_item in chunk:
+    pending: list[dict] = []
+    lvl = 0
+    for wave_kanji, wave_vocab in waves(items):
+        for k_item in wave_kanji:
             new_stream.append(k_item)
             known_kanji.add(k_item["kanji"])
-            pending_vocab.extend(unlocked_at.get(kanji_pos[k_item["kanji"]], []))
+        lvl = wave_kanji[-1]["level"] if wave_kanji else wave_vocab[0]["level"]
 
         if not reorder_vocab:
-            for v in pending_vocab:
-                emit_vocab(v, lvl)
-            pending_vocab = []
-        else:
-            # Emit vocab unlocked up to this wave: prioritize strict i+1 sentences first,
-            # deferring words whose sentences still have unknown kanji by up to 2 levels
-            # when candidates exist so those kanji arrive first!
-            remaining = []
-            # Iteratively emit strict i+1 words first (because emitting one word unlocks
-            # other sentences that use it!)
-            changed = True
-            while changed and pending_vocab:
-                changed = False
-                still = []
-                for v in pending_vocab:
-                    cands = candidates_by_expr.get(v["expr"], [])
-                    if not cands:
-                        emit_vocab(v, lvl)
-                        changed = True
-                        continue
-                    best = min(cands, key=lambda c: score_sentence(c, v["expr"], known_kanji, known_vocab))
-                    sc = score_sentence(best, v["expr"], known_kanji, known_vocab)
-                    orig_lvl = v["level"]
-                    # Emit immediately if strict i+1, OR if already deferred 2+ levels
-                    if (sc[0] == 0 and sc[1] == 0) or (lvl - orig_lvl >= 2):
-                        emit_vocab(v, lvl)
-                        changed = True
-                    else:
-                        still.append(v)
-                pending_vocab = still
+            for v in wave_vocab:
+                emit_vocab(v, v["level"], *best_for(v))
+            continue
+
+        # Words held back come first, then the words this wave unlocks. Emitting one
+        # word can make another's sentence strict i+1, so go round until nothing moves.
+        pending.extend(wave_vocab)
+        changed = True
+        while changed and pending:
+            changed = False
+            still = []
+            for v in pending:
+                best, sc = best_for(v)
+                if sc[:2] == (0, 0) or not can_wait(v, lvl):
+                    emit_vocab(v, lvl, best, sc)
+                    changed = True
+                else:
+                    still.append(v)
+            pending = still
 
     # Flush any remaining deferred vocab at end of deck
-    final_lvl = kanji_order[-1]["level"] if kanji_order else 60
-    for v in pending_vocab:
-        emit_vocab(v, final_lvl)
+    for v in pending:
+        emit_vocab(v, lvl, *best_for(v))
 
+    seen: set[str] = set()
+    for item in new_stream:
+        if item["kind"] == "kanji":
+            seen.add(item["kanji"])
+        else:
+            assert seen.issuperset(item["kanji"]), f"{item['expr']} comes before one of its kanji"
+
+    if stats["with_sentence"]:
+        stats["avg_sentence_length"] = round(total_length / stats["with_sentence"], 1)
     out_curr = dict(curriculum)
     out_curr["items"] = new_stream
     out_curr["sentence_stats"] = stats
     return out_curr, stats
 
 
+def print_summary(stats: dict) -> None:
+    total = stats["total_vocab"]
+
+    def row(label: str, key: str) -> None:
+        print(f"  {label:<46} {stats[key]:>5} / {total}  ({100 * stats[key] / max(1, total):.1f}%)")
+
+    print("Coverage:")
+    row("Sentence", "with_sentence")
+    row("SentenceAudio", "with_sentence_audio")
+    row("ExpressionAudio", "with_expression_audio")
+    row("Picture", "with_picture")
+    row("Strict i+1 (0 unknown kanji, 0 unknown words)", "strict_i1_full")
+    row("Kanji i+1 (0 unknown kanji)", "strict_i1_kanji")
+    row("Near i+1 (0 unknown kanji, at most 1 unknown word)", "near_i1")
+    row("Held back to a later level", "deferred")
+    print(f"  Average sentence length: {stats['avg_sentence_length']} characters")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Match i+1 anime sentences and optionally reorder Kukkiri vocab.")
     parser.add_argument("--curriculum", type=Path, default=Path("build/curriculum.json"))
-    parser.add_argument("--sentences", type=Path, required=True, help="JSON or JSONL file of candidate sentences")
+    parser.add_argument("--sentences", type=Path, nargs="+", required=True, help="JSON or JSONL files of candidate sentences")
     parser.add_argument("--out", type=Path, default=Path("build/curriculum_i1.json"))
     parser.add_argument("--no-reorder", action="store_true", help="Keep exact vocab order; only pick best i+1 sentence per slot")
+    parser.add_argument("--max-defer-levels", type=int, default=2, help="How many levels a word may be held back for a strict i+1 sentence")
+    parser.add_argument("--reject", type=Path, default=None, help="A list of audio files to keep off cards, as tools/check_audio.py writes")
     args = parser.parse_args()
 
     curr = json.loads(args.curriculum.read_text(encoding="utf-8"))
     cands = load_candidates(args.sentences)
-    out_curr, stats = apply_i1_sentences(curr, cands, reorder_vocab=not args.no_reorder)
+    if args.reject:
+        rejected = set(json.loads(args.reject.read_text(encoding="utf-8")))
+        cands = {
+            expr: [c for c in rows if not rejected.intersection(SOUND_RE.findall(c.get("SentenceAudio") or ""))]
+            for expr, rows in cands.items()
+        }
+    out_curr, stats = apply_i1_sentences(curr, cands, reorder_vocab=not args.no_reorder, max_defer_levels=args.max_defer_levels)
     args.out.write_text(json.dumps(out_curr, ensure_ascii=False), encoding="utf-8")
     print(f"Wrote {args.out}")
-    print("Sentence matching stats:", json.dumps(stats, indent=2))
+    print_summary(stats)
 
 
 if __name__ == "__main__":
