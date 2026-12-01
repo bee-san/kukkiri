@@ -282,6 +282,7 @@ python3 fetch_datasets.py     # Fetch JMdict, Manabi v1.9.1, JPDB v2.2
 python3 build_curriculum.py   # Build curriculum JSON
 python3 test_templates.py     # Run template JS unit + syntax tests
 python3 test_i1_sentences.py  # Run the i+1 sentence matcher's tests
+python3 test_reimport.py      # Check a newer deck updates an older one's notes
 python3 build_apkg.py         # Package dist/Kukkiri.apkg & dist/kukkiri_gate.ankiaddon
 ```
 

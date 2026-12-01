@@ -9,12 +9,14 @@ throwaway copy of the user's Anki collection.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import re
 import shutil
 import sys
 import tempfile
+import unicodedata
 import zipfile
 from pathlib import Path
 
@@ -45,6 +47,20 @@ import templates
 def media_names(fields: str) -> list[str]:
     """The sound and picture files a note's fields name."""
     return SOUND_RE.findall(fields) + IMG_RE.findall(fields)
+
+
+def note_guid(kind: str, key: str) -> str:
+    """
+    A note's ID, the same in every build. Anki tells notes apart by it, so a newer deck
+    imported over an older one updates its notes instead of adding them all again.
+
+    `kind` is "kanji", "vocab" or "slide", and `key` the kanji, the word, or the slide's
+    place ("intro 1", "level 12"). Never change how the ID is worked out: every note
+    would count as a new one.
+    """
+    # NFC, as Anki stores a note's text.
+    key = unicodedata.normalize("NFC", key)
+    return hashlib.sha256(f"kukkiri {kind} {key}".encode("utf-8")).hexdigest()[:16]
 
 
 def safe_json_for_script(obj) -> str:
@@ -196,9 +212,10 @@ def build_apkg(curriculum_path: Path = DEFAULT_CURRICULUM_PATH, out_path: Path |
 
             due_counter = 1
 
-            def add_slide_note(card_def: dict, tags: list[str]) -> None:
+            def add_slide_note(card_def: dict, tags: list[str], key: str) -> None:
                 nonlocal due_counter
                 note = col.new_note(intro_model)
+                note.guid = note_guid("slide", key)
                 note["Step"] = card_def["Step"]
                 note["Title"] = card_def["Title"]
                 note["FrontHtml"] = card_def["FrontHtml"]
@@ -211,8 +228,8 @@ def build_apkg(curriculum_path: Path = DEFAULT_CURRICULUM_PATH, out_path: Path |
                     col.update_card(c)
 
             # 1. Insert 4 onboarding intro slides right at the very front (due 1..4)!
-            for intro_card in templates.KUKKIRI_INTRO_CARDS:
-                add_slide_note(intro_card, ["kukkiri", "kukkiri::intro"])
+            for n, intro_card in enumerate(templates.KUKKIRI_INTRO_CARDS, 1):
+                add_slide_note(intro_card, ["kukkiri", "kukkiri::intro"], f"intro {n}")
 
             # Precompute per-level kanji/vocab totals for all 59 per-level completion cards (L01..L59)
             lvl_kanji_map: dict[int, list[str]] = {}
@@ -262,6 +279,7 @@ def build_apkg(curriculum_path: Path = DEFAULT_CURRICULUM_PATH, out_path: Path |
                     add_slide_note(
                         milestones_by_lvl[prev_lvl],
                         ["kukkiri", "kukkiri::milestone", f"kukkiri::level::{prev_lvl:02d}"],
+                        f"level {prev_lvl}",
                     )
                     emitted_milestones.add(prev_lvl)
                 prev_lvl = cur_lvl
@@ -270,6 +288,7 @@ def build_apkg(curriculum_path: Path = DEFAULT_CURRICULUM_PATH, out_path: Path |
                 if item["kind"] == "kanji":
                     note = col.new_note(kanji_model)
                     k = item["kanji"]
+                    note.guid = note_guid("kanji", k)
                     has_twins = "1" if item["confusables"] else ""
                     note["Kanji"] = k
                     note["Keyword"] = item["keyword"]
@@ -303,6 +322,7 @@ def build_apkg(curriculum_path: Path = DEFAULT_CURRICULUM_PATH, out_path: Path |
                         col.update_card(c)
                 else:
                     note = col.new_note(vocab_model)
+                    note.guid = note_guid("vocab", item["expr"])
                     note["Expression"] = item["expr"]
                     note["ExpressionFurigana"] = item["furigana"]
                     note["ExpressionReading"] = item["primary_reading"]
@@ -345,6 +365,7 @@ def build_apkg(curriculum_path: Path = DEFAULT_CURRICULUM_PATH, out_path: Path |
             add_slide_note(
                 templates.KUKKIRI_FINALE_CARD,
                 ["kukkiri", "kukkiri::milestone", "kukkiri::finale", "kukkiri::level::60"],
+                "level 60",
             )
 
             print(

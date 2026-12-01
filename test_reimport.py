@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""
+A deck built again must update the notes of an earlier import, not add them again.
+
+Builds a small deck twice, the second time with a sentence and a word more, imports
+both into an empty collection, and checks every note is there once. Needs `anki`, as
+`build_apkg.py` does.
+"""
+
+import copy
+import json
+import tempfile
+import time
+from pathlib import Path
+
+from anki.collection import Collection, ImportAnkiPackageRequest
+
+import build_apkg
+from build_apkg import note_guid
+
+
+def kanji(char: str, level: int, keyword: str, reading: str) -> dict:
+    return {
+        "kind": "kanji", "kanji": char, "level": level, "keyword": keyword, "accepted_meanings": [keyword],
+        "primary_reading": reading, "accepted_readings": [reading], "display_readings": [], "components": [],
+        "confusables": [], "anchor_words": [], "is_joyo": True, "grade": 1, "strokes": 2, "jiten_rank": 1,
+    }
+
+
+def vocab(expr: str, level: int, reading: str, meaning: str, unlock: str) -> dict:
+    return {
+        "kind": "vocab", "expr": expr, "level": level, "furigana": f"{expr}[{reading}]", "primary_reading": reading,
+        "main_def": meaning, "kanji": [unlock], "unlock_kanji": unlock, "in_manabi": True, "accepted_readings": [reading],
+    }
+
+
+FIRST = {
+    "items": [
+        kanji("人", 1, "person", "ひと"), vocab("人", 1, "ひと", "person", "人"),
+        kanji("見", 2, "see", "み"), vocab("見る", 2, "みる", "to see", "見"),
+    ]
+}
+# The deck built later: 見る has a sentence now, and 見える is new.
+SECOND = copy.deepcopy(FIRST)
+SECOND["items"][3]["sentence"] = "人を<b>見る</b>"
+SECOND["items"].append(vocab("見える", 2, "みえる", "to be visible", "見"))
+
+
+def build(folder: Path, name: str, curriculum: dict) -> Path:
+    path = folder / f"{name}.json"
+    path.write_text(json.dumps(curriculum, ensure_ascii=False), encoding="utf-8")
+    return build_apkg.build_apkg(path, folder / f"{name}.apkg")
+
+
+def notes(col: Collection) -> dict[str, int]:
+    """Each note in the collection, by its ID in the deck."""
+    by_guid = dict(col.db.all("SELECT guid, id FROM notes"))
+    assert len(by_guid) == col.note_count(), "two notes share an ID"
+    return by_guid
+
+
+# 1. An ID is the same in every build, on every machine. These two must never change:
+#    every note of every deck already imported would be added again.
+assert note_guid("kanji", "人") == "614d1ba99293fe6c"
+assert note_guid("vocab", "人") == "2ff3a5db0df1d92d"
+
+with tempfile.TemporaryDirectory(prefix="kukkiri_reimport_") as tmp:
+    first_deck = build(Path(tmp), "first", FIRST)
+    # Anki updates a note only from one changed later, and keeps those times in whole seconds.
+    time.sleep(1)
+    second_deck = build(Path(tmp), "second", SECOND)
+
+    col = Collection(str(Path(tmp) / "collection.anki2"))
+    try:
+        col.import_anki_package(ImportAnkiPackageRequest(package_path=str(first_deck)))
+        first = notes(col)
+        cards = col.card_count()
+        # 4 intro slides, the level 1 card, the finale, 2 kanji and 2 words.
+        assert len(first) == 10, len(first)
+        assert first.keys() >= {note_guid("kanji", "人"), note_guid("vocab", "人"), note_guid("slide", "intro 1"), note_guid("slide", "level 60")}
+
+        col.import_anki_package(ImportAnkiPackageRequest(package_path=str(second_deck)))
+        second = notes(col)
+
+        # 2. Every note of the first import is still the one note it was...
+        assert all(second[guid] == nid for guid, nid in first.items())
+        # 3. ...only the new word was added, with its one card...
+        assert second.keys() - first.keys() == {note_guid("vocab", "見える")}
+        assert col.card_count() == cards + 1
+        # 4. ...and the note that changed has what the newer deck gives it.
+        assert col.get_note(second[note_guid("vocab", "見る")])["Sentence"] == "人を<b>見る</b>"
+    finally:
+        col.close()
+
+print("ALL RE-IMPORT TESTS PASSED!")
