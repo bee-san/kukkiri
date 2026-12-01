@@ -270,7 +270,7 @@ The deck's structure targets five specific bottlenecks in learning to read kanji
 
 ## Roadmap & Building From Source
 
-- **Example sentences, audio & anime clips (`i+1`):** Planned in [Issue #1](../../issues/1). Because true `i+1` sentences depend on what you've already learned, [`tools/apply_i1_sentences.py`](tools/apply_i1_sentences.py) is already included to match candidate sentences and optionally adjust vocab order without breaking kanji locks or lookalike spacing.
+- **Example sentences & audio (`i+1`):** The tools in [`tools/`](tools/) give each vocab card an `i+1` sentence and its audio from your own anime, through [Telly](https://github.com/bee-san/telly), without breaking kanji locks or lookalike spacing (steps below). A sentence is strict `i+1` for a word when every kanji in it has been taught and every other word it writes with kanji is one the deck has already taught. The published deck stays without sentences: **a deck built with them is for your own study and must not be published** (see [LICENSE](LICENSE)). Pictures, word audio and translations are still open in [Issue #1](../../issues/1).
 
 <details>
 <summary>Rebuilding from source & Kukkiri Gate config options</summary>
@@ -281,8 +281,39 @@ The deck's structure targets five specific bottlenecks in learning to read kanji
 python3 fetch_datasets.py     # Fetch JMdict, Manabi v1.9.1, JPDB v2.2
 python3 build_curriculum.py   # Build curriculum JSON
 python3 test_templates.py     # Run template JS unit + syntax tests
+python3 test_i1_sentences.py  # Run the i+1 sentence matcher's tests
 python3 build_apkg.py         # Package dist/Kukkiri.apkg & dist/kukkiri_gate.ankiaddon
 ```
+
+### Sentences & Audio for Your Own Deck (also `fugashi`, `ipadic`, ffmpeg and whisper.cpp)
+
+```bash
+# 1. Candidate sentences from the lines Telly keeps of your library (your rips are only read)
+python3 tools/telly_candidates.py --out data/i1_candidates.jsonl
+
+# 2. Candidates from Nadeshiko for the words still without an i+1 sentence (one search each)
+NADESHIKO_API_KEY=... python3 tools/nadeshiko_candidates.py \
+  --have data/i1_candidates.jsonl --out data/i1_candidates_nadeshiko.jsonl
+
+# 3. Give each word its best i+1 sentence (--no-reorder keeps the card order exactly)
+python3 tools/apply_i1_sentences.py \
+  --sentences data/i1_candidates.jsonl data/i1_candidates_nadeshiko.jsonl --out build/curriculum_i1.json
+
+# 4. Cut the audio of the sentences it chose
+python3 tools/sentence_audio.py \
+  --sentences data/i1_candidates.jsonl data/i1_candidates_nadeshiko.jsonl --media-dir data/media
+
+# 5. Listen for clips that aren't their sentence: a subtitle file never timed to your rip plays
+#    another line. Then run steps 3 and 4 again with --reject data/i1_rejected.json, until none fail
+python3 tools/check_audio.py --sentences data/i1_candidates.jsonl \
+  --whisper path/to/whisper-cli --model path/to/ggml-small.bin
+
+# 6. Build your own deck into build/, which git ignores
+python3 build_apkg.py --curriculum build/curriculum_i1.json --media-dir data/media --out build/Kukkiri-i1.apkg
+```
+
+> [!CAUTION]
+> **Don't publish a deck built this way.** Its sentences and audio are lines from copyrighted shows, and Nadeshiko's terms forbid sharing what its API returns. `data/` and `build/` are ignored by git, and `dist/Kukkiri.apkg` stays the deck without sentences. See [LICENSE](LICENSE).
 
 ### Kukkiri Gate Options (`addon/kukkiri_gate/config.json`)
 
