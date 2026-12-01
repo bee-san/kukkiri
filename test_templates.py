@@ -155,3 +155,22 @@ print(res.stdout, end="")
 if res.returncode != 0:
     print(res.stderr, file=sys.stderr)
     sys.exit(res.returncode)
+
+# Also syntax-check EVERY inline <script> block across all Kukkiri templates!
+import re
+all_tmpls = (
+    [("intro:" + t["name"] + ":q", t["qfmt"]) for t in templates.KUKKIRI_INTRO_TEMPLATES]
+    + [("intro:" + t["name"] + ":a", t["afmt"]) for t in templates.KUKKIRI_INTRO_TEMPLATES]
+    + [("kanji:" + t["name"] + ":q", t["qfmt"]) for t in templates.KIKU_TYPED_KANJI_TEMPLATES]
+    + [("kanji:" + t["name"] + ":a", t["afmt"]) for t in templates.KIKU_TYPED_KANJI_TEMPLATES]
+)
+script_count = 0
+for label, html_src in all_tmpls:
+    for m in re.finditer(r"<script(?![^>]*application/json)[^>]*>(.*?)</script>", html_src, flags=re.S):
+        js_code = m.group(1)
+        chk = subprocess.run(["node", "-e", "new Function(process.argv[1]);", js_code], capture_output=True, text=True)
+        if chk.returncode != 0:
+            print(f"JS SYNTAX ERROR in {label}:\n{chk.stderr}", file=sys.stderr)
+            sys.exit(1)
+        script_count += 1
+print(f"VERIFIED JS SYNTAX OF ALL {script_count} TEMPLATE SCRIPTS!")

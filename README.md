@@ -1,23 +1,21 @@
 <div align="center">
 
-# くっきり · Kukkiri
-
-### *"Standing out in sharp visual relief."*
-
-**A frequency-first, WaniKani-style Japanese Kanji + Vocabulary Anki deck & Desktop add-on — built natively for [`kiku_typed`](https://github.com/youyoumu/kiku) and engineered to cure kanji blindness.**
+<p>
+  <img src="docs/images/hero-banner.jpg" alt="Kukkiri (くっきり) — Standing out in sharp visual relief" width="100%">
+</p>
 
 <p>
   <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/bee-san/kukkiri?color=d82b73&label=release&style=flat-square" alt="Latest Release"></a>
   <img src="https://img.shields.io/badge/kanji-2%2C227%20(All%20J%C5%8Dy%C5%8D%20%2B%2091)-e94b89?style=flat-square" alt="2,227 Kanji">
   <img src="https://img.shields.io/badge/vocab-6%2C943%20(i%2B1%20locked)-1f8a78?style=flat-square" alt="6,943 Vocab">
   <img src="https://img.shields.io/badge/levels-60%20(6%20Vision%20Realms)-6d4ec4?style=flat-square" alt="60 Levels">
-  <img src="https://img.shields.io/badge/twin%20spacing-99.57%25%20%E2%89%A5%2025%20kanji-e09f1f?style=flat-square" alt="Visual Twin Spacing">
+  <img src="https://img.shields.io/badge/twin%20spacing-99.5%25%2B%20%E2%89%A5%2025%20kanji-e09f1f?style=flat-square" alt="Visual Twin Spacing">
   <img src="https://img.shields.io/badge/notetype-kiku__typed%20compatible-4a2335?style=flat-square" alt="kiku_typed compatible">
 </p>
 
 <p>
   <a href="#quick-start">Quick Start</a> ·
-  <a href="#how-it-works">How It Works</a> ·
+  <a href="#how-it-works">How It Works &amp; Screenshots</a> ·
   <a href="#curing-kanji-blindness">Anti-Kanji-Blindness</a> ·
   <a href="#vision-realms">Vision Realms (L01→L60)</a> ·
   <a href="#kukkiri-gate">Kukkiri Gate Add-on</a> ·
@@ -32,13 +30,17 @@
 
 ## Why Kukkiri?
 
-Most Japanese learners run into the same three walls:
+Most Japanese learners hit the same three walls:
 
-1. **Kanji blindness:** Characters with shared components — `待` / `持` / `時` / `特`, `清` / `晴` / `精` / `情` / `静`, `未` / `末`, `牛` / `午` — blur into indistinguishable smudges when you learn them by passive recognition or drop them into the same study session.
-2. **Slow payoff from school-grade order:** Traditional kanji curricula spend months on low-frequency school characters while ignoring everyday anime, manga, and visual novel kanji like `嘘`, `嬉`, `噂`, `覗`, `繋`, `喋`, and `騙` simply because they aren't on the government Jōyō list.
-3. **Isolated kanji vs. unreadable vocab:** Pure kanji decks teach abstract keywords detached from real words, while pure vocab decks throw unknown kanji at you before you know what their pieces mean.
+1. **Kanji blindness:** Characters sharing components — `待` / `持` / `時` / `特`, `清` / `晴` / `精` / `情` / `静`, `未` / `末`, `牛` / `午` — blur into indistinguishable smudges when studied via passive recognition or crammed into the same study session.
+2. **Slow payoff from school-grade order:** Traditional curricula spend months on low-frequency school characters while ignoring everyday anime, manga, and visual novel kanji like `嘘`, `嬉`, `噂`, `覗`, `繋`, `喋`, and `騙` simply because they aren't on the government Jōyō list.
+3. **Isolated kanji vs. unreadable vocab:** Pure kanji decks teach abstract keywords detached from real words, while pure vocab decks throw unknown kanji at you before you know what their parts mean.
 
-**Kukkiri (くっきり)** solves all three inside Anki (Desktop + AnkiDroid):
+<p align="center">
+  <img src="docs/images/visual-kanji-blindness.png" alt="From Blurry Holistic Smudges to Razor-Sharp Radical Contrast" width="96%">
+</p>
+
+**Kukkiri (くっきり — *"standing out in sharp visual relief"*)** solves all three inside Anki (Desktop + AnkiDroid):
 
 - **All 2,136 Jōyō kanji** (using modern standard `叱` instead of non-BMP `𠮟`) **+ 91 high-frequency immersion kanji** = **2,227 kanji** across **60 WaniKani-style levels**, ordered by real-world immersion frequency (Jiten + JPDB + Manabi).
 - **6,943 modern vocabulary words** strictly **kanji-locked**: you *never* encounter a vocabulary card containing a kanji you haven't already studied (**0** leaks across all 6,943 words).
@@ -100,6 +102,37 @@ flowchart LR
     G --> H["Level 60 Clear:<br/>Graduation Finale"]
 ```
 
+### Real Card Screenshots (Light & Dark Mode)
+
+Every screenshot below is rendered straight from `dist/Kukkiri.apkg` — zero mockups.
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <strong>1. Typed Kanji Meaning Front (<code>待</code>)</strong><br>
+      <sub>Vision Realm pill · <code>⚠ twins</code> warning · live typed prompt</sub><br><br>
+      <img src="docs/images/card-meaning-front.png" alt="Kanji Meaning Front — 待 with twins alert and typed input" width="100%">
+    </td>
+    <td align="center" width="50%">
+      <strong>2. Native <code>kiku_typed</code> Vocab Back (<code>時間</code>)</strong><br>
+      <sub>Reuses your exact <code>kiku_typed</code> Valentine theme — zero duplicates</sub><br><br>
+      <img src="docs/images/card-vocab-kiku.png" alt="Native kiku_typed Vocab Card Back — 時間" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <strong>3. ⚡ Lookalike Trap Caught Red-Handed!</strong><br>
+      <sub>Typed <code>have</code> on <code>待</code> → instantly catches <code>持</code> confusion + radical diff</sub><br><br>
+      <img src="docs/images/card-lookalike-trap.png" alt="Lookalike Trap Alert on 待 vs 持 with Visual Twins and Anchor Words" width="100%">
+    </td>
+    <td align="center" width="50%">
+      <strong>4. Dark Mode Reading + Inline <code>⚡ Drill Twins</code> (<code>晴</code>)</strong><br>
+      <sub>ON/KUN usage <code>%</code> pills + 1-click active twin quiz right on the back</sub><br><br>
+      <img src="docs/images/card-drill-twins-dark.png" alt="Dark Mode Kanji Reading Back on 晴 with Inline Drill Twins Quiz Open" width="100%">
+    </td>
+  </tr>
+</table>
+
 ### The 4 Card Types
 
 | Card Type | Notetype | Prompt & Input | What It Tests |
@@ -132,10 +165,19 @@ Inspired directly by [Kani](https://github.com/bee-san/kanji_anki), Kukkiri trea
 | Layer | Mechanism | Deck Coverage / Metric |
 | :--- | :--- | :--- |
 | **1. Smart Component Prerequisites** | Building-block kanji (`目→見`, `口→言`, `心+田→思`, `門+日→間`, `寺→時/持/待/特`) are taught before their compounds, bounded by frequency so rare filler never clogs Level 1. | **100.0%** (2,251 / 2,251 smart component dependencies satisfied) |
-| **2. Visual-Twin Spacing** | Lookalike pairs from Kani + WaniKani similarity sets (`時/持/待/特`, `未/末`, `清/晴/精/情/静`, `土/士`, `牛/午`) are pushed apart during initial scheduling so you solidify one before its twin arrives. | **99.57%** (3,039 / 3,052 twin pairs separated by **≥ 25 kanji**; median separation: **519 kanji**) |
+| **2. Visual-Twin Spacing** | Lookalike pairs from Kani + WaniKani similarity sets (`時/持/待/特`, `未/末`, `清/晴/精/情/静`, `土/士`, `牛/午`) are pushed apart during initial scheduling so you solidify one before its twin arrives. | **99.57%** of core scheduled pairs (**99.50%** across all 4,028 card-back twin pairs) separated by **≥ 25 kanji**; median separation: **583 kanji** |
 | **3. ⚡ Lookalike-Trap Grading** | Checks visual twin meanings and readings *before* fuzzy typo forgiveness, calling out the exact twin you confused the instant you flip the card. | Active on all **1,907 kanji** (85.6%) that have visual twins |
 | **4. Component Diff + ⚡ Drill Twins** | Every card back decomposes radicals, contrasts twins side-by-side (isolating shared vs. differing components plus curated notes for atomic pairs like `未`/`末`), and offers a 1-click 2-round visual quiz right on the card back. | Built into every `kukkiri_kanji` template (Desktop & AnkiDroid) |
 | **5. Adaptive `Twin Picker` SRS** | Kanji you keep lapsing automatically unlock a dedicated multiple-choice `Twin Picker` card that forces rapid visual discrimination among lookalikes without bloating cards you already know well. | Zero queue bloat by default; auto-spawns at `lapses ≥ 2` via Kukkiri Gate |
+
+<p align="center">
+  <img src="docs/images/chart-twin-spacing.png" alt="Visual-Twin Anti-Interference Separation Histogram across 4,028 distinct lookalike pairs" width="96%">
+</p>
+
+<p align="center">
+  <strong>Adaptive <code>Twin Picker</code> SRS Card (auto-spawned only when a kanji lapses ≥ 2×):</strong><br><br>
+  <img src="docs/images/card-twin-picker.png" alt="Adaptive Twin Picker SRS Card for 待 with radical confirmation" width="66%">
+</p>
 
 ---
 
@@ -143,6 +185,10 @@ Inspired directly by [Kani](https://github.com/bee-san/kanji_anki), Kukkiri trea
 ## 🎮 The 6 Vision Realms (`L01 → Level 60`)
 
 Just like WaniKani's 60 levels are grouped into iconic 10-level realms, Kukkiri turns your climb into an anime-resolution **Vision Upgrade** using six authentic Japanese `〜り` adverbs in the same family as **くっきり**:
+
+<p align="center">
+  <img src="docs/images/chart-vision-realms.png" alt="Kukkiri Curriculum Growth and 6 Vision Realms across Levels 1 to 60" width="98%">
+</p>
 
 | Levels | Vision Realm | Resolution | Cumulative Progress | What Starts Clicking |
 | :---: | :--- | :---: | :---: | :--- |
@@ -158,6 +204,26 @@ Just like WaniKani's 60 levels are grouped into iconic 10-level realms, Kukkiri 
 - **Evolving Level Pills:** Every kanji card dynamically styles its badge to match your current Vision Realm (`L01 · ぼんやり 240p` → `L41 · くっきり 4K`), culminating in a golden shimmer crown **`★ L60 · ばっちり MAX ★`** on Level 60.
 - **5 Mid-Journey Rank-Up Cards:** Clearing Levels **10, 20, 30, 40, and 50** drops a celebratory **Rank-Up Card** with a sakura burst right as you cross into the next resolution tier.
 - **Interactive Level 60 Graduation Boss Finale:** At the very end of the deck awaits a **Graduation Certificate (`卒業証書 · くっきり完全制覇`)** stamped with a crimson `くっきり済` hanko seal, a **🎉 Launch Confetti!** sakura/gold burst, and an interactive **👑 Issue Imperial Edict (`詔`)** button cycling Japanese + English victory decrees using actual Level 60 kanji.
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <strong>Intro 4/4: Your Vision Upgrade Roadmap</strong><br>
+      <sub>Built right into the first 4 onboarding slides of the deck</sub><br><br>
+      <img src="docs/images/card-intro-realms.png" alt="Intro 4/4 — Your Vision Upgrade L01 to Level 60" width="100%">
+    </td>
+    <td align="center" width="50%">
+      <strong>Level 60 Boss Kanji (<code>璽</code> · Imperial Seal)</strong><br>
+      <sub>Golden shimmer crown badge <code>★ L60 · ばっちり MAX ★</code></sub><br><br>
+      <img src="docs/images/card-level60-kanji.png" alt="Level 60 Kanji Card 璽 with glowing golden MAX badge" width="100%">
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <strong>The Level 60 Grand Graduation Boss Card (very last card in the deck!):</strong><br><br>
+  <img src="docs/images/card-level60-finale.png" alt="Level 60 Graduation Boss Certificate with confetti and Imperial Edict" width="76%">
+</p>
 
 ---
 
@@ -225,7 +291,7 @@ Lookalike characters pose a famous pedagogical paradox:
 - **Yet perceptual expertise requires direct visual contrast.** Perceptual learning research by **Gibson (1969)**, **Birnbaum, Kornell, Bjork & Bjork (2013)** (*discriminative-contrast hypothesis*), and **Kellman & Massey (2013)** (*Perceptual Learning Modules*) shows that the visual system sharpens discrimination specifically when confusable categories are juxtaposed so learners extract the exact invariant features separating them.
 
 **Kukkiri resolves the paradox with a two-phase strategy:**
-1. **Phase 1 — Prevent Initial Interference:** Separate **99.57%** of visual twin pairs by **≥ 25 kanji** (median separation: **519 kanji**) so you establish a rock-solid trace for `時` long before `持` or `待` enters your queue.
+1. **Phase 1 — Prevent Initial Interference:** Separate **99.5%+** of visual twin pairs by **≥ 25 kanji** (median separation: **583 kanji**) so you establish a rock-solid trace for `時` long before `持` or `待` enters your queue.
 2. **Phase 2 — Surgical Discriminative Contrast:** Once lookalikes compete in your memory, Kukkiri explicitly juxtaposes them via side-by-side **Component Diff** cards, the 1-click **⚡ Drill Twins** active quiz, and lapse-triggered **Twin Picker** cards functioning as lightweight Perceptual Learning Modules (PLMs).
 
 ---
@@ -250,7 +316,7 @@ Conventional flashcards treat every miss identically ("wrong — try again"). Ye
 - **Optimal Spacing:** Across 317 experiments, **Cepeda et al. (2006)** established that spacing study intervals according to target retention massively outperforms massed practice, and modern memory-state scheduling (**Ye, Su & Cao, 2022**, foundational to **Anki FSRS**) minimizes total daily review burden for a chosen retention goal.
 
 <details>
-<summary><strong>📚 Full Verified Bibliography</strong></summary>
+<summary><strong>📚 Full Verified Bibliography (14 Peer-Reviewed Sources)</strong></summary>
 
 1. **Birnbaum, M. S., Kornell, N., Bjork, E. L., & Bjork, R. A. (2013).** Why interleaving enhances inductive learning: The roles of discrimination and retrieval. *Memory & Cognition*, 41(3), 392–402.
 2. **Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006).** Distributed practice in verbal recall tasks: A review and quantitative synthesis. *Psychological Bulletin*, 132(3), 354–380. `https://doi.org/10.1037/0033-2909.132.3.354`
@@ -322,11 +388,12 @@ python3 build_apkg.py --curriculum build/curriculum_i1.json --out dist/Kukkiri.a
 ├── fetch_datasets.py            # Downloads JMdict, Manabi v1.9.1 & JPDB v2.2 frequency lists
 ├── build_curriculum.py          # Builds the 2,227-kanji / 6,943-vocab anti-blindness curriculum
 ├── templates.py                 # kukkiri_kanji & kukkiri_intro HTML/CSS/JS, Vision Realms & Finale
-├── test_templates.py            # Node.js unit tests for romaji, grading, Lookalike Traps & realms
+├── test_templates.py            # Node.js unit + syntax tests for all 7 template scripts
 ├── build_apkg.py                # Native Anki builder + end-to-end import & add-on verification
 ├── kiku_typed_model.json        # Exact kiku_typed (mid=1793694075827) schema snapshot
 ├── tools/
 │   └── apply_i1_sentences.py    # i+1 anime sentence matcher & constrained wave reorderer
+├── docs/images/                 # Retina card screenshots, hero banner & curriculum data charts
 ├── addon/kukkiri_gate/          # Kukkiri Gate Anki Desktop add-on source
 │   ├── __init__.py
 │   ├── gate_engine.py
@@ -349,7 +416,7 @@ python3 fetch_datasets.py
 # 2. Generate the anti-blindness curriculum (build/curriculum.json)
 python3 build_curriculum.py
 
-# 3. Run Node.js unit tests (romaji, Lookalike Traps, typo tolerance, Vision Realms)
+# 3. Run Node.js unit + syntax tests (romaji, Lookalike Traps, typo tolerance, Vision Realms)
 python3 test_templates.py
 
 # 4. Package dist/Kukkiri.apkg + dist/kukkiri_gate.ankiaddon and run full verification

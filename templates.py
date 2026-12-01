@@ -87,8 +87,8 @@ KUKKIRI_INTRO_BACK = """<!-- kukkiri_intro: Onboarding / Milestone Slide Back --
       var item = edicts[eIdx];
       edictBox.style.display = "block";
       edictBox.innerHTML =
-        "<div class=\"kwk-edict-jp\">" + item.jp + "</div>" +
-        "<div class=\"kwk-edict-en\">" + item.en + "</div>";
+        '<div class="kwk-edict-jp">' + item.jp + '</div>' +
+        '<div class="kwk-edict-en">' + item.en + '</div>';
     });
   }
 })();
