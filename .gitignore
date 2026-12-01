@@ -5,3 +5,5 @@ __pycache__/
 .DS_Store
 *.anki2*
 *.part
+# Local secrets written by `elevenlabs onboard`
+/.env
