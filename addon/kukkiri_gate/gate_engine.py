@@ -20,7 +20,26 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "auto_enable_twin_picker_on_lapses": True,
     "twin_picker_lapse_threshold": 2,
     "auto_sync_on_review_end": True,
+    "level60_celebrated": False,
 }
+
+
+def get_vision_rank(guru_count: int, total_count: int) -> tuple[str, bool]:
+    """Return (display_rank_label, is_level60_complete) from Guru kanji progress."""
+    if total_count > 0 and guru_count >= total_count:
+        return ("★ ばっちり 8K MAX (L60!) ★", True)
+    ratio = (guru_count / total_count) if total_count > 0 else 0.0
+    if ratio < 1 / 6:
+        return ("ぼんやり 240p", False)
+    if ratio < 2 / 6:
+        return ("うっすら 480p", False)
+    if ratio < 3 / 6:
+        return ("すっきり 720p HD", False)
+    if ratio < 4 / 6:
+        return ("はっきり 1080p FHD", False)
+    if ratio < 5 / 6:
+        return ("くっきり 4K HDR", False)
+    return ("ばっちり 8K RAW", False)
 
 
 @dataclass
@@ -31,6 +50,8 @@ class GateReport:
     vocab_locked_now: int = 0
     vocab_still_locked: int = 0
     twin_pickers_activated: int = 0
+    vision_rank: str = "ぼんやり 240p"
+    level60_complete: bool = False
 
 
 def merge_config(raw: dict[str, Any] | None) -> dict[str, Any]:
@@ -128,6 +149,9 @@ def sync_gate(col, raw_config: dict[str, Any] | None = None) -> GateReport:
             twins_to_activate.append(nid)
 
     report.guru_kanji_count = len(guru_kanji)
+    report.vision_rank, report.level60_complete = get_vision_rank(
+        report.guru_kanji_count, report.total_kanji_count
+    )
 
     if twins_to_activate:
         for nid in twins_to_activate:

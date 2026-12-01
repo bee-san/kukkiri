@@ -6,7 +6,17 @@ A **WaniKani-style, frequency-first Japanese Kanji + Vocabulary Anki deck** buil
 
 ## What's Inside
 
-- **4 Onboarding Intro Cards (`kukkiri_intro`)** at the very front of the deck introducing the structure, how to grade, anti-kanji-blindness tools, and concrete anime/VN comprehension milestones.
+- **4 Onboarding Intro Cards (`kukkiri_intro`)** at the very front of the deck introducing the structure, how to grade, anti-kanji-blindness tools, and the **6 Vision Realms** from Level 01 to Level 60.
+- **6 Vision Realms + 5 Rank-Up Checkpoints + Level 60 Graduation Finale**:
+  - Every 10 levels upgrades your "kanji vision resolution" using authentic `〜り` adverbs matching **くっきり**:
+    1. **L01–10 · ぼんやり (`240p`)** — 372 kanji · 1,316 words *(slice-of-life awakening)*
+    2. **L11–20 · うっすら (`480p`)** — 743 kanji · 2,496 words *(reading episode titles without pausing)*
+    3. **L21–30 · すっきり (`720p HD`)** — 1,114 kanji · 3,612 words *(mainstream anime, JRPGs & VNs)*
+    4. **L31–40 · はっきり (`1080p FHD`)** — 1,485 kanji · 4,725 words *(light novels + spicy non-Jōyō immersion kanji)*
+    5. **L41–50 · くっきり (`4K HDR`)** — 1,856 kanji · 5,836 words *(Twin-Slayer mode — `待/持/時` can't touch you)*
+    6. **L51–60 · ばっちり (`★ 8K RAW`)** — 2,227 kanji · 6,943 words *(100% Jōyō + Imperial Seal `璽`, Edicts `詔`, Royal "We" `朕`)*
+  - Clearing Levels 10, 20, 30, 40, and 50 pops a festive **Rank-Up Card**, and conquering Level 60 unlocks an interactive **Graduation Certificate (卒業証書)** at the end of the deck with sakura/gold confetti and an **👑 Issue Imperial Edict (詔)** button!
+  - Kanji cards dynamically style their level pill by Vision Realm (with a golden shimmer crown `★ L60 · ばっちり MAX ★` on Level 60), and **Kukkiri Gate** tracks your Vision Rank + celebrates your Level 60 completion.
 - **2,227 Kanji** across **60 WaniKani-style Levels**:
   - All **2,136 Jōyō kanji** (using modern standard `叱` instead of non-BMP `𠮟`)
   - Plus **91 high-frequency immersion non-Jōyō kanji** from Jiten top 1,800 & Manabi (e.g. `嘘`, `嬉`, `噂`, `叩`, `揃`, `繋`, `覗`, `濡`, `喋`, `騙`)

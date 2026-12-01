@@ -188,26 +188,48 @@ def build_apkg(curriculum_path: Path = DEFAULT_CURRICULUM_PATH, out_path: Path |
 
             due_counter = 1
 
-            # 1. Insert 4 onboarding intro slides right at the very front (due 1..4)!
-            for intro_card in templates.KUKKIRI_INTRO_CARDS:
+            def add_slide_note(card_def: dict, tags: list[str]) -> None:
+                nonlocal due_counter
                 note = col.new_note(intro_model)
-                note["Step"] = intro_card["Step"]
-                note["Title"] = intro_card["Title"]
-                note["FrontHtml"] = intro_card["FrontHtml"]
-                note["BackHtml"] = intro_card["BackHtml"]
-                note.tags = ["kukkiri", "kukkiri::intro"]
+                note["Step"] = card_def["Step"]
+                note["Title"] = card_def["Title"]
+                note["FrontHtml"] = card_def["FrontHtml"]
+                note["BackHtml"] = card_def["BackHtml"]
+                note.tags = tags
                 col.add_note(note, did)
                 for c in note.cards():
                     c.due = due_counter
                     due_counter += 1
                     col.update_card(c)
 
-            print(f"2. Adding {len(templates.KUKKIRI_INTRO_CARDS)} intro cards + {len(items)} curriculum notes into `{DECK_NAME}`...")
+            # 1. Insert 4 onboarding intro slides right at the very front (due 1..4)!
+            for intro_card in templates.KUKKIRI_INTRO_CARDS:
+                add_slide_note(intro_card, ["kukkiri", "kukkiri::intro"])
+
+            milestones_by_lvl = {m["after_level"]: m for m in templates.KUKKIRI_MILESTONE_CARDS}
+            emitted_milestones: set[int] = set()
+
+            print(
+                f"2. Adding {len(templates.KUKKIRI_INTRO_CARDS)} intro cards, "
+                f"{len(templates.KUKKIRI_MILESTONE_CARDS)} Rank-Up checkpoints, "
+                f"1 Level 60 Finale card, and {len(items)} curriculum notes into `{DECK_NAME}`..."
+            )
             kanji_notes_added = 0
             vocab_notes_added = 0
+            prev_lvl = 0
 
             for item in items:
-                lvl_str = f"{item['level']:02d}"
+                cur_lvl = item["level"]
+                # Emit realm Rank-Up checkpoint strictly between 10-level realms (L10->11, ..., L50->51)
+                if prev_lvl in milestones_by_lvl and cur_lvl > prev_lvl and prev_lvl not in emitted_milestones:
+                    add_slide_note(
+                        milestones_by_lvl[prev_lvl],
+                        ["kukkiri", "kukkiri::milestone", f"kukkiri::level::{prev_lvl:02d}"],
+                    )
+                    emitted_milestones.add(prev_lvl)
+                prev_lvl = cur_lvl
+
+                lvl_str = f"{cur_lvl:02d}"
                 if item["kind"] == "kanji":
                     note = col.new_note(kanji_model)
                     k = item["kanji"]
@@ -280,8 +302,15 @@ def build_apkg(curriculum_path: Path = DEFAULT_CURRICULUM_PATH, out_path: Path |
                         due_counter += 1
                         col.update_card(c)
 
+            # Final Grand Graduation Boss Card right at the very end after Level 60!
+            add_slide_note(
+                templates.KUKKIRI_FINALE_CARD,
+                ["kukkiri", "kukkiri::milestone", "kukkiri::finale", "kukkiri::level::60"],
+            )
+
             print(
                 f"   Added {len(templates.KUKKIRI_INTRO_CARDS)} intro cards, "
+                f"{len(emitted_milestones)} Rank-Up checkpoints, 1 Level 60 Finale card, "
                 f"{kanji_notes_added} kanji notes ({kanji_notes_added * 2} Meaning+Reading cards), "
                 f"and {vocab_notes_added} vocab notes."
             )
@@ -347,7 +376,7 @@ def verify_import_addon_and_i1(apkg_path: Path) -> None:
             kanji_nt = col.models.by_name("kukkiri_kanji")
             intro_nt = col.models.by_name("kukkiri_intro")
 
-            # Verify first 4 cards in Kukkiri are the 4 Intro cards!
+            # Verify first 4 cards in Kukkiri are the 4 Intro cards, and the last card is the Level 60 Finale!
             first_cards = col.db.all(
                 "SELECT n.mid, n.flds, c.due FROM cards c JOIN notes n ON c.nid=n.id WHERE c.did=? ORDER BY c.due ASC LIMIT 6",
                 did,
@@ -356,6 +385,20 @@ def verify_import_addon_and_i1(apkg_path: Path) -> None:
                 assert first_cards[idx][0] == intro_nt["id"], f"Card #{idx+1} is not an intro card!"
             assert first_cards[4][0] == kanji_nt["id"], "Card #5 should be first Kanji!"
             print("   Verified first 4 cards are Intro 1/4..4/4, followed by Kanji #1:", first_cards[4][1].split("\x1f")[0])
+
+            milestone_cids = col.find_cards(f'deck:"{DECK_NAME}" tag:kukkiri::milestone')
+            assert len(milestone_cids) == 6, f"Expected 5 Rank-Up + 1 Finale = 6 milestone cards, got {len(milestone_cids)}"
+            last_card_row = col.db.first(
+                "SELECT c.id, n.mid, n.flds FROM cards c JOIN notes n ON c.nid=n.id WHERE c.did=? ORDER BY c.due DESC LIMIT 1",
+                did,
+            )
+            assert last_card_row is not None and last_card_row[1] == intro_nt["id"]
+            assert "LEVEL 60 CLEAR" in last_card_row[2], "Last card should be the Level 60 Graduation Finale!"
+            fin_card = col.get_card(last_card_row[0])
+            fin_q, fin_a = fin_card.question(), fin_card.answer()
+            assert "kwk-confetti-stage" in fin_a and "kwk-edict-btn" in fin_a
+            assert "Invalid template" not in fin_q and "Invalid template" not in fin_a
+            print("   Verified 5 Rank-Up Checkpoints + Level 60 Graduation Finale card at the very end!")
 
             # Verify ZERO Kanji-before-Vocab due violations
             kanji_max_due: dict[str, int] = {}
@@ -400,9 +443,10 @@ def verify_import_addon_and_i1(apkg_path: Path) -> None:
                 f"   Initial gate lock: guru={rep1.guru_kanji_count}/{rep1.total_kanji_count}, "
                 f"locked_now={rep1.vocab_locked_now}"
             )
-            # Intro cards must remain unsuspended!
-            intro_susp = col.find_cards(f'deck:"{DECK_NAME}" tag:kukkiri::intro is:suspended')
-            assert len(intro_susp) == 0, "Intro cards should NEVER be suspended by Kukkiri Gate!"
+            # Intro & milestone/finale cards must NEVER be suspended by Kukkiri Gate!
+            intro_susp = col.find_cards(f'deck:"{DECK_NAME}" (tag:kukkiri::intro OR tag:kukkiri::milestone) is:suspended')
+            assert len(intro_susp) == 0, "Intro/milestone cards should NEVER be suspended by Kukkiri Gate!"
+            assert rep1.vision_rank == "ぼんやり 240p" and not rep1.level60_complete
             assert rep1.vocab_locked_now == post_kiku_typed_notes - pre_kiku_typed_notes
 
             # Simulate Guru on 人, 一, 目, 見 + 2 lapses on 見

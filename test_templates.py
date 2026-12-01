@@ -137,6 +137,15 @@ const mockEmpty = {
 };
 assert.strictEqual(K.extractTypedFromCode(mockEmpty), "");
 
+// 5. Vision Realm tier mapping (L01 -> L60 MAX)
+assert.deepStrictEqual(K.getVisionRealm("01"), { tier: 1, jp: "ぼんやり", res: "240p", max: false });
+assert.deepStrictEqual(K.getVisionRealm("15"), { tier: 2, jp: "うっすら", res: "480p", max: false });
+assert.deepStrictEqual(K.getVisionRealm("25"), { tier: 3, jp: "すっきり", res: "720p", max: false });
+assert.deepStrictEqual(K.getVisionRealm("35"), { tier: 4, jp: "はっきり", res: "1080p", max: false });
+assert.deepStrictEqual(K.getVisionRealm("45"), { tier: 5, jp: "くっきり", res: "4K", max: false });
+assert.deepStrictEqual(K.getVisionRealm("55"), { tier: 6, jp: "ばっちり", res: "8K", max: false });
+assert.deepStrictEqual(K.getVisionRealm("60"), { tier: 6, jp: "ばっちり", res: "MAX", max: true });
+
 console.log("ALL TEMPLATE JS UNIT TESTS PASSED!");
 """
 )

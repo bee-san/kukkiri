@@ -24,8 +24,20 @@ def run_sync(silent: bool = False) -> None:
     rep = sync_gate(mw.col, cfg)
     if rep.vocab_unlocked_now or rep.vocab_locked_now or rep.twin_pickers_activated:
         mw.reset()
+
+    if rep.level60_complete and not cfg.get("level60_celebrated", False):
+        cfg["level60_celebrated"] = True
+        _save_cfg(cfg)
+        showInfo(
+            "★ LEVEL 60 · ばっちり COMPLETE!! ★\n\n"
+            f"All {rep.total_kanji_count}/{rep.total_kanji_count} Kukkiri kanji have reached Guru!\n\n"
+            "Your eyes are officially upgraded to 8K RAW Vision.\n"
+            "Bearer of the Imperial Seal (璽), Issuer of Edicts (詔), and Defeater of Kanji Blindness.\n\n"
+            "おめでとうございます！！ Go enjoy some raw anime, manga, or visual novels!"
+        )
+
     if not silent:
-        parts = [f"Guru kanji: {rep.guru_kanji_count}/{rep.total_kanji_count}"]
+        parts = [f"[{rep.vision_rank}] Guru: {rep.guru_kanji_count}/{rep.total_kanji_count}"]
         if rep.vocab_unlocked_now:
             parts.append(f"Unlocked {rep.vocab_unlocked_now} vocab")
         if rep.vocab_locked_now:
@@ -35,12 +47,12 @@ def run_sync(silent: bool = False) -> None:
         parts.append(f"Locked remaining: {rep.vocab_still_locked}")
         tooltip("Kukkiri Gate · " + " | ".join(parts), period=4500)
     elif rep.vocab_unlocked_now or rep.twin_pickers_activated:
-        msg = []
+        msg = [f"[{rep.vision_rank}]"]
         if rep.vocab_unlocked_now:
             msg.append(f"Unlocked {rep.vocab_unlocked_now} vocab cards")
         if rep.twin_pickers_activated:
             msg.append(f"Activated {rep.twin_pickers_activated} Twin Picker cards")
-        tooltip("Kukkiri Gate · " + " & ".join(msg), period=4000)
+        tooltip("Kukkiri Gate · " + " · ".join(msg), period=4000)
 
 
 def toggle_gate_mode() -> None:

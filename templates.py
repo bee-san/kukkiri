@@ -28,7 +28,7 @@ KUKKIRI_INTRO_FRONT = """<!-- kukkiri_intro: Onboarding Slide Front -->
 </div>
 """
 
-KUKKIRI_INTRO_BACK = """<!-- kukkiri_intro: Onboarding Slide Back -->
+KUKKIRI_INTRO_BACK = """<!-- kukkiri_intro: Onboarding / Milestone Slide Back -->
 <div class="kwk-wrap kwk-intro-wrap" data-side="back">
   <div class="kwk-topbar">
     <span class="kwk-lvl">KUKKIRI · くっきり</span>
@@ -40,6 +40,59 @@ KUKKIRI_INTRO_BACK = """<!-- kukkiri_intro: Onboarding Slide Back -->
   </div>
   <div class="kwk-intro-cta">Press <strong>Easy</strong> (or <strong>Suspend</strong>) to move on</div>
 </div>
+<script>
+(function () {
+  var stage = document.getElementById("kwk-confetti-stage");
+  if (stage) {
+    var burstMode = stage.getAttribute("data-burst") || "mini";
+    var glyphs = burstMode === "full"
+      ? ["🌸", "✨", "⭐", "🎉", "💮", "👑", "🎊"]
+      : ["🌸", "✨", "⭐", "💮"];
+    function launchBurst(count) {
+      stage.innerHTML = "";
+      for (var i = 0; i < count; i++) {
+        var p = document.createElement("span");
+        p.className = "kwk-confetti-p";
+        p.textContent = glyphs[i % glyphs.length];
+        p.style.left = (4 + Math.random() * 92).toFixed(1) + "%";
+        p.style.animationDelay = (Math.random() * 0.7).toFixed(2) + "s";
+        p.style.animationDuration = (1.6 + Math.random() * 1.4).toFixed(2) + "s";
+        p.style.fontSize = (15 + Math.floor(Math.random() * 13)) + "px";
+        stage.appendChild(p);
+      }
+    }
+    launchBurst(burstMode === "full" ? 36 : 16);
+    var replayBtn = document.getElementById("kwk-confetti-btn");
+    if (replayBtn) {
+      replayBtn.addEventListener("click", function () {
+        launchBurst(burstMode === "full" ? 42 : 20);
+      });
+    }
+  }
+
+  var edictBtn = document.getElementById("kwk-edict-btn");
+  var edictBox = document.getElementById("kwk-edict-box");
+  if (edictBtn && edictBox) {
+    var edicts = [
+      { jp: "詔：朕はこれより字幕なしでアニメを観る。", en: "Edict: We shall henceforth watch anime without subtitles." },
+      { jp: "詔：「待」と「持」の混同を永久に禁ず。", en: "Edict: Confusing 待 (wait) and 持 (hold) is hereby banished forever." },
+      { jp: "詔：すべての漢字よ、8Kくっきり画質にて現れよ。", en: "Edict: Let every kanji appear in crisp 8K Kukkiri resolution." },
+      { jp: "詔：未と末の横棒の長さを朕はもう見誤らぬ。", en: "Edict: Never again shall We misread the top stroke of 未 vs 末." },
+      { jp: "詔：今宵はAnkiを閉じ、生の漫画とノベルを堪能せよ。", en: "Edict: Close Anki tonight and feast upon raw manga and visual novels." },
+      { jp: "詔：御璽を押す——漢字盲目、ここに完全討伐せり。", en: "Edict: Affixed with the Imperial Seal (璽) — Kanji Blindness is officially slain." }
+    ];
+    var eIdx = -1;
+    edictBtn.addEventListener("click", function () {
+      eIdx = (eIdx + 1) % edicts.length;
+      var item = edicts[eIdx];
+      edictBox.style.display = "block";
+      edictBox.innerHTML =
+        "<div class=\"kwk-edict-jp\">" + item.jp + "</div>" +
+        "<div class=\"kwk-edict-en\">" + item.en + "</div>";
+    });
+  }
+})();
+</script>
 """
 
 KUKKIRI_INTRO_CSS = r"""@charset "UTF-8";
@@ -54,6 +107,8 @@ KUKKIRI_INTRO_CSS = r"""@charset "UTF-8";
   --kwk-pink-soft: rgba(216, 43, 115, 0.12);
   --kwk-indigo: #5b3fa6;
   --kwk-teal: #1d7a6c;
+  --kwk-gold: #c98a12;
+  --kwk-gold-soft: rgba(234, 179, 8, 0.16);
   --kwk-font-sans: "Inter", "SF Pro Display", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
   --kwk-font-serif: "Hiragino Mincho ProN", "Noto Serif CJK JP", "Noto Serif JP", "Yu Mincho", serif;
 }
@@ -68,6 +123,8 @@ KUKKIRI_INTRO_CSS = r"""@charset "UTF-8";
   --kwk-pink-soft: rgba(244, 114, 182, 0.18);
   --kwk-indigo: #a78bfa;
   --kwk-teal: #5eead4;
+  --kwk-gold: #fbbf24;
+  --kwk-gold-soft: rgba(251, 191, 36, 0.18);
 }
 * { box-sizing: border-box; }
 body, .card {
@@ -77,7 +134,7 @@ body, .card {
   font-family: var(--kwk-font-sans);
   line-height: 1.55;
 }
-.kwk-wrap { max-width: 44rem; margin: 0 auto; padding: 20px 16px 36px; }
+.kwk-wrap { max-width: 44rem; margin: 0 auto; padding: 20px 16px 36px; position: relative; }
 .kwk-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-bottom: 16px; }
 .kwk-lvl { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; padding: 3px 10px; border-radius: 999px; background: var(--kwk-surface); color: var(--kwk-muted); border: 1px solid var(--kwk-border); }
 .kwk-badge { font-size: 12px; font-weight: 800; letter-spacing: 0.09em; padding: 4px 12px; border-radius: 999px; color: #fff; }
@@ -90,22 +147,135 @@ body, .card {
   border-radius: 18px;
   padding: 26px 22px;
   text-align: center;
+  position: relative;
+  overflow: hidden;
 }
 .kwk-intro-card { text-align: left; }
-.kwk-intro-title { font-size: clamp(1.6rem, 5vw, 2.2rem); font-weight: 800; margin-bottom: 10px; color: var(--kwk-text); }
-.kwk-intro-title-sm { font-size: 1.45rem; text-align: center; margin-bottom: 16px; }
-.kwk-intro-jp { font-family: var(--kwk-font-serif); font-size: 2.8rem; color: var(--kwk-pink); line-height: 1.2; margin-bottom: 8px; }
+.kwk-intro-title { font-size: clamp(1.55rem, 5vw, 2.15rem); font-weight: 800; margin-bottom: 10px; color: var(--kwk-text); }
+.kwk-intro-title-sm { font-size: 1.42rem; text-align: center; margin-bottom: 16px; }
+.kwk-intro-jp { font-family: var(--kwk-font-serif); font-size: clamp(2.1rem, 7vw, 2.8rem); color: var(--kwk-pink); line-height: 1.2; margin-bottom: 8px; }
 .kwk-intro-sub { font-size: 1rem; color: var(--kwk-muted); max-width: 34rem; margin: 0 auto; }
 .kwk-intro-list { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
 .kwk-intro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 10px; margin-top: 12px; }
 .kwk-intro-tile { background: var(--kwk-card); border: 1px solid var(--kwk-border); border-radius: 12px; padding: 12px; text-align: left; font-size: 14px; }
 .kwk-intro-tile strong { display: block; margin-bottom: 4px; }
-.kwk-intro-demo { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-top: 14px; }
+.kwk-intro-demo { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
 .kwk-demo-box { background: var(--kwk-card); border: 1px solid var(--kwk-border); border-radius: 12px; padding: 10px 18px; text-align: center; }
 .kwk-demo-k { font-family: var(--kwk-font-serif); font-size: 2.6rem; line-height: 1.1; }
 .kwk-demo-diff { font-size: 13px; color: var(--kwk-pink); font-weight: 700; margin-top: 4px; }
-.kwk-milestone { background: var(--kwk-card); border-left: 4px solid var(--kwk-pink); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; font-size: 14px; }
-.kwk-milestone-lvl { font-weight: 800; color: var(--kwk-pink); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* Vision Realms & Resolution Progression */
+.kwk-res-strip { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin: 14px 0 10px; }
+.kwk-res-arrow { color: var(--kwk-muted); font-size: 13px; font-weight: 700; }
+.kwk-res-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: #fff;
+  vertical-align: middle;
+}
+.kwk-res-t1 { background: #94667d; }
+.kwk-res-t2 { background: #7e57c2; }
+.kwk-res-t3 { background: #26869b; }
+.kwk-res-t4 { background: #1d8a6f; }
+.kwk-res-t5 { background: linear-gradient(135deg, #e94b89, #c81e64); }
+.kwk-res-t6 { background: linear-gradient(135deg, #e09f1f, #d9468f); box-shadow: 0 0 10px rgba(234, 179, 8, 0.35); }
+
+.kwk-milestone { background: var(--kwk-card); border-left: 4px solid var(--kwk-pink); border-radius: 12px; padding: 10px 14px; margin-bottom: 9px; font-size: 14px; }
+.kwk-ms-t1 { border-left-color: #94667d; }
+.kwk-ms-t2 { border-left-color: #7e57c2; }
+.kwk-ms-t3 { border-left-color: #26869b; }
+.kwk-ms-t4 { border-left-color: #1d8a6f; }
+.kwk-ms-t5 { border-left-color: #d82b73; }
+.kwk-ms-t6 { border-left-color: #e09f1f; background: linear-gradient(135deg, var(--kwk-card), var(--kwk-gold-soft)); border: 1px solid rgba(234, 179, 8, 0.42); border-left: 4px solid #e09f1f; }
+.kwk-milestone-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+.kwk-milestone-lvl { font-weight: 800; color: var(--kwk-text); font-size: 13px; }
+.kwk-milestone-counts { font-size: 11px; font-weight: 700; color: var(--kwk-muted); }
+.kwk-ms-quote { font-style: italic; color: var(--kwk-muted); font-size: 13px; margin-bottom: 2px; }
+.kwk-intro-tip { margin-top: 12px; padding: 10px 13px; border-radius: 10px; background: var(--kwk-pink-soft); font-size: 13px; text-align: center; }
+
+/* Rank-Up & Level 60 Graduation Certificate */
+.kwk-rankup-banner { text-align: center; margin-bottom: 14px; }
+.kwk-rankup-big { font-family: var(--kwk-font-serif); font-size: 2.3rem; font-weight: 800; color: var(--kwk-pink); line-height: 1.2; }
+.kwk-cert {
+  position: relative;
+  background: var(--kwk-card);
+  border: 2px solid var(--kwk-gold);
+  border-radius: 16px;
+  padding: 20px 18px;
+  text-align: center;
+  box-shadow: 0 6px 24px rgba(216, 43, 115, 0.12), inset 0 0 0 4px var(--kwk-gold-soft);
+}
+.kwk-cert-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--kwk-gold); }
+.kwk-cert-title { font-family: var(--kwk-font-serif); font-size: 2rem; font-weight: 800; margin: 4px 0 8px; }
+.kwk-hanko {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 10px;
+  border: 2.5px solid #c92a2a;
+  border-radius: 8px;
+  color: #c92a2a;
+  font-family: var(--kwk-font-serif);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  transform: rotate(-7deg);
+  opacity: 0.9;
+}
+.nightMode .kwk-hanko, .night_mode .kwk-hanko { color: #f87171; border-color: #f87171; }
+.kwk-boss-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin: 12px 0; }
+.kwk-boss-chip { background: var(--kwk-surface); border: 1px solid var(--kwk-border); border-radius: 10px; padding: 4px 10px; font-size: 13px; }
+.kwk-boss-chip b { font-family: var(--kwk-font-serif); font-size: 17px; color: var(--kwk-pink); margin-right: 3px; }
+.kwk-fun-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+.kwk-fun-btn {
+  border: 1.5px solid var(--kwk-pink);
+  background: var(--kwk-pink-soft);
+  color: var(--kwk-pink);
+  font-weight: 800;
+  font-size: 13px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.kwk-fun-btn-gold {
+  border-color: var(--kwk-gold);
+  background: var(--kwk-gold-soft);
+  color: var(--kwk-gold);
+}
+.kwk-edict-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--kwk-surface);
+  border: 1px solid var(--kwk-gold);
+  text-align: center;
+}
+.kwk-edict-jp { font-family: var(--kwk-font-serif); font-size: 17px; font-weight: 700; color: var(--kwk-text); }
+.kwk-edict-en { font-size: 13px; color: var(--kwk-muted); margin-top: 3px; font-style: italic; }
+
+/* Confetti / Sakura Burst Layer */
+.kwk-confetti-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+.kwk-confetti-p {
+  position: absolute;
+  top: -28px;
+  opacity: 0;
+  animation: kwkFall 2.2s ease-out forwards;
+}
+@keyframes kwkFall {
+  0%   { transform: translateY(0) rotate(0deg) scale(0.7); opacity: 0; }
+  12%  { opacity: 1; }
+  85%  { opacity: 0.95; }
+  100% { transform: translateY(420px) rotate(320deg) scale(1.05); opacity: 0; }
+}
 .kwk-intro-cta { text-align: center; margin-top: 14px; font-size: 13px; color: var(--kwk-muted); }
 """
 
@@ -178,23 +348,197 @@ KUKKIRI_INTRO_CARDS = [
     },
     {
         "Step": "INTRO 4 / 4",
-        "Title": "By Level 60: What You Will Understand",
+        "Title": "Your Vision Upgrade: L01 → Level 60",
         "FrontHtml": (
-            '<div class="kwk-intro-jp">L01 &rarr; L60</div>'
-            '<div class="kwk-intro-sub">What 2,227 kanji and ~6,900 high-frequency words unlock across anime, manga, and visual novels.</div>'
+            '<div class="kwk-intro-jp">ぼんやり &rarr; ばっちり</div>'
+            '<div class="kwk-res-strip">'
+            '<span class="kwk-res-pill kwk-res-t1">240p</span><span class="kwk-res-arrow">&rarr;</span>'
+            '<span class="kwk-res-pill kwk-res-t2">480p</span><span class="kwk-res-arrow">&rarr;</span>'
+            '<span class="kwk-res-pill kwk-res-t3">720p</span><span class="kwk-res-arrow">&rarr;</span>'
+            '<span class="kwk-res-pill kwk-res-t4">1080p</span><span class="kwk-res-arrow">&rarr;</span>'
+            '<span class="kwk-res-pill kwk-res-t5">4K</span><span class="kwk-res-arrow">&rarr;</span>'
+            '<span class="kwk-res-pill kwk-res-t6">★ 8K L60</span>'
+            '</div>'
+            '<div class="kwk-intro-sub">Six anime-resolution Vision Realms taking your eyes from blurry kanji smudges to issuing Imperial Edicts (詔) in raw Japanese.</div>'
         ),
         "BackHtml": (
-            '<div class="kwk-milestone"><div class="kwk-milestone-lvl">Levels 1–10 · ~370 kanji · ~1,100 words</div>'
-            '<strong>~65–70% of kanji in everyday anime dialogue.</strong> Slice-of-life shows (<em>K-On!</em>, <em>Shirokuma Cafe</em>) and core everyday verbs, feelings, and time expressions stop looking intimidating.</div>'
-            '<div class="kwk-milestone"><div class="kwk-milestone-lvl">Levels 11–25 · ~930 kanji · ~2,800 words</div>'
-            '<strong>~85–90% of kanji in mainstream anime &amp; visual novels</strong> (<em>Clannad</em>, <em>Fairy Tail</em>, <em>Death Note</em>). Most subtitles and manga bubbles become comfortably readable with light lookups.</div>'
-            '<div class="kwk-milestone"><div class="kwk-milestone-lvl">Levels 26–45 · ~1,670 kanji · ~5,100 words</div>'
-            '<strong>~95–98% of kanji in anime, manga, JRPGs &amp; light novels</strong> — including common non-Jōyō immersion kanji (嘘・嬉・噂・覗・繋・喋・騙) that standard school lists skip.</div>'
-            '<div class="kwk-milestone"><div class="kwk-milestone-lvl">Levels 46–60 · All 2,227 kanji · ~6,900 words</div>'
-            '<strong>100% of Jōyō kanji + ~99% native media coverage</strong> — novels, news, sci-fi/mystery plots, and dense VNs without kanji blindness slowing you down. Ready? Press <strong>Easy</strong> to start <strong>Level 01</strong>!</div>'
+            '<div class="kwk-milestone kwk-ms-t1">'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t1">240p</span> L01–10 · ぼんやり (Hazy)</span><span class="kwk-milestone-counts">372 kanji · 1,316 words</span></div>'
+            '<div class="kwk-ms-quote">"Wait, is that 大 or 太?!"</div>'
+            '<strong>~65–70% of everyday anime kanji.</strong> Slice-of-life dialogue (<em>Yotsuba&amp;</em>, <em>K-On!</em>, <em>Shirokuma Cafe</em>) stops feeling like an alien wall of ink.</div>'
+
+            '<div class="kwk-milestone kwk-ms-t2">'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t2">480p</span> L11–20 · うっすら (Coming Into Focus)</span><span class="kwk-milestone-counts">743 kanji · 2,496 words</span></div>'
+            '<div class="kwk-ms-quote">"Hold on… I just read that episode title without pausing!"</div>'
+            '<strong>~80–85% coverage</strong> across school romance &amp; mainstream anime (<em>Toradora!</em>, <em>Spy × Family</em>, <em>Clannad</em>).</div>'
+
+            '<div class="kwk-milestone kwk-ms-t3">'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t3">720p HD</span> L21–30 · すっきり (Clearing Up)</span><span class="kwk-milestone-counts">1,114 kanji · 3,612 words</span></div>'
+            '<div class="kwk-ms-quote">"Wait, why did I just understand that entire dramatic monologue?"</div>'
+            '<strong>~90% coverage</strong> in plot-heavy anime, JRPGs &amp; VNs (<em>Death Note</em>, <em>Frieren</em>, <em>Persona</em>).</div>'
+
+            '<div class="kwk-milestone kwk-ms-t4">'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t4">1080p FHD</span> L31–40 · はっきり (In Focus)</span><span class="kwk-milestone-counts">1,485 kanji · 4,725 words</span></div>'
+            '<div class="kwk-ms-quote">"English subtitles are honestly getting in my way now."</div>'
+            '<strong>~95% coverage</strong> — light novels, mystery arcs, plus the juicy non-Jōyō immersion kanji school lists skip (<strong>嘘・嬉・噂・覗・繋・喋・騙</strong>).</div>'
+
+            '<div class="kwk-milestone kwk-ms-t5">'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t5">4K HDR</span> L41–50 · くっきり (Crystal Clear)</span><span class="kwk-milestone-counts">1,856 kanji · 5,836 words</span></div>'
+            '<div class="kwk-ms-quote">"待・持・時? 清・晴・精・情・静? Didn\'t even blink."</div>'
+            '<strong>~98% coverage</strong> — dense visual novels, rapid-fire banter, and raw manga with kanji blindness officially on life support.</div>'
+
+            '<div class="kwk-milestone kwk-ms-t6">'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t6">★ 8K RAW</span> L51–60 · ばっちり (Max Resolution)</span><span class="kwk-milestone-counts">2,227 kanji · 6,943 words</span></div>'
+            '<div class="kwk-ms-quote">"We (朕) hereby affix the Imperial Seal (璽) to this raw light novel."</div>'
+            '<strong>100% of Jōyō kanji + ~99% native coverage</strong> — novels, news, sci-fi lore, and chaotic Japanese Twitter without flinching.</div>'
+
+            '<div class="kwk-intro-tip">🎯 <strong>Bonus:</strong> Beat every 10th level to unlock a <strong>Rank-Up Card</strong> — and conquer Level 60 to claim the interactive <strong>Graduation Boss Certificate</strong>! Ready? Press <strong>Easy</strong> to start <strong>L01 · ぼんやり</strong>!</div>'
         ),
     },
 ]
+
+# 5 mid-journey Rank-Up Checkpoint cards (inserted right after L10, L20, L30, L40, L50)
+KUKKIRI_MILESTONE_CARDS = [
+    {
+        "after_level": 10,
+        "Step": "RANK UP · L10 CLEAR",
+        "Title": "Resolution Upgraded: 240p → 480p!",
+        "FrontHtml": (
+            '<div class="kwk-intro-jp">ぼんやり &rarr; うっすら</div>'
+            '<div class="kwk-res-strip">'
+            '<span class="kwk-res-pill kwk-res-t1">240p CLEAR</span><span class="kwk-res-arrow">&rarr;</span>'
+            '<span class="kwk-res-pill kwk-res-t2">480p UNLOCKED</span>'
+            '</div>'
+            '<div class="kwk-intro-sub">You cleared Realm 1! Tap Show Answer to claim your upgrade.</div>'
+        ),
+        "BackHtml": (
+            '<div id="kwk-confetti-stage" class="kwk-confetti-stage" data-burst="mini"></div>'
+            '<div class="kwk-rankup-banner"><div class="kwk-rankup-big">うっすら · 480p</div></div>'
+            '<div class="kwk-milestone kwk-ms-t2">'
+            '<strong>372 kanji &amp; 1,316 words conquered!</strong> Everyday anime speech and slice-of-life manga are officially cracking open. '
+            'The kanji smudges are separating into real shapes now — welcome to <strong>Levels 11–20 (うっすら)</strong>, where school romance and shōnen subtitles start clicking!</div>'
+            '<div class="kwk-fun-actions"><button type="button" class="kwk-fun-btn" id="kwk-confetti-btn">🌸 Pop Sakura</button></div>'
+        ),
+    },
+    {
+        "after_level": 20,
+        "Step": "RANK UP · L20 CLEAR",
+        "Title": "Resolution Upgraded: 480p → 720p HD!",
+        "FrontHtml": (
+            '<div class="kwk-intro-jp">うっすら &rarr; すっきり</div>'
+            '<div class="kwk-res-strip">'
+            '<span class="kwk-res-pill kwk-res-t2">480p CLEAR</span><span class="kwk-res-arrow">&rarr;</span>'
+            '<span class="kwk-res-pill kwk-res-t3">720p HD UNLOCKED</span>'
+            '</div>'
+            '<div class="kwk-intro-sub">One third of the mountain down! Tap Show Answer to enter HD Vision.</div>'
+        ),
+        "BackHtml": (
+            '<div id="kwk-confetti-stage" class="kwk-confetti-stage" data-burst="mini"></div>'
+            '<div class="kwk-rankup-banner"><div class="kwk-rankup-big">すっきり · 720p HD</div></div>'
+            '<div class="kwk-milestone kwk-ms-t3">'
+            '<strong>743 kanji &amp; 2,496 words conquered!</strong> That\'s already ~80–85% of kanji in mainstream anime &amp; VNs. '
+            'Welcome to <strong>Levels 21–30 (すっきり)</strong> — dramatic speeches, JRPG skill menus, and manga plot twists are about to feel weirdly readable.</div>'
+            '<div class="kwk-fun-actions"><button type="button" class="kwk-fun-btn" id="kwk-confetti-btn">🌸 Pop Sakura</button></div>'
+        ),
+    },
+    {
+        "after_level": 30,
+        "Step": "RANK UP · L30 CLEAR",
+        "Title": "HALFWAY THERE: 720p → 1080p FHD!",
+        "FrontHtml": (
+            '<div class="kwk-intro-jp">すっきり &rarr; はっきり</div>'
+            '<div class="kwk-res-strip">'
+            '<span class="kwk-res-pill kwk-res-t3">720p CLEAR</span><span class="kwk-res-arrow">&rarr;</span>'
+            '<span class="kwk-res-pill kwk-res-t4">1080p FHD UNLOCKED</span>'
+            '</div>'
+            '<div class="kwk-intro-sub">Level 30 down — you are officially HALFWAY to Level 60!</div>'
+        ),
+        "BackHtml": (
+            '<div id="kwk-confetti-stage" class="kwk-confetti-stage" data-burst="mini"></div>'
+            '<div class="kwk-rankup-banner"><div class="kwk-rankup-big">はっきり · 1080p FHD</div></div>'
+            '<div class="kwk-milestone kwk-ms-t4">'
+            '<strong>1,114 kanji &amp; 3,612 words conquered!</strong> You\'re sitting around ~90% real-world anime &amp; VN kanji coverage already. '
+            'Ahead in <strong>Levels 31–40 (はっきり)</strong>: light novels, mystery lore, and the spicy non-Jōyō immersion kanji (嘘・嬉・噂・覗・喋) that Japanese schools pretend don\'t exist!</div>'
+            '<div class="kwk-fun-actions"><button type="button" class="kwk-fun-btn" id="kwk-confetti-btn">🌸 Pop Sakura</button></div>'
+        ),
+    },
+    {
+        "after_level": 40,
+        "Step": "RANK UP · L40 CLEAR",
+        "Title": "Entering Kukkiri Mode: 1080p → 4K HDR!",
+        "FrontHtml": (
+            '<div class="kwk-intro-jp">はっきり &rarr; くっきり</div>'
+            '<div class="kwk-res-strip">'
+            '<span class="kwk-res-pill kwk-res-t4">1080p CLEAR</span><span class="kwk-res-arrow">&rarr;</span>'
+            '<span class="kwk-res-pill kwk-res-t5">4K HDR UNLOCKED</span>'
+            '</div>'
+            '<div class="kwk-intro-sub">You reached the namesake realm! Tap Show Answer to activate 4K Kukkiri Vision.</div>'
+        ),
+        "BackHtml": (
+            '<div id="kwk-confetti-stage" class="kwk-confetti-stage" data-burst="mini"></div>'
+            '<div class="kwk-rankup-banner"><div class="kwk-rankup-big">くっきり · 4K HDR</div></div>'
+            '<div class="kwk-milestone kwk-ms-t5">'
+            '<strong>1,485 kanji &amp; 4,725 words conquered!</strong> Welcome to <strong>Levels 41–50 (くっきり)</strong> — Twin-Slayer territory (~95–98% coverage). '
+            'Visual twins like 待/持/時 and 清/晴/精/情/静 have zero power over you now. Only 20 levels left until the final boss!</div>'
+            '<div class="kwk-fun-actions"><button type="button" class="kwk-fun-btn" id="kwk-confetti-btn">🌸 Pop Sakura</button></div>'
+        ),
+    },
+    {
+        "after_level": 50,
+        "Step": "RANK UP · L50 CLEAR",
+        "Title": "FINAL ARC UNLOCKED: 4K → 8K RAW!",
+        "FrontHtml": (
+            '<div class="kwk-intro-jp">くっきり &rarr; ばっちり</div>'
+            '<div class="kwk-res-strip">'
+            '<span class="kwk-res-pill kwk-res-t5">4K CLEAR</span><span class="kwk-res-arrow">&rarr;</span>'
+            '<span class="kwk-res-pill kwk-res-t6">★ 8K RAW UNLOCKED</span>'
+            '</div>'
+            '<div class="kwk-intro-sub">Only 10 levels stand between you and Level 60! Tap Show Answer to enter the Final Boss Arc.</div>'
+        ),
+        "BackHtml": (
+            '<div id="kwk-confetti-stage" class="kwk-confetti-stage" data-burst="mini"></div>'
+            '<div class="kwk-rankup-banner"><div class="kwk-rankup-big">ばっちり · 8K RAW</div></div>'
+            '<div class="kwk-milestone kwk-ms-t6">'
+            '<strong>1,856 kanji &amp; 5,836 words conquered!</strong> Welcome to the Final 10 Levels (<strong>Levels 51–60 · ばっちり</strong>). '
+            'Up ahead: the rarest Jōyō boss kanji — ancient tombs (墳), silkworms (蚕), the Imperial Seal (璽), and the Royal "We" (朕). Finish strong for your Level 60 Graduation Certificate!</div>'
+            '<div class="kwk-fun-actions"><button type="button" class="kwk-fun-btn kwk-fun-btn-gold" id="kwk-confetti-btn">✨ Pop Confetti</button></div>'
+        ),
+    },
+]
+
+# Grand Finale Graduation Boss Card (very last card in the entire deck, after Level 60!)
+KUKKIRI_FINALE_CARD = {
+    "Step": "★ LEVEL 60 CLEAR ★",
+    "Title": "YOU BEAT KUKKIRI!!",
+    "FrontHtml": (
+        '<div class="kwk-intro-jp">ばっちり！</div>'
+        '<div class="kwk-res-strip"><span class="kwk-res-pill kwk-res-t6">★ 8K RAW · MAX RESOLUTION ★</span></div>'
+        '<div class="kwk-intro-sub">All 60 levels. All 2,227 kanji. All 6,943 words.<br>'
+        'Tap <strong>Show Answer</strong> to claim your Level 60 Graduation Certificate!</div>'
+    ),
+    "BackHtml": (
+        '<div id="kwk-confetti-stage" class="kwk-confetti-stage" data-burst="full"></div>'
+        '<div class="kwk-cert">'
+        '<div class="kwk-cert-kicker">卒業証書 · Certificate of 8K Kanji Vision</div>'
+        '<div class="kwk-cert-title">くっきり完全制覇</div>'
+        '<div class="kwk-intro-sub" style="margin-bottom:10px">'
+        'This certifies that you stared down <strong>2,227 kanji</strong> (100% of Jōyō + 91 immersion kanji) and <strong>6,943 words</strong> — and cured kanji blindness in glorious 8K RAW.</div>'
+        '<div class="kwk-boss-chips">'
+        '<span class="kwk-boss-chip"><b>璽</b>Bearer of the Imperial Seal</span>'
+        '<span class="kwk-boss-chip"><b>詔</b>Issuer of Edicts</span>'
+        '<span class="kwk-boss-chip"><b>朕</b>Master of the Royal "We"</span>'
+        '<span class="kwk-boss-chip"><b>待・持・時</b>Twin Slayer</span>'
+        '</div>'
+        '<div class="kwk-hanko">くっきり済</div>'
+        '<div class="kwk-fun-actions">'
+        '<button type="button" class="kwk-fun-btn" id="kwk-confetti-btn">🎉 Launch Confetti!</button>'
+        '<button type="button" class="kwk-fun-btn kwk-fun-btn-gold" id="kwk-edict-btn">👑 Issue Imperial Edict (詔)</button>'
+        '</div>'
+        '<div id="kwk-edict-box" class="kwk-edict-box" style="display:none"></div>'
+        '</div>'
+        '<div class="kwk-intro-tip">おめでとうございます！！ Go close Anki, fire up a raw anime, manga, or visual novel, and enjoy reading Japanese without squinting.</div>'
+    ),
+}
 
 KIKU_TYPED_KANJI_FIELDS = [
     "Kanji",
@@ -753,6 +1097,35 @@ SHARED_KWK_CORE_JS = r"""
     container.innerHTML = pills;
   }
 
+  function getVisionRealm(levelNum) {
+    var n = parseInt(levelNum, 10) || 1;
+    if (n <= 10) return { tier: 1, jp: "ぼんやり", res: "240p", max: false };
+    if (n <= 20) return { tier: 2, jp: "うっすら", res: "480p", max: false };
+    if (n <= 30) return { tier: 3, jp: "すっきり", res: "720p", max: false };
+    if (n <= 40) return { tier: 4, jp: "はっきり", res: "1080p", max: false };
+    if (n <= 50) return { tier: 5, jp: "くっきり", res: "4K", max: false };
+    return { tier: 6, jp: "ばっちり", res: n >= 60 ? "MAX" : "8K", max: n >= 60 };
+  }
+
+  function decorateLevelBadges() {
+    if (typeof document === "undefined") return;
+    var els = document.querySelectorAll(".kwk-lvl[data-lvl]");
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var raw = (el.getAttribute("data-lvl") || "").trim();
+      var n = parseInt(raw, 10) || 1;
+      var pad = (n < 10 ? "0" : "") + n;
+      var r = getVisionRealm(n);
+      el.classList.add("kwk-lvl-t" + r.tier);
+      if (r.max) {
+        el.classList.add("kwk-lvl-max");
+        el.textContent = "★ L" + pad + " · " + r.jp + " MAX ★";
+      } else {
+        el.textContent = "L" + pad + " · " + r.jp + " " + r.res;
+      }
+    }
+  }
+
   window.__kwk = {
     esc: esc,
     toHira: toHira,
@@ -768,18 +1141,45 @@ SHARED_KWK_CORE_JS = r"""
     renderConfusablesSection: renderConfusablesSection,
     renderAnchorWords: renderAnchorWords,
     renderReadingsRow: renderReadingsRow,
+    getVisionRealm: getVisionRealm,
+    decorateLevelBadges: decorateLevelBadges,
     shuffle: shuffle
   };
+})();
+"""
+
+SHARED_LVL_DECORATE_JS = r"""
+(function () {
+  var els = document.querySelectorAll(".kwk-lvl[data-lvl]");
+  for (var i = 0; i < els.length; i++) {
+    var el = els[i];
+    var n = parseInt((el.getAttribute("data-lvl") || "").trim(), 10) || 1;
+    var pad = (n < 10 ? "0" : "") + n;
+    var t = n <= 10 ? [1, "ぼんやり", "240p"]
+      : n <= 20 ? [2, "うっすら", "480p"]
+      : n <= 30 ? [3, "すっきり", "720p"]
+      : n <= 40 ? [4, "はっきり", "1080p"]
+      : n <= 50 ? [5, "くっきり", "4K"]
+      : [6, "ばっちり", n >= 60 ? "MAX" : "8K"];
+    el.classList.add("kwk-lvl-t" + t[0]);
+    if (n >= 60) {
+      el.classList.add("kwk-lvl-max");
+      el.textContent = "★ L" + pad + " · " + t[1] + " MAX ★";
+    } else {
+      el.textContent = "L" + pad + " · " + t[1] + " " + t[2];
+    }
+  }
 })();
 """
 
 # ---------------------------------------------------------------------------
 # Card 1: Kanji Meaning (Typed English)
 # ---------------------------------------------------------------------------
-MEANING_FRONT = """<!-- kiku_typed_kanji: Card 1 - Kanji Meaning (Typed English) -->
+MEANING_FRONT = (
+    """<!-- kiku_typed_kanji: Card 1 - Kanji Meaning (Typed English) -->
 <div class="kwk-wrap kwk-mode-meaning" data-side="front">
   <div class="kwk-topbar">
-    <span class="kwk-lvl">LEVEL {{Level}}</span>
+    <span class="kwk-lvl" data-lvl="{{Level}}">LEVEL {{Level}}</span>
     <span class="kwk-badge kwk-badge-meaning">KANJI MEANING</span>
     {{#HasTwins}}<span class="kwk-twin-alert" title="Has visually similar twins — inspect radicals carefully">⚠ twins</span>{{/HasTwins}}
   </div>
@@ -794,6 +1194,9 @@ MEANING_FRONT = """<!-- kiku_typed_kanji: Card 1 - Kanji Meaning (Typed English)
 </div>
 
 <script>
+"""
+    + SHARED_LVL_DECORATE_JS
+    + r"""
 (function () {
   var input = document.getElementById("typeans");
   if (!input || input.tagName !== "INPUT" || input.__kwkInit) return;
@@ -811,12 +1214,13 @@ MEANING_FRONT = """<!-- kiku_typed_kanji: Card 1 - Kanji Meaning (Typed English)
 })();
 </script>
 """
+)
 
 MEANING_BACK = (
     """<!-- kiku_typed_kanji: Card 1 Back - Kanji Meaning -->
 <div class="kwk-wrap kwk-mode-meaning" data-side="back">
   <div class="kwk-topbar">
-    <span class="kwk-lvl">LEVEL {{Level}}</span>
+    <span class="kwk-lvl" data-lvl="{{Level}}">LEVEL {{Level}}</span>
     <span class="kwk-badge kwk-badge-meaning">KANJI MEANING</span>
     <span class="kwk-meta-top">{{Meta}}</span>
   </div>
@@ -928,6 +1332,7 @@ MEANING_BACK = (
     wSec.style.display = "block";
     K.renderAnchorWords(wSec, words);
   }
+  K.decorateLevelBadges();
 })();
 </script>
 """
@@ -940,7 +1345,7 @@ READING_FRONT = (
     """<!-- kiku_typed_kanji: Card 2 - Kanji Reading (Typed Kana/Romaji) -->
 <div class="kwk-wrap kwk-mode-reading" data-side="front">
   <div class="kwk-topbar">
-    <span class="kwk-lvl">LEVEL {{Level}}</span>
+    <span class="kwk-lvl" data-lvl="{{Level}}">LEVEL {{Level}}</span>
     <span class="kwk-badge kwk-badge-reading">KANJI READING</span>
     {{#HasTwins}}<span class="kwk-twin-alert" title="Has visually similar twins — inspect radicals carefully">⚠ twins</span>{{/HasTwins}}
   </div>
@@ -956,6 +1361,8 @@ READING_FRONT = (
 
 <script>
 """
+    + SHARED_LVL_DECORATE_JS
+    + "\n"
     + SHARED_KANA_JS
     + r"""
 (function () {
@@ -1019,7 +1426,7 @@ READING_BACK = (
     """<!-- kiku_typed_kanji: Card 2 Back - Kanji Reading -->
 <div class="kwk-wrap kwk-mode-reading" data-side="back">
   <div class="kwk-topbar">
-    <span class="kwk-lvl">LEVEL {{Level}}</span>
+    <span class="kwk-lvl" data-lvl="{{Level}}">LEVEL {{Level}}</span>
     <span class="kwk-badge kwk-badge-reading">KANJI READING</span>
     <span class="kwk-meta-top">{{Meta}}</span>
   </div>
@@ -1144,6 +1551,7 @@ READING_BACK = (
     wSec.style.display = "block";
     K.renderAnchorWords(wSec, words);
   }
+  K.decorateLevelBadges();
 })();
 </script>
 """
@@ -1157,7 +1565,7 @@ TWIN_PICKER_FRONT = (
 <!-- kiku_typed_kanji: Card 3 - Twin Picker (Visual Discrimination) -->
 <div class="kwk-wrap kwk-mode-twin" data-side="front">
   <div class="kwk-topbar">
-    <span class="kwk-lvl">LEVEL {{Level}}</span>
+    <span class="kwk-lvl" data-lvl="{{Level}}">LEVEL {{Level}}</span>
     <span class="kwk-badge kwk-badge-twin">TWIN PICKER</span>
   </div>
 
@@ -1185,6 +1593,7 @@ TWIN_PICKER_FRONT = (
     + r"""
 (function () {
   var K = window.__kwk;
+  K.decorateLevelBadges();
   var kanji = (document.getElementById("kwk-d-kanji").textContent || "").trim();
   var kw = (document.getElementById("kwk-d-kw").textContent || "").trim();
   var pr = (document.getElementById("kwk-d-pr").textContent || "").trim();
@@ -1236,7 +1645,7 @@ TWIN_PICKER_BACK = (
     """<!-- kiku_typed_kanji: Card 3 Back - Twin Picker -->
 <div class="kwk-wrap kwk-mode-twin" data-side="back">
   <div class="kwk-topbar">
-    <span class="kwk-lvl">LEVEL {{Level}}</span>
+    <span class="kwk-lvl" data-lvl="{{Level}}">LEVEL {{Level}}</span>
     <span class="kwk-badge kwk-badge-twin">TWIN PICKER</span>
     <span class="kwk-meta-top">{{Meta}}</span>
   </div>
@@ -1294,6 +1703,7 @@ TWIN_PICKER_BACK = (
     wSec.style.display = "block";
     K.renderAnchorWords(wSec, words);
   }
+  K.decorateLevelBadges();
 })();
 </script>
 """
@@ -1383,13 +1793,27 @@ body, .card {
 .kwk-lvl {
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   padding: 3px 10px;
   border-radius: 999px;
   background: var(--kwk-surface);
   color: var(--kwk-muted);
   border: 1px solid var(--kwk-border);
 }
+.kwk-lvl-t2 { border-color: rgba(126, 87, 194, 0.45); color: var(--kwk-indigo); }
+.kwk-lvl-t3 { border-color: rgba(38, 134, 155, 0.45); color: #1b6f82; }
+.kwk-lvl-t4 { border-color: rgba(29, 138, 111, 0.48); color: var(--kwk-teal); }
+.kwk-lvl-t5 { border-color: rgba(216, 43, 115, 0.5); color: var(--kwk-pink); background: var(--kwk-pink-soft); }
+.kwk-lvl-t6 { border-color: rgba(224, 159, 31, 0.65); color: #9a6507; background: rgba(234, 179, 8, 0.14); }
+.kwk-lvl-max {
+  background: linear-gradient(135deg, #e09f1f, #e94b89);
+  color: #fff !important;
+  border-color: transparent;
+  font-weight: 800;
+  box-shadow: 0 0 12px rgba(234, 179, 8, 0.45);
+}
+.nightMode .kwk-lvl-t3, .night_mode .kwk-lvl-t3 { color: #67e8f9; }
+.nightMode .kwk-lvl-t6, .night_mode .kwk-lvl-t6 { color: #fde047; background: rgba(251, 191, 36, 0.16); }
 
 .kwk-badge {
   font-size: 12px;
