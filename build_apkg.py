@@ -9,6 +9,7 @@ throwaway copy of the user's Anki collection.
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import html
 import json
@@ -30,18 +31,25 @@ ADDON_SRC_DIR = BASE_DIR / "addon" / "kukkiri_gate"
 
 LIVE_ANKI_COL = Path("/home/bee/.local/share/Anki2/User 1/collection.anki2")
 CACHED_KIKU_TYPED_JSON = BASE_DIR / "kiku_typed_model.json"
+JITEN_FREQ_ZIP = BASE_DIR / "data" / "jiten_freq_global.zip"
+KANJIUM_ACCENTS_TXT = BASE_DIR / "data" / "kanjium_accents.txt"
 
 KIKU_TYPED_ID = 1793694075827
-# Deterministic stable IDs for Kukkiri sibling notetypes
+# Deterministic stable IDs for Kukkiri notetypes
 KUKKIRI_KANJI_ID = 1796100420001
 KUKKIRI_INTRO_ID = 1796100420002
+KUKKIRI_VOCAB_ID = 1796100420003
 DECK_NAME = "Kukkiri"
 
 SOUND_RE = re.compile(r"\[sound:([^\]]+)\]")
 IMG_RE = re.compile(r"""<img[^>]*\bsrc=["']([^"']+)["']""")
+KANJI_CHAR_RE = re.compile(r"[\u4e00-\u9fff\u3400-\u4dbf]")
+TAG_RE = re.compile(r"<[^>]+>")
 
 sys.path.insert(0, str(BASE_DIR))
+sys.path.insert(0, str(BASE_DIR / "tools"))
 import templates
+from grammar_breakdown import GrammarMatcher, format_grammar_breakdown_html
 
 
 def media_names(fields: str) -> list[str]:
@@ -109,36 +117,251 @@ def _assign_stable_notetype_id(col: Collection, name: str, target_id: int, mod: 
     return col.models.get(target_id)
 
 
-def create_kanji_notetype(col: Collection) -> dict:
+def _stable_i64(label: str) -> int:
+    """Deterministic signed 64-bit ID for Anki notetype fields and templates."""
+    val = int.from_bytes(hashlib.sha256(label.encode("utf-8")).digest()[:8], "big")
+    return val - (1 << 64) if val >= (1 << 63) else val
+
+
+def _stable_notetype_mod(name: str, fields: list[str], tmpls: list[dict], css: str) -> int:
+    """Deterministic mtime_secs derived from notetype content so re-imports never create `+` duplicates."""
+    h = hashlib.sha256(
+        json.dumps([name, fields, tmpls, css], ensure_ascii=False, sort_keys=True).encode("utf-8")
+    ).digest()
+    # Map into a valid past Unix timestamp range [1700000000, 1767000000)
+    return 1_700_000_000 + (int.from_bytes(h[:4], "big") % 67_000_000)
+
+
+def _create_kukkiri_notetype(
+    col: Collection,
+    name: str,
+    target_id: int,
+    fields: list[str],
+    tmpls: list[dict],
+    css: str,
+) -> dict:
     mm = col.models
-    model = mm.new(templates.KIKU_TYPED_KANJI_MODEL_NAME)
-    model["css"] = templates.KIKU_TYPED_KANJI_CSS
+    model = mm.new(name)
+    model["css"] = css
     model["sortf"] = 0
-    for fname in templates.KIKU_TYPED_KANJI_FIELDS:
-        mm.add_field(model, mm.new_field(fname))
-    for tmpl_def in templates.KIKU_TYPED_KANJI_TEMPLATES:
+    for fname in fields:
+        f = mm.new_field(fname)
+        f["id"] = _stable_i64(f"kukkiri field {name} {fname}")
+        mm.add_field(model, f)
+    for tmpl_def in tmpls:
         t = mm.new_template(tmpl_def["name"])
+        t["id"] = _stable_i64(f"kukkiri tmpl {name} {tmpl_def['name']}")
         t["qfmt"] = tmpl_def["qfmt"]
         t["afmt"] = tmpl_def["afmt"]
         mm.add_template(model, t)
     mm.add(model)
-    return _assign_stable_notetype_id(col, templates.KIKU_TYPED_KANJI_MODEL_NAME, KUKKIRI_KANJI_ID)
+    mod = _stable_notetype_mod(name, fields, tmpls, css)
+    return _assign_stable_notetype_id(col, name, target_id, mod=mod)
+
+
+def create_kanji_notetype(col: Collection) -> dict:
+    return _create_kukkiri_notetype(
+        col,
+        templates.KIKU_TYPED_KANJI_MODEL_NAME,
+        KUKKIRI_KANJI_ID,
+        templates.KIKU_TYPED_KANJI_FIELDS,
+        templates.KIKU_TYPED_KANJI_TEMPLATES,
+        templates.KIKU_TYPED_KANJI_CSS,
+    )
 
 
 def create_intro_notetype(col: Collection) -> dict:
-    mm = col.models
-    model = mm.new(templates.KUKKIRI_INTRO_MODEL_NAME)
-    model["css"] = templates.KUKKIRI_INTRO_CSS
-    model["sortf"] = 0
-    for fname in templates.KUKKIRI_INTRO_FIELDS:
-        mm.add_field(model, mm.new_field(fname))
-    for tmpl_def in templates.KUKKIRI_INTRO_TEMPLATES:
-        t = mm.new_template(tmpl_def["name"])
-        t["qfmt"] = tmpl_def["qfmt"]
-        t["afmt"] = tmpl_def["afmt"]
-        mm.add_template(model, t)
-    mm.add(model)
-    return _assign_stable_notetype_id(col, templates.KUKKIRI_INTRO_MODEL_NAME, KUKKIRI_INTRO_ID)
+    return _create_kukkiri_notetype(
+        col,
+        templates.KUKKIRI_INTRO_MODEL_NAME,
+        KUKKIRI_INTRO_ID,
+        templates.KUKKIRI_INTRO_FIELDS,
+        templates.KUKKIRI_INTRO_TEMPLATES,
+        templates.KUKKIRI_INTRO_CSS,
+    )
+
+
+def create_vocab_notetype(col: Collection) -> dict:
+    return _create_kukkiri_notetype(
+        col,
+        templates.KUKKIRI_VOCAB_MODEL_NAME,
+        KUKKIRI_VOCAB_ID,
+        templates.KUKKIRI_VOCAB_FIELDS,
+        templates.KUKKIRI_VOCAB_TEMPLATES,
+        templates.KUKKIRI_VOCAB_CSS,
+    )
+
+
+def _kata_to_hira(text: str) -> str:
+    return "".join(chr(ord(c) - 0x60) if 0x30A1 <= ord(c) <= 0x30F6 else c for c in (text or ""))
+
+
+@functools.lru_cache(maxsize=2)
+def load_jiten_vocab_freq(path: Path = JITEN_FREQ_ZIP) -> tuple[dict[tuple[str, str], int], dict[str, int]]:
+    """Load Jiten.moe Global word frequency ranks from a Yomitan zip if present."""
+    by_pair: dict[tuple[str, str], int] = {}
+    by_expr: dict[str, int] = {}
+    if not path.is_file():
+        return by_pair, by_expr
+    with zipfile.ZipFile(path) as zf:
+        for name in zf.namelist():
+            if not name.startswith("term_meta_bank_") or not name.endswith(".json"):
+                continue
+            for row in json.loads(zf.read(name)):
+                if len(row) < 3 or row[1] != "freq":
+                    continue
+                expr, meta = row[0], row[2]
+                if not isinstance(meta, dict):
+                    continue
+                reading = ""
+                if "frequency" in meta and isinstance(meta["frequency"], dict):
+                    reading = _kata_to_hira(meta.get("reading", ""))
+                    val = meta["frequency"].get("value")
+                else:
+                    val = meta.get("value")
+                if not isinstance(val, int) or val <= 0:
+                    continue
+                prev = by_expr.get(expr)
+                if prev is None or val < prev:
+                    by_expr[expr] = val
+                if reading:
+                    key = (expr, reading)
+                    prev_p = by_pair.get(key)
+                    if prev_p is None or val < prev_p:
+                        by_pair[key] = val
+    return by_pair, by_expr
+
+
+@functools.lru_cache(maxsize=2)
+def load_kanjium_pitch(path: Path = KANJIUM_ACCENTS_TXT) -> tuple[dict[tuple[str, str], str], dict[str, str]]:
+    """Load primary pitch accent positions from Kanjium's accents.txt if present."""
+    by_pair: dict[tuple[str, str], str] = {}
+    by_expr: dict[str, str] = {}
+    if not path.is_file():
+        return by_pair, by_expr
+    with path.open(encoding="utf-8") as f:
+        for line in f:
+            parts = line.rstrip("\r\n").split("\t")
+            if len(parts) < 3:
+                continue
+            expr, rdg, pos = parts[0], _kata_to_hira(parts[1]), parts[2].strip()
+            m = re.search(r"\d+", pos)
+            if not m:
+                continue
+            first = m.group(0)
+            by_pair.setdefault((expr, rdg), first)
+            by_expr.setdefault(expr, first)
+    return by_pair, by_expr
+
+
+def format_kanji_hover_entry(k_item: dict) -> dict:
+    """Compact offline metadata for Kiku-style hover-over-kanji popovers."""
+    rdgs = []
+    for r in (k_item.get("display_readings") or [])[:3]:
+        lbl = r.get("label") or r.get("reading") or ""
+        pct = r.get("pct")
+        if lbl:
+            rdgs.append(f"{lbl} {pct}%" if pct else lbl)
+    parts = [
+        {"g": c.get("g") or c.get("glyph") or "", "n": c.get("n") or c.get("name") or ""}
+        for c in (k_item.get("components") or [])[:4]
+        if (c.get("g") or c.get("glyph"))
+    ]
+    diff = ""
+    confs = k_item.get("confusables") or []
+    if confs:
+        c0 = confs[0]
+        if c0.get("note"):
+            diff = c0["note"]
+        elif c0.get("selfDiff") and c0.get("twinDiff"):
+            sd = c0["selfDiff"][0]
+            td = c0["twinDiff"][0]
+            diff = f"{k_item['kanji']} has {sd['g']} ({sd['n']}); {c0['k']} has {td['g']} ({td['n']})"
+    words = [
+        [w["expr"], w["rdg"]]
+        for w in (k_item.get("anchor_words") or [])[:3]
+        if w.get("expr")
+    ]
+    return {
+        "kw": k_item.get("keyword", ""),
+        "lv": k_item.get("level", 0),
+        "rdgs": " · ".join(rdgs),
+        "parts": parts,
+        "diff": diff,
+        "words": words,
+    }
+
+
+def build_vocab_confusables(item: dict, kanji_map: dict[str, dict], vocab_map: dict[str, dict]) -> list[dict]:
+    """Find real twin-word lookalikes formed by swapping one kanji for its visual twin."""
+    expr = item["expr"]
+    acc = {_kata_to_hira(r) for r in item.get("accepted_readings") or [item.get("primary_reading", "")]}
+    out: list[dict] = []
+    seen: set[str] = {expr}
+
+    for k in item.get("kanji") or []:
+        ki = kanji_map.get(k)
+        if not ki:
+            continue
+        for tw in ki.get("confusables") or []:
+            tk = tw.get("k") or ""
+            if not tk or tk == k:
+                continue
+            alt_expr = expr.replace(k, tk)
+            if alt_expr in seen or alt_expr not in vocab_map:
+                continue
+            tv = vocab_map[alt_expr]
+            tv_rdgs = [_kata_to_hira(r) for r in tv.get("accepted_readings") or [tv.get("primary_reading", "")]]
+            if any(r in acc for r in tv_rdgs):
+                continue
+            seen.add(alt_expr)
+
+            self_diff = tw.get("selfDiff") or []
+            twin_diff = tw.get("twinDiff") or []
+            sd = next((x for x in self_diff if x.get("g") != tk), self_diff[0] if self_diff else None)
+            td = next((x for x in twin_diff if x.get("g") != k), twin_diff[0] if twin_diff else None)
+
+            out.append(
+                {
+                    "word": alt_expr,
+                    "reading": tv.get("primary_reading", ""),
+                    "readings": tv_rdgs,
+                    "def": tv.get("main_def", ""),
+                    "selfK": k,
+                    "selfKw": ki.get("keyword", ""),
+                    "selfRad": sd.get("g", "") if sd else "",
+                    "selfRadName": sd.get("n", "") if sd else "",
+                    "twinK": tk,
+                    "twinKw": tw.get("kw", ""),
+                    "twinRad": td.get("g", "") if td else "",
+                    "twinRadName": td.get("n", "") if td else "",
+                    "note": tw.get("note", ""),
+                }
+            )
+            if len(out) >= 4:
+                return out
+    return out
+
+
+def format_sentence_words(words: list[list[str]]) -> str:
+    """The words in a sentence the deck hasn't taught, each `[word, reading, meaning]`."""
+    return "".join(
+        '<div class="kv-new-word">'
+        f'<span class="kv-gram-form">{html.escape(word)}{f"（{html.escape(reading)}）" if reading else ""}</span>'
+        f'<span class="kv-gram-gloss">{html.escape(meaning)}</span>'
+        "</div>"
+        for word, reading, meaning in words
+    )
+
+
+def format_clean_vocab_glossary(item: dict) -> str:
+    """Clean dictionary senses + optional usage note for `kukkiri_vocab` page 2."""
+    blocks = []
+    if item.get("notes"):
+        blocks.append(f"<div><i>Note:</i> {html.escape(item['notes'])}</div>")
+    if item.get("glossary"):
+        blocks.append(f"<div>{item['glossary']}</div>")
+    return "".join(blocks)
 
 
 def add_exact_kiku_typed_notetype(col: Collection, kiku_typed_model: dict) -> dict:
@@ -174,6 +397,14 @@ def format_vocab_glossary(item: dict, kanji_kw_map: dict) -> str:
         k_parts.append(f"<b>{html.escape(k)}</b> ({html.escape(kw)})" if kw else f"<b>{html.escape(k)}</b>")
     if k_parts:
         blocks.append("<div><b>Kanji:</b> " + " · ".join(k_parts) + "</div>")
+    if item.get("sentence_grammar") or item.get("word_grammar"):
+        gb_html = format_grammar_breakdown_html(
+            item.get("sentence", ""),
+            item.get("sentence_grammar"),
+            item.get("word_grammar"),
+        )
+        if gb_html:
+            blocks.append(gb_html)
     if item.get("notes"):
         blocks.append(f"<div><i>Note:</i> {html.escape(item['notes'])}</div>")
     if item.get("glossary"):
@@ -181,10 +412,36 @@ def format_vocab_glossary(item: dict, kanji_kw_map: dict) -> str:
     return "".join(blocks)
 
 
-def build_apkg(curriculum_path: Path = DEFAULT_CURRICULUM_PATH, out_path: Path | None = None, media_dir: Path | None = None) -> Path:
+def build_apkg(
+    curriculum_path: Path = DEFAULT_CURRICULUM_PATH,
+    out_path: Path | None = None,
+    media_dir: Path | None = None,
+    grammar_dict: Path | None = None,
+    legacy_kiku: bool = False,
+) -> Path:
     data = json.loads(curriculum_path.read_text(encoding="utf-8"))
     items = data["items"]
-    kanji_kw_map = {x["kanji"]: x["keyword"] for x in items if x["kind"] == "kanji"}
+    if grammar_dict is not None:
+        matcher = GrammarMatcher(grammar_dict)
+        for item in items:
+            if item["kind"] != "vocab":
+                continue
+            if "word_grammar" not in item:
+                wg = matcher.match_vocab_grammar(item["expr"])
+                if wg:
+                    item["word_grammar"] = wg
+            if item.get("sentence") and "sentence_grammar" not in item:
+                pts = matcher.analyze_sentence(item["sentence"], target_expr=item["expr"])
+                if pts:
+                    item["sentence_grammar"] = pts
+
+    kanji_map = {x["kanji"]: x for x in items if x["kind"] == "kanji"}
+    vocab_map = {x["expr"]: x for x in items if x["kind"] == "vocab"}
+    kanji_kw_map = {k: v["keyword"] for k, v in kanji_map.items()}
+    kanji_hover_cache = {k: format_kanji_hover_entry(v) for k, v in kanji_map.items()}
+    jiten_pair, jiten_expr = load_jiten_vocab_freq()
+    pitch_pair, pitch_expr = load_kanjium_pitch()
+
     unlock_counts: dict[str, int] = {}
     for x in items:
         if x["kind"] == "vocab":
@@ -195,20 +452,29 @@ def build_apkg(curriculum_path: Path = DEFAULT_CURRICULUM_PATH, out_path: Path |
 
     with tempfile.TemporaryDirectory(prefix="kukkiri_build_") as tmp:
         tmp_dir = Path(tmp)
-        print("1. Loading exact `kiku_typed` notetype...")
-        kiku_typed_model = load_kiku_typed_model(tmp_dir)
+        kiku_typed_model = None
+        if legacy_kiku:
+            print("1. Loading legacy `kiku_typed` notetype...")
+            kiku_typed_model = load_kiku_typed_model(tmp_dir)
+        else:
+            print("1. Creating native `kukkiri_vocab`, `kukkiri_kanji`, and `kukkiri_intro` notetypes...")
 
         build_col_path = tmp_dir / "build.anki2"
         col = Collection(str(build_col_path))
         try:
             did = col.decks.id(DECK_NAME)
-            vocab_model = add_exact_kiku_typed_notetype(col, kiku_typed_model)
+            if legacy_kiku:
+                assert kiku_typed_model is not None
+                vocab_model = add_exact_kiku_typed_notetype(col, kiku_typed_model)
+                vocab_field_names = [f["name"] for f in vocab_model["flds"]]
+                assert vocab_field_names[0] == "Expression"
+                assert vocab_field_names[23] == "AcceptedReadings"
+            else:
+                vocab_model = create_vocab_notetype(col)
+                vocab_field_names = [f["name"] for f in vocab_model["flds"]]
+                assert vocab_field_names[0] == "Expression"
             kanji_model = create_kanji_notetype(col)
             intro_model = create_intro_notetype(col)
-
-            vocab_field_names = [f["name"] for f in vocab_model["flds"]]
-            assert vocab_field_names[0] == "Expression"
-            assert vocab_field_names[23] == "AcceptedReadings"
 
             due_counter = 1
 
@@ -322,13 +588,14 @@ def build_apkg(curriculum_path: Path = DEFAULT_CURRICULUM_PATH, out_path: Path |
                         col.update_card(c)
                 else:
                     note = col.new_note(vocab_model)
-                    note.guid = note_guid("vocab", item["expr"])
-                    note["Expression"] = item["expr"]
+                    expr = item["expr"]
+                    rdg_hira = _kata_to_hira(item["primary_reading"])
+                    note.guid = note_guid("vocab", expr)
+                    note["Expression"] = expr
                     note["ExpressionFurigana"] = item["furigana"]
                     note["ExpressionReading"] = item["primary_reading"]
+                    note["AcceptedReadings"] = "/".join(item["accepted_readings"])
                     note["MainDefinition"] = item["main_def"]
-                    note["Glossary"] = format_vocab_glossary(item, kanji_kw_map)
-                    # Optional future i+1 sentence/audio/GIF fields (empty by default)
                     note["ExpressionAudio"] = item.get("expression_audio", "")
                     note["Sentence"] = item.get("sentence", "")
                     note["SentenceFurigana"] = item.get("sentence_furigana", "")
@@ -338,20 +605,54 @@ def build_apkg(curriculum_path: Path = DEFAULT_CURRICULUM_PATH, out_path: Path |
                     for field in ("ExpressionAudio", "SentenceAudio", "Picture"):
                         media.update(media_names(note[field]))
 
-                    jpdb_r = item.get("jpdb_rank")
-                    note["Frequency"] = f"JPDB #{jpdb_r} · L{lvl_str}" if jpdb_r else f"L{lvl_str}"
-                    note["FreqSort"] = str(jpdb_r if jpdb_r else 999999)
-                    uk = item["unlock_kanji"]
-                    uk_kw = kanji_kw_map.get(uk, "")
-                    src_tag = "Manabi Core" if item["in_manabi"] else "JMdict + JPDB"
-                    note["MiscInfo"] = f"Level {lvl_str} · {uk} ({uk_kw}) · {src_tag}"
-                    note["AcceptedReadings"] = "/".join(item["accepted_readings"])
+                    jiten_r = (
+                        item.get("jiten_rank")
+                        or jiten_pair.get((expr, rdg_hira))
+                        or jiten_expr.get(expr)
+                    )
+
+                    if legacy_kiku:
+                        note["Glossary"] = format_vocab_glossary(item, kanji_kw_map)
+                        rank_v = jiten_r or item.get("jpdb_rank")
+                        note["Frequency"] = f"Jiten #{jiten_r}" if jiten_r else (f"Level {cur_lvl}")
+                        note["FreqSort"] = str(rank_v if rank_v else 999999)
+                        uk = item["unlock_kanji"]
+                        uk_kw = kanji_kw_map.get(uk, "")
+                        note["MiscInfo"] = f"Level {cur_lvl} · {uk} ({uk_kw})"
+                    else:
+                        pitch_pos = (
+                            item.get("pitch_pos")
+                            or pitch_pair.get((expr, rdg_hira))
+                            or pitch_expr.get(expr)
+                            or ""
+                        )
+                        note["PitchPosition"] = str(pitch_pos)
+                        note["Glossary"] = format_clean_vocab_glossary(item)
+                        note["WordGrammarJson"] = (
+                            safe_json_for_script(item["word_grammar"]) if item.get("word_grammar") else ""
+                        )
+                        note["SentenceGrammarJson"] = (
+                            safe_json_for_script(item["sentence_grammar"]) if item.get("sentence_grammar") else ""
+                        )
+                        note["SentenceWords"] = format_sentence_words(item.get("sentence_words", []))
+                        note["Level"] = str(cur_lvl)
+                        note["JitenRank"] = str(jiten_r) if jiten_r else ""
+                        note["FreqSort"] = str(jiten_r if jiten_r else 999999)
+
+                        sent_plain = TAG_RE.sub("", item.get("sentence", ""))
+                        hover_kanji: dict[str, dict] = {}
+                        for k_ch in KANJI_CHAR_RE.findall(expr + sent_plain):
+                            if k_ch not in hover_kanji and k_ch in kanji_hover_cache:
+                                hover_kanji[k_ch] = kanji_hover_cache[k_ch]
+                        note["KanjiJson"] = safe_json_for_script(hover_kanji) if hover_kanji else ""
+
+                        v_confs = build_vocab_confusables(item, kanji_map, vocab_map)
+                        note["ConfusablesJson"] = safe_json_for_script(v_confs) if v_confs else ""
 
                     note.tags = [
                         "kukkiri",
                         "kukkiri::vocab",
                         f"kukkiri::level::{lvl_str}",
-                        "kukkiri::manabi" if item["in_manabi"] else "kukkiri::jmdict",
                     ]
 
                     col.add_note(note, did)
@@ -418,33 +719,40 @@ def package_addon() -> Path:
     return addon_out
 
 
-def verify_import_addon_and_i1(apkg_path: Path) -> None:
-    sys.path.insert(0, str(ADDON_SRC_DIR.parent))
-    from kukkiri_gate.gate_engine import sync_gate, unlock_all_vocab
+def verify_import_addon_and_i1(apkg_path: Path, legacy_kiku: bool = False) -> None:
+    sys.path.insert(0, str(ADDON_SRC_DIR))
+    from gate_engine import sync_gate, unlock_all_vocab
     sys.path.insert(0, str(BASE_DIR / "tools"))
     from apply_i1_sentences import apply_i1_sentences
 
-    print("\n5. Running end-to-end import verification on throwaway copy of Bee's collection...")
+    use_live = LIVE_ANKI_COL.exists()
+    target_desc = "throwaway copy of Bee's collection" if use_live else "fresh throwaway Anki collection"
+    print(f"\n5. Running end-to-end import verification on {target_desc}...")
+    vocab_nt_id = KIKU_TYPED_ID if legacy_kiku else KUKKIRI_VOCAB_ID
+
     with tempfile.TemporaryDirectory(prefix="kukkiri_verify_") as tmp:
-        copy_path = Path(tmp) / "bee_verify.anki2"
-        shutil.copy2(LIVE_ANKI_COL, copy_path)
+        copy_path = Path(tmp) / "verify.anki2"
+        if use_live:
+            shutil.copy2(LIVE_ANKI_COL, copy_path)
         col = Collection(str(copy_path))
         try:
-            pre_kiku_typed_notes = col.db.scalar(
-                "SELECT COUNT(*) FROM notes WHERE mid=?", KIKU_TYPED_ID
+            pre_vocab_notes = col.db.scalar(
+                "SELECT COUNT(*) FROM notes WHERE mid=?", vocab_nt_id
             )
             pre_nt_names = {m["name"] for m in col.models.all()}
-            print(f"   Before import: kiku_typed notes={pre_kiku_typed_notes}")
 
             col.import_anki_package(ImportAnkiPackageRequest(package_path=str(apkg_path)))
             post_nt_names = {m["name"] for m in col.models.all()}
             added_nts = sorted(post_nt_names - pre_nt_names)
-            post_kiku_typed_notes = col.db.scalar(
-                "SELECT COUNT(*) FROM notes WHERE mid=?", KIKU_TYPED_ID
+            post_vocab_notes = col.db.scalar(
+                "SELECT COUNT(*) FROM notes WHERE mid=?", vocab_nt_id
             )
-            assert added_nts == ["kukkiri_intro", "kukkiri_kanji"], f"Unexpected notetypes: {added_nts}"
-            print(f"   After import: added notetypes={added_nts} (ZERO kiku_typed duplicates!)")
-            print(f"   kiku_typed notes: {pre_kiku_typed_notes} -> {post_kiku_typed_notes} (+{post_kiku_typed_notes - pre_kiku_typed_notes})")
+            if legacy_kiku and use_live:
+                assert added_nts == ["kukkiri_intro", "kukkiri_kanji"], f"Unexpected notetypes: {added_nts}"
+            elif not legacy_kiku:
+                assert added_nts == ["kukkiri_intro", "kukkiri_kanji", "kukkiri_vocab"], f"Unexpected notetypes: {added_nts}"
+            print(f"   After import: added notetypes={added_nts}")
+            print(f"   Vocab notes: {pre_vocab_notes} -> {post_vocab_notes} (+{post_vocab_notes - pre_vocab_notes})")
 
             did = col.decks.id_for_name(DECK_NAME)
             assert did is not None
@@ -492,15 +800,14 @@ def verify_import_addon_and_i1(apkg_path: Path) -> None:
                 k_ch = k_flds.split("\x1f")[0]
                 kanji_max_due[k_ch] = max(kanji_max_due.get(k_ch, -1), due)
 
-            k_re = re.compile(r"[\u4e00-\u9fff\u3400-\u4dbf]")
             due_violations = 0
             for v_flds, v_due in col.db.all(
                 "SELECT n.flds, c.due FROM cards c JOIN notes n ON c.nid=n.id WHERE c.did=? AND n.mid=?",
                 did,
-                KIKU_TYPED_ID,
+                vocab_nt_id,
             ):
                 expr = v_flds.split("\x1f")[0]
-                for k_ch in set(k_re.findall(expr)):
+                for k_ch in set(KANJI_CHAR_RE.findall(expr)):
                     if k_ch not in kanji_max_due or kanji_max_due[k_ch] >= v_due:
                         due_violations += 1
             assert due_violations == 0, f"Found {due_violations} due violations!"
@@ -513,7 +820,7 @@ def verify_import_addon_and_i1(apkg_path: Path) -> None:
                 for flds in col.db.list(
                     "SELECT n.flds FROM cards c JOIN notes n ON c.nid=n.id WHERE c.did=? AND n.mid=?",
                     did,
-                    KIKU_TYPED_ID,
+                    vocab_nt_id,
                 )
                 for name in media_names(flds)
             }
@@ -531,6 +838,16 @@ def verify_import_addon_and_i1(apkg_path: Path) -> None:
                 q, a = card.question(), card.answer()
                 assert "Invalid template" not in q and "Invalid template" not in a
                 assert "Back template has a problem" not in a
+            if not legacy_kiku:
+                matsu_cids = col.find_cards(f'deck:"{DECK_NAME}" tag:kukkiri::vocab "Expression:待つ"')
+                assert len(matsu_cids) == 1
+                mc = col.get_card(matsu_cids[0])
+                mq, ma = mc.question(), mc.answer()
+                assert "Level 3" in mq and "kv-front-word" in mq
+                assert "kv-hero-row" in ma and "kv-j-kanji" in ma and "kv-j-confs" in ma
+                assert "持つ" in ma  # Lookalike twin word wired into ConfusablesJson!
+                if JITEN_FREQ_ZIP.is_file():
+                    assert "Jiten #" in ma
             print(f"   Rendered {len(sample_cids)} base card templates cleanly (0 template errors)!")
 
             # Verify Kukkiri Gate add-on engine end-to-end
@@ -544,7 +861,7 @@ def verify_import_addon_and_i1(apkg_path: Path) -> None:
             intro_susp = col.find_cards(f'deck:"{DECK_NAME}" (tag:kukkiri::intro OR tag:kukkiri::milestone) is:suspended')
             assert len(intro_susp) == 0, "Intro/milestone cards should NEVER be suspended by Kukkiri Gate!"
             assert rep1.vision_rank == "ぼんやり (L01–10)" and not rep1.level60_complete
-            assert rep1.vocab_locked_now == post_kiku_typed_notes - pre_kiku_typed_notes
+            assert rep1.vocab_locked_now == post_vocab_notes - pre_vocab_notes
 
             # Simulate Guru on 人, 一, 目, 見 + 2 lapses on 見
             for target_k in ("人", "一", "目", "見"):
@@ -606,13 +923,21 @@ def main():
     parser.add_argument("--curriculum", type=Path, default=DEFAULT_CURRICULUM_PATH)
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--media-dir", type=Path, default=None, help="Folder holding the audio and pictures the curriculum names")
+    parser.add_argument("--grammar-dict", type=Path, default=None, help="Optional path to Bee's grammar_search_en.json to attach grammar breakdowns on the fly")
+    parser.add_argument("--legacy-kiku", action="store_true", help="Use legacy `kiku_typed` vocab notetype instead of native `kukkiri_vocab`")
     parser.add_argument("--skip-verify", action="store_true")
     args = parser.parse_args()
 
-    apkg_path = build_apkg(args.curriculum, args.out, args.media_dir)
+    apkg_path = build_apkg(
+        args.curriculum,
+        args.out,
+        args.media_dir,
+        grammar_dict=args.grammar_dict,
+        legacy_kiku=args.legacy_kiku,
+    )
     package_addon()
-    if not args.skip_verify and LIVE_ANKI_COL.exists():
-        verify_import_addon_and_i1(apkg_path)
+    if not args.skip_verify:
+        verify_import_addon_and_i1(apkg_path, legacy_kiku=args.legacy_kiku)
 
 
 if __name__ == "__main__":

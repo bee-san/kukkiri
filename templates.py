@@ -584,15 +584,15 @@ KUKKIRI_INTRO_CARDS = [
             '<div class="kwk-intro-demo">'
             '<span class="kwk-badge kwk-badge-meaning">KANJI MEANING</span>'
             '<span class="kwk-badge kwk-badge-reading">KANJI READING</span>'
-            '<span class="kwk-badge kwk-badge-vocab">kiku_typed VOCAB</span>'
+            '<span class="kwk-badge kwk-badge-vocab">VOCAB</span>'
             '</div>'
-            '<div class="kwk-intro-sub" style="margin-top:14px">Every card is typed — color pills tell you instantly whether to type English or Kana.</div>'
+            '<div class="kwk-intro-sub" style="margin-top:14px">Every card is typed — type English on Kanji Meaning cards, and Kana/Romaji on Kanji Reading and Vocab cards.</div>'
         ),
         "BackHtml": (
             '<ul class="kwk-intro-list">'
             '<li><span class="kwk-badge kwk-badge-meaning">KANJI MEANING</span> Type the <strong>English meaning</strong>. Common synonyms and small typos are accepted automatically.</li>'
             '<li><span class="kwk-badge kwk-badge-reading">KANJI READING</span> Type any major <strong>reading</strong> in romaji or kana (auto-converts to hiragana). The back shows real-world ON/KUN usage percentages.</li>'
-            '<li><span class="kwk-badge kwk-badge-vocab">kiku_typed VOCAB</span> Uses your exact <code>kiku_typed</code> notetype — type the word reading to lock the kanji into real Japanese vocabulary.</li>'
+            '<li><span class="kwk-badge kwk-badge-vocab">VOCAB</span> Type the word reading in romaji or kana. Hover (or tap) any kanji on the back for its radicals and related words, and click <strong>1 / 2</strong> for the full dictionary entry.</li>'
             '<li><strong>Grading:</strong> Green <strong>✓</strong> &rarr; <strong>Good</strong>. Red <strong>✗</strong> or a <strong>⚡ Lookalike Trap</strong> &rarr; <strong>Again</strong>.</li>'
             '<li><strong>Optional Desktop Add-on (Kukkiri Gate):</strong> Want true WaniKani Guru-gating? Install <code>kukkiri_gate.ankiaddon</code> to keep new vocab locked until all their kanji reach 5+ day intervals.</li>'
             '</ul>'
@@ -2518,4 +2518,1641 @@ KIKU_TYPED_KANJI_TEMPLATES = [
     {"name": "Kanji Meaning", "qfmt": MEANING_FRONT, "afmt": MEANING_BACK},
     {"name": "Kanji Reading", "qfmt": READING_FRONT, "afmt": READING_BACK},
     {"name": "Twin Picker", "qfmt": TWIN_PICKER_FRONT, "afmt": TWIN_PICKER_BACK},
+]
+
+
+# ===========================================================================
+# Native `kukkiri_vocab` Note Type (Zero External Media / Kiku-Free)
+# Kiku Expression+Picture hero geometry x Lapis calm typography x Kiku kanji hover
+# ===========================================================================
+
+KUKKIRI_VOCAB_MODEL_NAME = "kukkiri_vocab"
+
+KUKKIRI_VOCAB_FIELDS = [
+    "Expression",
+    "ExpressionFurigana",
+    "ExpressionReading",
+    "AcceptedReadings",
+    "ExpressionAudio",
+    "PitchPosition",
+    "MainDefinition",
+    "Glossary",
+    "WordGrammarJson",
+    "Sentence",
+    "SentenceFurigana",
+    "SentenceAudio",
+    "Picture",
+    "SentenceTranslation",
+    "SentenceGrammarJson",
+    "Level",
+    "JitenRank",
+    "FreqSort",
+    "KanjiJson",
+    "ConfusablesJson",
+    "SentenceWords",
+]
+
+SHARED_VOCAB_JS = r"""
+(function () {
+  if (window.__kwkVocab) return;
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function toHira(s) {
+    var out = "";
+    s = String(s || "");
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      out += (c >= 0x30a1 && c <= 0x30f6) ? String.fromCharCode(c - 0x60) : s.charAt(i);
+    }
+    return out;
+  }
+
+  function normReading(s) {
+    s = String(s || "").replace(/[\s　]+/g, "");
+    if (window.__tmwKana) s = window.__tmwKana(s, true);
+    return toHira(s);
+  }
+
+  function normEn(s) {
+    return String(s || "")
+      .toLowerCase()
+      .replace(/['’`]/g, "")
+      .replace(/[^a-z0-9\s-]/g, " ")
+      .replace(/-/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .replace(/^(to|a|an|the)\s+/, "");
+  }
+
+  function readJson(id, fallback) {
+    var el = document.getElementById(id);
+    if (!el) return fallback;
+    try {
+      var txt = (el.textContent || "").trim();
+      return txt ? JSON.parse(txt) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function extractTypedFromCode(code) {
+    if (!code || code.tagName === "INPUT") return null;
+    var typed = "";
+    var arrow = code.querySelector("#typearrow");
+    if (!arrow) {
+      var good = code.querySelectorAll(".typeGood");
+      for (var g = 0; g < good.length; g++) typed += good[g].textContent;
+    } else {
+      for (var n = code.firstChild; n && n !== arrow; n = n.nextSibling) {
+        if (n.nodeType === 3) typed += n.nodeValue;
+        else if (n.nodeType === 1 && n.tagName !== "BR" && !/typeMissed/.test(n.className)) {
+          typed += n.textContent;
+        }
+      }
+    }
+    return typed.trim();
+  }
+
+  function splitMoras(kana) {
+    var s = toHira(kana || "");
+    var m = s.match(/.[ゃゅょぁぃぅぇぉ]?/g);
+    return m && m.length ? m : (s ? [s] : []);
+  }
+
+  function parsePitchPos(raw) {
+    var m = String(raw || "").match(/\d+/);
+    return m ? parseInt(m[0], 10) : null;
+  }
+
+  function pitchCategory(moraCount, pos) {
+    if (pos == null || moraCount <= 0) return "";
+    if (pos === 0) return "heiban";
+    if (pos === 1) return "atamadaka";
+    if (pos >= moraCount) return "odaka";
+    return "nakadaka";
+  }
+
+  function renderPitchGraph(kana, pos, colorize) {
+    var moras = splitMoras(kana);
+    if (!moras.length || pos == null) return "";
+    var cat = pitchCategory(moras.length, pos);
+    var parts = [];
+    for (var i = 0; i < moras.length; i++) {
+      var n = i + 1;
+      var cls = "kv-mora";
+      if (pos === 0) {
+        if (n >= 2) cls += " is-high";
+      } else if (pos === 1) {
+        if (n === 1) cls += " is-drop";
+      } else {
+        if (n >= 2 && n < pos) cls += " is-high";
+        if (n === pos) cls += " is-drop";
+      }
+      parts.push('<span class="' + cls + '">' + esc(moras[i]) + "</span>");
+    }
+    var catCls = colorize && cat ? " kv-pitch-" + cat : "";
+    return (
+      '<span class="kv-pitch-graph' + catCls + '" title="' + esc(cat + " (" + pos + ")") + '">' +
+      parts.join("") +
+      '<span class="kv-pitch-num">[' + pos + "]</span></span>"
+    );
+  }
+
+  function gradeVocab(typedRaw, acceptedReadings, mainDef, confusables, lastRawAscii) {
+    if (typedRaw === null) return { status: "preview" };
+    var cleaned = String(typedRaw || "").trim();
+    if (!cleaned) return { status: "none", typed: "" };
+    var kana = normReading(cleaned);
+    if (!kana) return { status: "none", typed: "" };
+
+    var acc = [];
+    for (var i = 0; i < (acceptedReadings || []).length; i++) {
+      var r = normReading(acceptedReadings[i]);
+      if (r && acc.indexOf(r) < 0) acc.push(r);
+    }
+
+    var hit = acc.indexOf(kana);
+    if (hit >= 0) {
+      return { status: "good", typed: kana, hitIdx: hit };
+    }
+
+    // 1. Confused-kanji Lookalike Trap check
+    var confs = confusables || [];
+    for (var c = 0; c < confs.length; c++) {
+      var cf = confs[c];
+      var rs = [cf.reading].concat(cf.readings || []);
+      for (var j = 0; j < rs.length; j++) {
+        if (rs[j] && normReading(rs[j]) === kana) {
+          return { status: "trap", typed: kana, conf: cf };
+        }
+      }
+    }
+
+    // 2. Wrong-mode check (typed English meaning instead of Japanese reading)
+    var enSrc = lastRawAscii || cleaned;
+    var en = normEn(enSrc);
+    if (en.length >= 3 && mainDef) {
+      var defParts = String(mainDef).split(/[,;/()]+/);
+      for (var d = 0; d < defParts.length; d++) {
+        var nd = normEn(defParts[d]);
+        if (nd.length >= 3 && (nd === en || nd.indexOf(en) >= 0 || en.indexOf(nd) >= 0)) {
+          return { status: "wrong_mode", typed: String(enSrc).trim() };
+        }
+      }
+    }
+
+    return { status: "bad", typed: kana };
+  }
+
+  function applyGrammarSpans(el, points) {
+    if (!el || !points || !points.length) return;
+    var sorted = points.slice().sort(function (a, b) { return a.start - b.start; });
+    var nodes = [];
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!node.nodeValue) return NodeFilter.FILTER_REJECT;
+        var p = node.parentNode;
+        while (p && p !== el) {
+          if (p.tagName === "RT" || p.tagName === "RP") return NodeFilter.FILTER_REJECT;
+          p = p.parentNode;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var off = 0;
+    var cur;
+    while ((cur = walker.nextNode())) {
+      nodes.push({ node: cur, start: off, end: off + cur.nodeValue.length });
+      off += cur.nodeValue.length;
+    }
+    for (var pi = sorted.length - 1; pi >= 0; pi--) {
+      var pt = sorted[pi];
+      for (var ni = nodes.length - 1; ni >= 0; ni--) {
+        var tn = nodes[ni];
+        var s = Math.max(pt.start, tn.start);
+        var e = Math.min(pt.end, tn.end);
+        if (s >= e) continue;
+        var ls = s - tn.start;
+        var le = e - tn.start;
+        var txt = tn.node.nodeValue;
+        var frag = document.createDocumentFragment();
+        if (ls > 0) frag.appendChild(document.createTextNode(txt.slice(0, ls)));
+        var sp = document.createElement("span");
+        sp.className = "kv-gspan";
+        sp.setAttribute("data-gidx", String(pi));
+        sp.textContent = txt.slice(ls, le);
+        frag.appendChild(sp);
+        if (le < txt.length) frag.appendChild(document.createTextNode(txt.slice(le)));
+        tn.node.parentNode.replaceChild(frag, tn.node);
+      }
+    }
+  }
+
+  function wrapKanjiForHover(rootEl, kanjiMap) {
+    if (!rootEl || !kanjiMap) return;
+    var KANJI_RE = /[\u4e00-\u9fff\u3400-\u4dbf]/;
+    var nodes = [];
+    var walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!node.nodeValue || !KANJI_RE.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = node.parentNode;
+        while (p && p !== rootEl) {
+          if (p.tagName === "RT" || p.tagName === "RP" || (p.classList && p.classList.contains("kv-khover"))) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          p = p.parentNode;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var cur;
+    while ((cur = walker.nextNode())) nodes.push(cur);
+    for (var i = 0; i < nodes.length; i++) {
+      var tn = nodes[i];
+      var txt = tn.nodeValue;
+      var frag = document.createDocumentFragment();
+      for (var j = 0; j < txt.length; j++) {
+        var ch = txt.charAt(j);
+        if (kanjiMap[ch]) {
+          var sp = document.createElement("span");
+          sp.className = "kv-khover";
+          sp.setAttribute("data-kanji", ch);
+          sp.textContent = ch;
+          frag.appendChild(sp);
+        } else {
+          frag.appendChild(document.createTextNode(ch));
+        }
+      }
+      tn.parentNode.replaceChild(frag, tn);
+    }
+  }
+
+  var PREFS_KEY = "kukkiri_vocab_prefs_v1";
+  function loadPrefs() {
+    var def = { furiMode: "hover", showGram: true, pitchColor: true, showTrans: false };
+    try {
+      var raw = window.localStorage && window.localStorage.getItem(PREFS_KEY);
+      if (raw) {
+        var obj = JSON.parse(raw);
+        if (obj && typeof obj === "object") {
+          if (obj.furiMode === "hover" || obj.furiMode === "always") def.furiMode = obj.furiMode;
+          if (typeof obj.showGram === "boolean") def.showGram = obj.showGram;
+          if (typeof obj.pitchColor === "boolean") def.pitchColor = obj.pitchColor;
+          if (typeof obj.showTrans === "boolean") def.showTrans = obj.showTrans;
+        }
+      }
+    } catch (e) {}
+    return def;
+  }
+
+  function savePrefs(p) {
+    try {
+      if (window.localStorage) window.localStorage.setItem(PREFS_KEY, JSON.stringify(p));
+    } catch (e) {}
+  }
+
+  window.__kwkVocab = {
+    esc: esc,
+    toHira: toHira,
+    normReading: normReading,
+    readJson: readJson,
+    extractTypedFromCode: extractTypedFromCode,
+    splitMoras: splitMoras,
+    parsePitchPos: parsePitchPos,
+    pitchCategory: pitchCategory,
+    renderPitchGraph: renderPitchGraph,
+    gradeVocab: gradeVocab,
+    applyGrammarSpans: applyGrammarSpans,
+    wrapKanjiForHover: wrapKanjiForHover,
+    loadPrefs: loadPrefs,
+    savePrefs: savePrefs
+  };
+})();
+"""
+
+VOCAB_FRONT = (
+    """<!-- kukkiri_vocab: Front (Typed Reading) -->
+<div class="kv-canvas kv-fade" data-side="front">
+  <div class="kv-meta-row">
+    <span id="kv-lvl-lbl">{{#Level}}Level {{Level}}{{/Level}}</span>
+    <span></span>
+  </div>
+  <div class="kv-front-center">
+    <div class="kv-front-word">{{Expression}}</div>
+    <div class="kv-type-wrap">{{type:ExpressionReading}}</div>
+  </div>
+</div>
+
+<script>
+"""
+    + SHARED_KANA_JS
+    + r"""
+(function () {
+  var lvlEl = document.getElementById("kv-lvl-lbl");
+  if (lvlEl && lvlEl.textContent) {
+    lvlEl.textContent = lvlEl.textContent.replace(/Level\s+0+(\d)/, "Level $1");
+  }
+  var convert = window.__tmwKana;
+  window.__kwkLastRaw = "";
+
+  var finalize = function () {
+    var el = document.getElementById("typeans");
+    if (el && el.tagName === "INPUT") el.value = convert(el.value, true);
+  };
+  if (!window.__kwkVocabFrontBound) {
+    window.__kwkVocabFrontBound = true;
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" && ev.target && ev.target.id === "typeans" && !ev.isComposing) finalize();
+    }, true);
+    if (typeof window.getTypedAnswer === "function" && !window.getTypedAnswer.__tmw) {
+      var orig = window.getTypedAnswer;
+      window.getTypedAnswer = function () { finalize(); return orig.apply(this, arguments); };
+      window.getTypedAnswer.__tmw = true;
+    }
+  }
+
+  var input = document.getElementById("typeans");
+  if (!input || input.tagName !== "INPUT" || input.__tmw) return;
+  input.__tmw = true;
+  input.setAttribute("placeholder", "romaji or かな");
+  input.setAttribute("autocomplete", "off");
+  input.setAttribute("autocapitalize", "off");
+  input.setAttribute("spellcheck", "false");
+  ["keydown", "keyup", "keypress"].forEach(function (evName) {
+    input.addEventListener(evName, function (e) {
+      if (e.key !== "Enter") e.stopPropagation();
+    });
+  });
+
+  var composing = false;
+  input.addEventListener("compositionstart", function () { composing = true; });
+  input.addEventListener("compositionend", function () { composing = false; });
+  input.addEventListener("input", function () {
+    if (composing) return;
+    if (/^[a-zA-Z\s]+$/.test(input.value)) window.__kwkLastRaw = input.value;
+    var val = input.value;
+    var pos = input.selectionStart;
+    if (pos == null) { input.value = convert(val, false); return; }
+    var before = convert(val.slice(0, pos), false);
+    var after = convert(val.slice(pos), false);
+    var next = before + after;
+    if (next !== val) {
+      input.value = next;
+      try { input.setSelectionRange(before.length, before.length); } catch (e) {}
+    }
+  });
+  setTimeout(function () { try { input.focus(); } catch (e) {} }, 40);
+})();
+</script>
+"""
+)
+
+VOCAB_BACK = (
+    """<!-- kukkiri_vocab: Back -->
+<div class="kv-canvas kv-fade" id="kv-root" data-side="back">
+  <div class="kv-meta-row">
+    <span id="kv-lvl-lbl">{{#Level}}Level {{Level}}{{/Level}}</span>
+    <div class="kv-meta-right">
+      {{#JitenRank}}<span class="kv-freq" id="kv-freq" title="Jiten global frequency rank">Jiten #{{JitenRank}}</span>{{/JitenRank}}
+      <button id="kv-prefs-btn" type="button" class="kv-icon-btn" title="Card preferences" aria-label="Card preferences">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+    <div class="kv-prefs-pop" id="kv-prefs-pop" style="display:none"></div>
+  </div>
+
+  <!-- Hero Row: Expression Tile + Scene Image Tile (Kiku Geometry) -->
+  <div class="kv-hero-row{{#Picture}} has-pic{{/Picture}}">
+    <div class="kv-word-tile">
+      <div class="kv-word-line">
+        <div id="kv-hero-word" class="kv-back-word">{{#ExpressionFurigana}}{{furigana:ExpressionFurigana}}{{/ExpressionFurigana}}{{^ExpressionFurigana}}{{Expression}}{{/ExpressionFurigana}}</div>
+        {{#ExpressionAudio}}<span class="kv-audio-slot">{{ExpressionAudio}}</span>{{/ExpressionAudio}}
+      </div>
+      <div class="kv-sub-row" id="kv-sub-row"></div>
+    </div>
+    {{#Picture}}<div id="kv-pic-tile" class="kv-pic-tile" title="Click to expand">{{Picture}}</div>{{/Picture}}
+  </div>
+
+  <div class="kv-type-hidden">{{type:ExpressionReading}}</div>
+
+  <!-- Confused-Kanji Contrast (auto-shown on lookalike miss, or toggled from footer) -->
+  <div id="kv-contrast-slot"></div>
+
+  <!-- Full-Width Example Sentence + Inline Grammar -->
+  {{#Sentence}}
+  <div class="kv-sent-block" id="kv-sent-block">
+    <div class="kv-sent-line">
+      <div id="kv-sent-jp" class="kv-sent-jp">{{#SentenceFurigana}}{{furigana:SentenceFurigana}}{{/SentenceFurigana}}{{^SentenceFurigana}}{{Sentence}}{{/SentenceFurigana}}</div>
+      {{#SentenceAudio}}<span class="kv-audio-slot kv-audio-sm">{{SentenceAudio}}</span>{{/SentenceAudio}}
+    </div>
+    {{#SentenceTranslation}}
+    <div id="kv-sent-en" class="kv-sent-en"></div>
+    <div style="display:none" id="kv-d-tr">{{SentenceTranslation}}</div>
+    {{/SentenceTranslation}}
+    {{#SentenceWords}}<div class="kv-new-words">{{SentenceWords}}</div>{{/SentenceWords}}
+    <div id="kv-gram-notes" class="kv-gram-notes" style="display:none"></div>
+  </div>
+  {{/Sentence}}
+
+  <!-- Full-Width Definition Box (Kiku Left-Accent + Lapis 1/2 Cycle) -->
+  <div class="kv-def-wrap">
+    <div class="kv-def-head">
+      <span id="kv-def-label">Definition</span>
+      <button id="kv-def-pager" type="button" class="kv-def-pager" style="display:none">1 / 2 ▸</button>
+    </div>
+    <div class="kv-def-box">
+      <div id="kv-def-page0">
+        <div class="kv-def-primary">{{MainDefinition}}</div>
+      </div>
+      <div id="kv-def-page1" class="kv-def-glossary" style="display:none">{{Glossary}}</div>
+      <div id="kv-word-gram" class="kv-def-gram" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- Quiet Kanji & Comparison Footer -->
+  <div class="kv-foot" id="kv-foot" style="display:none"></div>
+</div>
+
+<!-- Floating Hover-over-Kanji Card & Image Lightbox Hosts -->
+<div id="kv-float-root"></div>
+<div id="kv-lb-root"></div>
+
+<!-- Structured Card Data -->
+<script type="application/json" id="kv-j-kanji">{{KanjiJson}}</script>
+<script type="application/json" id="kv-j-confs">{{ConfusablesJson}}</script>
+<script type="application/json" id="kv-j-wgram">{{WordGrammarJson}}</script>
+<script type="application/json" id="kv-j-sgram">{{SentenceGrammarJson}}</script>
+<div style="display:none" id="kv-d-expr">{{Expression}}</div>
+<div style="display:none" id="kv-d-rdg">{{ExpressionReading}}</div>
+<div style="display:none" id="kv-d-acc">{{AcceptedReadings}}</div>
+<div style="display:none" id="kv-d-pitch">{{PitchPosition}}</div>
+<div style="display:none" id="kv-d-def">{{MainDefinition}}</div>
+<div style="display:none" id="kv-d-gloss">{{Glossary}}</div>
+
+<script>
+"""
+    + SHARED_KANA_JS
+    + "\n"
+    + SHARED_VOCAB_JS
+    + r"""
+(function () {
+  var V = window.__kwkVocab;
+  if (!V) return;
+
+  // Clean up any floating overlay left from a previous card in Anki's persistent webview
+  var floatRoot = document.getElementById("kv-float-root");
+  var lbRoot = document.getElementById("kv-lb-root");
+  if (floatRoot) floatRoot.innerHTML = "";
+  if (lbRoot) lbRoot.innerHTML = "";
+
+  var lvlEl = document.getElementById("kv-lvl-lbl");
+  if (lvlEl && lvlEl.textContent) {
+    lvlEl.textContent = lvlEl.textContent.replace(/Level\s+0+(\d)/, "Level $1");
+  }
+  var freqEl = document.getElementById("kv-freq");
+  if (freqEl && freqEl.textContent) {
+    freqEl.textContent = freqEl.textContent.replace(/#(\d+)/, function (_, num) {
+      return "#" + Number(num).toLocaleString();
+    });
+  }
+
+  var expr = (document.getElementById("kv-d-expr").textContent || "").trim();
+  var primaryRdg = V.toHira((document.getElementById("kv-d-rdg").textContent || "").trim());
+  var rawAcc = (document.getElementById("kv-d-acc").textContent || "").split(/[\/／、,，・;；|]+/);
+  var accepted = [];
+  if (primaryRdg) accepted.push(primaryRdg);
+  for (var i = 0; i < rawAcc.length; i++) {
+    var r = V.toHira(rawAcc[i].replace(/[\s　]+/g, ""));
+    if (r && accepted.indexOf(r) < 0) accepted.push(r);
+  }
+  var pitchPos = V.parsePitchPos((document.getElementById("kv-d-pitch").textContent || "").trim());
+  var mainDef = (document.getElementById("kv-d-def").textContent || "").trim();
+  var glossTxt = (document.getElementById("kv-d-gloss").textContent || "").trim();
+
+  var kanjiMap = V.readJson("kv-j-kanji", {});
+  var confs = V.readJson("kv-j-confs", []);
+  var wordGram = V.readJson("kv-j-wgram", null);
+  var sentGram = V.readJson("kv-j-sgram", []);
+  var prefs = V.loadPrefs();
+
+  // Extract & grade typed answer
+  var code = document.getElementById("typeans");
+  var typedRaw = V.extractTypedFromCode(code);
+  if (code) code.style.display = "none";
+  var res = V.gradeVocab(typedRaw, accepted, mainDef, confs, window.__kwkLastRaw || "");
+  window.__kwkLastRaw = "";
+
+  // Pitch accent color on hero word + sub-row (verdict + pitch graph + alt readings)
+  var heroEl = document.getElementById("kv-hero-word");
+  var subRow = document.getElementById("kv-sub-row");
+  var moras = V.splitMoras(primaryRdg);
+  var pCat = V.pitchCategory(moras.length, pitchPos);
+
+  function renderHeroAndSub() {
+    if (heroEl && pCat) {
+      heroEl.classList.remove("pitch-heiban", "pitch-atamadaka", "pitch-nakadaka", "pitch-odaka");
+      if (prefs.pitchColor) heroEl.classList.add("pitch-" + pCat);
+    }
+    if (!subRow) return;
+    var parts = [];
+    if (res.status === "good") {
+      parts.push('<span class="kv-verdict is-good">✓ ' + V.esc(res.typed) + "</span>");
+    } else if (res.status === "trap" || res.status === "bad") {
+      parts.push(
+        '<span class="kv-verdict is-bad">✗ <s>' + V.esc(res.typed) + '</s> <span class="kv-arrow">→</span> ' +
+        '<span class="kv-correct-rdg">' + V.esc(primaryRdg) + "</span></span>"
+      );
+    } else if (res.status === "wrong_mode") {
+      parts.push('<span class="kv-verdict is-info">Entered English (“' + V.esc(res.typed) + "”) — type the reading</span>");
+    } else if (primaryRdg) {
+      parts.push('<span class="kv-verdict is-none">' + V.esc(primaryRdg) + "</span>");
+    }
+
+    var pitchHtml = V.renderPitchGraph(primaryRdg, pitchPos, prefs.pitchColor);
+    if (pitchHtml) {
+      if (parts.length) parts.push('<span class="kv-dot-sep">·</span>');
+      parts.push(pitchHtml);
+    }
+    if (accepted.length > 1) {
+      parts.push('<span class="kv-dot-sep">·</span><span class="kv-alt-rdg">also ' + V.esc(accepted.slice(1).join(" / ")) + "</span>");
+    }
+    subRow.innerHTML = parts.join("");
+  }
+  renderHeroAndSub();
+
+  // Confused-Kanji Contrast Box
+  var contrastSlot = document.getElementById("kv-contrast-slot");
+  var manualContrast = false;
+  var quizOpen = false;
+
+  function renderContrast() {
+    if (!contrastSlot) return;
+    var cf = (res.status === "trap" && res.conf) ? res.conf : (manualContrast && confs.length ? confs[0] : null);
+    if (!cf) {
+      contrastSlot.innerHTML = "";
+      return;
+    }
+    var lead = res.status === "trap"
+      ? '<span>You typed <strong>' + V.esc(res.typed) + '</strong> — that’s <strong>' + V.esc(cf.word) + '</strong>, not <strong>' + V.esc(expr) + "</strong></span>"
+      : '<span>Easily confused with <strong>' + V.esc(cf.word) + "</strong></span>";
+
+    var selfRadHtml = cf.selfRad
+      ? '<div class="kv-rad-callout kv-rad-a"><span class="kv-rad-glyph">' + V.esc(cf.selfRad) + "</span><span>" + V.esc(cf.selfRadName || "") + "</span></div>"
+      : "";
+    var twinRadHtml = cf.twinRad
+      ? '<div class="kv-rad-callout kv-rad-b"><span class="kv-rad-glyph">' + V.esc(cf.twinRad) + "</span><span>" + V.esc(cf.twinRadName || "") + "</span></div>"
+      : "";
+
+    var diffLine = "";
+    if (cf.note) {
+      diffLine = V.esc(cf.note);
+      if (cf.selfK) diffLine = diffLine.split(V.esc(cf.selfK)).join('<span class="k-big">' + V.esc(cf.selfK) + "</span>");
+      if (cf.twinK) diffLine = diffLine.split(V.esc(cf.twinK)).join('<span class="k-big">' + V.esc(cf.twinK) + "</span>");
+      if (cf.selfRad && cf.selfRad !== cf.selfK && cf.selfRad !== cf.twinK) {
+        diffLine = diffLine.split(V.esc(cf.selfRad)).join('<span class="r-a">' + V.esc(cf.selfRad) + "</span>");
+      }
+      if (cf.twinRad && cf.twinRad !== cf.selfK && cf.twinRad !== cf.twinK) {
+        diffLine = diffLine.split(V.esc(cf.twinRad)).join('<span class="r-b">' + V.esc(cf.twinRad) + "</span>");
+      }
+    } else if (cf.selfRad && cf.twinRad) {
+      diffLine =
+        '<span class="k-big">' + V.esc(cf.selfK) + '</span> has <span class="r-a">' + V.esc(cf.selfRad) + " " + V.esc(cf.selfRadName || "") + "</span> (" + V.esc(cf.selfKw || "") + ")" +
+        "&nbsp;·&nbsp;" +
+        '<span class="k-big">' + V.esc(cf.twinK) + '</span> has <span class="r-b">' + V.esc(cf.twinRad) + " " + V.esc(cf.twinRadName || "") + "</span> (" + V.esc(cf.twinKw || "") + ")";
+    }
+
+    contrastSlot.innerHTML =
+      '<div class="kv-contrast">' +
+        '<div class="kv-contrast-top">' +
+          lead +
+          '<button id="kv-quiz-btn" type="button" class="kv-link-btn">' + (quizOpen ? "Close" : "Quick check") + "</button>" +
+        "</div>" +
+        '<div class="kv-contrast-pair">' +
+          '<div class="kv-contrast-side">' +
+            '<div class="kv-contrast-kanji">' + V.esc(cf.selfK || expr.charAt(0)) + "</div>" +
+            "<div>" +
+              '<div class="kv-contrast-word">' + V.esc(expr) + '<span class="kv-contrast-rdg">' + V.esc(primaryRdg) + "</span></div>" +
+              '<div class="kv-contrast-def">' + V.esc(mainDef) + "</div>" +
+              selfRadHtml +
+            "</div>" +
+          "</div>" +
+          '<div class="kv-vs">vs</div>' +
+          '<div class="kv-contrast-side">' +
+            '<div class="kv-contrast-kanji">' + V.esc(cf.twinK || (cf.word || "").charAt(0)) + "</div>" +
+            "<div>" +
+              '<div class="kv-contrast-word">' + V.esc(cf.word) + '<span class="kv-contrast-rdg">' + V.esc(cf.reading) + "</span></div>" +
+              '<div class="kv-contrast-def">' + V.esc(cf.def || "") + "</div>" +
+              twinRadHtml +
+            "</div>" +
+          "</div>" +
+        "</div>" +
+        (diffLine ? '<div class="kv-diff-sentence">' + diffLine + "</div>" : "") +
+        '<div id="kv-quiz-slot"></div>' +
+      "</div>";
+
+    var qBtn = document.getElementById("kv-quiz-btn");
+    if (qBtn) {
+      qBtn.addEventListener("click", function () {
+        quizOpen = !quizOpen;
+        renderContrast();
+      });
+    }
+    if (quizOpen) {
+      var qSlot = document.getElementById("kv-quiz-slot");
+      var opts = [{ word: expr, ok: true }, { word: cf.word, ok: false }];
+      if (Math.random() < 0.5) opts.reverse();
+      qSlot.innerHTML =
+        '<div class="kv-quiz-row">' +
+          "<span>Which one means <strong>" + V.esc(mainDef) + "</strong>?</span>" +
+          opts.map(function (o, idx) {
+            return '<button type="button" class="kv-quiz-btn" data-qi="' + idx + '">' + V.esc(o.word) + "</button>";
+          }).join("") +
+          '<span id="kv-quiz-fb" style="font-size:13px;font-weight:600;"></span>' +
+        "</div>";
+      var qFb = document.getElementById("kv-quiz-fb");
+      var qBtns = qSlot.querySelectorAll(".kv-quiz-btn");
+      for (var b = 0; b < qBtns.length; b++) {
+        qBtns[b].addEventListener("click", function (ev) {
+          var btn = ev.currentTarget;
+          var pick = opts[parseInt(btn.getAttribute("data-qi"), 10)];
+          btn.classList.add(pick.ok ? "is-ok" : "is-err");
+          qFb.style.color = pick.ok ? "var(--kv-good)" : "var(--kv-bad)";
+          qFb.textContent = pick.ok
+            ? "✓ " + (cf.selfK || expr) + (cf.selfRad ? " (" + cf.selfRad + " " + (cf.selfRadName || "") + ")" : "")
+            : "That’s " + (cf.twinKw || cf.def || cf.word) + (cf.twinRad ? " (" + cf.twinRad + " " + (cf.twinRadName || "") + ")" : "");
+        });
+      }
+    }
+  }
+  renderContrast();
+
+  // Example Sentence: Furigana mode, Translation toggle, Grammar Spans + Notes
+  var sentJp = document.getElementById("kv-sent-jp");
+  var sentEn = document.getElementById("kv-sent-en");
+  var gramNotesEl = document.getElementById("kv-gram-notes");
+  var activeGramIdx = null;
+  var showTransNow = prefs.showTrans;
+
+  function setActiveGram(idx) {
+    activeGramIdx = (activeGramIdx === idx) ? null : idx;
+    var spans = document.querySelectorAll(".kv-gspan");
+    for (var s = 0; s < spans.length; s++) {
+      spans[s].classList.toggle("is-active", parseInt(spans[s].getAttribute("data-gidx"), 10) === activeGramIdx);
+    }
+    var rows = document.querySelectorAll(".kv-gram-item");
+    for (var r = 0; r < rows.length; r++) {
+      rows[r].classList.toggle("is-active", parseInt(rows[r].getAttribute("data-gidx"), 10) === activeGramIdx);
+    }
+  }
+
+  function applySentencePrefs() {
+    if (sentJp) {
+      sentJp.classList.toggle("furi-hover", prefs.furiMode === "hover");
+      sentJp.classList.toggle("hide-gram", !prefs.showGram);
+    }
+    if (gramNotesEl && sentGram && sentGram.length) {
+      gramNotesEl.style.display = prefs.showGram ? "flex" : "none";
+    }
+    if (sentEn) {
+      var trEl = document.getElementById("kv-d-tr");
+      var tr = trEl ? (trEl.textContent || "").trim() : "";
+      sentEn.classList.toggle("is-hidden", !showTransNow);
+      sentEn.textContent = showTransNow ? tr : "Show translation";
+    }
+  }
+
+  if (sentJp && sentGram && sentGram.length) {
+    V.applyGrammarSpans(sentJp, sentGram);
+    if (gramNotesEl) {
+      gramNotesEl.innerHTML = sentGram.map(function (g, idx) {
+        return (
+          '<div class="kv-gram-item" data-gidx="' + idx + '">' +
+            '<span class="kv-gram-form">' + V.esc(g.expression || g.surface) + "</span>" +
+            (g.level ? '<span class="kv-gram-lv">' + V.esc(g.level) + "</span>" : "") +
+            '<span class="kv-gram-gloss">' + V.esc(g.gloss || "") + "</span>" +
+            (g.url ? '<a class="kv-gram-ext" href="' + V.esc(g.url) + '" target="_blank" rel="noopener">Grammar ↗</a>' : "") +
+          "</div>"
+        );
+      }).join("");
+      var gSpans = sentJp.querySelectorAll(".kv-gspan");
+      for (var gs = 0; gs < gSpans.length; gs++) {
+        gSpans[gs].addEventListener("click", function (ev) {
+          setActiveGram(parseInt(ev.currentTarget.getAttribute("data-gidx"), 10));
+        });
+      }
+      var gRows = gramNotesEl.querySelectorAll(".kv-gram-item");
+      for (var gr = 0; gr < gRows.length; gr++) {
+        gRows[gr].addEventListener("click", function (ev) {
+          if (ev.target && ev.target.tagName === "A") return;
+          setActiveGram(parseInt(ev.currentTarget.getAttribute("data-gidx"), 10));
+        });
+      }
+    }
+  }
+  if (sentEn) {
+    sentEn.addEventListener("click", function () {
+      showTransNow = !showTransNow;
+      applySentencePrefs();
+    });
+  }
+  applySentencePrefs();
+
+  // Definition 1/2 Cycle + Word Grammar Row
+  var pager = document.getElementById("kv-def-pager");
+  var defLabel = document.getElementById("kv-def-label");
+  var page0 = document.getElementById("kv-def-page0");
+  var page1 = document.getElementById("kv-def-page1");
+  var defPage = 0;
+  if (pager && glossTxt && glossTxt !== mainDef) {
+    pager.style.display = "inline-block";
+    pager.addEventListener("click", function () {
+      defPage = defPage === 0 ? 1 : 0;
+      if (defLabel) defLabel.textContent = defPage === 0 ? "Definition" : "Dictionary";
+      pager.textContent = (defPage + 1) + " / 2 ▸";
+      if (page0) page0.style.display = defPage === 0 ? "block" : "none";
+      if (page1) page1.style.display = defPage === 1 ? "block" : "none";
+    });
+  }
+  var wordGramEl = document.getElementById("kv-word-gram");
+  if (wordGramEl && wordGram && wordGram.gloss) {
+    wordGramEl.style.display = "flex";
+    wordGramEl.innerHTML =
+      "<span>" + (wordGram.level ? "<strong>" + V.esc(wordGram.level) + "</strong> · " : "") + V.esc(wordGram.gloss) + "</span>" +
+      (wordGram.url ? '<a href="' + V.esc(wordGram.url) + '" target="_blank" rel="noopener">Grammar guide ↗</a>' : "");
+  }
+
+  // Quiet Kanji + Compare Footer
+  var foot = document.getElementById("kv-foot");
+  var heroKanji = [];
+  var kRe = /[\u4e00-\u9fff\u3400-\u4dbf]/g;
+  var km;
+  while ((km = kRe.exec(expr)) !== null) {
+    if (kanjiMap[km[0]] && heroKanji.indexOf(km[0]) < 0) heroKanji.push(km[0]);
+  }
+  function renderFooter() {
+    if (!foot) return;
+    var items = [];
+    for (var i = 0; i < heroKanji.length; i++) {
+      var ch = heroKanji[i];
+      items.push('<button type="button" class="kv-foot-btn" data-kanji="' + V.esc(ch) + '">' + V.esc(ch) + " " + V.esc(kanjiMap[ch].kw || "") + "</button>");
+    }
+    if (confs.length && res.status !== "trap") {
+      items.push(
+        '<button type="button" class="kv-foot-btn" id="kv-tog-contrast">' +
+        (manualContrast ? "Hide comparison" : "Compare with " + V.esc(confs[0].word)) +
+        "</button>"
+      );
+    }
+    if (items.length) {
+      foot.style.display = "flex";
+      foot.innerHTML = items.join('<span class="kv-foot-sep">·</span>');
+      var tc = document.getElementById("kv-tog-contrast");
+      if (tc) {
+        tc.addEventListener("click", function () {
+          manualContrast = !manualContrast;
+          quizOpen = false;
+          renderContrast();
+          renderFooter();
+          bindKanjiHovers(foot);
+        });
+      }
+      bindKanjiHovers(foot);
+    }
+  }
+
+  // Kiku-Style Floating Hover-over-Kanji Card (Hero Word + Example Sentence + Footer)
+  var hideTimer = null;
+  var activeAnchor = null;
+
+  function clearHoverCard() {
+    if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+    if (activeAnchor) { activeAnchor.classList.remove("is-hovered"); activeAnchor = null; }
+    var fr = document.getElementById("kv-float-root");
+    if (fr) fr.innerHTML = "";
+  }
+
+  function scheduleHide() {
+    if (hideTimer) clearTimeout(hideTimer);
+    hideTimer = setTimeout(clearHoverCard, 160);
+  }
+
+  function showKanjiHover(ch, anchorEl) {
+    var info = kanjiMap[ch];
+    var fr = document.getElementById("kv-float-root");
+    if (!info || !fr) return;
+    if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+    if (activeAnchor && activeAnchor !== anchorEl) activeAnchor.classList.remove("is-hovered");
+    activeAnchor = anchorEl;
+    anchorEl.classList.add("is-hovered");
+
+    var partsStr = "";
+    if (info.parts && info.parts.length) {
+      partsStr = info.parts.map(function (p) {
+        return V.esc(p.g || "") + (p.n ? " " + V.esc(p.n) : "");
+      }).join(" + ");
+    }
+    var wordsHtml = "";
+    if (info.words && info.words.length) {
+      wordsHtml = '<div class="kv-fk-words">' + info.words.map(function (w) {
+        return '<span class="kv-fk-word"><span class="kv-fk-word-jp">' + V.esc(w[0]) + '</span><span class="kv-fk-word-rdg">' + V.esc(w[1] || "") + "</span></span>";
+      }).join("") + "</div>";
+    }
+
+    fr.innerHTML =
+      '<div class="kv-float-kpop" id="kv-float-pop">' +
+        '<div class="kv-fk-head">' +
+          '<div class="kv-fk-char">' + V.esc(ch) + "</div>" +
+          '<div style="min-width:0;flex:1;">' +
+            '<div class="kv-fk-kw"><span>' + V.esc(info.kw || "") + "</span>" + (info.lv ? '<span class="kv-fk-lvl">Level ' + V.esc(info.lv) + "</span>" : "") + "</div>" +
+            (info.rdgs ? '<div class="kv-fk-rdgs">' + V.esc(info.rdgs) + "</div>" : "") +
+          "</div>" +
+        "</div>" +
+        (partsStr ? '<div class="kv-fk-parts">' + partsStr + "</div>" : "") +
+        (info.diff ? '<div class="kv-fk-diff">' + V.esc(info.diff) + "</div>" : "") +
+        wordsHtml +
+      "</div>";
+
+    var pop = document.getElementById("kv-float-pop");
+    if (!pop) return;
+    var rect = anchorEl.getBoundingClientRect();
+    var pw = pop.offsetWidth || 300;
+    var ph = pop.offsetHeight || 160;
+    var left = rect.left + rect.width / 2 - pw / 2;
+    left = Math.max(10, Math.min(window.innerWidth - pw - 10, left));
+    var top = rect.bottom + 8;
+    if (top + ph > window.innerHeight - 10 && rect.top - ph - 8 > 10) {
+      top = rect.top - ph - 8;
+    }
+    pop.style.left = Math.round(left) + "px";
+    pop.style.top = Math.round(top) + "px";
+
+    pop.addEventListener("mouseenter", function () {
+      if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+    });
+    pop.addEventListener("mouseleave", scheduleHide);
+  }
+
+  function bindKanjiHovers(container) {
+    if (!container) return;
+    var els = container.querySelectorAll("[data-kanji]");
+    for (var i = 0; i < els.length; i++) {
+      if (els[i].__kvHoverBound) continue;
+      els[i].__kvHoverBound = true;
+      els[i].addEventListener("mouseenter", function (ev) {
+        var el = ev.currentTarget;
+        showKanjiHover(el.getAttribute("data-kanji"), el);
+      });
+      els[i].addEventListener("mouseleave", scheduleHide);
+      els[i].addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var el = ev.currentTarget;
+        if (activeAnchor === el) clearHoverCard();
+        else showKanjiHover(el.getAttribute("data-kanji"), el);
+      });
+    }
+  }
+
+  if (heroEl) V.wrapKanjiForHover(heroEl, kanjiMap);
+  if (sentJp) V.wrapKanjiForHover(sentJp, kanjiMap);
+  renderFooter();
+  bindKanjiHovers(document.getElementById("kv-root"));
+
+  // Lightbox on Scene Picture
+  var picTile = document.getElementById("kv-pic-tile");
+  function closeLightbox() {
+    var lr = document.getElementById("kv-lb-root");
+    if (lr) lr.innerHTML = "";
+  }
+  if (picTile && lbRoot) {
+    picTile.addEventListener("click", function () {
+      var img = picTile.querySelector("img");
+      if (!img) return;
+      lbRoot.innerHTML =
+        '<div class="kv-lightbox" id="kv-lb-close">' +
+          '<img src="' + V.esc(img.getAttribute("src") || "") + '" alt="" />' +
+        "</div>";
+      var cl = document.getElementById("kv-lb-close");
+      if (cl) cl.addEventListener("click", closeLightbox);
+    });
+  }
+
+  // Quiet Settings Popover
+  var prefsBtn = document.getElementById("kv-prefs-btn");
+  var prefsPop = document.getElementById("kv-prefs-pop");
+  function renderPrefsPop() {
+    if (!prefsPop) return;
+    prefsPop.innerHTML =
+      '<div class="kv-pref-row"><span>Sentence furigana</span><div class="kv-pref-seg">' +
+        '<button type="button" data-pk="furiMode" data-pv="hover" class="' + (prefs.furiMode === "hover" ? "is-on" : "") + '">Hover</button>' +
+        '<button type="button" data-pk="furiMode" data-pv="always" class="' + (prefs.furiMode === "always" ? "is-on" : "") + '">Always</button>' +
+      "</div></div>" +
+      '<div class="kv-pref-row"><span>Grammar notes</span><div class="kv-pref-seg">' +
+        '<button type="button" data-pk="showGram" data-pv="1" class="' + (prefs.showGram ? "is-on" : "") + '">Show</button>' +
+        '<button type="button" data-pk="showGram" data-pv="0" class="' + (!prefs.showGram ? "is-on" : "") + '">Hide</button>' +
+      "</div></div>" +
+      '<div class="kv-pref-row"><span>Translation</span><div class="kv-pref-seg">' +
+        '<button type="button" data-pk="showTrans" data-pv="0" class="' + (!prefs.showTrans ? "is-on" : "") + '">Tap</button>' +
+        '<button type="button" data-pk="showTrans" data-pv="1" class="' + (prefs.showTrans ? "is-on" : "") + '">Always</button>' +
+      "</div></div>" +
+      '<div class="kv-pref-row"><span>Pitch color</span><div class="kv-pref-seg">' +
+        '<button type="button" data-pk="pitchColor" data-pv="1" class="' + (prefs.pitchColor ? "is-on" : "") + '">On</button>' +
+        '<button type="button" data-pk="pitchColor" data-pv="0" class="' + (!prefs.pitchColor ? "is-on" : "") + '">Off</button>' +
+      "</div></div>";
+    var pbs = prefsPop.querySelectorAll("button[data-pk]");
+    for (var i = 0; i < pbs.length; i++) {
+      pbs[i].addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var k = ev.currentTarget.getAttribute("data-pk");
+        var v = ev.currentTarget.getAttribute("data-pv");
+        if (k === "furiMode") prefs.furiMode = v;
+        else if (k === "showGram") prefs.showGram = (v === "1");
+        else if (k === "showTrans") { prefs.showTrans = (v === "1"); showTransNow = prefs.showTrans; }
+        else if (k === "pitchColor") prefs.pitchColor = (v === "1");
+        V.savePrefs(prefs);
+        renderPrefsPop();
+        renderHeroAndSub();
+        applySentencePrefs();
+      });
+    }
+  }
+  if (prefsBtn && prefsPop) {
+    prefsBtn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      var open = prefsPop.style.display === "none";
+      prefsPop.style.display = open ? "flex" : "none";
+      prefsBtn.classList.toggle("is-open", open);
+      if (open) renderPrefsPop();
+    });
+  }
+
+  // One-time document-level dismissal hooks (safe across Anki card transitions)
+  if (!window.__kwkVocabGlobalBound) {
+    window.__kwkVocabGlobalBound = true;
+    document.addEventListener("click", function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      if (!t.closest("#kv-float-pop") && !t.closest("[data-kanji]")) {
+        var fr = document.getElementById("kv-float-root");
+        if (fr) fr.innerHTML = "";
+        var hs = document.querySelectorAll(".kv-khover.is-hovered");
+        for (var i = 0; i < hs.length; i++) hs[i].classList.remove("is-hovered");
+      }
+      if (!t.closest("#kv-prefs-pop") && !t.closest("#kv-prefs-btn")) {
+        var pp = document.getElementById("kv-prefs-pop");
+        var pb = document.getElementById("kv-prefs-btn");
+        if (pp) pp.style.display = "none";
+        if (pb) pb.classList.remove("is-open");
+      }
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") {
+        var lr = document.getElementById("kv-lb-root");
+        if (lr) lr.innerHTML = "";
+        var fr = document.getElementById("kv-float-root");
+        if (fr) fr.innerHTML = "";
+      }
+    });
+  }
+})();
+</script>
+"""
+)
+
+KUKKIRI_VOCAB_CSS = r"""@charset "UTF-8";
+:root {
+  --kv-bg: #f7f7f9;
+  --kv-surface: #ffffff;
+  --kv-surface-soft: #f0f1f5;
+  --kv-border: rgba(20, 24, 34, 0.08);
+  --kv-border-strong: rgba(20, 24, 34, 0.15);
+  --kv-ink: #191b20;
+  --kv-muted: #666c79;
+  --kv-faint: #979da9;
+  --kv-accent: #3b63d6;
+  --kv-accent-soft: rgba(59, 99, 214, 0.09);
+  --kv-good: #217a4a;
+  --kv-bad: #c43c35;
+  --kv-pitch-heiban: #3b63d6;
+  --kv-pitch-atamadaka: #cf4545;
+  --kv-pitch-nakadaka: #c7761b;
+  --kv-pitch-odaka: #248258;
+  --kv-diff-a: #3b63d6;
+  --kv-diff-a-bg: rgba(59, 99, 214, 0.09);
+  --kv-diff-b: #bf493c;
+  --kv-diff-b-bg: rgba(191, 73, 60, 0.09);
+  --kv-gram-line: rgba(59, 99, 214, 0.42);
+  --kv-gram-active: rgba(59, 99, 214, 0.11);
+  --kv-shadow: 0 12px 32px rgba(15, 18, 28, 0.14);
+  --kv-font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --kv-font-jp: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", Georgia, serif;
+}
+
+.nightMode, .night_mode {
+  --kv-bg: #18191d;
+  --kv-surface: #202228;
+  --kv-surface-soft: #262931;
+  --kv-border: rgba(255, 255, 255, 0.07);
+  --kv-border-strong: rgba(255, 255, 255, 0.14);
+  --kv-ink: #e8eaef;
+  --kv-muted: #9399a6;
+  --kv-faint: #676d7a;
+  --kv-accent: #7da0fa;
+  --kv-accent-soft: rgba(125, 160, 250, 0.13);
+  --kv-good: #52c484;
+  --kv-bad: #f06d66;
+  --kv-pitch-heiban: #7da0fa;
+  --kv-pitch-atamadaka: #f07575;
+  --kv-pitch-nakadaka: #e8a75d;
+  --kv-pitch-odaka: #5bc78e;
+  --kv-diff-a: #7da0fa;
+  --kv-diff-a-bg: rgba(125, 160, 250, 0.14);
+  --kv-diff-b: #f08878;
+  --kv-diff-b-bg: rgba(240, 136, 120, 0.14);
+  --kv-gram-line: rgba(125, 160, 250, 0.5);
+  --kv-gram-active: rgba(125, 160, 250, 0.16);
+  --kv-shadow: 0 16px 40px rgba(0, 0, 0, 0.52);
+}
+
+* { box-sizing: border-box; }
+
+body, .card {
+  margin: 0;
+  padding: 0;
+  background: var(--kv-bg) !important;
+  color: var(--kv-ink);
+  font-family: var(--kv-font-sans);
+  line-height: 1.55;
+  text-align: left;
+}
+
+@keyframes kvFade {
+  from { opacity: 0; transform: translateY(3px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.kv-fade { animation: kvFade 0.16s ease-out; }
+
+.kv-canvas {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 18px 20px 32px;
+}
+
+/* Quiet top corner metadata + preferences gear */
+.kv-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--kv-muted);
+  margin-bottom: 14px;
+  position: relative;
+}
+.kv-meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.kv-freq {
+  font-variant-numeric: tabular-nums;
+  color: var(--kv-muted);
+  opacity: 0.78;
+}
+.kv-icon-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--kv-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.kv-icon-btn:hover, .kv-icon-btn.is-open {
+  background: var(--kv-surface);
+  border-color: var(--kv-border-strong);
+  color: var(--kv-ink);
+}
+.kv-prefs-pop {
+  position: absolute;
+  top: 32px;
+  right: 0;
+  width: 15.5rem;
+  background: var(--kv-surface);
+  border: 1px solid var(--kv-border-strong);
+  border-radius: 11px;
+  box-shadow: var(--kv-shadow);
+  padding: 10px 12px;
+  z-index: 30;
+  flex-direction: column;
+  gap: 8px;
+}
+.kv-pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--kv-ink);
+}
+.kv-pref-seg {
+  display: inline-flex;
+  background: var(--kv-surface-soft);
+  border-radius: 6px;
+  padding: 2px;
+  gap: 2px;
+}
+.kv-pref-seg button {
+  border: none;
+  background: transparent;
+  color: var(--kv-muted);
+  font-size: 12px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.kv-pref-seg button.is-on {
+  background: var(--kv-surface);
+  color: var(--kv-ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* Front */
+.kv-front-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 46px 0 42px;
+  gap: 28px;
+}
+.kv-front-word {
+  font-family: var(--kv-font-jp);
+  font-size: clamp(3.5rem, 12vw, 5.2rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  color: var(--kv-ink);
+  text-align: center;
+}
+.kv-type-wrap { width: 100%; text-align: center; }
+.kv-type-hidden { display: none; }
+#typeans {
+  width: min(92%, 18.5rem);
+  padding: 10px 14px;
+  font-size: 20px;
+  text-align: center;
+  color: var(--kv-ink);
+  background: var(--kv-surface);
+  border: 1px solid var(--kv-border-strong);
+  border-radius: 10px;
+  outline: none;
+  font-family: var(--kv-font-sans);
+}
+#typeans::placeholder { color: var(--kv-faint); font-size: 15px; }
+#typeans:focus {
+  border-color: var(--kv-accent);
+  box-shadow: 0 0 0 3px var(--kv-accent-soft);
+}
+
+/* Kiku Hero Split: Expression Tile + Scene Image Tile */
+.kv-hero-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+@media (min-width: 580px) {
+  .kv-hero-row.has-pic { grid-template-columns: 1.05fr 1fr; }
+}
+.kv-word-tile {
+  background: var(--kv-surface);
+  border: 1px solid var(--kv-border);
+  border-radius: 12px;
+  padding: 24px 20px 20px;
+  min-height: 11.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.kv-pic-tile {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--kv-border);
+  background: var(--kv-surface-soft);
+  min-height: 11.5rem;
+  aspect-ratio: 16 / 9;
+  cursor: zoom-in;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (min-width: 580px) {
+  .kv-pic-tile { aspect-ratio: auto; height: 100%; }
+}
+.kv-pic-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.kv-word-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.kv-back-word {
+  font-family: var(--kv-font-jp);
+  font-size: clamp(2.6rem, 9vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: var(--kv-ink);
+}
+.kv-back-word.pitch-heiban    { color: var(--kv-pitch-heiban); }
+.kv-back-word.pitch-atamadaka { color: var(--kv-pitch-atamadaka); }
+.kv-back-word.pitch-nakadaka  { color: var(--kv-pitch-nakadaka); }
+.kv-back-word.pitch-odaka     { color: var(--kv-pitch-odaka); }
+.kv-back-word ruby rt {
+  font-family: var(--kv-font-sans);
+  font-size: 0.34em;
+  font-weight: 500;
+  color: var(--kv-muted);
+}
+
+/* Native Anki Audio Replay Button styled cleanly */
+.kv-audio-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.kv-audio-slot .replay-button {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid var(--kv-border-strong);
+  background: var(--kv-surface-soft);
+  color: var(--kv-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  margin: 0;
+  padding: 0;
+}
+.kv-audio-slot.kv-audio-sm .replay-button {
+  width: 26px;
+  height: 26px;
+}
+.kv-audio-slot .replay-button:hover {
+  border-color: var(--kv-accent);
+  color: var(--kv-accent);
+}
+.kv-audio-slot .replay-button svg {
+  width: 15px;
+  height: 15px;
+}
+.kv-audio-slot .replay-button svg circle { fill: transparent; stroke: none; }
+.kv-audio-slot .replay-button svg path   { fill: currentColor; }
+
+/* Sub-row: Verdict + Pure-CSS Pitch Accent Graph */
+.kv-sub-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.kv-verdict { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+.kv-verdict.is-good { color: var(--kv-good); }
+.kv-verdict.is-bad  { color: var(--kv-bad); }
+.kv-verdict.is-info { color: var(--kv-accent); }
+.kv-verdict.is-none { color: var(--kv-muted); }
+.kv-verdict s { opacity: 0.72; text-decoration-thickness: 1.5px; }
+.kv-arrow { color: var(--kv-faint); font-weight: 400; }
+.kv-correct-rdg { color: var(--kv-ink); font-weight: 600; }
+.kv-dot-sep { color: var(--kv-faint); }
+.kv-alt-rdg { font-size: 12px; color: var(--kv-muted); }
+
+.kv-pitch-graph {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  color: var(--kv-muted);
+}
+.kv-mora {
+  display: inline-block;
+  padding: 1px 0.5px 0;
+  line-height: 1.25;
+  border-top: 1.5px solid transparent;
+}
+.kv-mora.is-high { border-top-color: currentColor; }
+.kv-mora.is-drop {
+  border-top-color: currentColor;
+  border-right: 1.5px solid currentColor;
+  padding-right: 2px;
+  margin-right: 1px;
+}
+.kv-pitch-heiban    { color: var(--kv-pitch-heiban); }
+.kv-pitch-atamadaka { color: var(--kv-pitch-atamadaka); }
+.kv-pitch-nakadaka  { color: var(--kv-pitch-nakadaka); }
+.kv-pitch-odaka     { color: var(--kv-pitch-odaka); }
+.kv-pitch-num { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--kv-faint); margin-left: 4px; }
+
+/* Kiku-style Hoverable Kanji & Floating Popover */
+.kv-khover {
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.12s ease;
+}
+.kv-khover:hover, .kv-khover.is-hovered {
+  background: var(--kv-accent-soft);
+}
+.kv-float-kpop {
+  position: fixed;
+  z-index: 50;
+  width: min(90vw, 22rem);
+  background: var(--kv-surface);
+  border: 1px solid var(--kv-border-strong);
+  border-radius: 12px;
+  box-shadow: var(--kv-shadow);
+  padding: 13px 15px;
+  text-align: left;
+  animation: kvFade 0.12s ease-out;
+}
+.kv-fk-head { display: flex; align-items: center; gap: 13px; }
+.kv-fk-char { font-family: var(--kv-font-jp); font-size: 44px; line-height: 1; color: var(--kv-ink); flex-shrink: 0; }
+.kv-fk-kw { font-size: 16px; font-weight: 700; color: var(--kv-ink); display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+.kv-fk-lvl { font-size: 12px; font-weight: 500; color: var(--kv-faint); }
+.kv-fk-rdgs { font-size: 12px; color: var(--kv-muted); margin-top: 2px; }
+.kv-fk-parts { margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--kv-border); font-size: 13px; color: var(--kv-ink); }
+.kv-fk-diff { margin-top: 7px; padding: 7px 9px; border-radius: 7px; background: var(--kv-surface-soft); font-size: 13px; color: var(--kv-ink); line-height: 1.45; }
+.kv-fk-words { margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--kv-border); display: flex; flex-wrap: wrap; gap: 6px; }
+.kv-fk-word { display: inline-flex; align-items: baseline; gap: 5px; padding: 2px 8px; border-radius: 6px; background: var(--kv-surface-soft); font-size: 12px; color: var(--kv-ink); }
+.kv-fk-word-jp { font-family: var(--kv-font-jp); font-size: 13px; font-weight: 600; }
+.kv-fk-word-rdg { color: var(--kv-muted); }
+
+/* Large Confused-Kanji Contrast */
+.kv-contrast {
+  margin-bottom: 16px;
+  padding: 18px 20px;
+  background: var(--kv-surface);
+  border: 1px solid var(--kv-border-strong);
+  border-radius: 12px;
+}
+.kv-contrast-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--kv-muted);
+}
+.kv-contrast-pair {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+@media (max-width: 480px) {
+  .kv-contrast-pair { grid-template-columns: 1fr; gap: 10px; }
+  .kv-vs { display: none; }
+}
+.kv-contrast-side {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--kv-surface-soft);
+}
+.kv-contrast-kanji { font-family: var(--kv-font-jp); font-size: 54px; line-height: 1; font-weight: 500; color: var(--kv-ink); flex-shrink: 0; }
+.kv-contrast-word { font-size: 16px; font-weight: 700; color: var(--kv-ink); }
+.kv-contrast-rdg  { font-weight: 500; color: var(--kv-muted); margin-left: 4px; font-size: 14px; }
+.kv-contrast-def  { font-size: 13px; color: var(--kv-muted); margin-top: 1px; }
+.kv-rad-callout { display: inline-flex; align-items: baseline; gap: 5px; margin-top: 6px; padding: 3px 9px; border-radius: 6px; font-size: 14px; font-weight: 600; }
+.kv-rad-a { background: var(--kv-diff-a-bg); color: var(--kv-diff-a); }
+.kv-rad-b { background: var(--kv-diff-b-bg); color: var(--kv-diff-b); }
+.kv-rad-glyph { font-family: var(--kv-font-jp); font-size: 20px; font-weight: 700; line-height: 1; }
+.kv-vs { font-size: 12px; font-weight: 600; color: var(--kv-faint); }
+.kv-diff-sentence {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--kv-ink);
+  text-align: center;
+  padding-top: 13px;
+  border-top: 1px solid var(--kv-border);
+}
+.kv-diff-sentence .k-big { font-family: var(--kv-font-jp); font-size: 24px; font-weight: 600; vertical-align: -1px; }
+.kv-diff-sentence .r-a { color: var(--kv-diff-a); font-weight: 700; }
+.kv-diff-sentence .r-b { color: var(--kv-diff-b); font-weight: 700; }
+.kv-link-btn { font-size: 12px; font-weight: 600; color: var(--kv-accent); background: transparent; border: none; padding: 0; cursor: pointer; }
+.kv-link-btn:hover { text-decoration: underline; }
+.kv-quiz-row {
+  margin-top: 13px;
+  padding-top: 13px;
+  border-top: 1px solid var(--kv-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.kv-quiz-btn {
+  font-family: var(--kv-font-jp);
+  font-size: 22px;
+  padding: 6px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--kv-border-strong);
+  background: var(--kv-surface-soft);
+  color: var(--kv-ink);
+  cursor: pointer;
+}
+.kv-quiz-btn.is-ok  { border-color: var(--kv-good); color: var(--kv-good); }
+.kv-quiz-btn.is-err { border-color: var(--kv-bad); color: var(--kv-bad); opacity: 0.65; }
+
+/* Full-width Sentence + Inline Grammar */
+.kv-sent-block {
+  margin: 4px 0 18px;
+  padding: 6px 4px;
+  text-align: center;
+}
+.kv-sent-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.kv-sent-jp {
+  font-family: var(--kv-font-jp);
+  font-size: clamp(1.35rem, 4.2vw, 1.65rem);
+  line-height: 1.95;
+  color: var(--kv-ink);
+}
+.kv-sent-jp b { color: var(--kv-accent); font-weight: 600; }
+.kv-sent-jp ruby rt {
+  font-family: var(--kv-font-sans);
+  font-size: 0.48em;
+  color: var(--kv-muted);
+  transition: opacity 0.15s ease;
+}
+.kv-sent-jp.furi-hover ruby rt { opacity: 0; }
+.kv-sent-jp.furi-hover:hover ruby rt { opacity: 1; }
+.kv-gspan {
+  border-bottom: 1.5px solid var(--kv-gram-line);
+  padding-bottom: 1px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background-color 0.15s ease;
+}
+.kv-gspan:hover, .kv-gspan.is-active {
+  background: var(--kv-gram-active);
+  border-bottom-color: var(--kv-accent);
+}
+.kv-sent-jp.hide-gram .kv-gspan {
+  border-bottom-color: transparent !important;
+  background: transparent !important;
+}
+.kv-sent-en { margin-top: 4px; font-size: 14px; color: var(--kv-muted); cursor: pointer; }
+.kv-sent-en.is-hidden { color: var(--kv-faint); font-size: 12px; }
+
+.kv-new-words {
+  margin: 10px auto 0;
+  max-width: 34rem;
+  text-align: left;
+}
+.kv-new-word {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 9px;
+  font-size: 13px;
+}
+
+.kv-gram-notes {
+  margin: 10px auto 0;
+  max-width: 34rem;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+}
+.kv-gram-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.kv-gram-item:hover, .kv-gram-item.is-active { background: var(--kv-gram-active); }
+.kv-gram-form  { font-family: var(--kv-font-jp); font-size: 14px; font-weight: 600; color: var(--kv-ink); white-space: nowrap; }
+.kv-gram-lv    { font-size: 12px; font-weight: 600; color: var(--kv-muted); white-space: nowrap; }
+.kv-gram-gloss { color: var(--kv-muted); flex: 1; }
+.kv-gram-ext   { font-size: 12px; color: var(--kv-faint); text-decoration: none; white-space: nowrap; }
+.kv-gram-ext:hover { color: var(--kv-accent); }
+
+/* Full-width Definition Box (Kiku Left-Accent + Lapis 1/2 Cycle) */
+.kv-def-wrap { margin-bottom: 18px; }
+.kv-def-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px 6px;
+  font-size: 12px;
+  color: var(--kv-muted);
+}
+.kv-def-pager {
+  color: var(--kv-muted);
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  padding: 0;
+}
+.kv-def-pager:hover { color: var(--kv-accent); }
+.kv-def-box {
+  background: var(--kv-surface);
+  border: 1px solid var(--kv-border);
+  border-left: 3px solid var(--kv-accent);
+  border-radius: 10px;
+  padding: 15px 18px;
+  text-align: left;
+}
+.kv-def-primary { font-size: 19px; font-weight: 600; color: var(--kv-ink); line-height: 1.4; }
+.kv-def-glossary { font-size: 14px; color: var(--kv-ink); line-height: 1.65; }
+.kv-def-gram {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--kv-border);
+  font-size: 13px;
+  color: var(--kv-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.kv-def-gram a { color: var(--kv-accent); text-decoration: none; font-weight: 600; font-size: 12px; }
+.kv-def-gram a:hover { text-decoration: underline; }
+
+/* Quiet Footer */
+.kv-foot {
+  padding-top: 12px;
+  border-top: 1px solid var(--kv-border);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+  font-size: 12px;
+  color: var(--kv-faint);
+}
+.kv-foot-sep { opacity: 0.45; }
+.kv-foot-btn { background: transparent; border: none; color: var(--kv-muted); font-size: 12px; cursor: pointer; padding: 0; }
+.kv-foot-btn:hover { color: var(--kv-accent); }
+
+/* Lightbox */
+.kv-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 18, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 60;
+  cursor: zoom-out;
+}
+.kv-lightbox img {
+  max-width: min(92vw, 56rem);
+  max-height: 88vh;
+  border-radius: 10px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+}
+"""
+
+KUKKIRI_VOCAB_TEMPLATES = [
+    {"name": "Vocab Reading", "qfmt": VOCAB_FRONT, "afmt": VOCAB_BACK},
 ]

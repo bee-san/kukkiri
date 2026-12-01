@@ -40,7 +40,7 @@ If you've tried learning Japanese for a while, you've probably bounced between a
 Kukkiri exists to put the good parts in one Anki deck:
 
 1. **Kanji first, then words that only use kanji you know.** You never hit a vocab card containing an unknown kanji.
-2. **Typed recall for everything.** Meaning in English, reading in kana/romaji, and vocab readings using [`kiku_typed`](https://github.com/youyoumu/kiku).
+2. **Typed recall for everything.** Meaning in English, reading in kana/romaji, and self-contained vocab cards (`kukkiri_vocab`) with Jiten global frequency, pitch accent, hover-over-kanji popovers, and vocab lookalike contrast.
 3. **Ordered by what actually appears in anime, manga, and visual novels**, not elementary school grades.
 4. **Built around curing kanji blindness**, carrying over the ideas from [Kani](https://github.com/bee-san/kanji_anki) into Anki.
 5. **Lives in Anki**, so you own your deck and can schedule it with **RWKV** or **FSRS**.
@@ -80,7 +80,7 @@ When you miss a kanji, Kukkiri doesn't just mark you wrong. Before checking for 
     </td>
     <td align="center" width="50%">
       <strong>Vocab Card (Back)</strong><br>
-      <sub>Uses <code>kiku_typed</code> directly so it fits into an existing Kiku setup</sub><br><br>
+      <sub>Self-contained <code>kukkiri_vocab</code> card with Jiten frequency, pitch accent &amp; kanji hover</sub><br><br>
       <img src="docs/images/card-vocab-kiku.png" alt="Vocab card back for 時間" width="100%">
     </td>
   </tr>
@@ -278,16 +278,18 @@ The deck's structure targets five specific bottlenecks in learning to read kanji
 ### Build Commands (Python 3.10+ with `anki`, plus `node` for JS tests)
 
 ```bash
-python3 fetch_datasets.py     # Fetch JMdict, Manabi v1.9.1, JPDB v2.2
+python3 fetch_datasets.py     # Fetch JMdict, Manabi v1.9.1, JPDB v2.2, Bee's Grammar Dictionary index
 python3 build_curriculum.py   # Build curriculum JSON
 python3 test_templates.py     # Run template JS unit + syntax tests
 python3 test_i1_sentences.py  # Run the i+1 sentence matcher's tests
+python3 test_grammar_breakdown.py  # Run the sentence grammar breakdown tests
+python3 test_sentence_overrides.py  # Run the hand-chosen sentences tool's tests
 python3 test_word_audio.py    # Run the word audio tool's tests
 python3 test_reimport.py      # Check a newer deck updates an older one's notes
 python3 build_apkg.py         # Package dist/Kukkiri.apkg & dist/kukkiri_gate.ankiaddon
 ```
 
-### Sentences & Audio for Your Own Deck (also `fugashi`, `ipadic`, ffmpeg and whisper.cpp)
+### Sentences, Grammar Breakdowns & Audio for Your Own Deck (also `fugashi`, `ipadic`, ffmpeg and whisper.cpp)
 
 ```bash
 # 1. Candidate sentences from the lines Telly keeps of your library (your rips are only read)
@@ -297,9 +299,14 @@ python3 tools/telly_candidates.py --out data/i1_candidates.jsonl
 NADESHIKO_API_KEY=... python3 tools/nadeshiko_candidates.py \
   --have data/i1_candidates.jsonl --out data/i1_candidates_nadeshiko.jsonl
 
-# 3. Give each word its best i+1 sentence (--no-reorder keeps the card order exactly)
+# 3. Give each word its best i+1 sentence (--no-reorder keeps the card order exactly).
+#    When data/grammar_search_en.json is present, also prefers simpler JLPT grammar in early
+#    levels and attaches per-sentence grammar breakdowns linking to Bee's Ultimate Grammar Dictionary.
 python3 tools/apply_i1_sentences.py \
   --sentences data/i1_candidates.jsonl data/i1_candidates_nadeshiko.jsonl --out build/curriculum_i1.json
+
+#    (Or annotate an existing curriculum JSON without re-running sentence selection:)
+python3 tools/grammar_breakdown.py --curriculum build/curriculum_i1.json --out build/curriculum_i1.json
 
 # 4. Cut the audio of the sentences it chose
 python3 tools/sentence_audio.py \
@@ -310,10 +317,20 @@ python3 tools/sentence_audio.py \
 python3 tools/check_audio.py --sentences data/i1_candidates.jsonl \
   --whisper path/to/whisper-cli --model path/to/ggml-small.bin
 
-# 6. Give each word its recording from Anki's Local Audio Server add-on (its files are only read)
+# 6. Put back the sentences, pictures and word explanations you chose by hand, if you have any.
+#    It comes after step 5, as step 4 can't cut the audio of sentences that aren't candidates
+python3 tools/sentence_overrides.py --overrides data/i1_overrides.json
+
+# 7. Give each word its recording from Anki's Local Audio Server add-on (its files are only read).
+#    Forvo's are left out; --reject takes a JSON list of other recordings to leave out
 python3 tools/word_audio.py --local-audio path/to/addons21/1045800357/user_files
 
-# 7. Build your own deck into build/, which git ignores
+# 8. Make the rest with ElevenLabs (needs `elevenlabs`, `python-dotenv` and ELEVENLABS_API_KEY in
+#    .env, and uses your credits), then set all word audio to the same volume (needs `numpy`)
+python3 tools/tts_audio.py
+python3 tools/even_volume.py
+
+# 9. Build your own deck into build/, which git ignores
 python3 build_apkg.py --curriculum build/curriculum_i1.json --media-dir data/media --out build/Kukkiri-i1.apkg
 ```
 
@@ -333,7 +350,10 @@ See [`addon/kukkiri_gate/config.md`](addon/kukkiri_gate/config.md) for all confi
 - **KANJIDIC2 & JMdict:** EDRDG (CC BY-SA 4.0)
 - **Manabi v1.9.1:** [fafner8/Manabi](https://github.com/fafner8/Manabi)
 - **JPDB v2.2 Frequency:** [MarvNC/jpdb-freq-list](https://github.com/MarvNC/jpdb-freq-list)
-- **Kiku Note Type & Kanji DB:** [youyoumu/kiku](https://github.com/youyoumu/kiku)
-- **Kani (Anti-Kanji-Blindness & Jiten Ranks):** [bee-san/kanji_anki](https://github.com/bee-san/kanji_anki)
+- **Jiten Global Frequency:** [jiten.moe](https://jiten.moe/) (CC BY-SA 4.0)
+- **Pitch Accent:** [Kanjium](https://github.com/mifunetoshiro/kanjium) (CC BY-SA 4.0)
+- **Kanji DB &amp; Card Design Inspiration:** [Kiku](https://github.com/youyoumu/kiku), [Lapis](https://github.com/donkuri/lapis), [Senren](https://github.com/BrenoAqua/Senren)
+- **Kani (Anti-Kanji-Blindness &amp; Jiten Ranks):** [bee-san/kanji_anki](https://github.com/bee-san/kanji_anki)
+- **Grammar Explanations & Deep Links:** [Bee’s Ultimate Grammar Dictionary](https://bee-san.github.io/bees-ultimate-grammar-dictionary/)
 - **RWKV Anki Fork:** [JSchoreels/anki](https://github.com/JSchoreels/anki)
 - **Inspiration:** WaniKani, [Portego-00/Kakehashi](https://github.com/Portego-00/Kakehashi), Kaishi 1.5k

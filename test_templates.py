@@ -16,6 +16,8 @@ globalThis.window = globalThis;
     + "\n"
     + templates.SHARED_KWK_CORE_JS
     + "\n"
+    + templates.SHARED_VOCAB_JS
+    + "\n"
     + templates.KUKKIRI_TRACKER_JS
     + r"""
 const assert = require("assert");
@@ -163,11 +165,36 @@ assert.strictEqual(pace1Yr.newPerDay, 32);
 const pacePast = T.calcDailyPace("2025-01-01", 11397, 60, fixedNow);
 assert.strictEqual(pacePast.valid, false);
 
+// 7. Native kukkiri_vocab grading & pitch accent tests
+const V = window.__kwkVocab;
+assert.deepStrictEqual(V.splitMoras("しょうらい"), ["しょ", "う", "ら", "い"]);
+assert.strictEqual(V.parsePitchPos("1,0"), 1);
+assert.strictEqual(V.parsePitchPos(""), null);
+assert.strictEqual(V.pitchCategory(3, 0), "heiban");
+assert.strictEqual(V.pitchCategory(2, 1), "atamadaka");
+assert.strictEqual(V.pitchCategory(2, 2), "odaka");
+assert.strictEqual(V.pitchCategory(4, 2), "nakadaka");
+assert.ok(V.renderPitchGraph("まつ", 1, true).includes("kv-pitch-atamadaka"));
+assert.ok(V.renderPitchGraph("まつ", 1, true).includes("is-drop"));
+
+const matsuConfs = [
+  { word: "持つ", reading: "もつ", readings: ["もつ"], def: "to hold", selfK: "待", twinK: "持" }
+];
+assert.strictEqual(V.gradeVocab("matsu", ["まつ"], "to wait", matsuConfs, "").status, "good");
+assert.strictEqual(V.gradeVocab("ばれ", ["はれ", "ばれ"], "clear weather", [], "").hitIdx, 1);
+const trapRes = V.gradeVocab("motsu", ["まつ"], "to wait", matsuConfs, "");
+assert.strictEqual(trapRes.status, "trap");
+assert.strictEqual(trapRes.conf.word, "持つ");
+assert.strictEqual(V.gradeVocab("わいt", ["まつ"], "to wait", matsuConfs, "wait").status, "wrong_mode");
+assert.strictEqual(V.gradeVocab("tachi", ["まつ"], "to wait", matsuConfs, "").status, "bad");
+assert.strictEqual(V.gradeVocab("", ["まつ"], "to wait", matsuConfs, "").status, "none");
+assert.strictEqual(V.gradeVocab(null, ["まつ"], "to wait", matsuConfs, "").status, "preview");
+
 console.log("ALL TEMPLATE JS UNIT TESTS PASSED!");
 """
 )
 
-res = subprocess.run(["node", "-e", TEST_JS], capture_output=True, text=True)
+res = subprocess.run(["node", "-"], input=TEST_JS, capture_output=True, text=True, encoding="utf-8")
 print(res.stdout, end="")
 if res.returncode != 0:
     print(res.stderr, file=sys.stderr)
@@ -180,12 +207,20 @@ all_tmpls = (
     + [("intro:" + t["name"] + ":a", t["afmt"]) for t in templates.KUKKIRI_INTRO_TEMPLATES]
     + [("kanji:" + t["name"] + ":q", t["qfmt"]) for t in templates.KIKU_TYPED_KANJI_TEMPLATES]
     + [("kanji:" + t["name"] + ":a", t["afmt"]) for t in templates.KIKU_TYPED_KANJI_TEMPLATES]
+    + [("vocab:" + t["name"] + ":q", t["qfmt"]) for t in templates.KUKKIRI_VOCAB_TEMPLATES]
+    + [("vocab:" + t["name"] + ":a", t["afmt"]) for t in templates.KUKKIRI_VOCAB_TEMPLATES]
 )
 script_count = 0
 for label, html_src in all_tmpls:
     for m in re.finditer(r"<script(?![^>]*application/json)[^>]*>(.*?)</script>", html_src, flags=re.S):
         js_code = m.group(1)
-        chk = subprocess.run(["node", "-e", "new Function(process.argv[1]);", js_code], capture_output=True, text=True)
+        chk = subprocess.run(
+            ["node", "-e", "let s='';process.stdin.on('data',d=>s+=d);process.stdin.on('end',()=>new Function(s));"],
+            input=js_code,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
         if chk.returncode != 0:
             print(f"JS SYNTAX ERROR in {label}:\n{chk.stderr}", file=sys.stderr)
             sys.exit(1)
