@@ -53,20 +53,27 @@ Most Japanese learners hit the same three walls:
 <a id="quick-start"></a>
 ## ⚡ Quick Start
 
-### 1. Download & Import the Deck
+### 1. Recommended Anki Build: [`JSchoreels/anki`](https://github.com/JSchoreels/anki) + RWKV
+
+Kukkiri works on standard Anki (Desktop + AnkiDroid), **and for the sharpest scheduling we recommend downloading [`JSchoreels/anki`](https://github.com/JSchoreels/anki)** (an Anki Desktop fork featuring the **RWKV** neural spaced-repetition scheduler alongside FSRS-7).
 
 Download **[`Kukkiri.apkg`](../../releases/latest)** from [GitHub Releases](../../releases/latest) (or [`dist/Kukkiri.apkg`](dist/Kukkiri.apkg)) and double-click to import into Anki.
 
 > [!TIP]
-> **Recommended Deck Options for `Kukkiri`**
+> **Recommended Deck Options for `Kukkiri` (with [`JSchoreels/anki`](https://github.com/JSchoreels/anki) + RWKV)**
 >
 > | Setting | Recommended Value | Why |
 > | :--- | :--- | :--- |
-> | **New card gather order** | `Ascending position` | Preserves `Intro 1–4 → 4 Kanji → unlocked Vocab` mini-waves |
-> | **Bury new siblings** | `ON` | Splits `Kanji Meaning` and `Kanji Reading` across consecutive days |
-> | **Bury review siblings** | `ON` | Prevents Meaning reviews from priming Reading reviews the same day |
-> | **FSRS** | `ON` | Modern memory-state scheduling tuned to your actual retention |
-> | **New cards / day** | `15–20` | Smooth steady climb without review avalanche |
+> | **Scheduler → Review scheduler** | **`RWKV-Instant`** *(or `RWKV-Curve`)* | Pretrained neural sequence model that adapts its hidden state directly to your review history, answer timing, and sibling cards — no manual parameter optimization needed |
+> | **Fallback : Due-Date Calculator** *(when using `RWKV-Instant`)* | **`Curve`** *(or `FSRS`)* | Writes day-based intervals/due dates used by AnkiDroid/mobile sync, statistics, **and Kukkiri Gate's `ivl ≥ 5d` Guru unlocks** |
+> | **RWKV Model Size** | **`Small`** *(default)* or **`Tiny`** | `Small` gives top accuracy; `Tiny` replays ~40% faster within ~0.6% of Small's accuracy |
+> | **New card gather order** | **`Ascending position`** | Preserves `Intro 1–4 → 4 Kanji → unlocked Vocab` mini-waves |
+> | **Bury new & review siblings** | **`ON`** | Splits `Kanji Meaning` and `Kanji Reading` across consecutive days (RWKV respects sibling burying and uses sibling history as a feature) |
+> | **New cards / day** | **`15–20`** | Smooth steady climb without review avalanche |
+> | **New cards ignore minimum reviews** *(Daily Limits, if using `Minimum reviews per day`)* | **`ON`** | Prevents pulled-forward RWKV-Instant reviews from starving your daily new Kanji/Vocab waves |
+> | **Same-day reviews** *(optional)* | **Allow same-day `(re)learning` / Skip learning queues with FSRS/RWKV** | Lets RWKV/FSRS schedule sub-day relearning intervals automatically |
+>
+> *Using stock official Anki instead?* Turn **FSRS ON** and keep `Ascending position` + sibling burying `ON` + `15–20` new cards/day.
 
 The first 4 cards in the deck are interactive onboarding slides explaining the layout, grading rules, anti-kanji-blindness tools, and Vision Realms — press **Easy** (or **Suspend**) on each to jump straight into **Level 01 (`人`, `一`, `目`, `見`)**.
 
@@ -311,9 +318,9 @@ Conventional flashcards treat every miss identically ("wrong — try again"). Ye
 
 ---
 
-### 5. Why Frequency-First Zipf Ordering + FSRS Accelerates Real Media Reading
+### 5. Why Frequency-First Zipf Ordering + RWKV / FSRS Accelerates Real Media Reading
 - **The 98% Coverage Threshold:** Corpus research by **Nation (2006)** found that comfortable unassisted comprehension (and guessing unknown words from context) occurs around **98% lexical coverage** — roughly **6,000–7,000 word families** for spoken media (movies/dialogue) and **8,000–9,000** for novels. Because natural language follows a steep Zipfian curve, ordering kanji and words by real anime/VN/fiction frequency (Jiten + JPDB + Manabi) front-loads massive real-world reading gains into Levels 1–30 rather than burying everyday words behind school-grade bureaucracy.
-- **Optimal Spacing:** Across 317 experiments, **Cepeda et al. (2006)** established that spacing study intervals according to target retention massively outperforms massed practice, and modern memory-state scheduling (**Ye, Su & Cao, 2022**, foundational to **Anki FSRS**) minimizes total daily review burden for a chosen retention goal.
+- **Optimal Spacing (RWKV & FSRS):** Across 317 experiments, **Cepeda et al. (2006)** established that spacing study intervals according to target retention massively outperforms massed practice. Modern memory-state schedulers like **FSRS** (**Ye, Su & Cao, 2022**) and neural sequence schedulers like **RWKV** in [`JSchoreels/anki`](https://github.com/JSchoreels/anki) (which condition recall predictions on full collection review history, answer duration, and sibling-card context) minimize total daily review workload for your chosen retention target.
 
 <details>
 <summary><strong>📚 Full Verified Bibliography (14 Peer-Reviewed Sources)</strong></summary>

@@ -300,7 +300,7 @@ KUKKIRI_INTRO_CARDS = [
             '<div class="kwk-intro-grid">'
             '<div class="kwk-intro-tile"><strong>Gather Order</strong>Ascending position (keeps Kanji before Vocab)</div>'
             '<div class="kwk-intro-tile"><strong>Sibling Burying</strong>Bury new &amp; review siblings: ON</div>'
-            '<div class="kwk-intro-tile"><strong>Scheduler</strong>FSRS ON · start at 15–20 new cards/day</div>'
+            '<div class="kwk-intro-tile"><strong>Scheduler</strong><code>RWKV-Instant</code> + <code>Curve</code> fallback (via <strong>JSchoreels/anki</strong>) — or FSRS ON · 15–20 new/day</div>'
             '</div></li>'
             '</ul>'
         ),
