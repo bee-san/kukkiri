@@ -148,11 +148,52 @@ def fetch_kaishi():
         print(f"[warn] Kaishi inspect/fetch failed: {e}")
 
 
+def fetch_grammar_dict():
+    dest = DATA_DIR / "grammar_search_en.json"
+    if dest.exists() and dest.stat().st_size > 100_000:
+        print(f"[skip] {dest.name} already exists")
+        return
+    url = "https://bee-san.github.io/bees-ultimate-grammar-dictionary/en/search.json"
+    try:
+        download_file(url, dest, max_mb=30)
+    except Exception as e:
+        print(f"[warn] Bee's Ultimate Grammar Dictionary fetch failed: {e}")
+
+
+def fetch_jiten_freq():
+    """Fetch Jiten.moe Global word frequency list (CC BY-SA 4.0) for Yomitan/CSV."""
+    dest = DATA_DIR / "jiten_freq_global.zip"
+    if dest.exists() and dest.stat().st_size > 100_000:
+        print(f"[skip] {dest.name} already exists")
+        return
+    url = "https://api.jiten.moe/api/frequency-list/download?downloadType=yomitan"
+    try:
+        download_file(url, dest, max_mb=40)
+    except Exception as e:
+        print(f"[warn] Jiten global frequency fetch failed: {e}")
+
+
+def fetch_kanjium_pitch():
+    """Fetch Kanjium open-source pitch accent dictionary (CC BY-SA 4.0)."""
+    dest = DATA_DIR / "kanjium_accents.txt"
+    if dest.exists() and dest.stat().st_size > 100_000:
+        print(f"[skip] {dest.name} already exists")
+        return
+    url = "https://raw.githubusercontent.com/mifunetoshiro/kanjium/master/data/source_files/raw/accents.txt"
+    try:
+        download_file(url, dest, max_mb=20)
+    except Exception as e:
+        print(f"[warn] Kanjium pitch accent fetch failed: {e}")
+
+
 def main():
     fetch_jmdict()
     fetch_manabi()
     fetch_jpdb_freq()
+    fetch_jiten_freq()
+    fetch_kanjium_pitch()
     fetch_kaishi()
+    fetch_grammar_dict()
     print("\n=== Downloaded data directory ===")
     for p in sorted(DATA_DIR.iterdir()):
         print(f"  {p.name:40s} {p.stat().st_size / 1e6:7.2f} MB")

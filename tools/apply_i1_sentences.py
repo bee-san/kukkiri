@@ -41,8 +41,12 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from collections import defaultdict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from grammar_breakdown import DEFAULT_GRAMMAR_INDEX, GrammarMatcher, grammar_difficulty
 
 KANJI_RE = re.compile(r"[\u4e00-\u9fff\u3400-\u4dbf]")
 TAG_RE = re.compile(r"<[^>]+>")
@@ -96,12 +100,25 @@ def load_candidates(paths: Path | list[Path]) -> dict[str, list[dict]]:
     return by_expr
 
 
+def _grammar_target_for_level(level: int) -> int:
+    """Soft JLPT ceiling (1=N5 .. 5=N1) used only as a tie-breaker between equally-i+1 sentences."""
+    if level <= 10:
+        return 2
+    if level <= 25:
+        return 3
+    if level <= 45:
+        return 4
+    return 5
+
+
 class Candidate:
     """A candidate sentence, read once: its kanji, the deck words it needs, and its text."""
 
     def __init__(self, raw: dict, target: str, deck: set[str]):
         self.raw = raw
+        self.target = target
         sentence = raw.get("Sentence") or raw.get("sentence") or ""
+        self.sentence_html = sentence
         self.text = strip_html(sentence)
         self.kanji = sentence_kanji(sentence) - sentence_kanji(target)
         words = raw.get("Words") or raw.get("words")
@@ -111,16 +128,34 @@ class Candidate:
             self.words = [deck_lemma(w, deck) for w in words if w != target and KANJI_RE.search(w)]
         # Prefer crisp natural dialogue lines (8-32 chars)
         self.length_penalty = 0 if 8 <= len(self.text) <= 32 else abs(len(self.text) - 20)
+        self._grammar_cache: tuple[int, list[dict]] | None = None
 
-    def score(self, known_kanji: set[str], known_vocab: set[str], used: set[str]) -> tuple:
-        """Lower is better: (unknown_kanji, unknown_words, already_used, length_penalty)."""
+    def grammar_info(self, grammar_matcher: GrammarMatcher) -> tuple[int, list[dict]]:
+        if self._grammar_cache is None:
+            pts = grammar_matcher.analyze_sentence(self.sentence_html, target_expr=self.target)
+            self._grammar_cache = (grammar_difficulty(pts), pts)
+        return self._grammar_cache
+
+    def score(
+        self,
+        known_kanji: set[str],
+        known_vocab: set[str],
+        used: set[str],
+        level: int = 0,
+        grammar_matcher: GrammarMatcher | None = None,
+    ) -> tuple:
+        """Lower is better: (unknown_kanji, unknown_words, already_used, grammar_penalty, length_penalty)."""
         unknown_k = len(self.kanji - known_kanji)
         if self.words is None:
             # Without a Words list, the kanji stand in for the words.
             unknown_w = unknown_k
         else:
             unknown_w = sum(1 for w in self.words if w not in known_vocab)
-        return (unknown_k, unknown_w, int(self.text in used), self.length_penalty)
+        g_pen = 0
+        if grammar_matcher is not None and level > 0:
+            diff, _ = self.grammar_info(grammar_matcher)
+            g_pen = max(0, diff - _grammar_target_for_level(level))
+        return (unknown_k, unknown_w, int(self.text in used), g_pen, self.length_penalty)
 
     def ready_by(self, kanji_level: dict[str, int], vocab_level: dict[str, int]) -> float:
         """The first level at which everything this sentence needs has been unlocked."""
@@ -150,6 +185,7 @@ def apply_i1_sentences(
     candidates_by_expr: dict[str, list[dict]],
     reorder_vocab: bool = True,
     max_defer_levels: int = 2,
+    grammar_matcher: GrammarMatcher | None = None,
 ) -> tuple[dict, dict]:
     """
     Attach best i+1 sentences to curriculum items.
@@ -157,6 +193,8 @@ def apply_i1_sentences(
     word is held back until one of them is strict i+1 (0 unknown kanji & 0 unknown
     words), for at most `max_defer_levels` levels — strictly preserving the
     Kanji-before-Vocab lock and the kanji order!
+    If `grammar_matcher` is provided, also breaks ties toward simpler JLPT grammar in
+    early levels and attaches `sentence_grammar` / `word_grammar` breakdowns.
     """
     items = curriculum["items"]
     vocab_all = [x for x in items if x["kind"] == "vocab"]
@@ -180,6 +218,8 @@ def apply_i1_sentences(
         "with_sentence_audio": 0,
         "with_expression_audio": 0,
         "with_picture": 0,
+        "with_sentence_grammar": 0,
+        "with_word_grammar": 0,
         "strict_i1_full": 0,
         "strict_i1_kanji": 0,
         "near_i1": 0,
@@ -188,12 +228,15 @@ def apply_i1_sentences(
     }
     total_length = 0
 
-    def best_for(v: dict) -> tuple[Candidate | None, tuple]:
+    def best_for(v: dict, cur_lvl: int) -> tuple[Candidate | None, tuple]:
         options = cands[v["expr"]]
         if not options:
-            return None, (99, 99, 0, 999)
-        best = min(options, key=lambda c: c.score(known_kanji, known_vocab, used))
-        return best, best.score(known_kanji, known_vocab, used)
+            return None, (99, 99, 0, 99, 999)
+        best = min(
+            options,
+            key=lambda c: c.score(known_kanji, known_vocab, used, level=cur_lvl, grammar_matcher=grammar_matcher),
+        )
+        return best, best.score(known_kanji, known_vocab, used, level=cur_lvl, grammar_matcher=grammar_matcher)
 
     def can_wait(v: dict, lvl: int) -> bool:
         """Whether holding `v` back could still get it a strict sentence."""
@@ -206,9 +249,21 @@ def apply_i1_sentences(
         if lvl != v["level"]:
             v2["level"] = lvl
             stats["deferred"] += 1
+        if grammar_matcher is not None:
+            wg = grammar_matcher.match_vocab_grammar(v["expr"])
+            if wg:
+                v2["word_grammar"] = wg
+                stats["with_word_grammar"] += 1
         if best is not None:
             for key, field in FIELDS.items():
                 v2[field] = best.raw.get(key) or best.raw.get(field) or ""
+            if grammar_matcher is not None and v2["sentence"]:
+                _, pts = best.grammar_info(grammar_matcher)
+                if pts:
+                    v2["sentence_grammar"] = pts
+                    stats["with_sentence_grammar"] += 1
+                else:
+                    v2.pop("sentence_grammar", None)
             used.add(best.text)
             total_length += len(best.text)
             stats["with_candidates"] += 1
@@ -232,7 +287,7 @@ def apply_i1_sentences(
 
         if not reorder_vocab:
             for v in wave_vocab:
-                emit_vocab(v, v["level"], *best_for(v))
+                emit_vocab(v, v["level"], *best_for(v, v["level"]))
             continue
 
         # Words held back come first, then the words this wave unlocks. Emitting one
@@ -243,7 +298,7 @@ def apply_i1_sentences(
             changed = False
             still = []
             for v in pending:
-                best, sc = best_for(v)
+                best, sc = best_for(v, lvl)
                 if sc[:2] == (0, 0) or not can_wait(v, lvl):
                     emit_vocab(v, lvl, best, sc)
                     changed = True
@@ -253,7 +308,7 @@ def apply_i1_sentences(
 
     # Flush any remaining deferred vocab at end of deck
     for v in pending:
-        emit_vocab(v, lvl, *best_for(v))
+        emit_vocab(v, lvl, *best_for(v, lvl))
 
     seen: set[str] = set()
     for item in new_stream:
@@ -281,6 +336,9 @@ def print_summary(stats: dict) -> None:
     row("SentenceAudio", "with_sentence_audio")
     row("ExpressionAudio", "with_expression_audio")
     row("Picture", "with_picture")
+    if stats.get("with_sentence_grammar") or stats.get("with_word_grammar"):
+        row("Sentence grammar breakdown", "with_sentence_grammar")
+        row("Vocab grammar dictionary links", "with_word_grammar")
     row("Strict i+1 (0 unknown kanji, 0 unknown words)", "strict_i1_full")
     row("Kanji i+1 (0 unknown kanji)", "strict_i1_kanji")
     row("Near i+1 (0 unknown kanji, at most 1 unknown word)", "near_i1")
@@ -296,6 +354,8 @@ def main() -> None:
     parser.add_argument("--no-reorder", action="store_true", help="Keep exact vocab order; only pick best i+1 sentence per slot")
     parser.add_argument("--max-defer-levels", type=int, default=2, help="How many levels a word may be held back for a strict i+1 sentence")
     parser.add_argument("--reject", type=Path, default=None, help="A list of audio files to keep off cards, as tools/check_audio.py writes")
+    parser.add_argument("--grammar-dict", type=Path, default=None, help="Path to Bee's grammar_search_en.json (auto-used if data/grammar_search_en.json exists)")
+    parser.add_argument("--no-grammar", action="store_true", help="Skip grammar breakdown matching and JLPT tie-breaking")
     args = parser.parse_args()
 
     curr = json.loads(args.curriculum.read_text(encoding="utf-8"))
@@ -306,7 +366,18 @@ def main() -> None:
             expr: [c for c in rows if not rejected.intersection(SOUND_RE.findall(c.get("SentenceAudio") or ""))]
             for expr, rows in cands.items()
         }
-    out_curr, stats = apply_i1_sentences(curr, cands, reorder_vocab=not args.no_reorder, max_defer_levels=args.max_defer_levels)
+    grammar_matcher = None
+    if not args.no_grammar:
+        gpath = args.grammar_dict or (DEFAULT_GRAMMAR_INDEX if DEFAULT_GRAMMAR_INDEX.is_file() else None)
+        if gpath is not None:
+            grammar_matcher = GrammarMatcher(gpath)
+    out_curr, stats = apply_i1_sentences(
+        curr,
+        cands,
+        reorder_vocab=not args.no_reorder,
+        max_defer_levels=args.max_defer_levels,
+        grammar_matcher=grammar_matcher,
+    )
     args.out.write_text(json.dumps(out_curr, ensure_ascii=False), encoding="utf-8")
     print(f"Wrote {args.out}")
     print_summary(stats)
