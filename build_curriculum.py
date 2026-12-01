@@ -82,10 +82,11 @@ FIRST_MEANING = {
     "岬角": "promontory",
 }
 
-# Slips in Manabi's list: 一生懸命 has the う in its furigana but not its reading, and 格好いい isn't かっこういい
+# Slips in Manabi's list: 一生懸命 has the う in its furigana but not its reading, 格好いい isn't かっこういい, and 月 alone isn't かげつ
 MANABI_FIXES = {
     "一生懸命": {"primary_reading": "いっしょうけんめい", "readings": ["いっしょうけんめい", "いっしょけんめい"]},
     "格好いい": {"furigana": "格好[かっこ]いい"},
+    "ヶ月": {"furigana": "ヶ月[かげつ]"},
 }
 
 # Where the reading could be shared out in more than one way, and the first is wrong

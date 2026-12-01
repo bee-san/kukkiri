@@ -122,6 +122,7 @@ assert build_curriculum.make_furigana("掌の上", "てのひらのうえ") == "
 # 11. Manabi's slips are put right as its list is loaded
 MANABI_ROWS = """一生懸命,いっしょけんめい,一[いっ]生[しょう]懸[けん]命[めい],,with all effort
 格好いい,かっこいい,格[かっ]好[こう]いい,,cool
+ヶ月,かげつ,ヶ 月[かげつ],,months
 """
 with tempfile.TemporaryDirectory(prefix="kukkiri_manabi_") as tmp:
     build_curriculum.MANABI_CSV_PATH = Path(tmp) / "manabi.csv"
