@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
-from word_audio import choose, spoken
+from word_audio import audio_name, choose, spoken
 
 # 1. Long vowels, accent marks, quiet kana and the nasal が are spelt differently but sound the same
 assert spoken("オビフー [0]") == spoken("おびふう")
@@ -27,8 +27,17 @@ assert choose([("jpod", "みる", None, "j"), ("nhk16", "みる", "ミ＼ル [1]
 assert choose([("nhk16", "しじょう", "シジョー [0]", "shijou")], "いちば") is None
 
 # 5. One filed under no reading is used last, and never when the word is filed under another reading
-assert choose([("forvo", None, "akitomo", "f"), ("jpod", "みる", None, "j")], "みる") == ("jpod", "j")
-assert choose([("forvo", None, "akitomo", "f")], "めにする") == ("forvo", "f")
-assert choose([("forvo", None, "akitomo", "f"), ("nhk16", "しじょう", "シジョー [0]", "n")], "いちば") is None
+assert choose([("nhk16", None, None, "n"), ("jpod", "みる", None, "j")], "みる") == ("jpod", "j")
+assert choose([("jpod", None, None, "j")], "みみにする") == ("jpod", "j")
+assert choose([("jpod", None, None, "j"), ("nhk16", "しじょう", "シジョー [0]", "n")], "いちば") is None
+
+# 6. Forvo's are never used
+assert choose([("forvo", None, "akitomo", "f"), ("forvo_ext", None, None, "g")], "めにする") is None
+
+# 7. A rejected recording gives way to the next, but the reading it's filed under still counts
+rows = [("daijisen", "ため", "タメ＼ [2]", "audio\\d.mp3"), ("taas", "ため", None, "media\\t.mp3")]
+assert choose(rows, "ため", frozenset({audio_name("daijisen", "audio/d.mp3")})) == ("taas", "media\\t.mp3")
+rows = [("nhk16", "しじょう", "シジョー [0]", "n"), ("jpod", None, None, "j")]
+assert choose(rows, "いちば", frozenset({audio_name("nhk16", "n")})) is None
 
 print("ALL WORD AUDIO TESTS PASSED!")

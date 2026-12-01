@@ -10,8 +10,10 @@ from a curriculum without word audio.
 A recording is filed under a reading that isn't always what it says: NHK files ユク under
 いく, ニッポン under にほん, and phrases under their first word. So where a recording says
 how it's pronounced, that must be the card's reading too. One filed under no reading
-(Forvo's) is used only when nothing else is, and only when every reading the word is
-filed under, if any, is the card's.
+is used only when nothing else is, and only when every reading the word is filed
+under, if any, is the card's. Forvo's are left out: nothing says what they're reading,
+and their sound varies. `--reject` leaves out recordings found to be wrong, and the
+word gets its next best one. `tools/tts_audio.py` makes the words left without one.
 
 The recordings are other people's work, and for your own study only. See LICENSE.
 """
@@ -27,8 +29,8 @@ import sqlite3
 from collections import Counter
 from pathlib import Path
 
-# The add-on's own order (its default_config.json): the dictionaries, then the rest.
-SOURCES = ["nhk16", "shinmeikai8", "daijisen", "taas", "forvo", "forvo_ext", "forvo_ext2", "jpod", "ozk5"]
+# The add-on's own order (its default_config.json), without Forvo: the dictionaries, then the rest.
+SOURCES = ["nhk16", "shinmeikai8", "daijisen", "taas", "jpod", "ozk5"]
 # The mark that makes か a nasal が in NHK's labels, as a combining character or on its own.
 NASAL = re.compile(f"([カキクケコかきくけこ])[{chr(0x309A)}{chr(0x309C)}]")
 VOICED = dict(zip("カキクケコかきくけこ", "ガギグゲゴがぎぐげご"))
@@ -58,17 +60,25 @@ def spoken(text: str) -> str:
     return out
 
 
-def choose(rows: list[tuple], reading: str) -> tuple[str, str] | None:
-    """The source and file of a word's best recording, from its (source, reading, display, file) rows."""
+def audio_name(source: str, file: str) -> str:
+    """The name a recording has in the deck."""
+    file = file.replace("\\", "/")
+    return f"kukkiri_word_{hashlib.sha1(f'{source}|{file}'.encode()).hexdigest()[:12]}{Path(file).suffix}"
+
+
+def choose(rows: list[tuple], reading: str, rejected: frozenset[str] = frozenset()) -> tuple[str, str] | None:
+    """
+    The source and file of a word's best recording, from its (source, reading, display,
+    file) rows. `rejected` holds the names of recordings not to use.
+    """
     wanted = spoken(reading)
     ranked = sorted((r for r in rows if r[0] in SOURCES), key=lambda r: SOURCES.index(r[0]))
-    for source, filed, display, file in ranked:
-        # Forvo's label is who's speaking.
-        says = "" if source == "forvo" else spoken(display or "")
-        if filed and spoken(filed) == wanted and says in ("", wanted):
+    usable = [r for r in ranked if audio_name(r[0], r[3]) not in rejected]
+    for source, filed, display, file in usable:
+        if filed and spoken(filed) == wanted and spoken(display or "") in ("", wanted):
             return source, file
     if all(spoken(filed) == wanted for _, filed, _, _ in ranked if filed):
-        return next(((source, file) for source, filed, _, file in ranked if not filed), None)
+        return next(((source, file) for source, filed, _, file in usable if not filed), None)
     return None
 
 
@@ -77,7 +87,9 @@ def main() -> None:
     parser.add_argument("--curriculum", type=Path, default=Path("build/curriculum_i1.json"), help="Updated in place")
     parser.add_argument("--local-audio", type=Path, required=True, help="The add-on's user_files folder")
     parser.add_argument("--media-dir", type=Path, default=Path("data/media"))
+    parser.add_argument("--reject", type=Path, default=None, help="JSON list of recordings not to use, by their names in --media-dir")
     args = parser.parse_args()
+    rejected = frozenset(json.loads(args.reject.read_text(encoding="utf-8"))) if args.reject else frozenset()
 
     curriculum = json.loads(args.curriculum.read_text(encoding="utf-8"))
     args.media_dir.mkdir(parents=True, exist_ok=True)
@@ -89,16 +101,15 @@ def main() -> None:
         if item["kind"] != "vocab":
             continue
         rows = db.execute("SELECT source, reading, display, file FROM entries WHERE expression = ? ORDER BY id", (item["expr"],)).fetchall()
-        best = choose(rows, item["primary_reading"])
+        best = choose(rows, item["primary_reading"], rejected)
         item["expression_audio"] = ""
         if best is None:
             without.append(item["expr"])
             continue
         source, file = best
-        file = file.replace("\\", "/")
-        name = f"kukkiri_word_{hashlib.sha1(f'{source}|{file}'.encode()).hexdigest()[:12]}{Path(file).suffix}"
+        name = audio_name(source, file)
         if not (args.media_dir / name).exists():
-            shutil.copyfile(args.local_audio / f"{source}_files" / file, args.media_dir / name)
+            shutil.copyfile(args.local_audio / f"{source}_files" / file.replace("\\", "/"), args.media_dir / name)
         item["expression_audio"] = f"[sound:{name}]"
         used[source] += 1
     db.close()
