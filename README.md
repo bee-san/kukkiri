@@ -5,7 +5,7 @@
 <p>
   <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/bee-san/kukkiri?color=d82b73&label=download&style=flat-square" alt="Latest Release"></a>
   <img src="https://img.shields.io/badge/kanji-2%2C227-e94b89?style=flat-square" alt="2,227 Kanji">
-  <img src="https://img.shields.io/badge/vocab-7%2C241-1f8a78?style=flat-square" alt="7,241 Vocab">
+  <img src="https://img.shields.io/badge/vocab-6%2C993-1f8a78?style=flat-square" alt="6,993 Vocab">
   <img src="https://img.shields.io/badge/levels-60-6d4ec4?style=flat-square" alt="60 Levels">
 </p>
 
@@ -14,6 +14,7 @@
   <a href="#how-it-feels-to-study">How It Works</a> ·
   <a href="#fighting-kanji-blindness">Kanji Blindness</a> ·
   <a href="#what-you-can-read-by-level">Levels &amp; Anime Coverage</a> ·
+  <a href="#how-words-are-chosen">How Words Are Chosen</a> ·
   <a href="#kukkiri-gate-optional-add-on">Kukkiri Gate</a> ·
   <a href="#setup--recommended-settings">Setup</a> ·
   <a href="#research-behind-the-choices">Research</a>
@@ -23,7 +24,7 @@
 
 **Kukkiri** (*くっきり* — standing out in sharp visual relief) is a WaniKani-style Kanji + Vocabulary deck for Anki, built for typed recall and designed specifically for learners who struggle with kanji blindness.
 
-It covers all **2,136 Jōyō kanji** plus **91 common non-Jōyō kanji** that constantly show up in anime, manga, and visual novels (`嘘`, `嬉`, `噂`, `覗`, `繋`, `喋`, `騙`), paired with **7,241 vocabulary words** across 60 levels.
+It covers all **2,136 Jōyō kanji** plus **91 common non-Jōyō kanji** that constantly show up in anime, manga, and visual novels (`嘘`, `嬉`, `噂`, `覗`, `繋`, `喋`, `騙`), paired with **6,993 vocabulary words** across 60 levels.
 
 ---
 
@@ -111,8 +112,8 @@ A few small details that make daily reviews nicer:
 
 With kanji blindness, your eyes scan the overall outline of a character instead of the one component that makes it different. Kukkiri attacks this from two directions: keeping lookalikes apart while you first learn them, and forcing direct comparison once they start colliding.
 
-1. **Pieces before compounds:** Common building-block kanji (`目` before `見`, `口` before `言`) are scheduled first, without dragging obscure filler characters into Level 1.
-2. **Lookalikes are spaced far apart:** Over **99.5%** of visually similar pairs are separated by at least **25 kanji** (median gap: **583 kanji**). You get comfortable with `時` in Level 1 before `持` shows up in Level 2 and `待` in Level 3.
+1. **Pieces before compounds:** Common building-block kanji (`目` before `見`, `口` before `言`) come first where they can, without dragging obscure filler characters into Level 1. When the deck teaches both, the component comes first 87% of the time.
+2. **Lookalikes are spaced far apart:** Over **99.5%** of visually similar pairs are separated by at least **25 kanji** (median gap: **583 kanji**). You get comfortable with `時` in Level 2 before `持` shows up in Level 3 and `待` in Level 4.
 3. **Lookalike-Trap feedback:** Confusing a twin triggers a specific alert naming the other kanji and isolating the differing component.
 4. **Component Diff & inline Drill Twins:** Every kanji with lookalikes shows its twins side-by-side on the back, with a 1-click **Drill Twins** mini-quiz whenever you want to sharpen the difference right after a miss.
 5. **Twin Picker cards only when you need them:** You don't get flooded with extra multiple-choice cards for kanji you already know. If a kanji with lookalikes keeps lapsing, a dedicated **Twin Picker** card spawns just for that kanji.
@@ -130,22 +131,36 @@ With kanji blindness, your eyes scan the overall outline of a character instead 
 <a id="what-you-can-read-by-level"></a>
 ## Levels & What You Can Read
 
-Because the deck is ordered by media frequency rather than school grades, you start recognizing a meaningful chunk of real subtitles almost immediately.
+The deck is ordered by how often kanji and words come up, not by school grade, so you start recognising a useful share of real subtitles early on.
 
-<p align="center">
-  <img src="docs/images/chart-vision-realms.png" alt="Kanji and vocabulary growth with estimated anime and visual novel coverage across Levels 1 to 60" width="98%">
-</p>
+| Checkpoint | Stage | Totals | Kanji known | Most shows | Words known | |
+| :---: | :--- | :---: | :---: | :---: | :---: | :--- |
+| **After L01** | **ぼんやり** | 24 kanji · 135 words | **18%** | 14–22% | 14% | 人, 見る, 言う, 何, 思う, 行く |
+| **After L05** | **ぼんやり** | 140 kanji · 681 words | **47%** | 42–52% | 37% |  |
+| **After L10** | **ぼんやり** | 297 kanji · 1,308 words | **65%** | 59–70% | 53% | A good point to try slice-of-life with Japanese subtitles |
+| **After L15** | **うっすら** | 474 kanji · 1,911 words | **75%** | 70–80% | 61% |  |
+| **After L20** | **うっすら** | 655 kanji · 2,507 words | **82%** | 77–86% | 68% |  |
+| **After L30** | **すっきり** | 1,031 kanji · 3,652 words | **91%** | 88–94% | 76% | More kanji than *K-On!* S1 (860) or *Chainsaw Man* (951) uses |
+| **After L40** | **はっきり** | 1,419 kanji · 4,799 words | **96%** | 94–98% | 80% | More kanji than *Frieren* (1,361), *Death Note* (1,387) or *Jujutsu Kaisen* (1,411) uses |
+| **After L50** | **くっきり** | 1,806 kanji · 5,920 words | **98%** | 96–99% | 82% | More kanji than *Re:Zero* S1 (1,467) uses |
+| **After L60** | **ばっちり** | 2,227 kanji · 6,993 words | **99%** | 97–100% | 83% | All the Jōyō kanji, and more kanji than the *Steins;Gate* (2,116) or *Clannad* (2,222) visual novels use |
 
-| Checkpoint | Stage | Totals | Rough Kanji Coverage & Media Reference |
-| :---: | :--- | :---: | :--- |
-| **After L01** | **ぼんやり** | 38 kanji · 205 words | **~20–25%** of kanji occurrences in everyday anime subtitles (*Naruto*, *K-On!*, *Spy × Family*) — core words like 人, 見る, 言う, 時間, 自分, 大切. |
-| **After L05** | **ぼんやり** | 186 kanji · 882 words | **~45–50%** in slice-of-life (*Yotsuba&!*, *Chi's Sweet Home*, *K-On!*) and **~40%** in shōnen (*Naruto*, *Chainsaw Man*). |
-| **After L10** | **ぼんやり** | 372 kanji · 1,579 words | **~65%** in slice-of-life (*Yotsuba&!*, *K-On!*, *Shirokuma Cafe*) and **~55–60%** in *Naruto* & *Spy × Family*. Good point to try slice-of-life with JP subtitles. |
-| **After L20** | **うっすら** | 743 kanji · 2,791 words | **~80–85%** in casual/school anime (*K-On!* S1 uses 860 unique kanji, *Chainsaw Man* 951, *Bocchi the Rock!* 1,094) and **~75–80%** in *Naruto* & *Spy × Family*. |
-| **After L30** | **すっきり** | 1,114 kanji · 3,910 words | **~88–92%** across mainstream anime (*Naruto*, *Spy × Family*, *Toradora!*, *Attack on Titan*, *Clannad*) and **~75%** in visual novels. |
-| **After L40** | **はっきり** | 1,485 kanji · 5,023 words | **~94–96%** in anime & **~85%** in VNs/light novels — past the unique kanji counts of *Death Note* (1,387), *Frieren* (1,361), *Jujutsu Kaisen* (1,411), and *Re:Zero* S1 (1,467), plus common non-Jōyō kanji (`嘘・嬉・噂・覗・繋・喋`). |
-| **After L50** | **くっきり** | 1,856 kanji · 6,134 words | **~97–98%** in anime, manga & JRPGs and **~92%+** in dense visual novels (*Clannad*, *Steins;Gate*, *Persona*). |
-| **After L60** | **ばっちり** | **2,227 kanji · 7,241 words** | **100% of Jōyō + ~98–99%+ anime coverage & ~95–98%+ VN/LN coverage** — ready for *Clannad* VN (2,222 unique kanji), *Steins;Gate* VN (2,116), *Bakemonogatari* (1,969), novels, and news. |
+These figures are measured, not estimated, using the Japanese subtitles of 3,047 episodes from 134 anime (2.6 million kanji):
+
+- **Kanji known** is the share of all the kanji in those subtitles that you've been taught.
+- **Most shows** is the same for the middle 80% of the 73 shows with at least 5,000 kanji.
+- **Words known** is the share of the words written with kanji that you've been taught, from a sample of 300,000 lines. It leaves out names, numbers and endings.
+
+Word coverage levels off near 83%. Adding the rest of JPDB's top 8,000 words would take it to about 87%, but would need around 1,500 more cards. Visual novels, light novels and news haven't been measured.
+
+<a id="how-words-are-chosen"></a>
+### How Words, Readings & Levels Are Chosen
+
+- **Common words always get a card.** Each kanji brings 3 or 4 words. This used to leave out everyday words such as 何, 時, 気 and 思い出す. Now every word in Manabi and in JPDB's top 3,000 is included, except other spellings of a word with a card, and phrases made from words taught separately. That added 298 words and **4.6 points** of word coverage.
+- **Very rare words are left out.** This dropped 248 words that neither JPDB nor Jiten ranks in its top 50,000, for about **0.01 points** of word coverage. These always stay: Manabi's words, words JMdict marks as common, each kanji's most common word, the only word with a reading its kanji has at least 10% of the time, and at least two words for every kanji that loses one.
+- **Readings need two lists to agree.** When dictionary entries share a spelling, a rare reading can look as common as the usual one: 響き was どよめき, not ひびき, and お店 was おたな. A reading changes only if **both** JPDB and Jiten rank another higher. Each makes mistakes by itself: JPDB alone would make 如く しく, and Jiten alone would make 翻す こぼす. Six words neither list gets right are set by hand.
+- **Levels have similar workloads.** They're split by number of cards (two for each kanji, one for each word), so each has about 190. Early levels have fewer kanji and more words (24 kanji in Level 1), and later ones have more kanji (up to 46).
+- **11,447 cards** take about 19 months at 20 new cards a day.
 
 ### Goal Planner & Per-Level Progress
 
@@ -270,7 +285,7 @@ The deck's structure targets five specific bottlenecks in learning to read kanji
 
 ## Roadmap & Building From Source
 
-- **Example sentences & audio (`i+1`):** The tools in [`tools/`](tools/) give each vocab card an `i+1` sentence and its audio from your own anime, through [Telly](https://github.com/bee-san/telly), without breaking kanji locks or lookalike spacing (steps below). Word audio comes from Anki's Local Audio Server add-on. A sentence is strict `i+1` for a word when every kanji in it has been taught and every other word it writes with kanji is one the deck has already taught. The published deck stays without sentences: **a deck built with sentences or audio is for your own study and must not be published** (see [LICENSE](LICENSE)). Pictures and translations are still open in [Issue #1](../../issues/1).
+- **Example sentences & audio (`i+1`):** The tools in [`tools/`](tools/) give each vocab card an `i+1` sentence and its audio from your own anime, through [Telly](https://github.com/bee-san/telly), without breaking kanji locks or lookalike spacing (steps below). Word audio comes from Anki's Local Audio Server add-on. A sentence is strict `i+1` for a word when every kanji in it has been taught and every other word it writes with kanji is one the deck has already taught. Numbers and people's names don't count. The tools read each sentence themselves to check this, as Telly keeps no headword for words such as 何. In the private build, all 6,993 words have a sentence, sentence audio and word audio: 6,732 sentences are strict `i+1`, and the other 261 explain every untaught word they use. The published deck stays without sentences: **a deck built with sentences or audio is for your own study and must not be published** (see [LICENSE](LICENSE)). Pictures and translations are still open in [Issue #1](../../issues/1).
 
 <details>
 <summary>Rebuilding from source & Kukkiri Gate config options</summary>

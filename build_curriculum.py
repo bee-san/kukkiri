@@ -48,6 +48,14 @@ KANA_RE = re.compile(r"^[\u3040-\u309f\u30a0-\u30ffー]+$")
 
 # Every word JPDB ranks this high gets a card, however many words its kanji already have
 COMMON_RANK = 3000
+# A word neither JPDB nor Jiten ranks this high can lose its card
+RARE_RANK = 50000
+# Place names, which are what 媛 and 栃 are mostly used for
+KEPT_WORDS = {"愛媛", "栃木県"}
+
+NUM_LEVELS = 60
+# Kanji in a wave. Its words come after them
+WAVE_SIZE = 4
 
 # Readings JPDB and Jiten can't settle, or get wrong: both rank 妃 as ひ, as in 王妃, but alone it's きさき
 READING_FIXES = {"菌": "きん", "擦りつける": "こすりつける", "剝ぐ": "はぐ", "阿": "あ", "妃": "きさき", "戦": "いくさ"}
@@ -772,6 +780,8 @@ def load_manabi():
                     furi_clean = re.sub(r"[\(（](?:する|な|の|に|だ|と|を|が)[\)）]", "", furi_raw)
                     if "(" in furi_clean or ")" in furi_clean or "（" in furi_clean:
                         furi_clean = ""
+                    # A reading goes over everything back to the last space: こ in 閉[と]じ込[こ]める is じ込's
+                    furi_clean = re.sub(r"(\][ぁ-ん]+)(?=[一-鿿]+\[)", r"\1 ", furi_clean)
                     manabi[ex] = {
                         "expr": ex,
                         "primary_reading": rdgs[0],
@@ -1021,6 +1031,7 @@ def parse_jmdict(
                         "main_def": main_def,
                         "glossary": full_glossary,
                         "pos": pos_tags[:2],
+                        "is_marked_common": not {"news1", "ichi1", "spec1"}.isdisjoint(ke_pris),
                     }
                 )
 
@@ -1085,6 +1096,7 @@ def parse_jmdict(
         rec["main_def"] = best["main_def"]
         rec["glossary"] = best["glossary"]
         rec["pos"] = best["pos"]
+        rec["is_marked_common"] = any(e["is_marked_common"] for e in entries if reading in e["readings"])
 
     # Overlay Manabi's clean meanings & readings where present
     for expr, m in manabi.items():
@@ -1712,6 +1724,61 @@ def add_common_words(selected_by_pos: dict, kanji_pos: dict, vocab_map: dict) ->
     return added
 
 
+def drop_rare_words(
+    words_by_pos: list[dict[int, list[dict]]], kanji_info: dict, jiten_pair: dict, jiten_expr: dict
+) -> None:
+    """
+    Take out the words rarer than RARE_RANK in both JPDB and Jiten, the rarest first. Both lists are
+    mostly fiction, so words JMdict marks as common stay. So do Manabi's, each kanji's most common
+    word, the only word with a reading its kanji has 10% of the time or more, and two words for each kanji.
+    """
+    positions = sorted(set().union(*words_by_pos))
+    words = [w for pos in positions for by_pos in words_by_pos for w in by_pos.get(pos, [])]
+
+    def rank(w):
+        jiten = jiten_pair.get((w["expr"], kata_to_hira(w["primary_reading"]))) or jiten_expr.get(w["expr"])
+        return min(w["jpdb_rank"] or float("inf"), jiten or float("inf"))
+
+    def main_readings(w):
+        reading = kata_to_hira(w["primary_reading"])
+        return {
+            (k, r["reading"])
+            for k in w["kanji"]
+            for r in kanji_info[k]["display_readings"]
+            if (r.get("pct") or 0) >= 10 and r["reading"] in reading
+        }
+
+    words_left = Counter(k for w in words for k in set(w["kanji"]))
+    readings_left = Counter(r for w in words for r in main_readings(w))
+    kept = set(KEPT_WORDS)
+    for k in words_left:
+        kept.add(min((w for w in words if k in w["kanji"]), key=rank)["expr"])
+
+    dropped = set()
+    for w in sorted(words, key=rank, reverse=True):
+        ks, readings = set(w["kanji"]), main_readings(w)
+        if rank(w) <= RARE_RANK or w["in_manabi"] or w["expr"] in kept or w["is_marked_common"]:
+            continue
+        if any(words_left[k] <= 2 for k in ks) or any(readings_left[r] <= 1 for r in readings):
+            continue
+        dropped.add(w["expr"])
+        words_left.subtract(ks)
+        readings_left.subtract(readings)
+    for by_pos in words_by_pos:
+        for pos, ws in by_pos.items():
+            by_pos[pos] = [w for w in ws if w["expr"] not in dropped]
+
+
+def balance_levels(sizes: list[int]) -> list[int]:
+    """Each wave's level, from the cards in each wave, so that every level has about as many cards as the rest."""
+    per_level = sum(sizes) / NUM_LEVELS
+    levels, before = [], 0
+    for size in sizes:
+        levels.append(int((before + size / 2) / per_level) + 1)
+        before += size
+    return levels
+
+
 def compute_component_diff(k: str, twin: str, kanji_info: dict, kiku: dict, kd_all: dict):
     """Compute exact shared vs differentiating components between `k` and `twin`."""
     c_self = kanji_info[k]["components"]
@@ -1751,7 +1818,7 @@ def main():
     kd_all, kiku, sim_tsv = load_kanji_sources()
     manabi, manabi_kanji = load_manabi()
     jpdb_pair, jpdb_expr, jpdb_kana = load_jpdb_freq()
-    jiten_pair, _ = load_jiten_vocab_freq()
+    jiten_pair, jiten_expr = load_jiten_vocab_freq()
     if not jiten_pair:
         raise SystemExit("data/jiten_freq_global.zip is missing. Run fetch_datasets.py first.")
 
@@ -1776,13 +1843,14 @@ def main():
     print("3. Ordering kanji (frequency-first + component prereqs + twin anti-interference)...")
     ordered_kanji, kanji_pos, prereqs = order_kanji_anti_blindness(kanji_info, min_twin_gap=25)
 
-    # Assign 60 WaniKani-style levels (~37 kanji per level)
+    # Split the kanji into waves. They start afresh every 37 kanji or so, where levels were once cut,
+    # as moving them would change the order of published cards.
     total_k = len(ordered_kanji)
-    num_levels = 60
+    blocks = defaultdict(list)
     for pos, k in enumerate(ordered_kanji):
-        lvl = min(num_levels, (pos * num_levels) // total_k + 1)
         kanji_info[k]["pos"] = pos
-        kanji_info[k]["level"] = lvl
+        blocks[(pos * NUM_LEVELS) // total_k].append(k)
+    waves = [ks[i : i + WAVE_SIZE] for ks in blocks.values() for i in range(0, len(ks), WAVE_SIZE)]
 
     # Compute spacing & prereq metrics
     twin_gaps = []
@@ -1815,6 +1883,17 @@ def main():
         ordered_kanji, kanji_pos, kanji_info, vocab_map
     )
     common_by_pos = add_common_words(selected_by_pos, kanji_pos, vocab_map)
+    drop_rare_words([selected_by_pos, common_by_pos], kanji_info, jiten_pair, jiten_expr)
+
+    # Two cards for each kanji, and one for each word
+    sizes = [
+        sum(2 + len(selected_by_pos.get(kanji_pos[k], [])) + len(common_by_pos.get(kanji_pos[k], [])) for k in wave)
+        for wave in waves
+    ]
+    wave_levels = balance_levels(sizes)
+    for wave, lvl in zip(waves, wave_levels):
+        for k in wave:
+            kanji_info[k]["level"] = lvl
 
     total_vocab = sum(len(v) for by_pos in (selected_by_pos, common_by_pos) for v in by_pos.values())
     covered_kanji = sum(1 for k in ordered_kanji if kanji_word_count[k] > 0)
@@ -1840,74 +1919,66 @@ def main():
                     )
 
     # Build final ordered mini-wave curriculum stream!
-    # Inside each level, group into mini-waves of 4 kanji -> their unlocked vocab words!
+    # Mini-waves of 4 kanji -> their unlocked vocab words!
     # Guarantee: every vocab word appears STRICTLY AFTER all kanji in that word!
     stream = []
-    WAVE_SIZE = 4
-    by_level = defaultdict(list)
-    for k in ordered_kanji:
-        by_level[kanji_info[k]["level"]].append(k)
-
     seen_kanji_stream = set()
     i_plus_one_violations = 0
 
-    for lvl in range(1, num_levels + 1):
-        ks = by_level[lvl]
-        for w_start in range(0, len(ks), WAVE_SIZE):
-            chunk = ks[w_start : w_start + WAVE_SIZE]
-            # 1. Emit kanji in this mini-wave
-            for k in chunk:
-                info = kanji_info[k]
-                twins_payload = [
-                    compute_component_diff(k, t, kanji_info, kiku, kd_all)
-                    for t in info["twins_ui"]
-                ]
-                seen_kanji_stream.add(k)
+    for chunk, lvl in zip(waves, wave_levels):
+        # 1. Emit kanji in this mini-wave
+        for k in chunk:
+            info = kanji_info[k]
+            twins_payload = [
+                compute_component_diff(k, t, kanji_info, kiku, kd_all)
+                for t in info["twins_ui"]
+            ]
+            seen_kanji_stream.add(k)
+            stream.append(
+                {
+                    "kind": "kanji",
+                    "level": lvl,
+                    "pos": info["pos"],
+                    "kanji": k,
+                    "keyword": info["keyword"],
+                    "accepted_meanings": info["accepted_meanings"],
+                    "primary_reading": info["primary_reading"],
+                    "accepted_readings": info["accepted_readings"],
+                    "display_readings": info["display_readings"],
+                    "on_readings": info["on_readings"],
+                    "kun_readings": info["kun_readings"],
+                    "strokes": info["strokes"],
+                    "grade": info["grade"],
+                    "is_joyo": info["is_joyo"],
+                    "jiten_rank": info["jiten_rank"],
+                    "components": info["component_objs"],
+                    "confusables": twins_payload,
+                    "anchor_words": words_by_kanji.get(k, [])[:4],
+                }
+            )
+        # 2. Emit all vocab unlocked by this mini-wave's kanji
+        for k in chunk:
+            p = kanji_pos[k]
+            for w in selected_by_pos.get(p, []) + common_by_pos.get(p, []):
+                if not all(ck in seen_kanji_stream for ck in w["kanji"]):
+                    i_plus_one_violations += 1
                 stream.append(
                     {
-                        "kind": "kanji",
+                        "kind": "vocab",
                         "level": lvl,
-                        "pos": info["pos"],
-                        "kanji": k,
-                        "keyword": info["keyword"],
-                        "accepted_meanings": info["accepted_meanings"],
-                        "primary_reading": info["primary_reading"],
-                        "accepted_readings": info["accepted_readings"],
-                        "display_readings": info["display_readings"],
-                        "on_readings": info["on_readings"],
-                        "kun_readings": info["kun_readings"],
-                        "strokes": info["strokes"],
-                        "grade": info["grade"],
-                        "is_joyo": info["is_joyo"],
-                        "jiten_rank": info["jiten_rank"],
-                        "components": info["component_objs"],
-                        "confusables": twins_payload,
-                        "anchor_words": words_by_kanji.get(k, [])[:4],
+                        "unlock_kanji": k,
+                        "expr": w["expr"],
+                        "furigana": w["furigana"],
+                        "primary_reading": w["primary_reading"],
+                        "accepted_readings": w["readings"],
+                        "main_def": w["main_def"],
+                        "glossary": w["glossary"],
+                        "kanji": w["kanji"],
+                        "jpdb_rank": w["jpdb_rank"],
+                        "in_manabi": w["in_manabi"],
+                        "notes": w.get("manabi_notes", ""),
                     }
                 )
-            # 2. Emit all vocab unlocked by this mini-wave's kanji
-            for k in chunk:
-                p = kanji_pos[k]
-                for w in selected_by_pos.get(p, []) + common_by_pos.get(p, []):
-                    if not all(ck in seen_kanji_stream for ck in w["kanji"]):
-                        i_plus_one_violations += 1
-                    stream.append(
-                        {
-                            "kind": "vocab",
-                            "level": lvl,
-                            "unlock_kanji": k,
-                            "expr": w["expr"],
-                            "furigana": w["furigana"],
-                            "primary_reading": w["primary_reading"],
-                            "accepted_readings": w["readings"],
-                            "main_def": w["main_def"],
-                            "glossary": w["glossary"],
-                            "kanji": w["kanji"],
-                            "jpdb_rank": w["jpdb_rank"],
-                            "in_manabi": w["in_manabi"],
-                            "notes": w.get("manabi_notes", ""),
-                        }
-                    )
 
     print(f"   Stream items: {len(stream)} (i+1 kanji-lock violations: {i_plus_one_violations})")
     assert i_plus_one_violations == 0, "FATAL: i+1 kanji lock violated!"
@@ -1922,7 +1993,7 @@ def main():
                     "immersion_non_joyo": len(target_kanji) - len(joyo),
                     "total_vocab": total_vocab,
                     "manabi_vocab": manabi_included,
-                    "levels": num_levels,
+                    "levels": NUM_LEVELS,
                     "kanji_with_twins": sum(1 for k in ordered_kanji if kanji_info[k]["twins_ui"]),
                     "twin_pairs_ge_25_pct": round(
                         100 * sum(1 for g in twin_gaps if g >= 25) / max(1, len(twin_gaps)), 2

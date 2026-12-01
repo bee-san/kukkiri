@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for build_curriculum.py: a word's reading and meaning when JMdict entries share its spelling, and the common words it adds."""
+"""Unit tests for build_curriculum.py: a word's reading and meaning when JMdict entries share its spelling, the common words it adds, the rare ones it drops, and how levels are cut."""
 
 import gzip
 import tempfile
@@ -91,10 +91,12 @@ assert [(w, words[w]["tier"], words[w]["eff_freq"], words[w]["choice_reading"]) 
 ]
 
 
-def word(expr: str, reading: str, kanji: str, rank: int | None, manabi_rank: int | None = None, pos: str = "noun") -> dict:
+def word(
+    expr: str, reading: str, kanji: str, rank: int | None, manabi_rank: int | None = None, pos: str = "noun", marked: bool = False
+) -> dict:
     return {
         "expr": expr, "primary_reading": reading, "kanji": list(kanji), "jpdb_rank": rank, "tier": 1,
-        "in_manabi": manabi_rank is not None, "manabi_rank": manabi_rank, "pos": [pos],
+        "in_manabi": manabi_rank is not None, "manabi_rank": manabi_rank, "pos": [pos], "is_marked_common": marked,
     }
 
 
@@ -112,4 +114,36 @@ added = build_curriculum.add_common_words(
 assert {pos: [w["expr"] for w in ws] for pos, ws in added.items()} == {0: ["何"], 1: ["気"], 6: ["再開"]}, added
 assert added[0][0]["furigana"] == "何[なに]", added[0][0]
 
-print("ALL WORD MEANING, READING AND CHOICE TESTS PASSED!")
+# 10. A word rare in both JPDB and Jiten goes, the rarest first, but never so that a kanji has fewer than two
+def left(*words: dict, readings: list[dict] = [], jiten: dict = {}) -> list[str]:
+    by_pos = {0: list(words)}
+    info = {k: {"display_readings": readings} for w in words for k in w["kanji"]}
+    build_curriculum.drop_rare_words([by_pos, {}], info, jiten, {})
+    return [w["expr"] for w in by_pos[0]]
+
+
+a, b = word("人", "ひと", "人", 10), word("人々", "ひとびと", "人", 20)
+assert left(a, b, word("人夫", "にんぷ", "人", 60000), word("人語", "じんご", "人", 70000)) == ["人", "人々"]
+assert left(a, word("人夫", "にんぷ", "人", 60000), word("人語", "じんご", "人", 70000)) == ["人", "人夫"]
+assert left(a, b, word("人夫", "にんぷ", "人", 50000)) == ["人", "人々", "人夫"]
+
+# 11. It stays if Jiten ranks it, it's one of Manabi's, JMdict marks it as common, or it's in KEPT_WORDS
+assert left(a, b, word("人夫", "にんぷ", "人", None), jiten={("人夫", "にんぷ"): 40000}) == ["人", "人々", "人夫"]
+assert left(a, b, word("人夫", "にんぷ", "人", None, manabi_rank=9)) == ["人", "人々", "人夫"]
+assert left(a, b, word("人夫", "にんぷ", "人", None, marked=True)) == ["人", "人々", "人夫"]
+assert left(a, b, word("愛媛", "えひめ", "人", None)) == ["人", "人々", "愛媛"]
+
+# 12. So does a kanji's most common word, and the only word with one of its main readings
+rare = [word("媼", "おうな", "媼", 60000), word("老媼", "ろうおう", "媼", 70000), word("媼心", "おうなごころ", "媼", 80000)]
+assert left(*rare) == ["媼", "老媼"]
+assert left(a, b, word("人夫", "にんぷ", "人", None), readings=[{"reading": "にん", "pct": 34}]) == ["人", "人々", "人夫"]
+assert left(a, b, word("人夫", "にんぷ", "人", None), readings=[{"reading": "にん", "pct": 9}]) == ["人", "人々"]
+
+# 13. Levels have about the same number of cards, however many each wave has, and every level has some
+waves = [30 + 20 * (i < 50) for i in range(600)]
+levels = build_curriculum.balance_levels(waves)
+cards = [sum(size for size, level in zip(waves, levels) if level == n) for n in range(1, 61)]
+assert levels == sorted(levels) and set(levels) == set(range(1, 61)), levels
+assert max(cards) - min(cards) <= 2 * max(waves), cards
+
+print("ALL WORD MEANING, READING, CHOICE AND LEVEL TESTS PASSED!")

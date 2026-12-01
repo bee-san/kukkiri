@@ -159,10 +159,10 @@ assert.strictEqual(T.formatDuration((4 * 24 + 6) * 3600 * 1000), "4 days, 6 hrs"
 assert.strictEqual(T.formatDuration(20 * 24 * 3600 * 1000), "20 days");
 
 const fixedNow = new Date(2026, 0, 1, 12, 0, 0).getTime();
-const pace1Yr = T.calcDailyPace("2027-01-01", 11695, 60, fixedNow);
+const pace1Yr = T.calcDailyPace("2027-01-01", 11447, 60, fixedNow);
 assert.strictEqual(pace1Yr.valid, true);
 assert.strictEqual(pace1Yr.newPerDay, 32);
-const pacePast = T.calcDailyPace("2025-01-01", 11695, 60, fixedNow);
+const pacePast = T.calcDailyPace("2025-01-01", 11447, 60, fixedNow);
 assert.strictEqual(pacePast.valid, false);
 
 // 7. Native kukkiri_vocab grading & pitch accent tests

@@ -194,12 +194,11 @@ def create_vocab_notetype(col: Collection) -> dict:
 
 
 @functools.lru_cache(maxsize=2)
-def load_kanjium_pitch(path: Path = KANJIUM_ACCENTS_TXT) -> tuple[dict[tuple[str, str], str], dict[str, str]]:
-    """Load primary pitch accent positions from Kanjium's accents.txt if present."""
+def load_kanjium_pitch(path: Path = KANJIUM_ACCENTS_TXT) -> dict[tuple[str, str], str]:
+    """Load primary pitch accent positions from Kanjium's accents.txt if present, by word and reading."""
     by_pair: dict[tuple[str, str], str] = {}
-    by_expr: dict[str, str] = {}
     if not path.is_file():
-        return by_pair, by_expr
+        return by_pair
     with path.open(encoding="utf-8") as f:
         for line in f:
             parts = line.rstrip("\r\n").split("\t")
@@ -211,8 +210,7 @@ def load_kanjium_pitch(path: Path = KANJIUM_ACCENTS_TXT) -> tuple[dict[tuple[str
                 continue
             first = m.group(0)
             by_pair.setdefault((expr, rdg), first)
-            by_expr.setdefault(expr, first)
-    return by_pair, by_expr
+    return by_pair
 
 
 def format_kanji_hover_entry(k_item: dict) -> dict:
@@ -401,7 +399,7 @@ def build_apkg(
     kanji_kw_map = {k: v["keyword"] for k, v in kanji_map.items()}
     kanji_hover_cache = {k: format_kanji_hover_entry(v) for k, v in kanji_map.items()}
     jiten_pair, jiten_expr = load_jiten_vocab_freq()
-    pitch_pair, pitch_expr = load_kanjium_pitch()
+    pitch_pair = load_kanjium_pitch()
 
     unlock_counts: dict[str, int] = {}
     for x in items:
@@ -584,7 +582,6 @@ def build_apkg(
                         pitch_pos = (
                             item.get("pitch_pos")
                             or pitch_pair.get((expr, rdg_hira))
-                            or pitch_expr.get(expr)
                             or ""
                         )
                         note["PitchPosition"] = str(pitch_pos)
@@ -804,7 +801,7 @@ def verify_import_addon_and_i1(apkg_path: Path, legacy_kiku: bool = False) -> No
                 assert len(matsu_cids) == 1
                 mc = col.get_card(matsu_cids[0])
                 mq, ma = mc.question(), mc.answer()
-                assert "Level 3" in mq and "kv-front-word" in mq
+                assert "Level 4" in mq and "kv-front-word" in mq
                 assert "kv-hero-row" in ma and "kv-j-kanji" in ma and "kv-j-confs" in ma
                 assert "持つ" in ma  # Lookalike twin word wired into ConfusablesJson!
                 if JITEN_FREQ_ZIP.is_file():
