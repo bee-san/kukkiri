@@ -132,7 +132,86 @@ with tempfile.TemporaryDirectory(prefix="kukkiri_grammar_test_") as tmp:
     miru2 = next(x for x in out_curr2["items"] if x["kind"] == "vocab" and x["expr"] == "見る")
     assert miru2["sentence"] == "人を<b>見</b>ざるを得ない", miru2["sentence"]
 
-# 9. Optional smoke test against real downloaded Bee's grammar index if present
+# 9. Grammar points aren't matched inside unrelated words, with and without MeCab
+WORD_INDEX = [
+    {"expression": e, "levels": ["N3"], "sources": ["dojg", "hjgp", "bunpro"], "summary": f"Meaning of {e}.", "alias": False, "path": f"en/grammar/{i}/"}
+    for i, e in enumerate(
+        "しか たが最後 ともなく のに って だけ ので ないで なければ のか のだ んだ んだろう だろう てる ている てある ていく てくる "
+        "てもらう ていただく ても てもいい とは とか として と思う なら たら みたいだ たい らしい そうだ けれど かな ほど まで がち とく "
+        "から んじゃないか 次第で というか".split()
+    )
+]
+next(r for r in WORD_INDEX if r["expression"] == "なければ")["summary"] = "「する」 has the form 「せねば」 in addition to 「しなければ」."
+
+NOT_MATCHED = [
+    ("しか", "犬をけしかけるな"), ("しか", "明日もしかすると雨だ"), ("しか", "これもしかして本物？"),
+    ("しか", "前から欲しかった本"), ("しか", "彼は走るしかし遅い"), ("しか", "友達に話しかける"),
+    ("たが最後", "あんたが最後に来た"), ("ともなく", "責められることもなく帰った"),
+    ("のに", "薬品のにおいがする"), ("のに", "そんなものに頼るな"),
+    ("って", "船が遠ざかって 消えた"), ("って", "道具を使って 直す"), ("って", "部屋に入って、寝た"),
+    ("って", "荷物を背負って歩く"), ("って", "夜になって 帰った"), ("って", "君だって 同じだ"),
+    ("だけ", "昨日はどんだけ食べたの"), ("だけ", "寝てるんだけど何か？"),
+    ("ので", "うれしいのでありんす"), ("ので", "行ってもいいのですか"), ("ので", "立派なもので驚いた"),
+    ("ないで", "まだいただけないですね"), ("ないで", "そこは危ないでしょ"),
+    ("んだ", "朝に牛乳を飲んだ。"), ("んだ", "この人は山田さんです"), ("んだ", "まだ行きませんでした"), ("んだ", "君の名前はなんだ？"),
+    ("のだ", "この時計は高価なものだ"), ("のか", "ここで泣くものか！"), ("んだろう", "幸せってなんだろう"),
+    ("んじゃないか", "大したもんじゃない"),
+    ("てる", "庭で野菜を育てる。"), ("てる", "足が痛くて立てない"), ("ている", "来ていただけない？"), ("ている", "見る人なんていないよ"),
+    ("てある", "駅前に店ってあるの？"), ("ていく", "花っていっても高い"), ("てくる", "先生にお会いできてよかった"),
+    ("ても", "助けてもらおう"), ("ても", "今日はとっても楽しい"), ("てもいい", "これはとてもいい本だ"),
+    ("とは", "そんなことは知らない"), ("とは", "さあ あとは任せた"), ("とか", "これで何とかなる"),
+    ("として", "家でじっとしていた"), ("と思う", "変なこと思ってるね"),
+    ("なら", "気にならない"), ("なら", "我慢ならない"), ("たら", "幸せをもたらす人"), ("たら", "これはあんたらの本だ"),
+    ("みたいだ", "これを頼みたい"), ("らしい", "とても素晴らしい朝"), ("そうだ", "猫がかわいそうだ"),
+    ("かな", "とても穏やかな 朝"), ("ほど", "私は先ほど着いた"), ("まで", "それはあくまで予想だ"), ("がち", "音がちょっと大きい"),
+    ("とく", "矢のごとく"), ("次第で", "ご報告に来た次第です"), ("というか", "彼が来るというから待った"),
+]
+STILL_MATCHED = [
+    ("しか", "水しか飲まない"), ("しか", "これしかしない"), ("たが最後", "言ったが最後、戻れない"),
+    ("ともなく", "見るともなく外を見た"), ("のに", "知っているのに言わない"), ("のに", "静かなのに眠れない"),
+    ("って", "彼女って 元気？"), ("って", "もう行くなって言った"), ("って", "今日は解散って言った"), ("って", "明日は雨だって聞いた"),
+    ("って", "どっちかっていうと好きだ"), ("だけ", "水だけ飲む"), ("けれど", "寝てるんだけど何か？"),
+    ("ので", "今日は雨なので 休む"), ("ないで", "何も見ないで描く"), ("ないで", "これで言わないですむ"),
+    ("んだ", "水を飲むんだ"), ("んだ", "本が好きなんだ"), ("んだ", "そこで何を読んでんだ"), ("のだ", "水を飲むのだ"), ("のか", "本当に行くのか？"),
+    ("んだろう", "すぐ分かんだろう"), ("んじゃないか", "勝手に触んじゃねえ"),
+    ("てる", "窓から海を見てる。"), ("ている", "空を見ている"), ("ている", "手紙をいただいている"), ("てある", "紙に書いてある"),
+    ("ていく", "鳥が飛んでいく"), ("てくる", "雨が降ってくる"), ("てもらう", "助けてもらおう"), ("ていただく", "来ていただけない？"),
+    ("ても", "雨が降っても行く"), ("てもいい", "もう帰ってもいいよ"), ("とは", "幸せとは何か"), ("とか", "本とか読む"),
+    ("として", "医者として働く"), ("と思う", "明日は雨だと思う"), ("なら", "君なら できる"), ("なら", "お金ならないよ"),
+    ("たら", "雨が降ったら帰る"), ("みたいだ", "まるで先生みたい"), ("たい", "旅行を楽しみたい。"), ("らしい", "明日は雨らしい"),
+    ("そうだ", "空が暗くなりそうだ"), ("かな", "明日は晴れるかな"), ("ほど", "これほど難しいとは"), ("まで", "今さら言うまでもなかろう"),
+    ("がち", "彼は休みがちだ"), ("とく", "もう俺がやっとくから"), ("から", "彼が来るというから待った"), ("次第で", "あなた次第で決まる"),
+]
+
+with tempfile.TemporaryDirectory(prefix="kukkiri_grammar_test_") as tmp:
+    idx_path = Path(tmp) / "grammar_search_en.json"
+    idx_path.write_text(json.dumps(WORD_INDEX, ensure_ascii=False), encoding="utf-8")
+    modes = [gb.GrammarMatcher(idx_path, use_mecab=False)]
+    with_mecab = gb.GrammarMatcher(idx_path)
+    if with_mecab.tagger is not None:
+        modes.append(with_mecab)
+        # MeCab also knows words the rules don't list
+        assert with_mecab.analyze_sentence("先生の手ほどきを受けた") == []
+
+    for m in modes:
+        for expr, sentence in NOT_MATCHED:
+            pts = m.analyze_sentence(sentence)
+            assert expr not in [p["expression"] for p in pts], (m.tagger is not None, expr, sentence, pts)
+        for expr, sentence in STILL_MATCHED:
+            pts = m.analyze_sentence(sentence)
+            assert expr in [p["expression"] for p in pts], (m.tagger is not None, expr, sentence, pts)
+
+        # A usage note isn't what なければ means
+        pts = m.analyze_sentence("雨が降らなければ行く")
+        assert [p["expression"] for p in pts] == ["なければ"], pts
+        assert "if not" in pts[0]["gloss"] and "せねば" not in pts[0]["gloss"], pts
+
+        # A repeated point still takes up its place, so だろう doesn't match inside the second んだろう
+        pts = m.analyze_sentence("食べるんだろう、飲むんだろう")
+        assert [p["expression"] for p in pts] == ["んだろう"], pts
+    print(f"Word checks run {'with and without' if len(modes) == 2 else 'only without'} MeCab")
+
+# 10. Optional smoke test against real downloaded Bee's grammar index if present
 if gb.DEFAULT_GRAMMAR_INDEX.is_file():
     real_matcher = gb.GrammarMatcher(gb.DEFAULT_GRAMMAR_INDEX, use_mecab=False)
     pts = real_matcher.analyze_sentence("<b>動作</b>にしながら気付き始めていた", target_expr="動作")
