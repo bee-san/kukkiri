@@ -845,6 +845,8 @@ def parse_jmdict(target_kanji: set[str], manabi: dict, jpdb_pair: dict, jpdb_exp
 
     # Map expr -> best aggregated candidate record
     vocab_map = {}
+    # Map expr -> every entry's meaning for it, in JMdict order
+    meanings = defaultdict(list)
 
     with gzip.open(JMDICT_GZ_PATH, "rb") as gz:
         context = ET.iterparse(gz, events=("end",))
@@ -995,14 +997,27 @@ def parse_jmdict(target_kanji: set[str], manabi: dict, jpdb_pair: dict, jpdb_exp
 
                 eff_freq = j_rank if j_rank is not None else (jm_pri * 2 if jm_pri < 999999 else 150000)
 
+                # The XML parser turns codes like &sK; into their full text, so match that. The
+                # codes in BAD_KE_INF, BAD_MISC and the checks for "uk" and "ok" never match, but
+                # making them match would change which words are chosen. Ateji spellings are normal.
+                is_irregular = bool(ke_infs - {"ateji (phonetic) reading"})
+                meanings[keb].append(
+                    {
+                        "readings": valid_rdgs,
+                        "is_irregular": is_irregular,
+                        "tier": tier,
+                        "eff_freq": eff_freq,
+                        "main_def": main_def,
+                        "glossary": full_glossary,
+                    }
+                )
+
                 rec = vocab_map.get(keb)
                 if rec is None:
                     vocab_map[keb] = {
                         "expr": keb,
                         "primary_reading": primary_rdg,
                         "readings": list(valid_rdgs),
-                        "main_def": main_def,
-                        "glossary": full_glossary,
                         "kanji": ks,
                         "jpdb_rank": j_rank,
                         "jm_pri": jm_pri,
@@ -1019,11 +1034,9 @@ def parse_jmdict(target_kanji: set[str], manabi: dict, jpdb_pair: dict, jpdb_exp
                     for r in valid_rdgs:
                         if r not in rec["readings"]:
                             rec["readings"].append(r)
-                    # Keep the more frequent / cleaner entry's primary meaning & primary reading
+                    # Keep the more frequent / cleaner entry's primary reading
                     if (tier, eff_freq) < (rec["tier"], rec["eff_freq"]):
                         rec["primary_reading"] = primary_rdg
-                        rec["main_def"] = main_def
-                        rec["glossary"] = full_glossary
                         rec["jpdb_rank"] = j_rank
                         rec["jm_pri"] = jm_pri
                         rec["eff_freq"] = eff_freq
@@ -1032,6 +1045,19 @@ def parse_jmdict(target_kanji: set[str], manabi: dict, jpdb_pair: dict, jpdb_exp
                         rec["is_bad_misc"] = is_bad_misc
 
             elem.clear()
+
+    # Entries can share a spelling: 虹 (にじ) is also a search-only form of 二次 ("second").
+    # Take the meaning from an entry with the word's reading, then one where the spelling is
+    # regular, if there is one. This comes after the readings are chosen, and changes nothing else.
+    for expr, entries in meanings.items():
+        rec = vocab_map[expr]
+        reading = manabi[expr]["primary_reading"] if expr in manabi else rec["primary_reading"]
+        best = min(
+            entries,
+            key=lambda e: (reading not in e["readings"], e["is_irregular"], e["tier"], e["eff_freq"]),
+        )
+        rec["main_def"] = best["main_def"]
+        rec["glossary"] = best["glossary"]
 
     # Overlay Manabi's clean meanings & readings where present
     for expr, m in manabi.items():
