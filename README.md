@@ -8,7 +8,7 @@
   <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/bee-san/kukkiri?color=d82b73&label=release&style=flat-square" alt="Latest Release"></a>
   <img src="https://img.shields.io/badge/kanji-2%2C227%20(All%20J%C5%8Dy%C5%8D%20%2B%2091)-e94b89?style=flat-square" alt="2,227 Kanji">
   <img src="https://img.shields.io/badge/vocab-6%2C943%20(i%2B1%20locked)-1f8a78?style=flat-square" alt="6,943 Vocab">
-  <img src="https://img.shields.io/badge/levels-60%20(6%20Vision%20Realms)-6d4ec4?style=flat-square" alt="60 Levels">
+  <img src="https://img.shields.io/badge/levels-60%20(L01%20%E2%86%92%20L60)-6d4ec4?style=flat-square" alt="60 Levels">
   <img src="https://img.shields.io/badge/twin%20spacing-99.5%25%2B%20%E2%89%A5%2025%20kanji-e09f1f?style=flat-square" alt="Visual Twin Spacing">
   <img src="https://img.shields.io/badge/notetype-kiku__typed%20compatible-4a2335?style=flat-square" alt="kiku_typed compatible">
 </p>
@@ -17,7 +17,7 @@
   <a href="#quick-start">Quick Start</a> ·
   <a href="#how-it-works">How It Works &amp; Screenshots</a> ·
   <a href="#curing-kanji-blindness">Anti-Kanji-Blindness</a> ·
-  <a href="#vision-realms">Vision Realms (L01→L60)</a> ·
+  <a href="#vision-realms">Levels &amp; Anime Coverage (L01→L60)</a> ·
   <a href="#kukkiri-gate">Kukkiri Gate Add-on</a> ·
   <a href="#the-science">The Science</a> ·
   <a href="#i1-sentences">i+1 Sentences</a> ·
@@ -46,7 +46,7 @@ Most Japanese learners hit the same three walls:
 - **6,943 modern vocabulary words** strictly **kanji-locked**: you *never* encounter a vocabulary card containing a kanji you haven't already studied (**0** leaks across all 6,943 words).
 - **100% typed active recall** matching your exact [`kiku_typed`](https://github.com/youyoumu/kiku) notetype (merges cleanly on import with **zero** `kiku_typed+` duplicate notetypes).
 - **Five layers of anti-kanji-blindness engineering** inspired by [Kani](https://github.com/bee-san/kanji_anki): component prerequisites, lookalike spacing, Lookalike-Trap grading, Component Diff + inline **⚡ Drill Twins**, and lapse-triggered **Twin Picker** SRS.
-- **Built-in onboarding & progression:** **4 intro cards** right at the front of the deck, **6 anime-resolution Vision Realms**, **5 mid-journey Rank-Up cards**, and an interactive **Level 60 Graduation Boss Certificate**.
+- **Built-in onboarding & media milestones:** **4 intro cards** right at the front of the deck, **6 Japanese clarity stages (`ぼんやり → ばっちり`)**, **7 progress checkpoints** (after Levels 1, 5, 10, 20, 30, 40, and 50) showing real anime/manga/VN coverage, and a **Level 60 Completion card**.
 
 ---
 
@@ -75,7 +75,7 @@ Download **[`Kukkiri.apkg`](../../releases/latest)** from [GitHub Releases](../.
 >
 > *Using stock official Anki instead?* Turn **FSRS ON** and keep `Ascending position` + sibling burying `ON` + `15–20` new cards/day.
 
-The first 4 cards in the deck are interactive onboarding slides explaining the layout, grading rules, anti-kanji-blindness tools, and Vision Realms — press **Easy** (or **Suspend**) on each to jump straight into **Level 01 (`人`, `一`, `目`, `見`)**.
+The first 4 cards in the deck are onboarding slides explaining the layout, grading rules, anti-kanji-blindness tools, and real anime/VN coverage milestones — press **Easy** (or **Suspend**) on each to jump straight into **Level 01 (`人`, `一`, `目`, `見`)**.
 
 ### 2. Optional: Install `Kukkiri Gate` (Anki Desktop)
 
@@ -105,8 +105,8 @@ flowchart LR
     E --> D
     B -. "Lapsed ≥ 2×<br/>(has visual twins)" .-> F["⚡ Auto-Spawn<br/>Twin Picker SRS"]
     F -. "Re-trains radical<br/>discrimination" .-> B
-    D --> G["Every 10 Levels:<br/>Rank-Up Card"]
-    G --> H["Level 60 Clear:<br/>Graduation Finale"]
+    D --> G["Progress Checkpoints<br/>L01, L05, L10–L50"]
+    G --> H["Level 60 Complete<br/>Full Media Reading List"]
 ```
 
 ### Real Card Screenshots (Light & Dark Mode)
@@ -117,7 +117,7 @@ Every screenshot below is rendered straight from `dist/Kukkiri.apkg` — zero mo
   <tr>
     <td align="center" width="50%">
       <strong>1. Typed Kanji Meaning Front (<code>待</code>)</strong><br>
-      <sub>Vision Realm pill · <code>⚠ twins</code> warning · live typed prompt</sub><br><br>
+      <sub>Stage pill · <code>⚠ twins</code> warning · live typed prompt</sub><br><br>
       <img src="docs/images/card-meaning-front.png" alt="Kanji Meaning Front — 待 with twins alert and typed input" width="100%">
     </td>
     <td align="center" width="50%">
@@ -189,47 +189,49 @@ Inspired directly by [Kani](https://github.com/bee-san/kanji_anki), Kukkiri trea
 ---
 
 <a id="vision-realms"></a>
-## 🎮 The 6 Vision Realms (`L01 → Level 60`)
+## 📈 Levels & What You Can Understand (`L01 → Level 60`)
 
-Just like WaniKani's 60 levels are grouped into iconic 10-level realms, Kukkiri turns your climb into an anime-resolution **Vision Upgrade** using six authentic Japanese `〜り` adverbs in the same family as **くっきり**:
+Kukkiri's 60 levels are grouped into six clean Japanese clarity stages (`ぼんやり → うっすら → すっきり → はっきり → くっきり → ばっちり`) with **real-media progress checkpoints** showing what percentage of anime, manga, and visual novel kanji you can now recognize:
 
 <p align="center">
-  <img src="docs/images/chart-vision-realms.png" alt="Kukkiri Curriculum Growth and 6 Vision Realms across Levels 1 to 60" width="98%">
+  <img src="docs/images/chart-vision-realms.png" alt="Kukkiri Progression and Real Anime and Visual Novel Kanji Coverage across Levels 1 to 60" width="98%">
 </p>
 
-| Levels | Vision Realm | Resolution | Cumulative Progress | What Starts Clicking |
-| :---: | :--- | :---: | :---: | :--- |
-| **L01–10** | **ぼんやり** *(Hazy)* | `240p` | 372 kanji · 1,316 words | *"Wait, is that 大 or 太?!"* — ~65–70% of everyday anime dialogue; slice-of-life (*Yotsuba&*, *K-On!*, *Shirokuma Cafe*) stops looking like a wall of ink. |
-| **L11–20** | **うっすら** *(Coming Into Focus)* | `480p` | 743 kanji · 2,496 words | *"Hold on… I just read that episode title without pausing!"* — ~80–85% coverage in school romance & mainstream anime (*Toradora!*, *Spy × Family*, *Clannad*). |
-| **L21–30** | **すっきり** *(Clearing Up)* | `720p HD` | 1,114 kanji · 3,612 words | *"Why did I just understand that entire dramatic monologue?"* — ~90% coverage across plot-heavy anime, JRPGs & VNs (*Death Note*, *Frieren*, *Persona*). |
-| **L31–40** | **はっきり** *(In Focus)* | `1080p FHD` | 1,485 kanji · 4,725 words | *"English subtitles are honestly getting in my way now."* — ~95% coverage, light novels, plus the spicy non-Jōyō immersion kanji (`嘘・嬉・噂・覗・繋・喋・騙`). |
-| **L41–50** | **くっきり** *(Crystal Clear)* | `4K HDR` | 1,856 kanji · 5,836 words | *"待・持・時? 清・晴・精・情・静? Didn't even blink."* — ~98% coverage; Twin-Slayer territory across dense visual novels and raw manga. |
-| **L51–60** | **ばっちり** *(Laser Vision)* | `★ 8K RAW` | **2,227 kanji · 6,943 words** | *"We (`朕`) hereby affix the Imperial Seal (`璽`) to this raw light novel."* — 100% of Jōyō kanji + ~99% native coverage, right up to Level 60's actual boss kanji (`朕`, `璽`, `詔`, `蚕`, `墳`). |
+| Checkpoint | Stage | Cumulative | Estimated Kanji Coverage & What Opens Up |
+| :---: | :--- | :---: | :--- |
+| **After L01** | **ぼんやり** | 38 kanji · 138 words | **~20–25% of kanji occurrences** in everyday anime subtitles (*Naruto*, *K-On!*, *Spy × Family*) — core words like 人, 見る, 言う, 時間, 自分, 大切. |
+| **After L05** | **ぼんやり** | 186 kanji · 677 words | **~45–50%** in slice-of-life (*Yotsuba&!*, *Chi's Sweet Home*, *K-On!*) and **~40%** in shōnen (*Naruto*, *Chainsaw Man*). |
+| **After L10** | **ぼんやり** *(L01–10)* | 372 kanji · 1,316 words | **~65%** in slice-of-life (*Yotsuba&!*, *K-On!*, *Shirokuma Cafe*) and **~55–60%** in *Naruto* & *Spy × Family* — great time to start watching slice-of-life with JP subtitles. |
+| **After L20** | **うっすら** *(L11–20)* | 743 kanji · 2,496 words | **~80–85%** in casual & school anime (*K-On!* S1: 860 unique kanji; *Chainsaw Man*: 951; *Bocchi the Rock!*: 1,094) and **~75–80%** in *Naruto* & *Spy × Family*. |
+| **After L30** | **すっきり** *(L21–30)* | 1,114 kanji · 3,612 words | **~88–92%** across mainstream anime (*Naruto*, *Spy × Family*, *Toradora!*, *Attack on Titan*, *Clannad*) and **~75%** in visual novels — comfortable subtitle reading with light lookups. |
+| **After L40** | **はっきり** *(L31–40)* | 1,485 kanji · 4,725 words | **~94–96%** in anime & **~85%** in VNs/light novels — passing the unique kanji totals of *Death Note* (1,387), *Frieren* (1,361), *Jujutsu Kaisen* (1,411), and *Re:Zero* S1 (1,467), plus common non-Jōyō kanji (`嘘・嬉・噂・覗・繋・喋`). |
+| **After L50** | **くっきり** *(L41–50)* | 1,856 kanji · 5,836 words | **~97–98%** in anime, manga & JRPGs and **~92%+** in dense visual novels (*Clannad*, *Steins;Gate*, *Persona*). |
+| **After L60** | **ばっちり** *(L51–60)* | **2,227 kanji · 6,943 words** | **100% of Jōyō kanji + ~98–99%+ anime coverage & ~95–98%+ VN/LN coverage** — ready for *Death Note*, *Frieren*, *Attack on Titan*, *Clannad* VN (2,222 unique kanji), *Steins;Gate* VN (2,116), *Bakemonogatari* (1,969), novels, and news. |
 
-### Milestones & Level 60 Payoff
+### In-Deck Progress Checkpoints & Level 60 Completion
 
-- **Evolving Level Pills:** Every kanji card dynamically styles its badge to match your current Vision Realm (`L01 · ぼんやり 240p` → `L41 · くっきり 4K`), culminating in a golden shimmer crown **`★ L60 · ばっちり MAX ★`** on Level 60.
-- **5 Mid-Journey Rank-Up Cards:** Clearing Levels **10, 20, 30, 40, and 50** drops a celebratory **Rank-Up Card** with a sakura burst right as you cross into the next resolution tier.
-- **Interactive Level 60 Graduation Boss Finale:** At the very end of the deck awaits a **Graduation Certificate (`卒業証書 · くっきり完全制覇`)** stamped with a crimson `くっきり済` hanko seal, a **🎉 Launch Confetti!** sakura/gold burst, and an interactive **👑 Issue Imperial Edict (`詔`)** button cycling Japanese + English victory decrees using actual Level 60 kanji.
+- **Clean Stage Pills:** Every kanji card subtly tints its level pill across the six stages (`L01 · ぼんやり` → `L41 · くっきり` → `L60 · ばっちり ★`).
+- **7 Media Coverage Checkpoints:** Automatically appear after Levels **1, 5, 10, 20, 30, 40, and 50** to celebrate your progress and show concrete anime, manga, and VN coverage you've reached.
+- **Level 60 Completion Card (`卒業証書`):** Waits at the very end of the deck with your final totals, crimson `くっきり済` completion seal, gentle sakura celebration button, and full list of anime, visual novels, and light novels you can now read comfortably.
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <strong>Intro 4/4: Your Vision Upgrade Roadmap</strong><br>
+      <strong>Intro 4/4: Level 1 → Level 60 Media Coverage</strong><br>
       <sub>Built right into the first 4 onboarding slides of the deck</sub><br><br>
-      <img src="docs/images/card-intro-realms.png" alt="Intro 4/4 — Your Vision Upgrade L01 to Level 60" width="100%">
+      <img src="docs/images/card-intro-realms.png" alt="Intro 4/4 — What You Will Understand Level 1 to Level 60" width="100%">
     </td>
     <td align="center" width="50%">
-      <strong>Level 60 Boss Kanji (<code>璽</code> · Imperial Seal)</strong><br>
-      <sub>Golden shimmer crown badge <code>★ L60 · ばっちり MAX ★</code></sub><br><br>
-      <img src="docs/images/card-level60-kanji.png" alt="Level 60 Kanji Card 璽 with glowing golden MAX badge" width="100%">
+      <strong>Level 60 Kanji Card (<code>璽</code> · Imperial Seal)</strong><br>
+      <sub>Refined golden badge <code>L60 · ばっちり ★</code> in Dark Mode</sub><br><br>
+      <img src="docs/images/card-level60-kanji.png" alt="Level 60 Kanji Card 璽 with golden stage badge" width="100%">
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <strong>The Level 60 Grand Graduation Boss Card (very last card in the deck!):</strong><br><br>
-  <img src="docs/images/card-level60-finale.png" alt="Level 60 Graduation Boss Certificate with confetti and Imperial Edict" width="76%">
+  <strong>Level 60 Completion Card (very last card in the deck):</strong><br><br>
+  <img src="docs/images/card-level60-finale.png" alt="Level 60 Completion Card showing anime, visual novel, and light novel coverage" width="76%">
 </p>
 
 ---
@@ -272,7 +274,7 @@ Just like WaniKani's 60 levels are grouped into iconic 10-level realms, Kukkiri 
 | `auto_enable_twin_picker_on_lapses` | `true` | Automatically set `EnableTwinPicker = 1` (and tag `kukkiri::twin_remediation`) when a kanji with visual twins hits the lapse threshold. |
 | `twin_picker_lapse_threshold` | `2` | Lapses on Meaning or Reading before automatically spawning that kanji's `Twin Picker` card at the front of the new queue. |
 | `auto_sync_on_review_end` | `true` | Automatically run unlock checks when opening your profile, finishing sync, or ending a review session. |
-| `level60_celebrated` | `false` | Automatically flips to `true` after showing the one-time Level 60 (`ばっちり 8K MAX`) completion popup. |
+| `level60_celebrated` | `false` | Automatically flips to `true` after showing the one-time Level 60 completion popup. |
 
 </details>
 
@@ -394,7 +396,7 @@ python3 build_apkg.py --curriculum build/curriculum_i1.json --out dist/Kukkiri.a
 .
 ├── fetch_datasets.py            # Downloads JMdict, Manabi v1.9.1 & JPDB v2.2 frequency lists
 ├── build_curriculum.py          # Builds the 2,227-kanji / 6,943-vocab anti-blindness curriculum
-├── templates.py                 # kukkiri_kanji & kukkiri_intro HTML/CSS/JS, Vision Realms & Finale
+├── templates.py                 # kukkiri_kanji & kukkiri_intro HTML/CSS/JS, Milestones & Finale
 ├── test_templates.py            # Node.js unit + syntax tests for all 7 template scripts
 ├── build_apkg.py                # Native Anki builder + end-to-end import & add-on verification
 ├── kiku_typed_model.json        # Exact kiku_typed (mid=1793694075827) schema snapshot
@@ -423,7 +425,7 @@ python3 fetch_datasets.py
 # 2. Generate the anti-blindness curriculum (build/curriculum.json)
 python3 build_curriculum.py
 
-# 3. Run Node.js unit + syntax tests (romaji, Lookalike Traps, typo tolerance, Vision Realms)
+# 3. Run Node.js unit + syntax tests (romaji, Lookalike Traps, typo tolerance, stages)
 python3 test_templates.py
 
 # 4. Package dist/Kukkiri.apkg + dist/kukkiri_gate.ankiaddon and run full verification

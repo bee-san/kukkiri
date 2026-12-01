@@ -7,4 +7,4 @@
 - **`count_mature_other_decks`**: If `true`, kanji already present in mature (`>= other_deck_mature_days`) cards in your other Japanese decks also count as unlocked.
 - **`auto_enable_twin_picker_on_lapses`**: Automatically set `EnableTwinPicker = 1` on a kanji note if its Meaning or Reading card lapses `>= twin_picker_lapse_threshold` times (default: `true`, threshold `2`).
 - **`auto_sync_on_review_end`**: Re-check unlocks automatically when finishing reviews, opening your profile, or syncing.
-- **`level60_celebrated`**: Automatically set to `true` after showing your one-time Level 60 (`ばっちり 8K MAX`) completion popup.
+- **`level60_celebrated`**: Automatically set to `true` after showing your one-time Level 60 completion message.

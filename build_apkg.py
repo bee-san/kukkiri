@@ -387,18 +387,19 @@ def verify_import_addon_and_i1(apkg_path: Path) -> None:
             print("   Verified first 4 cards are Intro 1/4..4/4, followed by Kanji #1:", first_cards[4][1].split("\x1f")[0])
 
             milestone_cids = col.find_cards(f'deck:"{DECK_NAME}" tag:kukkiri::milestone')
-            assert len(milestone_cids) == 6, f"Expected 5 Rank-Up + 1 Finale = 6 milestone cards, got {len(milestone_cids)}"
+            expected_ms = len(templates.KUKKIRI_MILESTONE_CARDS) + 1
+            assert len(milestone_cids) == expected_ms, f"Expected {expected_ms} milestone cards, got {len(milestone_cids)}"
             last_card_row = col.db.first(
                 "SELECT c.id, n.mid, n.flds FROM cards c JOIN notes n ON c.nid=n.id WHERE c.did=? ORDER BY c.due DESC LIMIT 1",
                 did,
             )
             assert last_card_row is not None and last_card_row[1] == intro_nt["id"]
-            assert "LEVEL 60 CLEAR" in last_card_row[2], "Last card should be the Level 60 Graduation Finale!"
+            assert "LEVEL 60 COMPLETE" in last_card_row[2], "Last card should be the Level 60 Completion card!"
             fin_card = col.get_card(last_card_row[0])
             fin_q, fin_a = fin_card.question(), fin_card.answer()
-            assert "kwk-confetti-stage" in fin_a and "kwk-edict-btn" in fin_a
+            assert "kwk-confetti-stage" in fin_a and "Clannad" in fin_a
             assert "Invalid template" not in fin_q and "Invalid template" not in fin_a
-            print("   Verified 5 Rank-Up Checkpoints + Level 60 Graduation Finale card at the very end!")
+            print(f"   Verified {len(templates.KUKKIRI_MILESTONE_CARDS)} Progress Checkpoints + Level 60 Completion card at the very end!")
 
             # Verify ZERO Kanji-before-Vocab due violations
             kanji_max_due: dict[str, int] = {}
@@ -446,7 +447,7 @@ def verify_import_addon_and_i1(apkg_path: Path) -> None:
             # Intro & milestone/finale cards must NEVER be suspended by Kukkiri Gate!
             intro_susp = col.find_cards(f'deck:"{DECK_NAME}" (tag:kukkiri::intro OR tag:kukkiri::milestone) is:suspended')
             assert len(intro_susp) == 0, "Intro/milestone cards should NEVER be suspended by Kukkiri Gate!"
-            assert rep1.vision_rank == "ぼんやり 240p" and not rep1.level60_complete
+            assert rep1.vision_rank == "ぼんやり (L01–10)" and not rep1.level60_complete
             assert rep1.vocab_locked_now == post_kiku_typed_notes - pre_kiku_typed_notes
 
             # Simulate Guru on 人, 一, 目, 見 + 2 lapses on 見

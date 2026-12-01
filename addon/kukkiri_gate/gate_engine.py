@@ -25,21 +25,21 @@ DEFAULT_CONFIG: dict[str, Any] = {
 
 
 def get_vision_rank(guru_count: int, total_count: int) -> tuple[str, bool]:
-    """Return (display_rank_label, is_level60_complete) from Guru kanji progress."""
+    """Return (display_stage_label, is_level60_complete) from Guru kanji progress."""
     if total_count > 0 and guru_count >= total_count:
-        return ("★ ばっちり 8K MAX (L60!) ★", True)
+        return ("ばっちり · Level 60 Complete ★", True)
     ratio = (guru_count / total_count) if total_count > 0 else 0.0
     if ratio < 1 / 6:
-        return ("ぼんやり 240p", False)
+        return ("ぼんやり (L01–10)", False)
     if ratio < 2 / 6:
-        return ("うっすら 480p", False)
+        return ("うっすら (L11–20)", False)
     if ratio < 3 / 6:
-        return ("すっきり 720p HD", False)
+        return ("すっきり (L21–30)", False)
     if ratio < 4 / 6:
-        return ("はっきり 1080p FHD", False)
+        return ("はっきり (L31–40)", False)
     if ratio < 5 / 6:
-        return ("くっきり 4K HDR", False)
-    return ("ばっちり 8K RAW", False)
+        return ("くっきり (L41–50)", False)
+    return ("ばっちり (L51–60)", False)
 
 
 @dataclass
@@ -50,7 +50,7 @@ class GateReport:
     vocab_locked_now: int = 0
     vocab_still_locked: int = 0
     twin_pickers_activated: int = 0
-    vision_rank: str = "ぼんやり 240p"
+    vision_rank: str = "ぼんやり (L01–10)"
     level60_complete: bool = False
 
 

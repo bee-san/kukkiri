@@ -29,11 +29,12 @@ def run_sync(silent: bool = False) -> None:
         cfg["level60_celebrated"] = True
         _save_cfg(cfg)
         showInfo(
-            "★ LEVEL 60 · ばっちり COMPLETE!! ★\n\n"
-            f"All {rep.total_kanji_count}/{rep.total_kanji_count} Kukkiri kanji have reached Guru!\n\n"
-            "Your eyes are officially upgraded to 8K RAW Vision.\n"
-            "Bearer of the Imperial Seal (璽), Issuer of Edicts (詔), and Defeater of Kanji Blindness.\n\n"
-            "おめでとうございます！！ Go enjoy some raw anime, manga, or visual novels!"
+            "Level 60 Complete — ばっちり ★\n\n"
+            f"All {rep.total_kanji_count}/{rep.total_kanji_count} Kukkiri kanji have reached Guru "
+            "(100% of Jōyō + 91 high-frequency immersion kanji).\n\n"
+            "You now have ~98–99%+ kanji coverage across mainstream anime and ~95–98%+ across visual novels "
+            "and light novels like Clannad, Steins;Gate, Death Note, and Frieren.\n\n"
+            "おめでとうございます！"
         )
 
     if not silent:

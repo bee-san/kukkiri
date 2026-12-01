@@ -28,7 +28,7 @@ KUKKIRI_INTRO_FRONT = """<!-- kukkiri_intro: Onboarding Slide Front -->
 </div>
 """
 
-KUKKIRI_INTRO_BACK = """<!-- kukkiri_intro: Onboarding / Milestone Slide Back -->
+KUKKIRI_INTRO_BACK = r"""<!-- kukkiri_intro: Onboarding / Milestone Slide Back -->
 <div class="kwk-wrap kwk-intro-wrap" data-side="back">
   <div class="kwk-topbar">
     <span class="kwk-lvl">KUKKIRI · くっきり</span>
@@ -43,52 +43,29 @@ KUKKIRI_INTRO_BACK = """<!-- kukkiri_intro: Onboarding / Milestone Slide Back --
 <script>
 (function () {
   var stage = document.getElementById("kwk-confetti-stage");
-  if (stage) {
-    var burstMode = stage.getAttribute("data-burst") || "mini";
-    var glyphs = burstMode === "full"
-      ? ["🌸", "✨", "⭐", "🎉", "💮", "👑", "🎊"]
-      : ["🌸", "✨", "⭐", "💮"];
-    function launchBurst(count) {
-      stage.innerHTML = "";
-      for (var i = 0; i < count; i++) {
-        var p = document.createElement("span");
-        p.className = "kwk-confetti-p";
-        p.textContent = glyphs[i % glyphs.length];
-        p.style.left = (4 + Math.random() * 92).toFixed(1) + "%";
-        p.style.animationDelay = (Math.random() * 0.7).toFixed(2) + "s";
-        p.style.animationDuration = (1.6 + Math.random() * 1.4).toFixed(2) + "s";
-        p.style.fontSize = (15 + Math.floor(Math.random() * 13)) + "px";
-        stage.appendChild(p);
-      }
-    }
-    launchBurst(burstMode === "full" ? 36 : 16);
-    var replayBtn = document.getElementById("kwk-confetti-btn");
-    if (replayBtn) {
-      replayBtn.addEventListener("click", function () {
-        launchBurst(burstMode === "full" ? 42 : 20);
-      });
+  if (!stage) return;
+  var burstMode = stage.getAttribute("data-burst") || "mini";
+  var glyphs = burstMode === "full"
+    ? ["🌸", "✨", "💮", "🌸", "✨"]
+    : ["🌸", "✨", "💮"];
+  function launchBurst(count) {
+    stage.innerHTML = "";
+    for (var i = 0; i < count; i++) {
+      var p = document.createElement("span");
+      p.className = "kwk-confetti-p";
+      p.textContent = glyphs[i % glyphs.length];
+      p.style.left = (4 + Math.random() * 92).toFixed(1) + "%";
+      p.style.animationDelay = (Math.random() * 0.7).toFixed(2) + "s";
+      p.style.animationDuration = (1.8 + Math.random() * 1.4).toFixed(2) + "s";
+      p.style.fontSize = (14 + Math.floor(Math.random() * 11)) + "px";
+      stage.appendChild(p);
     }
   }
-
-  var edictBtn = document.getElementById("kwk-edict-btn");
-  var edictBox = document.getElementById("kwk-edict-box");
-  if (edictBtn && edictBox) {
-    var edicts = [
-      { jp: "詔：朕はこれより字幕なしでアニメを観る。", en: "Edict: We shall henceforth watch anime without subtitles." },
-      { jp: "詔：「待」と「持」の混同を永久に禁ず。", en: "Edict: Confusing 待 (wait) and 持 (hold) is hereby banished forever." },
-      { jp: "詔：すべての漢字よ、8Kくっきり画質にて現れよ。", en: "Edict: Let every kanji appear in crisp 8K Kukkiri resolution." },
-      { jp: "詔：未と末の横棒の長さを朕はもう見誤らぬ。", en: "Edict: Never again shall We misread the top stroke of 未 vs 末." },
-      { jp: "詔：今宵はAnkiを閉じ、生の漫画とノベルを堪能せよ。", en: "Edict: Close Anki tonight and feast upon raw manga and visual novels." },
-      { jp: "詔：御璽を押す——漢字盲目、ここに完全討伐せり。", en: "Edict: Affixed with the Imperial Seal (璽) — Kanji Blindness is officially slain." }
-    ];
-    var eIdx = -1;
-    edictBtn.addEventListener("click", function () {
-      eIdx = (eIdx + 1) % edicts.length;
-      var item = edicts[eIdx];
-      edictBox.style.display = "block";
-      edictBox.innerHTML =
-        '<div class="kwk-edict-jp">' + item.jp + '</div>' +
-        '<div class="kwk-edict-en">' + item.en + '</div>';
+  launchBurst(burstMode === "full" ? 28 : 12);
+  var replayBtn = document.getElementById("kwk-confetti-btn");
+  if (replayBtn) {
+    replayBtn.addEventListener("click", function () {
+      launchBurst(burstMode === "full" ? 32 : 16);
     });
   }
 })();
@@ -348,195 +325,222 @@ KUKKIRI_INTRO_CARDS = [
     },
     {
         "Step": "INTRO 4 / 4",
-        "Title": "Your Vision Upgrade: L01 → Level 60",
+        "Title": "What You Will Understand: Level 1 → Level 60",
         "FrontHtml": (
-            '<div class="kwk-intro-jp">ぼんやり &rarr; ばっちり</div>'
+            '<div class="kwk-intro-jp">L01 &rarr; L60</div>'
             '<div class="kwk-res-strip">'
-            '<span class="kwk-res-pill kwk-res-t1">240p</span><span class="kwk-res-arrow">&rarr;</span>'
-            '<span class="kwk-res-pill kwk-res-t2">480p</span><span class="kwk-res-arrow">&rarr;</span>'
-            '<span class="kwk-res-pill kwk-res-t3">720p</span><span class="kwk-res-arrow">&rarr;</span>'
-            '<span class="kwk-res-pill kwk-res-t4">1080p</span><span class="kwk-res-arrow">&rarr;</span>'
-            '<span class="kwk-res-pill kwk-res-t5">4K</span><span class="kwk-res-arrow">&rarr;</span>'
-            '<span class="kwk-res-pill kwk-res-t6">★ 8K L60</span>'
+            '<span class="kwk-res-pill kwk-res-t1">ぼんやり</span><span class="kwk-res-arrow">&rarr;</span>'
+            '<span class="kwk-res-pill kwk-res-t2">うっすら</span><span class="kwk-res-arrow">&rarr;</span>'
+            '<span class="kwk-res-pill kwk-res-t3">すっきり</span><span class="kwk-res-arrow">&rarr;</span>'
+            '<span class="kwk-res-pill kwk-res-t4">はっきり</span><span class="kwk-res-arrow">&rarr;</span>'
+            '<span class="kwk-res-pill kwk-res-t5">くっきり</span><span class="kwk-res-arrow">&rarr;</span>'
+            '<span class="kwk-res-pill kwk-res-t6">ばっちり</span>'
             '</div>'
-            '<div class="kwk-intro-sub">Six anime-resolution Vision Realms taking your eyes from blurry kanji smudges to issuing Imperial Edicts (詔) in raw Japanese.</div>'
+            '<div class="kwk-intro-sub">How 2,227 frequency-ordered kanji and 6,943 words translate into real anime, manga, and visual novel coverage.</div>'
         ),
         "BackHtml": (
             '<div class="kwk-milestone kwk-ms-t1">'
-            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t1">240p</span> L01–10 · ぼんやり (Hazy)</span><span class="kwk-milestone-counts">372 kanji · 1,316 words</span></div>'
-            '<div class="kwk-ms-quote">"Wait, is that 大 or 太?!"</div>'
-            '<strong>~65–70% of everyday anime kanji.</strong> Slice-of-life dialogue (<em>Yotsuba&amp;</em>, <em>K-On!</em>, <em>Shirokuma Cafe</em>) stops feeling like an alien wall of ink.</div>'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t1">L01</span> After Level 1</span><span class="kwk-milestone-counts">38 kanji · 138 words</span></div>'
+            '<strong>~20–25% of kanji occurrences</strong> in everyday anime subtitles (<em>Naruto</em>, <em>K-On!</em>, <em>Spy × Family</em>) — core words like 人, 見る, 言う, 時間, 自分, and 大切.</div>'
+
+            '<div class="kwk-milestone kwk-ms-t1">'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t1">L01–10</span> ぼんやり · Foundations</span><span class="kwk-milestone-counts">372 kanji · 1,316 words</span></div>'
+            '<strong>~65% kanji coverage</strong> in slice-of-life (<em>Yotsuba&amp;!</em>, <em>K-On!</em>, <em>Shirokuma Cafe</em>) and <strong>~55–60%</strong> in shōnen like <em>Naruto</em> and <em>Spy × Family</em>.</div>'
 
             '<div class="kwk-milestone kwk-ms-t2">'
-            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t2">480p</span> L11–20 · うっすら (Coming Into Focus)</span><span class="kwk-milestone-counts">743 kanji · 2,496 words</span></div>'
-            '<div class="kwk-ms-quote">"Hold on… I just read that episode title without pausing!"</div>'
-            '<strong>~80–85% coverage</strong> across school romance &amp; mainstream anime (<em>Toradora!</em>, <em>Spy × Family</em>, <em>Clannad</em>).</div>'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t2">L11–20</span> うっすら · Everyday Dialogue</span><span class="kwk-milestone-counts">743 kanji · 2,496 words</span></div>'
+            '<strong>~80–85%</strong> in casual &amp; school anime (<em>K-On!</em>, <em>Chainsaw Man</em>, <em>Bocchi the Rock!</em>) and <strong>~75–80%</strong> in <em>Naruto</em> &amp; <em>Spy × Family</em>.</div>'
 
             '<div class="kwk-milestone kwk-ms-t3">'
-            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t3">720p HD</span> L21–30 · すっきり (Clearing Up)</span><span class="kwk-milestone-counts">1,114 kanji · 3,612 words</span></div>'
-            '<div class="kwk-ms-quote">"Wait, why did I just understand that entire dramatic monologue?"</div>'
-            '<strong>~90% coverage</strong> in plot-heavy anime, JRPGs &amp; VNs (<em>Death Note</em>, <em>Frieren</em>, <em>Persona</em>).</div>'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t3">L21–30</span> すっきり · Mainstream Anime</span><span class="kwk-milestone-counts">1,114 kanji · 3,612 words</span></div>'
+            '<strong>~88–92%</strong> across mainstream anime (<em>Spy × Family</em>, <em>Toradora!</em>, <em>Attack on Titan</em>, <em>Naruto</em>, <em>Clannad</em>) — comfortable subtitle reading with light lookups.</div>'
 
             '<div class="kwk-milestone kwk-ms-t4">'
-            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t4">1080p FHD</span> L31–40 · はっきり (In Focus)</span><span class="kwk-milestone-counts">1,485 kanji · 4,725 words</span></div>'
-            '<div class="kwk-ms-quote">"English subtitles are honestly getting in my way now."</div>'
-            '<strong>~95% coverage</strong> — light novels, mystery arcs, plus the juicy non-Jōyō immersion kanji school lists skip (<strong>嘘・嬉・噂・覗・繋・喋・騙</strong>).</div>'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t4">L31–40</span> はっきり · Plot-Heavy &amp; Immersion</span><span class="kwk-milestone-counts">1,485 kanji · 4,725 words</span></div>'
+            '<strong>~94–96%</strong> in anime &amp; <strong>~85%</strong> in VNs/light novels — passing the unique kanji totals of <em>Death Note</em> (1,387), <em>Frieren</em> (1,361), <em>Jujutsu Kaisen</em> (1,411), and <em>Re:Zero</em> (1,467), plus common non-Jōyō kanji (嘘・嬉・噂・覗・繋・喋).</div>'
 
             '<div class="kwk-milestone kwk-ms-t5">'
-            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t5">4K HDR</span> L41–50 · くっきり (Crystal Clear)</span><span class="kwk-milestone-counts">1,856 kanji · 5,836 words</span></div>'
-            '<div class="kwk-ms-quote">"待・持・時? 清・晴・精・情・静? Didn\'t even blink."</div>'
-            '<strong>~98% coverage</strong> — dense visual novels, rapid-fire banter, and raw manga with kanji blindness officially on life support.</div>'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t5">L41–50</span> くっきり · Visual Novels &amp; Light Novels</span><span class="kwk-milestone-counts">1,856 kanji · 5,836 words</span></div>'
+            '<strong>~97–98%</strong> in anime, manga &amp; JRPGs and <strong>~92%+</strong> in dense visual novels (<em>Clannad</em>, <em>Steins;Gate</em>, <em>Persona</em>).</div>'
 
             '<div class="kwk-milestone kwk-ms-t6">'
-            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t6">★ 8K RAW</span> L51–60 · ばっちり (Max Resolution)</span><span class="kwk-milestone-counts">2,227 kanji · 6,943 words</span></div>'
-            '<div class="kwk-ms-quote">"We (朕) hereby affix the Imperial Seal (璽) to this raw light novel."</div>'
-            '<strong>100% of Jōyō kanji + ~99% native coverage</strong> — novels, news, sci-fi lore, and chaotic Japanese Twitter without flinching.</div>'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl"><span class="kwk-res-pill kwk-res-t6">L51–60</span> ばっちり · Full Literacy</span><span class="kwk-milestone-counts">2,227 kanji · 6,943 words</span></div>'
+            '<strong>100% of Jōyō kanji + ~98–99%+ anime coverage &amp; ~95–98%+ VN/LN coverage</strong> — ready for <em>Steins;Gate</em>, <em>Clannad</em>, <em>Bakemonogatari</em>, novels, and news.</div>'
 
-            '<div class="kwk-intro-tip">🎯 <strong>Bonus:</strong> Beat every 10th level to unlock a <strong>Rank-Up Card</strong> — and conquer Level 60 to claim the interactive <strong>Graduation Boss Certificate</strong>! Ready? Press <strong>Easy</strong> to start <strong>L01 · ぼんやり</strong>!</div>'
+            '<div class="kwk-intro-tip">Progress checkpoints appear after Levels <strong>1, 5, 10, 20, 30, 40, 50</strong>, and <strong>60</strong> showing what you can watch and read next. Press <strong>Easy</strong> to begin Level 01!</div>'
         ),
     },
 ]
 
-# 5 mid-journey Rank-Up Checkpoint cards (inserted right after L10, L20, L30, L40, L50)
+# 7 real-media progress checkpoint cards (after L01, L05, L10, L20, L30, L40, L50)
 KUKKIRI_MILESTONE_CARDS = [
     {
-        "after_level": 10,
-        "Step": "RANK UP · L10 CLEAR",
-        "Title": "Resolution Upgraded: 240p → 480p!",
+        "after_level": 1,
+        "Step": "MILESTONE · LEVEL 01",
+        "Title": "Level 1 Complete — Your First Anime Coverage",
         "FrontHtml": (
-            '<div class="kwk-intro-jp">ぼんやり &rarr; うっすら</div>'
-            '<div class="kwk-res-strip">'
-            '<span class="kwk-res-pill kwk-res-t1">240p CLEAR</span><span class="kwk-res-arrow">&rarr;</span>'
-            '<span class="kwk-res-pill kwk-res-t2">480p UNLOCKED</span>'
-            '</div>'
-            '<div class="kwk-intro-sub">You cleared Realm 1! Tap Show Answer to claim your upgrade.</div>'
+            '<div class="kwk-intro-jp">38 Kanji · 138 Words</div>'
+            '<div class="kwk-res-strip"><span class="kwk-res-pill kwk-res-t1">LEVEL 01 CLEAR</span></div>'
+            '<div class="kwk-intro-sub">You finished your first level! Tap Show Answer to see how much anime kanji you already recognize.</div>'
         ),
         "BackHtml": (
             '<div id="kwk-confetti-stage" class="kwk-confetti-stage" data-burst="mini"></div>'
-            '<div class="kwk-rankup-banner"><div class="kwk-rankup-big">うっすら · 480p</div></div>'
+            '<div class="kwk-milestone kwk-ms-t1">'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl">What You Can Already Recognize</span><span class="kwk-milestone-counts">38 kanji · 138 words</span></div>'
+            'Because Kukkiri is frequency-ordered, these first 38 kanji already account for roughly <strong>20–25% of all kanji occurrences</strong> in everyday anime subtitles like <em>Naruto</em>, <em>K-On!</em>, and <em>Spy × Family</em> — including core words like <strong>人</strong>, <strong>見る</strong>, <strong>言う</strong>, <strong>時間</strong>, <strong>自分</strong>, and <strong>大切</strong>.</div>'
+            '<div class="kwk-intro-tip"><strong>Next checkpoint: Level 5</strong> (186 kanji) — where nearly half of casual slice-of-life kanji becomes recognizable.</div>'
+        ),
+    },
+    {
+        "after_level": 5,
+        "Step": "MILESTONE · LEVEL 05",
+        "Title": "Level 5 Complete — Everyday Basics Online",
+        "FrontHtml": (
+            '<div class="kwk-intro-jp">186 Kanji · 677 Words</div>'
+            '<div class="kwk-res-strip"><span class="kwk-res-pill kwk-res-t1">LEVEL 05 CLEAR</span></div>'
+            '<div class="kwk-intro-sub">Five levels down. Tap Show Answer for your updated media coverage.</div>'
+        ),
+        "BackHtml": (
+            '<div id="kwk-confetti-stage" class="kwk-confetti-stage" data-burst="mini"></div>'
+            '<div class="kwk-milestone kwk-ms-t1">'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl">Current Media Coverage</span><span class="kwk-milestone-counts">186 kanji · 677 words</span></div>'
+            '<strong>~45–50% of kanji occurrences</strong> in beginner-friendly slice-of-life (<em>Yotsuba&amp;!</em>, <em>Chi\'s Sweet Home</em>, <em>K-On!</em>) and <strong>~40%</strong> in shōnen dialogue like <em>Naruto</em> and <em>Chainsaw Man</em>. Everyday verbs, feelings, family, school, and time expressions are already in your vocabulary.</div>'
+            '<div class="kwk-intro-tip"><strong>Next checkpoint: Level 10</strong> (372 kanji) — the slice-of-life Japanese-subtitles milestone.</div>'
+        ),
+    },
+    {
+        "after_level": 10,
+        "Step": "MILESTONE · LEVEL 10",
+        "Title": "Level 10 Complete — Entering うっすら (L11–20)",
+        "FrontHtml": (
+            '<div class="kwk-intro-jp">ぼんやり &rarr; うっすら</div>'
+            '<div class="kwk-res-strip">'
+            '<span class="kwk-res-pill kwk-res-t1">L01–10 CLEAR</span><span class="kwk-res-arrow">&rarr;</span>'
+            '<span class="kwk-res-pill kwk-res-t2">L11–20 うっすら</span>'
+            '</div>'
+            '<div class="kwk-intro-sub">372 kanji &amp; 1,316 words learned. Tap Show Answer to see what opens up now.</div>'
+        ),
+        "BackHtml": (
+            '<div id="kwk-confetti-stage" class="kwk-confetti-stage" data-burst="mini"></div>'
             '<div class="kwk-milestone kwk-ms-t2">'
-            '<strong>372 kanji &amp; 1,316 words conquered!</strong> Everyday anime speech and slice-of-life manga are officially cracking open. '
-            'The kanji smudges are separating into real shapes now — welcome to <strong>Levels 11–20 (うっすら)</strong>, where school romance and shōnen subtitles start clicking!</div>'
-            '<div class="kwk-fun-actions"><button type="button" class="kwk-fun-btn" id="kwk-confetti-btn">🌸 Pop Sakura</button></div>'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl">What You Can Understand Now</span><span class="kwk-milestone-counts">372 kanji · 1,316 words</span></div>'
+            'Roughly <strong>65% of kanji occurrences</strong> in slice-of-life anime &amp; manga (<em>Yotsuba&amp;!</em>, <em>K-On!</em>, <em>Shirokuma Cafe</em>) and <strong>55–60%</strong> in mainstream shōnen (<em>Naruto</em>, <em>Spy × Family</em>). '
+            'This is a great point to start watching slice-of-life episodes with Japanese subtitles and a pop-up dictionary.</div>'
+            '<div class="kwk-fun-actions"><button type="button" class="kwk-fun-btn" id="kwk-confetti-btn">🌸 Celebrate</button></div>'
         ),
     },
     {
         "after_level": 20,
-        "Step": "RANK UP · L20 CLEAR",
-        "Title": "Resolution Upgraded: 480p → 720p HD!",
+        "Step": "MILESTONE · LEVEL 20",
+        "Title": "Level 20 Complete — Entering すっきり (L21–30)",
         "FrontHtml": (
             '<div class="kwk-intro-jp">うっすら &rarr; すっきり</div>'
             '<div class="kwk-res-strip">'
-            '<span class="kwk-res-pill kwk-res-t2">480p CLEAR</span><span class="kwk-res-arrow">&rarr;</span>'
-            '<span class="kwk-res-pill kwk-res-t3">720p HD UNLOCKED</span>'
+            '<span class="kwk-res-pill kwk-res-t2">L11–20 CLEAR</span><span class="kwk-res-arrow">&rarr;</span>'
+            '<span class="kwk-res-pill kwk-res-t3">L21–30 すっきり</span>'
             '</div>'
-            '<div class="kwk-intro-sub">One third of the mountain down! Tap Show Answer to enter HD Vision.</div>'
+            '<div class="kwk-intro-sub">743 kanji &amp; 2,496 words learned — one-third of the deck complete.</div>'
         ),
         "BackHtml": (
             '<div id="kwk-confetti-stage" class="kwk-confetti-stage" data-burst="mini"></div>'
-            '<div class="kwk-rankup-banner"><div class="kwk-rankup-big">すっきり · 720p HD</div></div>'
             '<div class="kwk-milestone kwk-ms-t3">'
-            '<strong>743 kanji &amp; 2,496 words conquered!</strong> That\'s already ~80–85% of kanji in mainstream anime &amp; VNs. '
-            'Welcome to <strong>Levels 21–30 (すっきり)</strong> — dramatic speeches, JRPG skill menus, and manga plot twists are about to feel weirdly readable.</div>'
-            '<div class="kwk-fun-actions"><button type="button" class="kwk-fun-btn" id="kwk-confetti-btn">🌸 Pop Sakura</button></div>'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl">What You Can Understand Now</span><span class="kwk-milestone-counts">743 kanji · 2,496 words</span></div>'
+            '<strong>~80–85% of kanji occurrences</strong> in slice-of-life &amp; school anime (for reference, <em>K-On!</em> S1 uses 860 unique kanji total, <em>Chainsaw Man</em> uses 951, and <em>Bocchi the Rock!</em> uses 1,094) and <strong>~75–80%</strong> in <em>Naruto</em> and <em>Spy × Family</em>. Everyday conversations are now largely readable with quick compound lookups.</div>'
+            '<div class="kwk-fun-actions"><button type="button" class="kwk-fun-btn" id="kwk-confetti-btn">🌸 Celebrate</button></div>'
         ),
     },
     {
         "after_level": 30,
-        "Step": "RANK UP · L30 CLEAR",
-        "Title": "HALFWAY THERE: 720p → 1080p FHD!",
+        "Step": "MILESTONE · LEVEL 30",
+        "Title": "Halfway Complete — Entering はっきり (L31–40)",
         "FrontHtml": (
             '<div class="kwk-intro-jp">すっきり &rarr; はっきり</div>'
             '<div class="kwk-res-strip">'
-            '<span class="kwk-res-pill kwk-res-t3">720p CLEAR</span><span class="kwk-res-arrow">&rarr;</span>'
-            '<span class="kwk-res-pill kwk-res-t4">1080p FHD UNLOCKED</span>'
+            '<span class="kwk-res-pill kwk-res-t3">L21–30 CLEAR</span><span class="kwk-res-arrow">&rarr;</span>'
+            '<span class="kwk-res-pill kwk-res-t4">L31–40 はっきり</span>'
             '</div>'
-            '<div class="kwk-intro-sub">Level 30 down — you are officially HALFWAY to Level 60!</div>'
+            '<div class="kwk-intro-sub">1,114 kanji &amp; 3,612 words learned — officially halfway to Level 60.</div>'
         ),
         "BackHtml": (
             '<div id="kwk-confetti-stage" class="kwk-confetti-stage" data-burst="mini"></div>'
-            '<div class="kwk-rankup-banner"><div class="kwk-rankup-big">はっきり · 1080p FHD</div></div>'
             '<div class="kwk-milestone kwk-ms-t4">'
-            '<strong>1,114 kanji &amp; 3,612 words conquered!</strong> You\'re sitting around ~90% real-world anime &amp; VN kanji coverage already. '
-            'Ahead in <strong>Levels 31–40 (はっきり)</strong>: light novels, mystery lore, and the spicy non-Jōyō immersion kanji (嘘・嬉・噂・覗・喋) that Japanese schools pretend don\'t exist!</div>'
-            '<div class="kwk-fun-actions"><button type="button" class="kwk-fun-btn" id="kwk-confetti-btn">🌸 Pop Sakura</button></div>'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl">What You Can Understand Now</span><span class="kwk-milestone-counts">1,114 kanji · 3,612 words</span></div>'
+            '<strong>~88–92% of kanji occurrences</strong> across mainstream anime (<em>Naruto</em>, <em>Spy × Family</em>, <em>Toradora!</em>, <em>Attack on Titan</em>, <em>Clannad</em>) and <strong>~75%</strong> in visual novels. '
+            'Shows like <em>K-On!</em>, <em>Bocchi the Rock!</em>, <em>Chainsaw Man</em>, <em>Spy × Family</em>, and <em>Naruto</em> are comfortably watchable with Japanese subtitles.</div>'
+            '<div class="kwk-fun-actions"><button type="button" class="kwk-fun-btn" id="kwk-confetti-btn">🌸 Celebrate</button></div>'
         ),
     },
     {
         "after_level": 40,
-        "Step": "RANK UP · L40 CLEAR",
-        "Title": "Entering Kukkiri Mode: 1080p → 4K HDR!",
+        "Step": "MILESTONE · LEVEL 40",
+        "Title": "Level 40 Complete — Entering くっきり (L41–50)",
         "FrontHtml": (
             '<div class="kwk-intro-jp">はっきり &rarr; くっきり</div>'
             '<div class="kwk-res-strip">'
-            '<span class="kwk-res-pill kwk-res-t4">1080p CLEAR</span><span class="kwk-res-arrow">&rarr;</span>'
-            '<span class="kwk-res-pill kwk-res-t5">4K HDR UNLOCKED</span>'
+            '<span class="kwk-res-pill kwk-res-t4">L31–40 CLEAR</span><span class="kwk-res-arrow">&rarr;</span>'
+            '<span class="kwk-res-pill kwk-res-t5">L41–50 くっきり</span>'
             '</div>'
-            '<div class="kwk-intro-sub">You reached the namesake realm! Tap Show Answer to activate 4K Kukkiri Vision.</div>'
+            '<div class="kwk-intro-sub">1,485 kanji &amp; 4,725 words learned — two-thirds of the deck complete.</div>'
         ),
         "BackHtml": (
             '<div id="kwk-confetti-stage" class="kwk-confetti-stage" data-burst="mini"></div>'
-            '<div class="kwk-rankup-banner"><div class="kwk-rankup-big">くっきり · 4K HDR</div></div>'
             '<div class="kwk-milestone kwk-ms-t5">'
-            '<strong>1,485 kanji &amp; 4,725 words conquered!</strong> Welcome to <strong>Levels 41–50 (くっきり)</strong> — Twin-Slayer territory (~95–98% coverage). '
-            'Visual twins like 待/持/時 and 清/晴/精/情/静 have zero power over you now. Only 20 levels left until the final boss!</div>'
-            '<div class="kwk-fun-actions"><button type="button" class="kwk-fun-btn" id="kwk-confetti-btn">🌸 Pop Sakura</button></div>'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl">What You Can Understand Now</span><span class="kwk-milestone-counts">1,485 kanji · 4,725 words</span></div>'
+            '<strong>~94–96% of kanji occurrences</strong> in mainstream anime and <strong>~85%</strong> in visual novels &amp; light novels — you have now passed the total unique kanji counts of <em>Death Note</em> (1,387), <em>Frieren</em> (1,361), <em>Jujutsu Kaisen</em> (1,411), and <em>Re:Zero</em> S1 (1,467), including high-frequency non-Jōyō kanji (嘘・嬉・噂・覗・繋・喋).</div>'
+            '<div class="kwk-fun-actions"><button type="button" class="kwk-fun-btn" id="kwk-confetti-btn">🌸 Celebrate</button></div>'
         ),
     },
     {
         "after_level": 50,
-        "Step": "RANK UP · L50 CLEAR",
-        "Title": "FINAL ARC UNLOCKED: 4K → 8K RAW!",
+        "Step": "MILESTONE · LEVEL 50",
+        "Title": "Level 50 Complete — Entering ばっちり (L51–60)",
         "FrontHtml": (
             '<div class="kwk-intro-jp">くっきり &rarr; ばっちり</div>'
             '<div class="kwk-res-strip">'
-            '<span class="kwk-res-pill kwk-res-t5">4K CLEAR</span><span class="kwk-res-arrow">&rarr;</span>'
-            '<span class="kwk-res-pill kwk-res-t6">★ 8K RAW UNLOCKED</span>'
+            '<span class="kwk-res-pill kwk-res-t5">L41–50 CLEAR</span><span class="kwk-res-arrow">&rarr;</span>'
+            '<span class="kwk-res-pill kwk-res-t6">L51–60 ばっちり</span>'
             '</div>'
-            '<div class="kwk-intro-sub">Only 10 levels stand between you and Level 60! Tap Show Answer to enter the Final Boss Arc.</div>'
+            '<div class="kwk-intro-sub">1,856 kanji &amp; 5,836 words learned — only 10 levels remaining.</div>'
         ),
         "BackHtml": (
             '<div id="kwk-confetti-stage" class="kwk-confetti-stage" data-burst="mini"></div>'
-            '<div class="kwk-rankup-banner"><div class="kwk-rankup-big">ばっちり · 8K RAW</div></div>'
             '<div class="kwk-milestone kwk-ms-t6">'
-            '<strong>1,856 kanji &amp; 5,836 words conquered!</strong> Welcome to the Final 10 Levels (<strong>Levels 51–60 · ばっちり</strong>). '
-            'Up ahead: the rarest Jōyō boss kanji — ancient tombs (墳), silkworms (蚕), the Imperial Seal (璽), and the Royal "We" (朕). Finish strong for your Level 60 Graduation Certificate!</div>'
-            '<div class="kwk-fun-actions"><button type="button" class="kwk-fun-btn kwk-fun-btn-gold" id="kwk-confetti-btn">✨ Pop Confetti</button></div>'
+            '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl">What You Can Understand Now</span><span class="kwk-milestone-counts">1,856 kanji · 5,836 words</span></div>'
+            '<strong>~97–98% of kanji occurrences</strong> across anime, manga, JRPGs, and light novels, plus <strong>~92%+</strong> in dense visual novels like <em>Clannad</em>, <em>Steins;Gate</em>, and <em>Persona</em>. The final 10 levels finish off every remaining Jōyō kanji for full literacy.</div>'
+            '<div class="kwk-fun-actions"><button type="button" class="kwk-fun-btn kwk-fun-btn-gold" id="kwk-confetti-btn">🌸 Celebrate</button></div>'
         ),
     },
 ]
 
-# Grand Finale Graduation Boss Card (very last card in the entire deck, after Level 60!)
+# Level 60 Completion Card (very last card in the entire deck, after Level 60!)
 KUKKIRI_FINALE_CARD = {
-    "Step": "★ LEVEL 60 CLEAR ★",
-    "Title": "YOU BEAT KUKKIRI!!",
+    "Step": "LEVEL 60 COMPLETE ★",
+    "Title": "Kukkiri Complete — All 60 Levels",
     "FrontHtml": (
-        '<div class="kwk-intro-jp">ばっちり！</div>'
-        '<div class="kwk-res-strip"><span class="kwk-res-pill kwk-res-t6">★ 8K RAW · MAX RESOLUTION ★</span></div>'
-        '<div class="kwk-intro-sub">All 60 levels. All 2,227 kanji. All 6,943 words.<br>'
-        'Tap <strong>Show Answer</strong> to claim your Level 60 Graduation Certificate!</div>'
+        '<div class="kwk-intro-jp">ばっちり</div>'
+        '<div class="kwk-res-strip"><span class="kwk-res-pill kwk-res-t6">2,227 KANJI · 6,943 WORDS</span></div>'
+        '<div class="kwk-intro-sub">All 2,136 Jōyō kanji + 91 immersion kanji complete.<br>'
+        'Tap <strong>Show Answer</strong> to view your Level 60 summary and reading list.</div>'
     ),
     "BackHtml": (
         '<div id="kwk-confetti-stage" class="kwk-confetti-stage" data-burst="full"></div>'
         '<div class="kwk-cert">'
-        '<div class="kwk-cert-kicker">卒業証書 · Certificate of 8K Kanji Vision</div>'
-        '<div class="kwk-cert-title">くっきり完全制覇</div>'
-        '<div class="kwk-intro-sub" style="margin-bottom:10px">'
-        'This certifies that you stared down <strong>2,227 kanji</strong> (100% of Jōyō + 91 immersion kanji) and <strong>6,943 words</strong> — and cured kanji blindness in glorious 8K RAW.</div>'
-        '<div class="kwk-boss-chips">'
-        '<span class="kwk-boss-chip"><b>璽</b>Bearer of the Imperial Seal</span>'
-        '<span class="kwk-boss-chip"><b>詔</b>Issuer of Edicts</span>'
-        '<span class="kwk-boss-chip"><b>朕</b>Master of the Royal "We"</span>'
-        '<span class="kwk-boss-chip"><b>待・持・時</b>Twin Slayer</span>'
-        '</div>'
+        '<div class="kwk-cert-kicker">卒業証書 · Level 60 Completion</div>'
+        '<div class="kwk-cert-title">くっきり全60レベル修了</div>'
+        '<div class="kwk-intro-sub" style="margin-bottom:12px">'
+        'You have completed <strong>2,227 kanji</strong> (100% of Jōyō + 91 immersion kanji) and <strong>6,943 vocabulary words</strong>.</div>'
+        '<div class="kwk-milestone kwk-ms-t5" style="text-align:left">'
+        '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl">Anime (98–99%+ kanji coverage)</span></div>'
+        '<em>Death Note</em> (1,387) · <em>Frieren</em> (1,361) · <em>Attack on Titan</em> (1,277) · <em>Jujutsu Kaisen</em> (1,411) · <em>Re:Zero</em> (1,467) · <em>Naruto</em> · <em>Spy × Family</em> · <em>Toradora!</em> · <em>Bocchi the Rock!</em> · <em>Chainsaw Man</em></div>'
+        '<div class="kwk-milestone kwk-ms-t6" style="text-align:left">'
+        '<div class="kwk-milestone-head"><span class="kwk-milestone-lvl">Visual Novels, Light Novels &amp; General Media (95–98%+)</span></div>'
+        '<em>Clannad</em> VN (2,222) · <em>Steins;Gate</em> VN (2,116) · <em>Bakemonogatari</em> Vol. 1 (1,969) · JRPGs, Japanese newspapers, and general fiction without kanji slowing you down.</div>'
         '<div class="kwk-hanko">くっきり済</div>'
         '<div class="kwk-fun-actions">'
-        '<button type="button" class="kwk-fun-btn" id="kwk-confetti-btn">🎉 Launch Confetti!</button>'
-        '<button type="button" class="kwk-fun-btn kwk-fun-btn-gold" id="kwk-edict-btn">👑 Issue Imperial Edict (詔)</button>'
+        '<button type="button" class="kwk-fun-btn" id="kwk-confetti-btn">🌸 Celebrate</button>'
         '</div>'
-        '<div id="kwk-edict-box" class="kwk-edict-box" style="display:none"></div>'
         '</div>'
-        '<div class="kwk-intro-tip">おめでとうございます！！ Go close Anki, fire up a raw anime, manga, or visual novel, and enjoy reading Japanese without squinting.</div>'
+        '<div class="kwk-intro-tip">おめでとうございます！ Pick up a raw anime, manga, or visual novel you have been waiting to enjoy.</div>'
     ),
 }
 
@@ -1099,12 +1103,12 @@ SHARED_KWK_CORE_JS = r"""
 
   function getVisionRealm(levelNum) {
     var n = parseInt(levelNum, 10) || 1;
-    if (n <= 10) return { tier: 1, jp: "ぼんやり", res: "240p", max: false };
-    if (n <= 20) return { tier: 2, jp: "うっすら", res: "480p", max: false };
-    if (n <= 30) return { tier: 3, jp: "すっきり", res: "720p", max: false };
-    if (n <= 40) return { tier: 4, jp: "はっきり", res: "1080p", max: false };
-    if (n <= 50) return { tier: 5, jp: "くっきり", res: "4K", max: false };
-    return { tier: 6, jp: "ばっちり", res: n >= 60 ? "MAX" : "8K", max: n >= 60 };
+    if (n <= 10) return { tier: 1, jp: "ぼんやり", max: false };
+    if (n <= 20) return { tier: 2, jp: "うっすら", max: false };
+    if (n <= 30) return { tier: 3, jp: "すっきり", max: false };
+    if (n <= 40) return { tier: 4, jp: "はっきり", max: false };
+    if (n <= 50) return { tier: 5, jp: "くっきり", max: false };
+    return { tier: 6, jp: "ばっちり", max: n >= 60 };
   }
 
   function decorateLevelBadges() {
@@ -1119,9 +1123,9 @@ SHARED_KWK_CORE_JS = r"""
       el.classList.add("kwk-lvl-t" + r.tier);
       if (r.max) {
         el.classList.add("kwk-lvl-max");
-        el.textContent = "★ L" + pad + " · " + r.jp + " MAX ★";
+        el.textContent = "L" + pad + " · " + r.jp + " ★";
       } else {
-        el.textContent = "L" + pad + " · " + r.jp + " " + r.res;
+        el.textContent = "L" + pad + " · " + r.jp;
       }
     }
   }
@@ -1155,18 +1159,18 @@ SHARED_LVL_DECORATE_JS = r"""
     var el = els[i];
     var n = parseInt((el.getAttribute("data-lvl") || "").trim(), 10) || 1;
     var pad = (n < 10 ? "0" : "") + n;
-    var t = n <= 10 ? [1, "ぼんやり", "240p"]
-      : n <= 20 ? [2, "うっすら", "480p"]
-      : n <= 30 ? [3, "すっきり", "720p"]
-      : n <= 40 ? [4, "はっきり", "1080p"]
-      : n <= 50 ? [5, "くっきり", "4K"]
-      : [6, "ばっちり", n >= 60 ? "MAX" : "8K"];
+    var t = n <= 10 ? [1, "ぼんやり"]
+      : n <= 20 ? [2, "うっすら"]
+      : n <= 30 ? [3, "すっきり"]
+      : n <= 40 ? [4, "はっきり"]
+      : n <= 50 ? [5, "くっきり"]
+      : [6, "ばっちり"];
     el.classList.add("kwk-lvl-t" + t[0]);
     if (n >= 60) {
       el.classList.add("kwk-lvl-max");
-      el.textContent = "★ L" + pad + " · " + t[1] + " MAX ★";
+      el.textContent = "L" + pad + " · " + t[1] + " ★";
     } else {
-      el.textContent = "L" + pad + " · " + t[1] + " " + t[2];
+      el.textContent = "L" + pad + " · " + t[1];
     }
   }
 })();
