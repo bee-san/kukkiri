@@ -795,7 +795,8 @@ def load_manabi():
             expr = r[0].strip()
             raw_rdg = r[1].strip() if len(r) > 1 else ""
             raw_furi = r[2].strip() if len(r) > 2 else ""
-            meaning = html.unescape(r[4].strip()) if len(r) > 4 else ""
+            # Some of Manabi's meanings have zero-width spaces in them
+            meaning = html.unescape(r[4].strip()).replace("\u200b", "") if len(r) > 4 else ""
             notes = html.unescape(r[14].strip()) if len(r) > 14 else ""
             # Handle multiple readings separated by ・ or /
             rdgs = [
@@ -862,6 +863,10 @@ def parse_jmdict(target_kanji: set[str], manabi: dict, jiten: dict):
     """
     BAD_KE_INF = {"rK", "sK", "iK", "oK", "ateji"}
     BAD_MISC = {"arch", "obs", "obsc", "vulg", "derog", "rare", "dated", "hist"}
+    ODD_KANA = {
+        "out-dated or obsolete kana usage", "word containing irregular kana usage", "search-only kana form",
+        "rarely used kana form",
+    }
     # Map expr -> best aggregated candidate record
     vocab_map = {}
     # Map expr -> every entry for it, in JMdict order
@@ -896,7 +901,8 @@ def parse_jmdict(target_kanji: set[str], manabi: dict, jiten: dict):
                 if re_el.find("re_nokanji") is not None:
                     continue
                 re_infs = {x.text for x in re_el.findall("re_inf") if x.text}
-                if "ok" in re_infs or "ik" in re_infs or "sk" in re_infs or "rk" in re_infs:
+                # Odd kana forms aren't readings to accept: ﾀﾋぬ for 死ぬ, すご〜い for 凄い
+                if re_infs & ODD_KANA:
                     continue
                 re_restrs = {x.text for x in re_el.findall("re_restr") if x.text}
                 re_pris = [x.text for x in re_el.findall("re_pri") if x.text]
@@ -1065,6 +1071,10 @@ def parse_jmdict(target_kanji: set[str], manabi: dict, jiten: dict):
         rec["glossary"] = "<br>".join(f"{i}. " + "; ".join(m) for i, m in enumerate(meanings[:5], 1))
         rec["pos"] = best["pos"]
         rec["is_marked_common"] = any(e["is_marked_common"] for e in entries if reading in e["readings"])
+        # It accepts the readings of the entries where its spelling is regular, its own reading first.
+        # 上る isn't あがる, nor 鈍い おそい, though 上る is in 上がる's entry and 鈍い in 遅い's.
+        regular = [r for e in entries if not e["is_irregular"] for r in e["readings"]]
+        rec["readings"] = list(dict.fromkeys([rec["primary_reading"], *(regular or rec["readings"])]))
 
     # Overlay Manabi's clean meanings & readings where present
     for expr, m in manabi.items():

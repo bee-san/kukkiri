@@ -11,6 +11,7 @@ from jiten import load_jiten
 # Like JMdict's, so the parser turns the codes into their full text.
 DOCTYPE = """<!DOCTYPE JMdict [
 <!ENTITY sK "search-only kanji form">
+<!ENTITY sk "search-only kana form">
 <!ENTITY rK "rarely used kanji form">
 <!ENTITY ateji "ateji (phonetic) reading">
 <!ENTITY arch "archaic">
@@ -19,11 +20,14 @@ DOCTYPE = """<!DOCTYPE JMdict [
 
 
 def entry(spellings: list[tuple[str, str]], readings: str, *senses: str) -> str:
-    """A JMdict entry. Each sense is its meaning, after any limits on it."""
+    """A JMdict entry. A reading can have a code after an @. Each sense is its meaning, after any limits on it."""
     kanji = "".join(
         f"<k_ele><keb>{keb}</keb>{f'<ke_inf>&{code};</ke_inf>' if code else ''}</k_ele>" for keb, code in spellings
     )
-    kana = "".join(f"<r_ele><reb>{reading}</reb></r_ele>" for reading in readings.split())
+    kana = "".join(
+        f"<r_ele><reb>{reb}</reb>{f'<re_inf>&{code};</re_inf>' if code else ''}</r_ele>"
+        for reb, _, code in (reading.partition("@") for reading in readings.split())
+    )
     meanings = ""
     for sense in senses:
         limits, _, gloss = sense.rpartition(">")
@@ -53,6 +57,9 @@ JMDICT = DOCTYPE + "<JMdict>" + "".join([
     entry([("切る", "")], "きる", "to cut"),
     entry([("切れる", "")], "きれる", "to break"),
     entry([("画", "")], "え", "picture"),
+    entry([("死ぬ", "")], "しぬ ﾀﾋぬ@sk", "to die"),
+    entry([("遅い", ""), ("鈍い", "sK")], "おそい", "slow"),
+    entry([("鈍い", "")], "にぶい", "dull"),
 ]) + "</JMdict>"
 MANABI = {"僕": {
     "primary_reading": "ぼく", "readings": ["ぼく"], "meaning": "I (male)", "rank": 1, "furigana": "", "notes": "",
@@ -66,6 +73,7 @@ CSV = """Word,Form,Rank
 虹,にじ,9327
 翻す,ひるがえす,12717
 翻す,こぼす,116180
+鈍い,にぶい,7000
 """
 
 with tempfile.TemporaryDirectory(prefix="kukkiri_meanings_") as tmp:
@@ -75,7 +83,7 @@ with tempfile.TemporaryDirectory(prefix="kukkiri_meanings_") as tmp:
     (Path(tmp) / "jiten.csv").write_text(CSV, encoding="utf-8")
     jiten = load_jiten(Path(tmp) / "jiten.csv")
     build_curriculum.LEFT_OUT = {"画", "僕"}
-    words = build_curriculum.parse_jmdict(set("二次虹許赦甲斐僕響翻厚篤俊足核三人社読切画"), MANABI, jiten)
+    words = build_curriculum.parse_jmdict(set("二次虹許赦甲斐僕響翻厚篤俊足核三人社読切画死遅鈍"), MANABI, jiten)
 
 
 def meaning(expr: str) -> tuple[str, str, str]:
@@ -123,6 +131,7 @@ assert build_curriculum.make_furigana("掌の上", "てのひらのうえ") == "
 MANABI_ROWS = """一生懸命,いっしょけんめい,一[いっ]生[しょう]懸[けん]命[めい],,with all effort
 格好いい,かっこいい,格[かっ]好[こう]いい,,cool
 ヶ月,かげつ,ヶ 月[かげつ],,months
+確か,たしか,確[たし]か,,certain\u200b
 """
 with tempfile.TemporaryDirectory(prefix="kukkiri_manabi_") as tmp:
     build_curriculum.MANABI_CSV_PATH = Path(tmp) / "manabi.csv"
@@ -130,6 +139,7 @@ with tempfile.TemporaryDirectory(prefix="kukkiri_manabi_") as tmp:
     manabi = build_curriculum.load_manabi()[0]
 assert manabi["一生懸命"]["primary_reading"] == "いっしょうけんめい", manabi["一生懸命"]
 assert manabi["格好いい"]["furigana"] == "格好[かっこ]いい", manabi["格好いい"]
+assert manabi["確か"]["meaning"] == "certain", manabi["確か"]
 
 
 def word(
@@ -185,5 +195,10 @@ levels = build_curriculum.balance_levels(waves)
 cards = [sum(size for size, level in zip(waves, levels) if level == n) for n in range(1, 61)]
 assert levels == sorted(levels) and set(levels) == set(range(1, 61)), levels
 assert max(cards) - min(cards) <= 2 * max(waves), cards
+
+# 17. A word accepts the readings its spelling has where it's regular, but no odd kana forms, and its own reading comes first
+assert words["死ぬ"]["readings"] == ["しぬ"], words["死ぬ"]
+assert (words["鈍い"]["primary_reading"], words["鈍い"]["readings"]) == ("にぶい", ["にぶい"]), words["鈍い"]
+assert words["翻す"]["readings"] == ["ひるがえす", "こぼす"], words["翻す"]
 
 print("ALL WORD MEANING, READING, CHOICE AND LEVEL TESTS PASSED!")
