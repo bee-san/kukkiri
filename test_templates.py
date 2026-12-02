@@ -312,4 +312,10 @@ for t in templates.KIKU_TYPED_KANJI_TEMPLATES[:2]:
     assert "this card asks for" not in t["afmt"], f"Slop wrong-mode text still on {t['name']} back!"
 assert "Font: " in templates.SHARED_FONT_JS, "Missing Font: prefix on back font pill!"
 assert "L01 · " not in templates.SHARED_LVL_DECORATE_JS and "ぼんやり" not in templates.SHARED_LVL_DECORATE_JS, "Hiragana still on level pill!"
+assert ".otf" not in templates.SHARED_FONT_FACES_CSS, "Dead .otf preload still in SHARED_FONT_FACES_CSS!"
+assert "@font-face" not in templates.SHARED_FONT_FACES_CSS, "Eager @font-face still in card CSS (causes Anki 26.11 Dp() preload stall)!"
+assert "&& el.__tmw" in templates.SHARED_KANA_JS, "finalize() must check el.__tmw to prevent corrupting Kanji Meaning English!"
+for label, html_src in all_tmpls:
+    assert "application/json" not in html_src, f"Dummy <script type=application/json> still in {label}!"
+    assert not html_src.endswith("\n"), f"Trailing newline in {label} causes AJT Japanese to dirty models on startup!"
 print("THE FRONT SHOWS THE SENTENCE, AND NO READING")

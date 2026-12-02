@@ -7,6 +7,7 @@ from kukkiri.templates.shared import (
     SHARED_FONT_JS,
     SHARED_KANA_JS,
     SHARED_LVL_DECORATE_JS,
+    SHARED_TYPEANS_JS,
 )
 
 KIKU_TYPED_KANJI_MODEL_NAME = "kukkiri_kanji"
@@ -60,10 +61,10 @@ _KANJI_TAIL_SECS_HTML = """  <div class="kwk-card-sec" id="kwk-twins-sec" style=
     <button type="button" class="kwk-pnote-add-btn" id="kwk-pnote-add-btn">+ Add personal note / mnemonic</button>
   </div>"""
 
-_KANJI_BACK_DATA_HTML = """<script type="application/json" id="kwk-j-readings">{{ReadingsJson}}</script>
-<script type="application/json" id="kwk-j-comps">{{ComponentsJson}}</script>
-<script type="application/json" id="kwk-j-twins">{{ConfusablesJson}}</script>
-<script type="application/json" id="kwk-j-words">{{AnchorWordsJson}}</script>
+_KANJI_BACK_DATA_HTML = """<textarea style="display:none" hidden aria-hidden="true" id="kwk-j-readings">{{ReadingsJson}}</textarea>
+<textarea style="display:none" hidden aria-hidden="true" id="kwk-j-comps">{{ComponentsJson}}</textarea>
+<textarea style="display:none" hidden aria-hidden="true" id="kwk-j-twins">{{ConfusablesJson}}</textarea>
+<textarea style="display:none" hidden aria-hidden="true" id="kwk-j-words">{{AnchorWordsJson}}</textarea>
 <div style="display:none" id="kwk-d-kanji">{{Kanji}}</div>
 <div style="display:none" id="kwk-d-kw">{{Keyword}}</div>
 <div style="display:none" id="kwk-d-accm">{{AcceptedMeanings}}</div>
@@ -96,30 +97,15 @@ MEANING_FRONT = (
     + SHARED_LVL_DECORATE_JS
     + "\n"
     + SHARED_FONT_JS
+    + "\n"
+    + SHARED_TYPEANS_JS
     + r"""
 (function () {
+  if (window.__kwkDecorateLevels) window.__kwkDecorateLevels();
   if (window.__kwkFont) window.__kwkFont.bindToggleButton("kwk-font-btn", [".kwk-kanji"]);
-  var input = document.getElementById("typeans");
-  if (!input || input.tagName !== "INPUT" || input.__kwkInit) return;
-  input.__kwkInit = true;
-  input.setAttribute("placeholder", "type English meaning...");
-  input.setAttribute("autocomplete", "off");
-  input.setAttribute("autocapitalize", "off");
-  input.setAttribute("spellcheck", "false");
-  ["keydown", "keyup", "keypress"].forEach(function (evName) {
-    input.addEventListener(evName, function (e) {
-      if (e.key !== "Enter") e.stopPropagation();
-    });
-  });
-  try { input.focus(); } catch (e) {}
-  if (typeof requestAnimationFrame === "function") {
-    requestAnimationFrame(function () {
-      if (document.activeElement !== input) { try { input.focus(); } catch (e) {} }
-    });
-  }
+  if (window.__kwkBindTypeInput) window.__kwkBindTypeInput({ kana: false, placeholder: "type English meaning..." });
 })();
-</script>
-"""
+</script>"""
 )
 
 MEANING_BACK = (
@@ -221,8 +207,7 @@ MEANING_BACK = (
   K.renderReadingsRow(document.getElementById("kwk-rdg-row"), rdgs, null);
   K.renderKanjiBackSections(kanji, kw, pr, comps, twins, words, trappedK);
 })();
-</script>
-"""
+</script>"""
 )
 
 # ---------------------------------------------------------------------------
@@ -255,11 +240,11 @@ READING_FRONT = (
     + SHARED_KANA_JS
     + r"""
 (function () {
+  if (window.__kwkDecorateLevels) window.__kwkDecorateLevels();
   if (window.__kwkFont) window.__kwkFont.bindToggleButton("kwk-font-btn", [".kwk-kanji"]);
   if (window.__kwkBindKanaInput) window.__kwkBindKanaInput("__kwkRdgBound");
 })();
-</script>
-"""
+</script>"""
 )
 
 READING_BACK = (
@@ -375,8 +360,7 @@ READING_BACK = (
 
   K.renderKanjiBackSections(kanji, kw, pr, comps, twins, words, trappedK);
 })();
-</script>
-"""
+</script>"""
 )
 
 # ---------------------------------------------------------------------------
@@ -402,8 +386,8 @@ TWIN_PICKER_FRONT = (
   <div class="kwk-picker-fb" id="kwk-picker-fb"></div>
 </div>
 
-<script type="application/json" id="kwk-j-twins">{{ConfusablesJson}}</script>
-<script type="application/json" id="kwk-j-comps">{{ComponentsJson}}</script>
+<textarea style="display:none" hidden aria-hidden="true" id="kwk-j-twins">{{ConfusablesJson}}</textarea>
+<textarea style="display:none" hidden aria-hidden="true" id="kwk-j-comps">{{ComponentsJson}}</textarea>
 <div style="display:none" id="kwk-d-kanji">{{Kanji}}</div>
 <div style="display:none" id="kwk-d-kw">{{Keyword}}</div>
 <div style="display:none" id="kwk-d-pr">{{PrimaryReading}}</div>
@@ -465,8 +449,7 @@ TWIN_PICKER_FRONT = (
   }
 })();
 </script>
-{{/EnableTwinPicker}}
-"""
+{{/EnableTwinPicker}}"""
 )
 
 TWIN_PICKER_BACK = (
@@ -496,9 +479,9 @@ TWIN_PICKER_BACK = (
     + """
 </div>
 
-<script type="application/json" id="kwk-j-comps">{{ComponentsJson}}</script>
-<script type="application/json" id="kwk-j-twins">{{ConfusablesJson}}</script>
-<script type="application/json" id="kwk-j-words">{{AnchorWordsJson}}</script>
+<textarea style="display:none" hidden aria-hidden="true" id="kwk-j-comps">{{ComponentsJson}}</textarea>
+<textarea style="display:none" hidden aria-hidden="true" id="kwk-j-twins">{{ConfusablesJson}}</textarea>
+<textarea style="display:none" hidden aria-hidden="true" id="kwk-j-words">{{AnchorWordsJson}}</textarea>
 <div style="display:none" id="kwk-d-kanji">{{Kanji}}</div>
 <div style="display:none" id="kwk-d-kw">{{Keyword}}</div>
 <div style="display:none" id="kwk-d-pr">{{PrimaryReading}}</div>
@@ -523,8 +506,7 @@ TWIN_PICKER_BACK = (
 
   K.renderKanjiBackSections(kanji, kw, pr, comps, twins, words, null);
 })();
-</script>
-"""
+</script>"""
 )
 
 KIKU_TYPED_KANJI_TEMPLATES = [

@@ -16,8 +16,7 @@ KUKKIRI_INTRO_FRONT = """<!-- kukkiri_intro: Onboarding Slide Front -->
     <div class="kwk-intro-front-body">{{FrontHtml}}</div>
   </div>
   <div class="kwk-intro-cta">Tap <strong>Show Answer</strong> to read &rarr; press <strong>Easy</strong> (or Suspend) when ready</div>
-</div>
-"""
+</div>"""
 
 KUKKIRI_TRACKER_JS = r"""
 (function () {
@@ -271,8 +270,7 @@ KUKKIRI_INTRO_BACK = (
       (subParts.length ? '<div class="kwk-time-sub">' + subParts.join(' · ') + '</div>' : '');
   }
 })();
-</script>
-"""
+</script>"""
 )
 
 KUKKIRI_INTRO_CSS = r"""@charset "UTF-8";

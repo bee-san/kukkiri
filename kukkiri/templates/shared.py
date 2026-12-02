@@ -2,17 +2,12 @@
 
 from __future__ import annotations
 
-# Bundled / synced Japanese display fonts shared by Kanji and Vocab notetypes.
-SHARED_FONT_FACES_CSS = r"""@charset "UTF-8";
-@font-face { font-family: "KukkiriTsukuMin"; src: url("_kukkiri_font_tsukumin.woff2") format("woff2"), url("_kukkiri_font_tsukumin.otf") format("opentype"); font-display: swap; }
-@font-face { font-family: "KukkiriMatisse";  src: url("_kukkiri_font_matisse.woff2")  format("woff2"), url("_kukkiri_font_matisse.otf")  format("opentype"); font-display: swap; }
-@font-face { font-family: "KukkiriRodin";    src: url("_kukkiri_font_rodin.woff2")    format("woff2"), url("_kukkiri_font_rodin.otf")    format("opentype"); font-display: swap; }
-@font-face { font-family: "KukkiriTsukuRd";  src: url("_kukkiri_font_tsukurd.woff2")  format("woff2"), url("_kukkiri_font_tsukurd.otf")  format("opentype"); font-display: swap; }
-@font-face { font-family: "KukkiriAnito";    src: url("_kukkiri_font_anito.woff2")    format("woff2"), url("_kukkiri_font_anito.otf")    format("opentype"); font-display: swap; }
-"""
+# @font-face rules are registered lazily by SHARED_FONT_JS into document.head on first use
+# so Anki 26.11+ reviewer.js Dp() never blocks Card 1 preloading 9.6 MB of fonts or 404ing .otf files.
+SHARED_FONT_FACES_CSS = '@charset "UTF-8";\n'
 
 # Shared low-level DOM / text / grading helpers used by both Kanji and Vocab cards.
-SHARED_UTIL_JS = r"""
+SHARED_UTIL_JS = r"""/*__KWK_LIB_START:util__*/
 (function () {
   if (window.__kwkUtil) return;
 
@@ -55,7 +50,8 @@ SHARED_UTIL_JS = r"""
     var el = document.getElementById(id);
     if (!el) return fallback;
     try {
-      var txt = (el.textContent || "").trim();
+      var raw = (typeof el.value === "string") ? el.value : (el.textContent || "");
+      var txt = raw.trim();
       return txt ? JSON.parse(txt) : fallback;
     } catch (e) {
       return fallback;
@@ -90,22 +86,44 @@ SHARED_UTIL_JS = r"""
     extractTypedFromCode: extractTypedFromCode
   };
 })();
-"""
+/*__KWK_LIB_END:util__*/"""
 
 # Shared anti-kanji-blindness Japanese font randomizer (opt-in toggle; uses Kukkiri Gate
-# Desktop fonts when present, gracefully falling back to synced/system fonts).
-SHARED_FONT_JS = r"""
+# Desktop fonts when present, lazily injecting only the picked @font-face into <head>).
+SHARED_FONT_JS = r"""/*__KWK_LIB_START:font__*/
 (function () {
   if (window.__kwkFont) return;
   var KEY = "kukkiri_font_rand_v1";
   var FALLBACK_FONTS = [
-    { id: "tsukumin", label: "Tsukushi Mincho", stack: '"KukkiriTsukuMin", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", serif' },
-    { id: "matisse", label: "Matisse / BIZ Mincho", stack: '"KukkiriMatisse", "BIZ UDMincho", "Shippori Mincho", "Noto Serif JP", serif' },
-    { id: "rodin", label: "Rodin / Gothic", stack: '"KukkiriRodin", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Noto Sans JP", "BIZ UDGothic", sans-serif' },
-    { id: "tsukurd", label: "Tsukushi Round", stack: '"KukkiriTsukuRd", "Hiragino Maru Gothic ProN", "Meiryo", "Yu Gothic", sans-serif' },
-    { id: "anito", label: "Anito / Kyokasho", stack: '"KukkiriAnito", "UD Digi Kyokasho N-R", "UD Digi Kyokasho NK-R", "Klee One", serif' },
+    { id: "tsukumin", label: "Tsukushi Mincho", family: "KukkiriTsukuMin", url: "_kukkiri_font_tsukumin.woff2", format: "woff2", stack: '"KukkiriTsukuMin", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", serif' },
+    { id: "matisse", label: "Matisse / BIZ Mincho", family: "KukkiriMatisse", url: "_kukkiri_font_matisse.woff2", format: "woff2", stack: '"KukkiriMatisse", "BIZ UDMincho", "Shippori Mincho", "Noto Serif JP", serif' },
+    { id: "rodin", label: "Rodin / Gothic", family: "KukkiriRodin", url: "_kukkiri_font_rodin.woff2", format: "woff2", stack: '"KukkiriRodin", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Noto Sans JP", "BIZ UDGothic", sans-serif' },
+    { id: "tsukurd", label: "Tsukushi Round", family: "KukkiriTsukuRd", url: "_kukkiri_font_tsukurd.woff2", format: "woff2", stack: '"KukkiriTsukuRd", "Hiragino Maru Gothic ProN", "Meiryo", "Yu Gothic", sans-serif' },
+    { id: "anito", label: "Anito / Kyokasho", family: "KukkiriAnito", url: "_kukkiri_font_anito.woff2", format: "woff2", stack: '"KukkiriAnito", "UD Digi Kyokasho N-R", "UD Digi Kyokasho NK-R", "Klee One", serif' },
     { id: "kyokasho", label: "UD Digi Kyokasho", stack: '"UD Digi Kyokasho N-R", "UD Digi Kyokasho NK-R", "Klee One", "Hiragino Maru Gothic ProN", serif' }
   ];
+
+  function ensureFontFace(fontObj) {
+    if (!fontObj || !fontObj.family || !fontObj.url || typeof document === "undefined") return;
+    var loaded = window.__kwkFontLoaded || (window.__kwkFontLoaded = {});
+    var key = fontObj.family + "|" + fontObj.url;
+    if (loaded[key]) return;
+    loaded[key] = true;
+    var styleEl = document.getElementById("kwk-font-faces");
+    if (!styleEl) {
+      styleEl = document.createElement("style");
+      styleEl.id = "kwk-font-faces";
+      (document.head || document.documentElement).appendChild(styleEl);
+    }
+    var fmt = fontObj.format || "woff2";
+    var src = 'url("' + fontObj.url + '") format("' + fmt + '")';
+    if (fontObj.fallbackUrl) {
+      src += ',url("' + fontObj.fallbackUrl + '") format("' + fmt + '")';
+    }
+    styleEl.appendChild(document.createTextNode(
+      '@font-face{font-family:"' + fontObj.family + '";src:' + src + ';font-display:swap;}'
+    ));
+  }
 
   function isEnabled() {
     if (typeof window.__kwkFontEnabledCache === "boolean") {
@@ -151,6 +169,7 @@ SHARED_FONT_JS = r"""
 
   function applyTo(selectors, fontObj) {
     if (typeof document === "undefined") return;
+    if (fontObj) ensureFontFace(fontObj);
     for (var i = 0; i < selectors.length; i++) {
       var els = document.querySelectorAll(selectors[i]);
       for (var j = 0; j < els.length; j++) {
@@ -200,6 +219,12 @@ SHARED_FONT_JS = r"""
       setEnabled(!isEnabled());
       applyFront(selectors);
       sync();
+      var inp = document.getElementById("typeans");
+      if (inp && inp.tagName === "INPUT") {
+        try { inp.focus(); } catch (e) {}
+      } else {
+        try { fBtn.blur(); } catch (e) {}
+      }
     });
   }
 
@@ -208,15 +233,99 @@ SHARED_FONT_JS = r"""
     setEnabled: setEnabled,
     getPool: getPool,
     pickFont: pickFont,
+    ensureFontFace: ensureFontFace,
     applyFront: applyFront,
     applyBack: applyBack,
     bindToggleButton: bindToggleButton
   };
 })();
-"""
+/*__KWK_LIB_END:font__*/"""
+
+# Shared #typeans input binder (English meaning mode + reliable keydown Enter submit)
+SHARED_TYPEANS_JS = r"""/*__KWK_LIB_START:typeans__*/
+(function () {
+  if (window.__kwkBindTypeInput) return;
+
+  window.__kwkBindTypeInput = function (opts) {
+    if (typeof document === "undefined") return null;
+    var input = document.getElementById("typeans");
+    if (!input || input.tagName !== "INPUT") return null;
+    var isKana = Boolean(opts && opts.kana);
+    var placeholder = (opts && opts.placeholder) || (isKana ? "romaji or かな" : "type English meaning...");
+    input.__tmw = isKana;
+    if (input.__kwkBound) return input;
+    input.__kwkBound = true;
+    input.setAttribute("placeholder", placeholder);
+    input.setAttribute("autocomplete", "off");
+    input.setAttribute("autocapitalize", "off");
+    input.setAttribute("spellcheck", "false");
+
+    var composing = false;
+    input.addEventListener("compositionstart", function () { composing = true; });
+    input.addEventListener("compositionend", function () { composing = false; });
+
+    input.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") {
+        if (composing || ev.isComposing || ev.keyCode === 229 || ev.repeat) return;
+        if (ev.ctrlKey || ev.altKey || ev.metaKey || ev.shiftKey) return;
+        if (input.__tmw && window.__tmwKana) {
+          input.value = window.__tmwKana(input.value, true);
+        }
+        if (typeof window.pycmd === "function") {
+          ev.preventDefault();
+          ev.stopPropagation();
+          window.pycmd("ans");
+        }
+        return;
+      }
+      ev.stopPropagation();
+      if (input.__tmw && !composing && !ev.ctrlKey && !ev.altKey && !ev.metaKey) {
+        if (ev.key === "Backspace") {
+          window.__kwkLastRaw = (window.__kwkLastRaw || "").slice(0, -1);
+        } else if (ev.key && ev.key.length === 1 && /^[a-zA-Z\s'-]$/.test(ev.key)) {
+          window.__kwkLastRaw = (window.__kwkLastRaw || "") + ev.key;
+        }
+      }
+    });
+
+    ["keyup", "keypress"].forEach(function (evName) {
+      input.addEventListener(evName, function (e) {
+        if (e.key !== "Enter") e.stopPropagation();
+      });
+    });
+
+    if (isKana) {
+      window.__kwkLastRaw = "";
+      input.addEventListener("input", function () {
+        if (composing || !window.__tmwKana) return;
+        if (!input.value) window.__kwkLastRaw = "";
+        var val = input.value;
+        var pos = input.selectionStart;
+        if (pos == null) { input.value = window.__tmwKana(val, false); return; }
+        var before = window.__tmwKana(val.slice(0, pos), false);
+        var after = window.__tmwKana(val.slice(pos), false);
+        var next = before + after;
+        if (next !== val) {
+          input.value = next;
+          try { input.setSelectionRange(before.length, before.length); } catch (e) {}
+        }
+      });
+    }
+
+    var qa = document.getElementById("qa");
+    if (!qa || !qa.hasAttribute("inert")) {
+      try { input.focus(); } catch (e) {}
+    }
+    return input;
+  };
+})();
+/*__KWK_LIB_END:typeans__*/"""
 
 # Shared romaji <-> kana engine + live #typeans kana input binder
-SHARED_KANA_JS = r"""
+SHARED_KANA_JS = (
+    SHARED_TYPEANS_JS
+    + "\n"
+    + r"""/*__KWK_LIB_START:kana__*/
 (function () {
   if (!window.__tmwKana) {
     var T = {};
@@ -342,10 +451,9 @@ SHARED_KANA_JS = r"""
     window.__kwkBindKanaInput = function (boundFlag) {
       if (typeof document === "undefined") return;
       var convert = window.__tmwKana;
-      window.__kwkLastRaw = "";
       var finalize = function () {
         var el = document.getElementById("typeans");
-        if (el && el.tagName === "INPUT") el.value = convert(el.value, true);
+        if (el && el.tagName === "INPUT" && el.__tmw) el.value = convert(el.value, true);
       };
       if (!window[boundFlag]) {
         window[boundFlag] = true;
@@ -358,80 +466,41 @@ SHARED_KANA_JS = r"""
           window.getTypedAnswer.__tmw = true;
         }
       }
-      var input = document.getElementById("typeans");
-      if (!input || input.tagName !== "INPUT" || input.__tmw) return;
-      input.__tmw = true;
-      input.setAttribute("placeholder", "romaji or かな");
-      input.setAttribute("autocomplete", "off");
-      input.setAttribute("autocapitalize", "off");
-      input.setAttribute("spellcheck", "false");
-      ["keydown", "keyup", "keypress"].forEach(function (evName) {
-        input.addEventListener(evName, function (e) {
-          if (e.key !== "Enter") e.stopPropagation();
-        });
-      });
-      var composing = false;
-      input.addEventListener("compositionstart", function () { composing = true; });
-      input.addEventListener("compositionend", function () { composing = false; });
-      input.addEventListener("keydown", function (ev) {
-        if (composing || ev.ctrlKey || ev.altKey || ev.metaKey) return;
-        if (ev.key === "Backspace") {
-          window.__kwkLastRaw = (window.__kwkLastRaw || "").slice(0, -1);
-        } else if (ev.key && ev.key.length === 1 && /^[a-zA-Z\s'-]$/.test(ev.key)) {
-          window.__kwkLastRaw = (window.__kwkLastRaw || "") + ev.key;
-        }
-      });
-      input.addEventListener("input", function () {
-        if (composing) return;
-        if (!input.value) window.__kwkLastRaw = "";
-        var val = input.value;
-        var pos = input.selectionStart;
-        if (pos == null) { input.value = convert(val, false); return; }
-        var before = convert(val.slice(0, pos), false);
-        var after = convert(val.slice(pos), false);
-        var next = before + after;
-        if (next !== val) {
-          input.value = next;
-          try { input.setSelectionRange(before.length, before.length); } catch (e) {}
-        }
-      });
-      try { input.focus(); } catch (e) {}
-      if (typeof requestAnimationFrame === "function") {
-        requestAnimationFrame(function () {
-          if (document.activeElement !== input) { try { input.focus(); } catch (e) {} }
-        });
+      if (window.__kwkBindTypeInput) {
+        window.__kwkBindTypeInput({ kana: true, placeholder: "romaji or かな" });
       }
     };
   }
 })();
-"""
+/*__KWK_LIB_END:kana__*/"""
+)
 
 # Shared level badge decorator (L01 .. L60 ★)
-SHARED_LVL_DECORATE_JS = r"""
+SHARED_LVL_DECORATE_JS = r"""/*__KWK_LIB_START:lvl__*/
 (function () {
-  function decorate() {
-    if (typeof document === "undefined") return;
-    var els = document.querySelectorAll(".kwk-lvl[data-lvl]");
-    for (var i = 0; i < els.length; i++) {
-      var el = els[i];
-      var n = parseInt((el.getAttribute("data-lvl") || "").trim(), 10) || 1;
-      var pad = (n < 10 ? "0" : "") + n;
-      var tier = n <= 10 ? 1
-        : n <= 20 ? 2
-        : n <= 30 ? 3
-        : n <= 40 ? 4
-        : n <= 50 ? 5
-        : 6;
-      el.classList.add("kwk-lvl-t" + tier);
-      if (n >= 60) {
-        el.classList.add("kwk-lvl-max");
-        el.textContent = "L" + pad + " ★";
-      } else {
-        el.textContent = "L" + pad;
+  if (!window.__kwkDecorateLevels) {
+    window.__kwkDecorateLevels = function () {
+      if (typeof document === "undefined") return;
+      var els = document.querySelectorAll(".kwk-lvl[data-lvl]");
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        var n = parseInt((el.getAttribute("data-lvl") || "").trim(), 10) || 1;
+        var pad = (n < 10 ? "0" : "") + n;
+        var tier = n <= 10 ? 1
+          : n <= 20 ? 2
+          : n <= 30 ? 3
+          : n <= 40 ? 4
+          : n <= 50 ? 5
+          : 6;
+        el.classList.add("kwk-lvl-t" + tier);
+        if (n >= 60) {
+          el.classList.add("kwk-lvl-max");
+          el.textContent = "L" + pad + " ★";
+        } else {
+          el.textContent = "L" + pad;
+        }
       }
-    }
+    };
   }
-  window.__kwkDecorateLevels = decorate;
-  decorate();
 })();
-"""
+/*__KWK_LIB_END:lvl__*/"""

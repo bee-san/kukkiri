@@ -6,7 +6,8 @@ from kukkiri.templates.shared import SHARED_UTIL_JS
 
 SHARED_VOCAB_JS = (
     SHARED_UTIL_JS
-    + r"""
+    + "\n"
+    + r"""/*__KWK_LIB_START:vocab_core__*/
 (function () {
   if (window.__kwkVocab) return;
   var U = window.__kwkUtil;
@@ -340,5 +341,5 @@ SHARED_VOCAB_JS = (
     savePrefs: savePrefs
   };
 })();
-"""
+/*__KWK_LIB_END:vocab_core__*/"""
 )

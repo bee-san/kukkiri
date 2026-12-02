@@ -81,8 +81,7 @@ VOCAB_FRONT = (
   }
   if (window.__kwkBindKanaInput) window.__kwkBindKanaInput("__kwkVocabFrontBound");
 })();
-</script>
-"""
+</script>"""
 )
 
 VOCAB_BACK = (
@@ -183,10 +182,10 @@ VOCAB_BACK = (
 <div id="kv-lb-root"></div>
 
 <!-- Structured Card Data -->
-<script type="application/json" id="kv-j-kanji">{{KanjiJson}}</script>
-<script type="application/json" id="kv-j-confs">{{ConfusablesJson}}</script>
-<script type="application/json" id="kv-j-wgram">{{WordGrammarJson}}</script>
-<script type="application/json" id="kv-j-sgram">{{SentenceGrammarJson}}</script>
+<textarea style="display:none" hidden aria-hidden="true" id="kv-j-kanji">{{KanjiJson}}</textarea>
+<textarea style="display:none" hidden aria-hidden="true" id="kv-j-confs">{{ConfusablesJson}}</textarea>
+<textarea style="display:none" hidden aria-hidden="true" id="kv-j-wgram">{{WordGrammarJson}}</textarea>
+<textarea style="display:none" hidden aria-hidden="true" id="kv-j-sgram">{{SentenceGrammarJson}}</textarea>
 <div style="display:none" id="kv-d-expr">{{Expression}}</div>
 <div style="display:none" id="kv-d-rdg">{{ExpressionReading}}</div>
 <div style="display:none" id="kv-d-acc">{{AcceptedReadings}}</div>
@@ -998,8 +997,7 @@ VOCAB_BACK = (
     });
   }
 })();
-</script>
-"""
+</script>"""
 )
 
 KUKKIRI_VOCAB_TEMPLATES = [

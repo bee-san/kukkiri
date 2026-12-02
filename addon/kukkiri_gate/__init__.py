@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import time
 from pathlib import Path
@@ -33,12 +34,26 @@ NOTES_BACKUP_PATH = USER_FILES_DIR / "personal_notes_backup.json"
 
 _CFG_CACHE: dict | None = None
 _FONT_BUNDLE_CACHE: tuple[str, str, str] | None = None  # (css_rules, pool_json, pkg)
+_HOISTED_CSS: dict[str, int] = {}  # nt_name -> hash(css_body) hoisted into reviewer <head>
+_HOISTED_LIBS: set[str] = set()  # shared JS library blocks already evaluated in reviewer window
+
+_STYLE_TAG_RE = re.compile(r"<style\b[^>]*>(.*?)</style>", re.S | re.I)
+_LIB_BLOCK_RE = re.compile(
+    r"/\*__KWK_LIB_START:([a-z0-9_]+)__\*/.*?/\*__KWK_LIB_END:\1__\*/", re.S
+)
+_KUKKIRI_HOIST_NTS = ("kukkiri_kanji", "kukkiri_vocab")
+
+
+def _reset_hoist_cache() -> None:
+    _HOISTED_CSS.clear()
+    _HOISTED_LIBS.clear()
 
 
 def _invalidate_caches() -> None:
     global _CFG_CACHE, _FONT_BUNDLE_CACHE
     _CFG_CACHE = None
     _FONT_BUNDLE_CACHE = None
+    _reset_hoist_cache()
 
 
 def _get_cfg() -> dict:
@@ -108,6 +123,10 @@ def _get_font_bundle() -> tuple[str, str]:
             {
                 "id": gf["id"],
                 "label": gf["label"],
+                "family": gate_fam,
+                "url": url,
+                "fallbackUrl": f"_kukkiri_font_{gf['id']}{ext}",
+                "format": fmt,
                 "stack": f'"{gate_fam}", "{gf["family"]}", {gf["fallback"]}',
             }
         )
@@ -118,14 +137,73 @@ def _get_font_bundle() -> tuple[str, str]:
     return css_str, pool_json
 
 
+def _on_webview_will_set_content(web_content, context) -> None:
+    """Reset per-webview CSS/JS hoist caches whenever the live Reviewer reloads its document."""
+    reviewer = getattr(mw, "reviewer", None) if mw else None
+    if reviewer is not None and context is reviewer:
+        _reset_hoist_cache()
+
+
+def _disable_hoisted_kukkiri_css_script() -> str:
+    ids_js = ",".join(f'"kukkiri-css-{n}"' for n in _KUKKIRI_HOIST_NTS)
+    return (
+        "<script>(function(){"
+        f"var ids=[{ids_js}];"
+        "for(var i=0;i<ids.length;i++){var s=document.getElementById(ids[i]);if(s)s.disabled=true;}"
+        "})();</script>"
+    )
+
+
+def _hoist_kukkiri_assets(text: str, nt_name: str) -> tuple[str, str]:
+    """Hoist static <style> into <head> and strip already-evaluated shared JS libs during live review."""
+    head_ops: list[str] = []
+    style_id = f"kukkiri-css-{nt_name}"
+    other_id = "kukkiri-css-kukkiri_vocab" if nt_name == "kukkiri_kanji" else "kukkiri-css-kukkiri_kanji"
+
+    m = _STYLE_TAG_RE.search(text)
+    if m:
+        css_body = m.group(1)
+        css_sig = hash(css_body)
+        text = text[: m.start()] + text[m.end() :]
+        if _HOISTED_CSS.get(nt_name) != css_sig:
+            _HOISTED_CSS[nt_name] = css_sig
+            css_json = json.dumps(css_body, ensure_ascii=False).replace("</", "<\\/")
+            head_ops.append(
+                f'var o=document.getElementById("{other_id}");if(o)o.disabled=true;'
+                f'var s=document.getElementById("{style_id}");'
+                f'if(!s){{s=document.createElement("style");s.id="{style_id}";(document.head||document.documentElement).appendChild(s);}}'
+                f"s.textContent={css_json};s.disabled=false;"
+            )
+        else:
+            head_ops.append(
+                f'var o=document.getElementById("{other_id}");if(o)o.disabled=true;'
+                f'var s=document.getElementById("{style_id}");if(s)s.disabled=false;'
+            )
+
+    if "/*__KWK_LIB_START:" in text:
+        def _strip_if_loaded(match: re.Match) -> str:
+            lib_name = match.group(1)
+            if lib_name in _HOISTED_LIBS:
+                return ""
+            _HOISTED_LIBS.add(lib_name)
+            return match.group(0)
+
+        text = _LIB_BLOCK_RE.sub(_strip_if_loaded, text)
+
+    return text, "".join(head_ops)
+
+
 def _inject_kukkiri_fonts(text: str, card, kind: str) -> str:
-    """Inject persistent @font-face rules (once into <head>), font shuffler config, and PersonalNotes bridge flag."""
+    """Inject lazy font config, PersonalNotes bridge flag, and Desktop reviewer CSS/JS hoisting."""
     try:
         nt = card.note_type()
         nt_name = nt["name"] if nt else ""
     except Exception:
         return text
-    if nt_name not in ("kukkiri_kanji", "kukkiri_vocab"):
+    is_live_review = kind in ("reviewQuestion", "reviewAnswer")
+    if nt_name not in _KUKKIRI_HOIST_NTS:
+        if is_live_review and _HOISTED_CSS:
+            return _disable_hoisted_kukkiri_css_script() + text
         return text
 
     cfg = _get_cfg()
@@ -133,9 +211,12 @@ def _inject_kukkiri_fonts(text: str, card, kind: str) -> str:
 
     enabled_js = "true" if cfg.get("font_randomization_enabled", True) else "false"
     can_edit_js = "true" if kind == "reviewAnswer" else "false"
-    # Install @font-face rules ONCE into document.head (outside #qa) so Anki never tears them down between flips
+
+    # Modern templates lazily inject only the picked @font-face via ensureFontFace();
+    # keep legacy eager <style id="kukkiri-gate-fonts"> only for older templates without it.
+    has_lazy_font_loader = ("ensureFontFace" in text) or ("font" in _HOISTED_LIBS)
     head_css_js = ""
-    if css_str:
+    if css_str and not has_lazy_font_loader:
         css_json = json.dumps(css_str, ensure_ascii=False).replace("</", "<\\/")
         head_css_js = (
             'if(!document.getElementById("kukkiri-gate-fonts")){'
@@ -143,9 +224,14 @@ def _inject_kukkiri_fonts(text: str, card, kind: str) -> str:
             f"s.textContent={css_json};(document.head||document.documentElement).appendChild(s);"
             "}"
         )
+
+    hoist_js = ""
+    if is_live_review:
+        text, hoist_js = _hoist_kukkiri_assets(text, nt_name)
+
     script_tag = (
         f"<script>(function(){{"
-        f"{head_css_js}"
+        f"{head_css_js}{hoist_js}"
         f"window.__kukkiriGateActive={can_edit_js};"
         f"window.__kukkiriAddonFonts={pool_json};"
         f"window.__kukkiriFontRandDefault={enabled_js};"
@@ -398,6 +484,7 @@ def _on_auto_hook(*_args, **_kwargs) -> None:
 
 
 def _on_reviewer_will_end(*_args, **_kwargs) -> None:
+    _reset_hoist_cache()
     cfg = _get_cfg()
     if cfg.get("auto_sync_on_review_end", True):
         # PersonalNotes edits are already saved in real time via anki.hooks.note_will_flush / pycmd;
@@ -504,6 +591,7 @@ def _setup_menu() -> None:
 
 _register_web_exports()
 gui_hooks.main_window_did_init.append(_setup_menu)
+gui_hooks.webview_will_set_content.append(_on_webview_will_set_content)
 gui_hooks.card_will_show.append(_inject_kukkiri_fonts)
 gui_hooks.webview_did_receive_js_message.append(_on_js_message)
 gui_hooks.profile_did_open.append(_on_auto_hook)

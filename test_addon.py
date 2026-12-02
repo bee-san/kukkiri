@@ -187,6 +187,7 @@ class TestKukkiriGateAddonRealAnki(unittest.TestCase):
         # Snapshot hooks before loading add-on so tearDown restores clean state
         self._hook_objs = [
             gui_hooks.main_window_did_init,
+            gui_hooks.webview_will_set_content,
             gui_hooks.card_will_show,
             gui_hooks.webview_did_receive_js_message,
             gui_hooks.profile_did_open,
@@ -295,11 +296,35 @@ class TestKukkiriGateAddonRealAnki(unittest.TestCase):
             pool = json.loads(m_pool.group(1))
             self.assertEqual(len(pool), 7)  # 5 game fonts + 2 system fonts
 
-            # Intro & non-Kukkiri Basic cards remain untouched
+            # Intro & non-Kukkiri Basic cards remain untouched when no Kukkiri CSS was hoisted yet
             intro_card = self.col.get_card(self.col.find_cards("tag:kukkiri::intro")[0])
             self.assertEqual(gui_hooks.card_will_show("<div>I</div>", intro_card, "reviewAnswer"), "<div>I</div>")
             basic_card = self.col.get_card(self.col.find_cards('deck:"Default"')[0])
             self.assertEqual(gui_hooks.card_will_show("<div>B</div>", basic_card, "reviewAnswer"), "<div>B</div>")
+
+            # 5b. Desktop CSS & shared JS hoisting on real rendered Kukkiri cards + session reset + style isolation
+            gui_hooks.webview_will_set_content(SimpleNamespace(), self.mw.reviewer)
+            real_q1 = gui_hooks.card_will_show(k1_card.question(), k1_card, "reviewQuestion")
+            real_a1 = gui_hooks.card_will_show(k1_card.answer(), k1_card, "reviewAnswer")
+            real_q2 = gui_hooks.card_will_show(k1_card.question(), k1_card, "reviewQuestion")
+            real_a2 = gui_hooks.card_will_show(k1_card.answer(), k1_card, "reviewAnswer")
+            # First Q hoists <style> into <head> and keeps shared libs once; subsequent flips strip <style> & shared libs!
+            self.assertNotIn("<style>", real_q1)
+            self.assertIn("kukkiri-css-kukkiri_kanji", real_q1)
+            self.assertNotIn("kukkiri-gate-fonts", real_q1)  # modern template uses lazy ensureFontFace()
+            self.assertNotIn("<style>", real_a2)
+            self.assertLess(len(real_q2), 5000, f"Hoisted Kanji Q2 still bloated: {len(real_q2)} bytes")
+            self.assertLess(len(real_a2), 10000, f"Hoisted Kanji A2 still bloated: {len(real_a2)} bytes")
+            # Previewer / Card Layout stay 100% standalone (never stripped)
+            prev_a = gui_hooks.card_will_show(k1_card.answer(), k1_card, "previewAnswer")
+            self.assertIn("<style>", prev_a)
+            self.assertIn("window.__kwk =", prev_a)
+            # Switching to a non-Kukkiri card after hoisting disables hoisted Kukkiri CSS cleanly
+            basic_after = gui_hooks.card_will_show("<div>B</div>", basic_card, "reviewQuestion")
+            self.assertIn("s.disabled=true", basic_after)
+            # Reloading reviewer webview resets hoist caches cleanly
+            gui_hooks.webview_will_set_content(SimpleNamespace(), self.mw.reviewer)
+            self.assertEqual(gui_hooks.card_will_show("<div>B</div>", basic_card, "reviewQuestion"), "<div>B</div>")
 
             # 6. Inline PersonalNotes save via webview_did_receive_js_message (live reviewer vs Previewer)
             self.mw.reviewer.card = k1_card

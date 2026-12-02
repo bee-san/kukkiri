@@ -9,7 +9,8 @@ SHARED_KWK_CORE_JS = (
     SHARED_UTIL_JS
     + "\n"
     + SHARED_LVL_DECORATE_JS
-    + r"""
+    + "\n"
+    + r"""/*__KWK_LIB_START:kanji_core__*/
 (function () {
   if (window.__kwk) return;
   var U = window.__kwkUtil;
@@ -704,6 +705,6 @@ SHARED_KWK_CORE_JS = (
     shuffle: shuffle
   };
 })();
-"""
+/*__KWK_LIB_END:kanji_core__*/"""
 )
 

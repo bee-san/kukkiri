@@ -32,6 +32,7 @@ from kukkiri.templates.shared import (
     SHARED_FONT_JS,
     SHARED_KANA_JS,
     SHARED_LVL_DECORATE_JS,
+    SHARED_TYPEANS_JS,
     SHARED_UTIL_JS,
 )
 from kukkiri.templates.vocab import (
@@ -48,6 +49,7 @@ __all__ = [
     "SHARED_FONT_FACES_CSS",
     "SHARED_UTIL_JS",
     "SHARED_FONT_JS",
+    "SHARED_TYPEANS_JS",
     "SHARED_KANA_JS",
     "SHARED_LVL_DECORATE_JS",
     "KUKKIRI_INTRO_MODEL_NAME",
