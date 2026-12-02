@@ -112,12 +112,33 @@ with tempfile.TemporaryDirectory(prefix="kukkiri_reimport_") as tmp:
         assert col.get_note(second[note_guid("kanji", "人")])["PersonalNotes"] == "Two legs walking — person!"
         assert col.get_note(second[note_guid("vocab", "見る")])["PersonalNotes"] == "Watch closely!"
 
-        # 6. Suspended-kanji-as-known + mark_levels_known unlocks Level 2 vocab after skipping Level 1!
-        gate_engine.sync_gate(col)
-        skip_res = gate_engine.mark_levels_known(col, 1)
-        assert skip_res["kanji_skipped"] == 1 and skip_res["guru_kanji_count"] == 1
+        # 5b. Inline save_personal_note + intentional deletion must NOT resurrect on next backup sync!
+        v_note2 = col.get_note(second[note_guid("vocab", "見る")])
+        gate_engine.save_personal_note(col, v_note2, "Line 1\nLine 2", backup_json)
+        assert col.get_note(v_note2.id)["PersonalNotes"] == "Line 1<br>Line 2"
+        gate_engine.save_personal_note(col, col.get_note(v_note2.id), "", backup_json)
+        assert col.get_note(v_note2.id)["PersonalNotes"] == ""
+        _, restored_after_del = gate_engine.sync_personal_notes_backup(col, backup_json)
+        assert restored_after_del == 0 and col.get_note(v_note2.id)["PersonalNotes"] == ""
 
-        # 7. Auto-retire mature Twin Picker cards
+        # 6. Sibling-buried review kanji (type=2, queue=-3, ivl>=5) MUST keep Guru status!
+        gate_engine.sync_gate(col)
+        kn_seen = col.get_note(second[note_guid("kanji", "見")])
+        for c in kn_seen.cards():
+            if c.ord == 0:
+                c.type = 2; c.queue = 2; c.ivl = 10; col.update_card(c)
+            elif c.ord == 1:
+                c.type = 2; c.queue = -3; c.ivl = 10; col.update_card(c)  # sibling-buried!
+        rep_buried = gate_engine.sync_gate(col)
+        assert rep_buried.guru_kanji_count == 1, f"Buried sibling lost Guru: {rep_buried}"
+        assert rep_buried.vocab_unlocked_now >= 2, f"Vocab failed to unlock with buried sibling: {rep_buried}"
+
+        # 7. Suspended-kanji-as-known + mark_levels_known suspends L1 kanji, vocab AND L1 milestone!
+        skip_res = gate_engine.mark_levels_known(col, 1)
+        assert skip_res["kanji_skipped"] == 1 and skip_res["milestones_skipped"] == 1
+        assert skip_res["guru_kanji_count"] == 2
+
+        # 8. Auto-retire mature Twin Picker cards
         kn2 = col.get_note(second[note_guid("kanji", "見")])
         kn2["HasTwins"] = "1"
         kn2["EnableTwinPicker"] = "1"

@@ -27,6 +27,22 @@ short_imaya = pd.shorten_main_def(
     in_manabi=False,
 )
 assert len(short_imaya) <= 55 and "now" in short_imaya, short_imaya
+# Never split on `;` inside parentheses (regression test for 達, 兼, 取り憑く, 串刺し)
+short_tachi = pd.shorten_main_def(
+    "pluralizing suffix (esp. for people and animals; formerly honorific)",
+    in_manabi=False,
+)
+assert short_tachi.count("(") == short_tachi.count(")"), short_tachi
+
+# 1b. Safe variant matcher & 自他 transitivity fix
+assert pd._is_safe_variant("見つかる", "見付かる")
+assert pd._is_safe_variant("大げさ", "大袈裟")
+assert pd._is_safe_variant("お前", "御前")
+assert pd._is_safe_variant("気合い", "気合")
+assert not pd._is_safe_variant("見る", "診る")
+assert not pd._is_safe_variant("早い", "速い")
+jita_row = [None, None, None, None, None, [{"data": {"name": "品詞"}, "content": "自他五"}]]
+assert pd._extract_transitivity([jita_row], []) == "both"
 
 # 2. EN/JP split in Sankoku 8 / Daijirin 4 structured content
 en, jp = pd._split_en_jp_gloss(

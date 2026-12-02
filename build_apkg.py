@@ -278,13 +278,70 @@ def _common_prefix_len(a: str, b: str) -> int:
     return n
 
 
+# Classic Japanese transitive/intransitive verb ending pairs (longest-suffix match)
+_VERB_PAIR_ENDINGS = (
+    ("まる", "める"), ("める", "まる"),
+    ("わる", "える"), ("える", "わる"),
+    ("かれる", "ける"), ("ける", "かれる"),
+    ("がる", "げる"), ("げる", "がる"),
+    ("かる", "ける"), ("ける", "かる"),
+    ("ざる", "ぜる"), ("ぜる", "ざる"),
+    ("さる", "せる"), ("せる", "さる"),
+    ("たる", "てる"), ("てる", "たる"),
+    ("なる", "ねる"), ("ねる", "なる"),
+    ("ばる", "べる"), ("べる", "ばる"),
+    ("ある", "える"), ("える", "ある"),
+    ("れる", "す"), ("す", "れる"),
+    ("れる", "る"), ("る", "れる"),
+    ("える", "やす"), ("やす", "える"),
+    ("える", "あす"), ("あす", "える"),
+    ("える", "す"), ("す", "える"),
+    ("いる", "おす"), ("おす", "いる"),
+    ("いる", "やす"), ("やす", "いる"),
+    ("いる", "す"), ("す", "いる"),
+    ("びる", "ぼす"), ("ぼす", "びる"),
+    ("ちる", "とす"), ("とす", "ちる"),
+    ("ぎる", "ごす"), ("ごす", "ぎる"),
+    ("きる", "こす"), ("こす", "きる"),
+    ("りる", "ろす"), ("ろす", "りる"),
+    ("う", "わせる"), ("わせる", "う"),
+    ("う", "わす"), ("わす", "う"),
+    ("う", "える"), ("える", "う"),
+    ("く", "ける"), ("ける", "く"),
+    ("く", "かす"), ("かす", "く"),
+    ("ぐ", "げる"), ("げる", "ぐ"),
+    ("ぐ", "がす"), ("がす", "ぐ"),
+    ("む", "める"), ("める", "む"),
+    ("む", "ます"), ("ます", "む"),
+    ("ぶ", "べる"), ("べる", "ぶ"),
+    ("ぶ", "ばす"), ("ばす", "ぶ"),
+    ("つ", "てる"), ("てる", "つ"),
+    ("つ", "たす"), ("たす", "つ"),
+    ("ぬ", "ねる"), ("ねる", "ぬ"),
+    ("る", "す"), ("す", "る"),
+    ("る", "せる"), ("せる", "る"),
+    ("る", "える"), ("える", "る"),
+)
+
+
+def _is_morph_verb_pair(r1: str, r2: str) -> bool:
+    """True when two opposite-transitivity readings sharing a kanji stem form a genuine vi/vt morphological pair."""
+    for s1, s2 in _VERB_PAIR_ENDINGS:
+        if r1.endswith(s1) and r2.endswith(s2):
+            stem1 = r1[: -len(s1)]
+            stem2 = r2[: -len(s2)]
+            if stem1 and stem1 == stem2:
+                return True
+    return False
+
+
 def build_verb_pair_index(
     vocab_items: list[dict],
     personal_dicts: dict[str, dict[str, str]],
 ) -> dict[str, list[tuple[dict, str, str]]]:
     """
     Map each verb expression to its best opposite-transitivity partner(s) sharing the same kanji stem,
-    using authoritative `vi`/`vt` POS tags from Sankoku 8 / Daijirin 4 and reading-stem similarity.
+    using authoritative `vi`/`vt` POS tags from Sankoku 8 / Daijirin 4 and Japanese vi/vt morphology.
     """
     by_prefix: dict[str, list[tuple[dict, str, str]]] = {}
     for v in vocab_items:
@@ -304,20 +361,173 @@ def build_verb_pair_index(
             continue
         for v, rdg, tr in group:
             opposites = vts if tr == "vi" else vis
-            # Score by reading prefix similarity & close okurigana length so e.g. 分かれる pairs with 分ける, not 分かる.
+            # Require genuine morphological vi/vt pair (eliminates false matches like 見つける <-> 見える).
+            morph_hits = [o for o in opposites if _is_morph_verb_pair(rdg, o[1])]
+            if not morph_hits:
+                continue
             scored = sorted(
-                opposites,
+                morph_hits,
                 key=lambda o: (
                     -_common_prefix_len(rdg, o[1]),
                     abs(len(rdg) - len(o[1])),
                     o[0].get("jiten_rank") or 999999,
                 ),
             )
-            # Keep pairs that actually share their initial stem reading (avoids unrelated kun readings of same kanji).
-            good = [o for o in scored if _common_prefix_len(rdg, o[1]) >= 1]
-            if good:
-                index[v["expr"]] = [(good[0][0], tr, good[0][2])]
+            index[v["expr"]] = [(scored[0][0], tr, scored[0][2])]
     return index
+
+
+_KEISEI_RADICAL_SHAPES = set(
+    "氵扌亻心忄糸言金女艹辶貝門阝彳宀广疒禾竹⺮肉月火灬土山石目示礻衣衤"
+    "雨足車馬魚鳥食飠虫犭牜刀刂力欠頁巾弓舟米皿玉王⻌⻏⺡⺘⺅⺖⺾⺣⺭⻂⺨⺩⺰⻟⻖⻕"
+    "一丨丶丿乙亅二亠人儿入八冂冖冫几凵匕匚十卜卩厂厶又囗夕大子小川幺"
+    "廴廾弋彡手攵文水爪牛犬田穴立羽老耳臣自舌色虍血行見角豆赤走身隹木日口"
+)
+
+
+def _hira_to_kata(s: str) -> str:
+    return "".join(chr(ord(c) + 0x60) if 0x3041 <= ord(c) <= 0x30F6 else c for c in (s or ""))
+
+
+def _all_on_readings(k_item: dict) -> list[str]:
+    """All ON readings (katakana) for a kanji in `display_readings`."""
+    ons: list[str] = []
+    for r in k_item.get("display_readings") or []:
+        if r.get("kind") == "on" and r.get("reading"):
+            kr = _hira_to_kata(r["reading"])
+            if kr not in ons:
+                ons.append(kr)
+    return ons
+
+
+def _primary_on_readings(k_item: dict) -> list[str]:
+    """
+    Return the primary (highest-usage) ON reading plus any secondary ON reading >= 25%
+    so gemination artifacts (like 決 -> ケ at 11% from 決心) never create spurious 2-kanji series.
+    """
+    raw = [
+        (_hira_to_kata(r["reading"]), r.get("pct") or 0)
+        for r in (k_item.get("display_readings") or [])
+        if r.get("kind") == "on" and r.get("reading")
+    ]
+    if not raw:
+        return []
+    raw.sort(key=lambda x: -x[1])
+    out = [raw[0][0]]
+    for kr, pct in raw[1:]:
+        if pct >= 25 and kr not in out:
+            out.append(kr)
+    return out
+
+
+def build_keisei_phonetics(kanji_items: list[dict]) -> dict[str, dict]:
+    """
+    Detect high-confidence 形声 (Keisei) phonetic component series directly from Kukkiri's
+    `components` + `display_readings` (e.g. 青 -> セイ across 青・晴・清・精・静・請,
+    寺 -> ジ across 寺・時・持・侍, 包 -> ホウ across 包・抱・砲・飽・泡・胞).
+    Returns `series_by_component[glyph] = {g, r, hit, total, hit_set, family}`.
+    """
+    by_k = {x["kanji"]: x for x in kanji_items}
+    comp_members: dict[str, list[tuple[str, list[str], list[str], int]]] = {}
+    for it in kanji_items:
+        k = it["kanji"]
+        p_ons = _primary_on_readings(it)
+        a_ons = _all_on_readings(it)
+        seen_g: set[str] = set()
+        for c in it.get("components") or []:
+            g = c.get("glyph") or c.get("g") or ""
+            if g and g not in seen_g:
+                seen_g.add(g)
+                comp_members.setdefault(g, []).append((k, p_ons, a_ons, it.get("level", 99)))
+
+    # Include standalone phonetic root kanji in its own series (e.g. 青 in 青/晴/清/精/静/請)
+    for g, members in list(comp_members.items()):
+        if g in by_k and all(m[0] != g for m in members):
+            it = by_k[g]
+            members.append((g, _primary_on_readings(it), _all_on_readings(it), it.get("level", 99)))
+
+    series: dict[str, dict] = {}
+    for g, members in comp_members.items():
+        if g in _KEISEI_RADICAL_SHAPES or len(members) < 2 or len(members) > 30:
+            continue
+        # Discover candidate phonetic readings from primary ON readings only (high precision)
+        prim_map: dict[str, list[tuple[int, str]]] = {}
+        for k, p_ons, _a_ons, lv in members:
+            for r in p_ons:
+                prim_map.setdefault(r, []).append((lv, k))
+        if not prim_map:
+            continue
+        best_r, prim_ks = max(prim_map.items(), key=lambda kv: (len(kv[1]), -min(x[0] for x in kv[1])))
+        # Once `best_r` is discovered, include any member that also has `best_r` among all its ON readings (e.g. 抱=ホウ)
+        hit_ks = sorted((lv, k) for k, _p, a_ons, lv in members if best_r in a_ons)
+        nh, nt = len(hit_ks), len(members)
+        ratio = nh / nt
+        g_ons = _all_on_readings(by_k[g]) if g in by_k else []
+        ok = False
+        if nh >= 3 and ratio >= 0.50:
+            if not g_ons or best_r in g_ons or ratio >= 0.70:
+                ok = True
+        elif nh == 2 and len(prim_ks) == 2 and nt in (2, 3) and ratio >= 0.66:
+            if (g_ons and best_r in g_ons) or (not g_ons and nt == 2):
+                ok = True
+        if ok:
+            hit_ordered = [k for _, k in hit_ks]
+            series[g] = {
+                "g": g,
+                "r": best_r,
+                "hit": nh,
+                "total": nt,
+                "hit_set": set(hit_ordered),
+                "family": hit_ordered,
+            }
+    return series
+
+
+def enrich_kanji_components_with_keisei(k_item: dict, keisei_series: dict[str, dict]) -> list[dict]:
+    """Attach Keisei phonetic metadata to a kanji's component list without changing the Anki field schema."""
+    k = k_item["kanji"]
+    comps = [dict(c) for c in (k_item.get("components") or [])]
+    best_idx: int | None = None
+    best_score: tuple[float, int] = (-1.0, -1)
+
+    for idx, c in enumerate(comps):
+        g = c.get("glyph") or c.get("g") or ""
+        s = keisei_series.get(g)
+        if not s:
+            continue
+        sc = (s["hit"] / s["total"], s["hit"])
+        if sc > best_score:
+            best_score = sc
+            best_idx = idx
+
+    if best_idx is not None:
+        g = comps[best_idx].get("glyph") or comps[best_idx].get("g") or ""
+        s = keisei_series[g]
+        is_match = k in s["hit_set"]
+        peers = [m for m in s["family"] if m != k][:6]
+        comps[best_idx]["phonetic"] = {
+            "r": s["r"],
+            "hit": s["hit"],
+            "total": s["total"],
+            "match": is_match,
+            "family": peers,
+        }
+    elif k in keisei_series:
+        s = keisei_series[k]
+        peers = [m for m in s["family"] if m != k][:7]
+        if peers:
+            comps.append(
+                {
+                    "phoneticRoot": True,
+                    "g": k,
+                    "r": s["r"],
+                    "hit": s["hit"],
+                    "total": s["total"],
+                    "match": k in s["hit_set"],
+                    "family": peers,
+                }
+            )
+    return comps
 
 
 def build_vocab_confusables(
@@ -518,11 +728,13 @@ def build_apkg(
                 if pts:
                     item["sentence_grammar"] = pts
 
-    kanji_map = {x["kanji"]: x for x in items if x["kind"] == "kanji"}
+    kanji_items = [x for x in items if x["kind"] == "kanji"]
+    kanji_map = {x["kanji"]: x for x in kanji_items}
     vocab_items = [x for x in items if x["kind"] == "vocab"]
     vocab_map = {x["expr"]: x for x in vocab_items}
     kanji_kw_map = {k: v["keyword"] for k, v in kanji_map.items()}
     kanji_hover_cache = {k: format_kanji_hover_entry(v) for k, v in kanji_map.items()}
+    keisei_series = build_keisei_phonetics(kanji_items) if len(kanji_items) >= 10 else {}
     jiten = load_jiten()
     pitch_pair = load_kanjium_pitch()
     # Load Sankoku 8 + Daijirin 4 enrichment cache (fast <0.5s when cached; skipped on tiny synthetic unit tests)
@@ -651,7 +863,9 @@ def build_apkg(
                     note["PrimaryReading"] = item["primary_reading"]
                     note["AcceptedReadings"] = "/".join(item["accepted_readings"])
                     note["ReadingsJson"] = safe_json_for_script(item["display_readings"])
-                    note["ComponentsJson"] = safe_json_for_script(item["components"])
+                    note["ComponentsJson"] = safe_json_for_script(
+                        enrich_kanji_components_with_keisei(item, keisei_series)
+                    )
                     note["ConfusablesJson"] = safe_json_for_script(item["confusables"])
                     # Enrich each anchor word with its already-bundled word audio filename (0 extra bytes) & pitch
                     enriched_anchors = []

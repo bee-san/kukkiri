@@ -11,6 +11,6 @@
 - **`twin_picker_lapse_threshold`**: Number of lapses needed to activate Twin Picker (default `2`).
 - **`auto_retire_twin_picker`**: Automatically suspend activated Twin Picker cards once they reach maturity (default `true`).
 - **`twin_picker_retire_days`**: Maturity interval in days at which Twin Picker cards are retired (default `21`).
-- **`font_randomization_enabled`**: Default state for anti-kanji-blindness Japanese font randomization across Kanji and Vocab cards (default `true`; uses local real game/VN OTF fonts in `user_files/fonts/` plus system fonts).
-- **`protect_personal_notes`**: Automatically back up and restore user-written `PersonalNotes` across deck `.apkg` re-imports (default `true`).
+- **`font_randomization_enabled`**: Default state for anti-kanji-blindness Japanese font randomization across Kanji, Twin Picker, and Vocab cards (default `true`; uses local real game/VN WOFF2/OTF fonts in `user_files/fonts/` plus system fonts).
+- **`protect_personal_notes`**: Automatically back up and restore user-written `PersonalNotes` across deck `.apkg` re-imports, and enables the inline `+ Note` / `✎ Edit` editor right on the card back (default `true`).
 - **`auto_sync_on_review_end`**: Automatically run Kukkiri Gate on profile open, after AnkiWeb sync, and when leaving a review session.

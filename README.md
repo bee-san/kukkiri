@@ -247,7 +247,7 @@ Kukkiri works on standard Anki, **but we recommend [`JSchoreels/anki`](https://g
 
 - **Intro & Level-Complete cards:** **Yes.** Press Suspend (`@` / `Shift+2`) or Easy once you've read them so they don't come back as reviews.
 - **Vocab you already know cold:** **Yes, suspend freely.** Kukkiri Gate tracks its own locked cards separately and will never unsuspend something you suspended manually.
-- **Kanji you already know:** If you use Kukkiri Gate, either let them reach a 5-day interval before suspending, or turn on `count_mature_other_decks` in the add-on config so dependent vocab still unlocks. Avoid suspending unlearned kanji.
+- **Kanji you already know:** With Kukkiri Gate (`treat_suspended_kanji_as_known` is ON by default), you can suspend kanji you already know cold — or use **Tools → Kukkiri Gate → Mark Levels 1–N Known…** — and dependent vocab will still unlock automatically.
 - **In `JSchoreels/anki`:** Keep **Study suspended cards under your new-card limit** turned **OFF** on this deck.
 
 ---

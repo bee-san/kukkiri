@@ -43,6 +43,29 @@ def mora_count(kana: str) -> int:
     return sum(1 for c in s if MORA_BASE_RE.match(c) and c not in SMALL_KANA)
 
 
+def _split_outside_parens(text: str, sep: str) -> list[str]:
+    """Split `text` on `sep` only when outside parentheses/brackets."""
+    parts: list[str] = []
+    depth = 0
+    buf: list[str] = []
+    for ch in text:
+        if ch in "([（":
+            depth += 1
+        elif ch in ")]）" and depth > 0:
+            depth -= 1
+        if ch == sep and depth == 0:
+            part = "".join(buf).strip()
+            if part:
+                parts.append(part)
+            buf = []
+        else:
+            buf.append(ch)
+    tail = "".join(buf).strip()
+    if tail:
+        parts.append(tail)
+    return parts
+
+
 def shorten_main_def(main_def: str, in_manabi: bool = False, max_len: int = 52) -> str:
     """
     Turn verbose JMdict MainDefinition walls into an instant-scan gloss while preserving
@@ -52,9 +75,9 @@ def shorten_main_def(main_def: str, in_manabi: bool = False, max_len: int = 52) 
     if not s or in_manabi or len(s) <= max_len:
         return s
 
-    # 1. Start with the primary semicolon-separated sense if it carries solid meaning.
-    semi_parts = [p.strip() for p in s.split(";") if p.strip()]
-    cand = semi_parts[0]
+    # 1. Start with the primary semicolon-separated sense (never splitting inside parentheses!).
+    semi_parts = _split_outside_parens(s, ";")
+    cand = semi_parts[0] if semi_parts else s
     if len(cand) <= max_len:
         # If the first sense is super short (e.g. "look, glimpse"), we can append a short second sense if it fits.
         if len(semi_parts) > 1 and len(cand) + 2 + len(semi_parts[1]) <= max_len:
@@ -74,25 +97,7 @@ def shorten_main_def(main_def: str, in_manabi: bool = False, max_len: int = 52) 
 
     # 3. Take the first 2–3 comma-separated glosses from the primary sense that fit cleanly.
     src = cand_clean or cand
-    # Split on commas outside parentheses.
-    parts: list[str] = []
-    depth = 0
-    buf: list[str] = []
-    for ch in src:
-        if ch == "(":
-            depth += 1
-        elif ch == ")" and depth > 0:
-            depth -= 1
-        if ch == "," and depth == 0:
-            part = "".join(buf).strip()
-            if part:
-                parts.append(part)
-            buf = []
-        else:
-            buf.append(ch)
-    tail = "".join(buf).strip()
-    if tail:
-        parts.append(tail)
+    parts = _split_outside_parens(src, ",")
 
     if len(parts) > 1:
         acc: list[str] = []
@@ -220,7 +225,7 @@ def _extract_sankoku_pitch(rows: list[list], rdg: str) -> str:
         return ""
     for row in rows:
         mks: list[dict] = []
-        _find_nodes_by_name(row[5], {"見出仮名", "子見出仮名"}, mks)
+        _find_all_nodes_by_name(row[5], {"見出仮名", "子見出仮名", "アクセント表記"}, mks)
         for mk in mks:
             moras = 0
             found_acc: int | None = None
@@ -279,14 +284,15 @@ def _extract_transitivity(sk_rows: list[list], dj_rows: list[list]) -> str:
             joined = " ".join(_extract_plain(n) for n in pos_nodes)
             if not joined:
                 continue
-            has_vi = bool(re.search(r"自[五一上下変サカ]|自動", joined))
-            has_vt = bool(re.search(r"他[五一上下変サカ]|他動", joined))
-            if has_vi and not has_vt:
-                return "vi"
-            if has_vt and not has_vi:
-                return "vt"
+            has_both = bool(re.search(r"自他", joined))
+            has_vi = has_both or bool(re.search(r"自[五一上下変サカ]|自動", joined))
+            has_vt = has_both or bool(re.search(r"他[五一上下変サカ]|他動", joined))
             if has_vi and has_vt:
                 return "both"
+            if has_vi:
+                return "vi"
+            if has_vt:
+                return "vt"
     return ""
 
 
@@ -464,6 +470,47 @@ def _render_dict_entry(
     return "".join(blocks)
 
 
+KANJI_ONLY_RE = re.compile(r"[\u4e00-\u9fff\u3400-\u4dbf]")
+HEADWORD_NOISE_RE = re.compile(r"[＝・･\s]")
+
+
+def _is_subseq(sub: list[str], seq: list[str]) -> bool:
+    it = iter(seq)
+    return all(ch in it for ch in sub)
+
+
+def _is_safe_variant(expr: str, cand_expr: str) -> bool:
+    """
+    True when `cand_expr` (sharing the exact same reading) is a genuine okurigana / kanji-spelling
+    variant of `expr` (e.g. 見つかる <-> 見付かる, 大げさ <-> 大袈裟, 気合い <-> 気合, お前 <-> 御前).
+    """
+    if not expr or not cand_expr:
+        return False
+    eks = KANJI_ONLY_RE.findall(expr)
+    cks = KANJI_ONLY_RE.findall(cand_expr)
+    if not eks:
+        return False
+    # Exact match after stripping punctuation/markers
+    if expr == cand_expr:
+        return True
+    # Case 1: expr starts with kanji -> candidate must start with the SAME first kanji and preserve all kanji of expr in order
+    if KANJI_ONLY_RE.match(expr[0]):
+        if not cand_expr.startswith(expr[0]):
+            return False
+        if not _is_subseq(eks, cks):
+            return False
+        # Guard against matching a totally different compound when expr is a single kanji + kana (e.g. avoid unrelated suffix)
+        if abs(len(cand_expr) - len(expr)) > 3:
+            return False
+        return True
+    # Case 2: expr starts with kana (e.g. あの人 -> 彼の人, お前 -> 御前, いつの間に -> 何時の間に, やる気 -> 遣る気, ヶ月 -> か月)
+    if _is_subseq(eks, cks) and len(cand_expr) <= len(expr) + 1:
+        # Must end with the same character (kanji or kana) to stay anchored to the exact word/phrase
+        if expr[-1] == cand_expr[-1]:
+            return True
+    return False
+
+
 def build_personal_dict_cache(
     vocab_items: list[dict],
     sankoku_zip: Path = DEFAULT_SANKOKU_ZIP,
@@ -479,7 +526,7 @@ def build_personal_dict_cache(
     sig = {
         "sk": sankoku_zip.stat().st_mtime_ns if sankoku_zip.is_file() else 0,
         "dj": daijirin_zip.stat().st_mtime_ns if daijirin_zip.is_file() else 0,
-        "v": 2,
+        "v": 3,
     }
     if not force_rebuild and cache_path.is_file():
         try:
@@ -493,12 +540,14 @@ def build_personal_dict_cache(
         return {}
 
     wanted_exprs = {v["expr"] for v in vocab_items}
+    wanted_rdgs = {to_hira(v["primary_reading"]) for v in vocab_items}
 
-    def load_zip(zpath: Path) -> tuple[dict[tuple[str, str], list], dict[str, list]]:
+    def load_zip(zpath: Path) -> tuple[dict[tuple[str, str], list], dict[str, list], dict[str, list]]:
         by_pair: dict[tuple[str, str], list] = collections.defaultdict(list)
         by_expr: dict[str, list] = collections.defaultdict(list)
+        by_rdg: dict[str, list] = collections.defaultdict(list)
         if not zpath.is_file():
-            return by_pair, by_expr
+            return by_pair, by_expr, by_rdg
         with zipfile.ZipFile(zpath) as z:
             tbs = sorted(
                 (n for n in z.namelist() if n.startswith("term_bank_") and n.endswith(".json")),
@@ -506,16 +555,49 @@ def build_personal_dict_cache(
             )
             for bn in tbs:
                 for row in json.loads(z.read(bn)):
-                    expr = row[0]
-                    if expr not in wanted_exprs:
-                        continue
+                    raw_expr = row[0]
+                    norm_expr = HEADWORD_NOISE_RE.sub("", raw_expr)
                     rdg = to_hira(row[1])
-                    by_pair[(expr, rdg)].append(row)
-                    by_expr[expr].append(row)
-        return by_pair, by_expr
+                    if norm_expr in wanted_exprs:
+                        by_pair[(norm_expr, rdg)].append(row)
+                        by_expr[norm_expr].append(row)
+                    if rdg in wanted_rdgs and norm_expr != rdg:
+                        by_rdg[rdg].append((norm_expr, row))
+        return by_pair, by_expr, by_rdg
 
-    sk_pair, sk_expr = load_zip(sankoku_zip)
-    dj_pair, dj_expr = load_zip(daijirin_zip)
+    sk_pair, sk_expr, sk_rdg = load_zip(sankoku_zip)
+    dj_pair, dj_expr, dj_rdg = load_zip(daijirin_zip)
+
+    def pick_rows(
+        expr: str,
+        rdg: str,
+        by_pair: dict[tuple[str, str], list],
+        by_expr: dict[str, list],
+        by_rdg: dict[str, list],
+        kind: str,
+    ) -> tuple[list[list], str]:
+        # 1. Exact (normalized expr, rdg) match
+        rows = by_pair.get((expr, rdg)) or []
+        if not rows and len(by_expr.get(expr, [])) == 1:
+            only_r = to_hira(by_expr[expr][0][1])
+            if not only_r or only_r == rdg:
+                rows = by_expr[expr]
+        rendered = _render_dict_entry(rows, kind) if rows else ""
+        if rendered:
+            return rows, rendered
+
+        # 2. Safe same-reading okurigana/kanji variant fallback (e.g. 見つかる -> 見付かる, 大げさ -> 大袈裟)
+        cand_groups: dict[str, list[list]] = {}
+        for c_expr, c_row in by_rdg.get(rdg, []):
+            if c_expr != expr and _is_safe_variant(expr, c_expr):
+                cand_groups.setdefault(c_expr, []).append(c_row)
+        # Prefer closest-length headword first
+        for c_expr in sorted(cand_groups, key=lambda ce: (abs(len(ce) - len(expr)), ce)):
+            c_rows = cand_groups[c_expr]
+            c_html = _render_dict_entry(c_rows, kind)
+            if c_html:
+                return c_rows, c_html
+        return rows, rendered
 
     entries: dict[str, dict[str, str]] = {}
     for v in vocab_items:
@@ -525,21 +607,8 @@ def build_personal_dict_cache(
         if key in entries:
             continue
 
-        # Prefer exact (expr, rdg) rows; fall back to expr-only ONLY when a reading isn't ambiguous.
-        sk_rows = sk_pair.get((expr, rdg)) or []
-        if not sk_rows and len(sk_expr.get(expr, [])) == 1:
-            only_r = to_hira(sk_expr[expr][0][1])
-            if not only_r or only_r == rdg:
-                sk_rows = sk_expr[expr]
-
-        dj_rows = dj_pair.get((expr, rdg)) or []
-        if not dj_rows and len(dj_expr.get(expr, [])) == 1:
-            only_r = to_hira(dj_expr[expr][0][1])
-            if not only_r or only_r == rdg:
-                dj_rows = dj_expr[expr]
-
-        sk_html = _render_dict_entry(sk_rows, "sankoku")
-        dj_html = _render_dict_entry(dj_rows, "daijirin")
+        sk_rows, sk_html = pick_rows(expr, rdg, sk_pair, sk_expr, sk_rdg, "sankoku")
+        dj_rows, dj_html = pick_rows(expr, rdg, dj_pair, dj_expr, dj_rdg, "daijirin")
         pitch = _extract_sankoku_pitch(sk_rows, rdg) or _extract_daijirin_pitch(dj_rows, rdg)
         trans = _extract_transitivity(sk_rows, dj_rows)
 

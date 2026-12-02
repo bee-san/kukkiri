@@ -592,7 +592,7 @@ KUKKIRI_INTRO_CARDS = [
             '<ul class="kwk-intro-list">'
             '<li><span class="kwk-badge kwk-badge-meaning">KANJI MEANING</span> Type the <strong>English meaning</strong>. Common synonyms and small typos are accepted automatically.</li>'
             '<li><span class="kwk-badge kwk-badge-reading">KANJI READING</span> Type any major <strong>reading</strong> in romaji or kana (auto-converts to hiragana). The back shows real-world ON/KUN usage percentages.</li>'
-            '<li><span class="kwk-badge kwk-badge-vocab">VOCAB</span> Type the word reading in romaji or kana. Hover (or tap) any kanji on the back for its radicals and related words, and click <strong>1 / 2</strong> for the full dictionary entry.</li>'
+            '<li><span class="kwk-badge kwk-badge-vocab">VOCAB</span> Type the word reading in romaji or kana. Hover (or tap) any kanji on the back for its radicals and related words, and switch between <strong>Sankoku 8</strong>, <strong>Daijirin 4</strong>, and <strong>JMdict</strong> below the main gloss.</li>'
             '<li><strong>Grading:</strong> Green <strong>✓</strong> &rarr; <strong>Good</strong>. Red <strong>✗</strong> or a <strong>⚡ Lookalike Trap</strong> &rarr; <strong>Again</strong>.</li>'
             '<li><strong>Optional Desktop Add-on (Kukkiri Gate):</strong> Want true WaniKani Guru-gating? Install <code>kukkiri_gate.ankiaddon</code> to keep new vocab locked until all their kanji reach 5+ day intervals.</li>'
             '</ul>'
@@ -1297,16 +1297,144 @@ SHARED_KWK_CORE_JS = r"""
     if (!list || !list.length) return "";
     var out = [];
     for (var i = 0; i < list.length; i++) {
+      if (list[i].phoneticRoot) continue;
       var g = list[i].glyph || list[i].g || "";
       var n = list[i].name || list[i].n || "";
+      var ph = list[i].phonetic;
+      var phBadge = ph
+        ? "<span class=\"kwk-chip-ph" + (ph.match ? "" : " is-exc") + "\" title=\"形声 phonetic component\">" + esc(ph.r) + "</span>"
+        : "";
       out.push(
-        "<span class=\"kwk-chip " + (cls || "") + "\">" +
+        "<span class=\"kwk-chip " + (cls || "") + (ph ? " kwk-chip-phonetic" : "") + "\">" +
           "<span class=\"kwk-chip-g\">" + esc(g) + "</span>" +
           (n ? "<span class=\"kwk-chip-n\">" + esc(n) + "</span>" : "") +
+          phBadge +
         "</span>"
       );
     }
     return out.join("");
+  }
+
+  function renderPhoneticBox(container, selfKanji, comps) {
+    if (!container || !comps || !comps.length) return false;
+    var phComp = null;
+    var rootComp = null;
+    for (var i = 0; i < comps.length; i++) {
+      if (comps[i].phonetic) { phComp = comps[i]; break; }
+      if (comps[i].phoneticRoot) { rootComp = comps[i]; }
+    }
+    if (phComp) {
+      var ph = phComp.phonetic;
+      var g = phComp.glyph || phComp.g || "";
+      var fam = (ph.family || []).join("・");
+      if (ph.match) {
+        container.innerHTML =
+          "<div class=\"kwk-keisei is-match\">" +
+            "<span class=\"kwk-keisei-tag\">形声 Phonetic</span>" +
+            "<span><strong class=\"kwk-keisei-g\">" + esc(g) + "</strong> → <strong class=\"kwk-keisei-rdg\">" + esc(ph.r) + "</strong> " +
+            "<span class=\"kwk-keisei-stat\">(" + ph.hit + "/" + ph.total + ")</span>" +
+            (fam ? " · <span class=\"kwk-keisei-fam\">" + esc(fam) + "</span>" : "") +
+            "</span>" +
+          "</div>";
+      } else {
+        container.innerHTML =
+          "<div class=\"kwk-keisei is-exc\">" +
+            "<span class=\"kwk-keisei-tag\">形声 Exception</span>" +
+            "<span><strong class=\"kwk-keisei-g\">" + esc(g) + "</strong> usually reads <strong class=\"kwk-keisei-rdg\">" + esc(ph.r) + "</strong> " +
+            "<span class=\"kwk-keisei-stat\">(" + ph.hit + "/" + ph.total + (fam ? ": " + esc(fam) : "") + ")</span> — watch <strong>" + esc(selfKanji) + "</strong>’s reading</span>" +
+          "</div>";
+      }
+      container.style.display = "block";
+      return true;
+    }
+    if (rootComp) {
+      var rfam = (rootComp.family || []).join("・");
+      container.innerHTML =
+        "<div class=\"kwk-keisei is-root\">" +
+          "<span class=\"kwk-keisei-tag\">形声 Phonetic Root</span>" +
+          "<span><strong class=\"kwk-keisei-g\">" + esc(rootComp.g || selfKanji) + "</strong> gives <strong class=\"kwk-keisei-rdg\">" + esc(rootComp.r) + "</strong> " +
+          "<span class=\"kwk-keisei-stat\">(" + rootComp.hit + "/" + rootComp.total + ")</span>" +
+          (rfam ? " in <span class=\"kwk-keisei-fam\">" + esc(rfam) + "</span>" : "") +
+          "</span>" +
+        "</div>";
+      container.style.display = "block";
+      return true;
+    }
+    container.style.display = "none";
+    container.innerHTML = "";
+    return false;
+  }
+
+  function setupKanjiPersonalNote() {
+    var sec = document.getElementById("kwk-pnote-sec");
+    var body = document.getElementById("kwk-pnote-body");
+    var editBtn = document.getElementById("kwk-pnote-edit-btn");
+    var addWrap = document.getElementById("kwk-pnote-add-wrap");
+    var addBtn = document.getElementById("kwk-pnote-add-btn");
+    var editor = document.getElementById("kwk-pnote-editor");
+    var ta = document.getElementById("kwk-pnote-ta");
+    var saveBtn = document.getElementById("kwk-pnote-save");
+    var cancelBtn = document.getElementById("kwk-pnote-cancel");
+    var statusEl = document.getElementById("kwk-pnote-status");
+    if (!sec || !body) return;
+
+    var canEdit = Boolean(window.__kukkiriGateActive && typeof window.pycmd === "function");
+    var curText = (body.innerText || body.textContent || "").replace(/\r\n/g, "\n").trim();
+
+    function syncView() {
+      var hasVal = Boolean(curText);
+      sec.style.display = hasVal ? "block" : "none";
+      body.style.display = "block";
+      body.textContent = curText;
+      if (editor) editor.style.display = "none";
+      if (editBtn) editBtn.style.display = (canEdit && hasVal) ? "inline-flex" : "none";
+      if (addWrap) addWrap.style.display = (canEdit && !hasVal) ? "flex" : "none";
+    }
+
+    function openEditor() {
+      if (!canEdit || !editor || !ta) return;
+      sec.style.display = "block";
+      body.style.display = "none";
+      if (editBtn) editBtn.style.display = "none";
+      if (addWrap) addWrap.style.display = "none";
+      editor.style.display = "block";
+      ta.value = curText;
+      if (statusEl) statusEl.textContent = "";
+      setTimeout(function () { try { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {} }, 20);
+    }
+
+    function commitSave() {
+      if (!canEdit || !ta) return;
+      var nextVal = ta.value.replace(/\r\n/g, "\n").trim();
+      curText = nextVal;
+      try {
+        window.pycmd("kukkiri_save_pnote:" + JSON.stringify({ text: nextVal }));
+      } catch (e) {}
+      syncView();
+    }
+
+    if (ta && !ta.__kwkBound) {
+      ta.__kwkBound = true;
+      ["keydown", "keyup", "keypress"].forEach(function (evName) {
+        ta.addEventListener(evName, function (ev) {
+          ev.stopPropagation();
+          if (evName === "keydown") {
+            if ((ev.ctrlKey || ev.metaKey) && ev.key === "Enter") {
+              ev.preventDefault();
+              commitSave();
+            } else if (ev.key === "Escape") {
+              ev.preventDefault();
+              syncView();
+            }
+          }
+        });
+      });
+    }
+    if (editBtn) editBtn.addEventListener("click", openEditor);
+    if (addBtn) addBtn.addEventListener("click", openEditor);
+    if (saveBtn) saveBtn.addEventListener("click", commitSave);
+    if (cancelBtn) cancelBtn.addEventListener("click", syncView);
+    syncView();
   }
 
   function renderTrapBanner(selfKanji, selfKw, selfComps, twin, trapKind, typed) {
@@ -1587,6 +1715,8 @@ SHARED_KWK_CORE_JS = r"""
     gradeMeaning: gradeMeaning,
     gradeReading: gradeReading,
     renderCompChips: renderCompChips,
+    renderPhoneticBox: renderPhoneticBox,
+    setupKanjiPersonalNote: setupKanjiPersonalNote,
     renderTrapBanner: renderTrapBanner,
     renderConfusablesSection: renderConfusablesSection,
     renderAnchorWords: renderAnchorWords,
@@ -1710,16 +1840,28 @@ MEANING_BACK = (
   <div class="kwk-type-hidden">{{type:Keyword}}</div>
   <div id="kwk-trap-slot"></div>
 
-  {{#PersonalNotes}}
-  <div class="kwk-card-sec kwk-pnote-sec">
-    <div class="kwk-sec-head"><span class="kwk-sec-title">Personal Note / Mnemonic</span></div>
-    <div class="kwk-pnote-body">{{PersonalNotes}}</div>
+  <div class="kwk-card-sec kwk-pnote-sec" id="kwk-pnote-sec" style="{{^PersonalNotes}}display:none{{/PersonalNotes}}">
+    <div class="kwk-sec-head">
+      <span class="kwk-sec-title">Personal Note / Mnemonic</span>
+      <button type="button" class="kwk-pnote-btn" id="kwk-pnote-edit-btn" style="display:none">✎ Edit</button>
+    </div>
+    <div class="kwk-pnote-body" id="kwk-pnote-body">{{PersonalNotes}}</div>
+    <div class="kwk-pnote-editor" id="kwk-pnote-editor" style="display:none">
+      <textarea id="kwk-pnote-ta" class="kwk-pnote-ta" rows="3" placeholder="Write a personal mnemonic or note… (Ctrl+Enter to save)"></textarea>
+      <div class="kwk-pnote-acts">
+        <span class="kwk-pnote-hint" id="kwk-pnote-status">Ctrl+Enter to save · leave blank to clear</span>
+        <div class="kwk-pnote-btns">
+          <button type="button" class="kwk-pnote-cancel" id="kwk-pnote-cancel">Cancel</button>
+          <button type="button" class="kwk-pnote-save" id="kwk-pnote-save">Save</button>
+        </div>
+      </div>
+    </div>
   </div>
-  {{/PersonalNotes}}
 
   <div class="kwk-card-sec" id="kwk-comp-sec" style="display:none">
     <div class="kwk-sec-head"><span class="kwk-sec-title">Components</span></div>
     <div class="kwk-comp-row" id="kwk-comp-row"></div>
+    <div id="kwk-keisei-slot" style="display:none"></div>
   </div>
 
   <div class="kwk-card-sec">
@@ -1729,6 +1871,9 @@ MEANING_BACK = (
 
   <div class="kwk-card-sec" id="kwk-twins-sec" style="display:none"></div>
   <div class="kwk-card-sec" id="kwk-words-sec" style="display:none"></div>
+  <div class="kwk-pnote-add-wrap" id="kwk-pnote-add-wrap" style="display:none">
+    <button type="button" class="kwk-pnote-add-btn" id="kwk-pnote-add-btn">+ Add personal note / mnemonic</button>
+  </div>
 </div>
 
 <script type="application/json" id="kwk-j-readings">{{ReadingsJson}}</script>
@@ -1799,9 +1944,11 @@ MEANING_BACK = (
     altsBox.innerHTML = "<span class=\"tmw-alts-label\">also accepted</span> " + altHtml.join("");
   }
 
-  if (comps.length) {
+  var compChipsHtml = K.renderCompChips(comps, "kwk-chip-base");
+  var hasKeisei = K.renderPhoneticBox(document.getElementById("kwk-keisei-slot"), kanji, comps);
+  if (compChipsHtml || hasKeisei) {
     document.getElementById("kwk-comp-sec").style.display = "block";
-    document.getElementById("kwk-comp-row").innerHTML = K.renderCompChips(comps, "kwk-chip-base");
+    document.getElementById("kwk-comp-row").innerHTML = compChipsHtml;
   }
   K.renderReadingsRow(document.getElementById("kwk-rdg-row"), rdgs, null);
 
@@ -1815,6 +1962,7 @@ MEANING_BACK = (
     wSec.style.display = "block";
     K.renderAnchorWords(wSec, words);
   }
+  K.setupKanjiPersonalNote();
   K.decorateLevelBadges();
 })();
 </script>
@@ -1950,12 +2098,23 @@ READING_BACK = (
   <div class="kwk-type-hidden">{{type:PrimaryReading}}</div>
   <div id="kwk-trap-slot"></div>
 
-  {{#PersonalNotes}}
-  <div class="kwk-card-sec kwk-pnote-sec">
-    <div class="kwk-sec-head"><span class="kwk-sec-title">Personal Note / Mnemonic</span></div>
-    <div class="kwk-pnote-body">{{PersonalNotes}}</div>
+  <div class="kwk-card-sec kwk-pnote-sec" id="kwk-pnote-sec" style="{{^PersonalNotes}}display:none{{/PersonalNotes}}">
+    <div class="kwk-sec-head">
+      <span class="kwk-sec-title">Personal Note / Mnemonic</span>
+      <button type="button" class="kwk-pnote-btn" id="kwk-pnote-edit-btn" style="display:none">✎ Edit</button>
+    </div>
+    <div class="kwk-pnote-body" id="kwk-pnote-body">{{PersonalNotes}}</div>
+    <div class="kwk-pnote-editor" id="kwk-pnote-editor" style="display:none">
+      <textarea id="kwk-pnote-ta" class="kwk-pnote-ta" rows="3" placeholder="Write a personal mnemonic or note… (Ctrl+Enter to save)"></textarea>
+      <div class="kwk-pnote-acts">
+        <span class="kwk-pnote-hint" id="kwk-pnote-status">Ctrl+Enter to save · leave blank to clear</span>
+        <div class="kwk-pnote-btns">
+          <button type="button" class="kwk-pnote-cancel" id="kwk-pnote-cancel">Cancel</button>
+          <button type="button" class="kwk-pnote-save" id="kwk-pnote-save">Save</button>
+        </div>
+      </div>
+    </div>
   </div>
-  {{/PersonalNotes}}
 
   <div class="kwk-card-sec">
     <div class="kwk-sec-head"><span class="kwk-sec-title">Accepted Readings (real-world usage)</span></div>
@@ -1966,10 +2125,14 @@ READING_BACK = (
   <div class="kwk-card-sec" id="kwk-comp-sec" style="display:none">
     <div class="kwk-sec-head"><span class="kwk-sec-title">Components</span></div>
     <div class="kwk-comp-row" id="kwk-comp-row"></div>
+    <div id="kwk-keisei-slot" style="display:none"></div>
   </div>
 
   <div class="kwk-card-sec" id="kwk-twins-sec" style="display:none"></div>
   <div class="kwk-card-sec" id="kwk-words-sec" style="display:none"></div>
+  <div class="kwk-pnote-add-wrap" id="kwk-pnote-add-wrap" style="display:none">
+    <button type="button" class="kwk-pnote-add-btn" id="kwk-pnote-add-btn">+ Add personal note / mnemonic</button>
+  </div>
 </div>
 
 <script type="application/json" id="kwk-j-readings">{{ReadingsJson}}</script>
@@ -2053,9 +2216,11 @@ READING_BACK = (
     extraBox.innerHTML = "<span class=\"tmw-alts-label\">also accepted</span> " + extra.join("");
   }
 
-  if (comps.length) {
+  var compChipsHtml = K.renderCompChips(comps, "kwk-chip-base");
+  var hasKeisei = K.renderPhoneticBox(document.getElementById("kwk-keisei-slot"), kanji, comps);
+  if (compChipsHtml || hasKeisei) {
     document.getElementById("kwk-comp-sec").style.display = "block";
-    document.getElementById("kwk-comp-row").innerHTML = K.renderCompChips(comps, "kwk-chip-base");
+    document.getElementById("kwk-comp-row").innerHTML = compChipsHtml;
   }
   if (twins.length) {
     var twSec = document.getElementById("kwk-twins-sec");
@@ -2067,6 +2232,7 @@ READING_BACK = (
     wSec.style.display = "block";
     K.renderAnchorWords(wSec, words);
   }
+  K.setupKanjiPersonalNote();
   K.decorateLevelBadges();
 })();
 </script>
@@ -2083,6 +2249,7 @@ TWIN_PICKER_FRONT = (
   <div class="kwk-topbar">
     <span class="kwk-lvl" data-lvl="{{Level}}">LEVEL {{Level}}</span>
     <span class="kwk-badge kwk-badge-twin">TWIN PICKER</span>
+    <button type="button" class="kwk-font-btn" id="kwk-font-btn" title="Toggle random Japanese fonts">Aa</button>
   </div>
 
   <div class="kwk-twin-prompt-card">
@@ -2105,10 +2272,20 @@ TWIN_PICKER_FRONT = (
 """
     + SHARED_KANA_JS
     + "\n"
+    + SHARED_FONT_JS
+    + "\n"
     + SHARED_KWK_CORE_JS
     + r"""
 (function () {
   var K = window.__kwk;
+  var F = window.__kwkFont;
+  var fBtn = document.getElementById("kwk-font-btn");
+  function syncFontBtn() {
+    if (!F || !fBtn) return;
+    var on = F.isEnabled();
+    fBtn.classList.toggle("is-on", on);
+    fBtn.title = on ? "Font shuffle: ON (click to disable)" : "Font shuffle: OFF (click to enable)";
+  }
   K.decorateLevelBadges();
   var kanji = (document.getElementById("kwk-d-kanji").textContent || "").trim();
   var kw = (document.getElementById("kwk-d-kw").textContent || "").trim();
@@ -2128,6 +2305,18 @@ TWIN_PICKER_FRONT = (
   grid.innerHTML = choices.map(function (c) {
     return "<button type=\"button\" class=\"kwk-picker-btn\" data-k=\"" + K.esc(c.k) + "\">" + K.esc(c.k) + "</button>";
   }).join("");
+
+  if (F) {
+    F.applyFront([".kwk-picker-btn"]);
+    syncFontBtn();
+    if (fBtn) {
+      fBtn.addEventListener("click", function () {
+        F.setEnabled(!F.isEnabled());
+        F.applyFront([".kwk-picker-btn"]);
+        syncFontBtn();
+      });
+    }
+  }
 
   var btns = grid.querySelectorAll(".kwk-picker-btn");
   var solved = false;
@@ -2164,6 +2353,7 @@ TWIN_PICKER_BACK = (
     <span class="kwk-lvl" data-lvl="{{Level}}">LEVEL {{Level}}</span>
     <span class="kwk-badge kwk-badge-twin">TWIN PICKER</span>
     <span class="kwk-meta-top">{{Meta}}</span>
+    <span class="kwk-font-pill" id="kwk-font-pill" style="display:none"></span>
   </div>
 
   <div class="kwk-hero kwk-hero-back">
@@ -2174,20 +2364,35 @@ TWIN_PICKER_BACK = (
     </div>
   </div>
 
-  {{#PersonalNotes}}
-  <div class="kwk-card-sec kwk-pnote-sec">
-    <div class="kwk-sec-head"><span class="kwk-sec-title">Personal Note / Mnemonic</span></div>
-    <div class="kwk-pnote-body">{{PersonalNotes}}</div>
+  <div class="kwk-card-sec kwk-pnote-sec" id="kwk-pnote-sec" style="{{^PersonalNotes}}display:none{{/PersonalNotes}}">
+    <div class="kwk-sec-head">
+      <span class="kwk-sec-title">Personal Note / Mnemonic</span>
+      <button type="button" class="kwk-pnote-btn" id="kwk-pnote-edit-btn" style="display:none">✎ Edit</button>
+    </div>
+    <div class="kwk-pnote-body" id="kwk-pnote-body">{{PersonalNotes}}</div>
+    <div class="kwk-pnote-editor" id="kwk-pnote-editor" style="display:none">
+      <textarea id="kwk-pnote-ta" class="kwk-pnote-ta" rows="3" placeholder="Write a personal mnemonic or note… (Ctrl+Enter to save)"></textarea>
+      <div class="kwk-pnote-acts">
+        <span class="kwk-pnote-hint" id="kwk-pnote-status">Ctrl+Enter to save · leave blank to clear</span>
+        <div class="kwk-pnote-btns">
+          <button type="button" class="kwk-pnote-cancel" id="kwk-pnote-cancel">Cancel</button>
+          <button type="button" class="kwk-pnote-save" id="kwk-pnote-save">Save</button>
+        </div>
+      </div>
+    </div>
   </div>
-  {{/PersonalNotes}}
 
   <div class="kwk-card-sec" id="kwk-comp-sec" style="display:none">
     <div class="kwk-sec-head"><span class="kwk-sec-title">Components</span></div>
     <div class="kwk-comp-row" id="kwk-comp-row"></div>
+    <div id="kwk-keisei-slot" style="display:none"></div>
   </div>
 
   <div class="kwk-card-sec" id="kwk-twins-sec" style="display:none"></div>
   <div class="kwk-card-sec" id="kwk-words-sec" style="display:none"></div>
+  <div class="kwk-pnote-add-wrap" id="kwk-pnote-add-wrap" style="display:none">
+    <button type="button" class="kwk-pnote-add-btn" id="kwk-pnote-add-btn">+ Add personal note / mnemonic</button>
+  </div>
 </div>
 
 <script type="application/json" id="kwk-j-comps">{{ComponentsJson}}</script>
@@ -2201,10 +2406,13 @@ TWIN_PICKER_BACK = (
 """
     + SHARED_KANA_JS
     + "\n"
+    + SHARED_FONT_JS
+    + "\n"
     + SHARED_KWK_CORE_JS
     + r"""
 (function () {
   var K = window.__kwk;
+  if (window.__kwkFont) window.__kwkFont.applyBack([".kwk-kanji"], document.getElementById("kwk-font-pill"));
   var kanji = (document.getElementById("kwk-d-kanji").textContent || "").trim();
   var kw = (document.getElementById("kwk-d-kw").textContent || "").trim();
   var pr = (document.getElementById("kwk-d-pr").textContent || "").trim();
@@ -2212,9 +2420,11 @@ TWIN_PICKER_BACK = (
   var twins = K.readJson("kwk-j-twins", []);
   var words = K.readJson("kwk-j-words", []);
 
-  if (comps.length) {
+  var compChipsHtml = K.renderCompChips(comps, "kwk-chip-base");
+  var hasKeisei = K.renderPhoneticBox(document.getElementById("kwk-keisei-slot"), kanji, comps);
+  if (compChipsHtml || hasKeisei) {
     document.getElementById("kwk-comp-sec").style.display = "block";
-    document.getElementById("kwk-comp-row").innerHTML = K.renderCompChips(comps, "kwk-chip-base");
+    document.getElementById("kwk-comp-row").innerHTML = compChipsHtml;
   }
   if (twins.length) {
     var twSec = document.getElementById("kwk-twins-sec");
@@ -2226,6 +2436,7 @@ TWIN_PICKER_BACK = (
     wSec.style.display = "block";
     K.renderAnchorWords(wSec, words);
   }
+  K.setupKanjiPersonalNote();
   K.decorateLevelBadges();
 })();
 </script>
@@ -2236,21 +2447,11 @@ TWIN_PICKER_BACK = (
 # Styling (Kiku Valentine Pink + Clean Dark Mode)
 # ---------------------------------------------------------------------------
 KIKU_TYPED_KANJI_CSS = r"""@charset "UTF-8";
-@font-face {
-  font-family: "KikuMincho";
-  src: url("_kiku_font_hina-mincho.woff2") format("woff2");
-  font-display: swap;
-}
-@font-face {
-  font-family: "KikuSans";
-  src: url("_kiku_font_ibm-plex-sans-jp.woff2") format("woff2");
-  font-display: swap;
-}
-@font-face { font-family: "KukkiriTsukuMin"; src: url("_kukkiri_font_tsukumin.otf") format("opentype"); font-display: swap; }
-@font-face { font-family: "KukkiriMatisse";  src: url("_kukkiri_font_matisse.otf")  format("opentype"); font-display: swap; }
-@font-face { font-family: "KukkiriRodin";    src: url("_kukkiri_font_rodin.otf")    format("opentype"); font-display: swap; }
-@font-face { font-family: "KukkiriTsukuRd";  src: url("_kukkiri_font_tsukurd.otf")  format("opentype"); font-display: swap; }
-@font-face { font-family: "KukkiriAnito";    src: url("_kukkiri_font_anito.otf")    format("opentype"); font-display: swap; }
+@font-face { font-family: "KukkiriTsukuMin"; src: url("_kukkiri_font_tsukumin.woff2") format("woff2"), url("_kukkiri_font_tsukumin.otf") format("opentype"); font-display: swap; }
+@font-face { font-family: "KukkiriMatisse";  src: url("_kukkiri_font_matisse.woff2")  format("woff2"), url("_kukkiri_font_matisse.otf")  format("opentype"); font-display: swap; }
+@font-face { font-family: "KukkiriRodin";    src: url("_kukkiri_font_rodin.woff2")    format("woff2"), url("_kukkiri_font_rodin.otf")    format("opentype"); font-display: swap; }
+@font-face { font-family: "KukkiriTsukuRd";  src: url("_kukkiri_font_tsukurd.woff2")  format("woff2"), url("_kukkiri_font_tsukurd.otf")  format("opentype"); font-display: swap; }
+@font-face { font-family: "KukkiriAnito";    src: url("_kukkiri_font_anito.woff2")    format("woff2"), url("_kukkiri_font_anito.otf")    format("opentype"); font-display: swap; }
 
 :root {
   --kwk-bg: oklch(97% 0.014 343.198);
@@ -2269,8 +2470,8 @@ KIKU_TYPED_KANJI_CSS = r"""@charset "UTF-8";
   --kwk-bad: #c0392b;
   --kwk-warn-bg: #fff3e6;
   --kwk-warn-border: #e67e22;
-  --kwk-font-sans: "KikuSans", "Inter", "SF Pro Display", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
-  --kwk-font-serif: "Hiragino Mincho ProN", "Noto Serif CJK JP", "Noto Serif JP", "Yu Mincho", "KikuMincho", serif;
+  --kwk-font-sans: "Inter", "SF Pro Display", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
+  --kwk-font-serif: "Hiragino Mincho ProN", "Noto Serif CJK JP", "Noto Serif JP", "Yu Mincho", serif;
 }
 
 .nightMode, .night_mode {
@@ -2789,6 +2990,61 @@ body, .card {
 }
 .kwk-pnote-sec { border-left: 3px solid var(--kwk-pink); text-align: left; }
 .kwk-pnote-body { font-size: 14px; line-height: 1.55; color: var(--kwk-text); white-space: pre-wrap; }
+.kwk-pnote-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+  border: 1px solid var(--kwk-border); background: var(--kwk-card); color: var(--kwk-muted); cursor: pointer;
+}
+.kwk-pnote-btn:hover { border-color: var(--kwk-pink); color: var(--kwk-pink); }
+.kwk-pnote-editor { margin-top: 4px; }
+.kwk-pnote-ta {
+  width: 100%; border-radius: 9px; border: 1.5px solid var(--kwk-border);
+  background: var(--kwk-card); color: var(--kwk-text); padding: 8px 10px;
+  font-family: var(--kwk-font-sans); font-size: 14px; line-height: 1.5; resize: vertical; outline: none;
+}
+.kwk-pnote-ta:focus { border-color: var(--kwk-pink); box-shadow: 0 0 0 2px var(--kwk-pink-soft); }
+.kwk-pnote-acts { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 7px; flex-wrap: wrap; }
+.kwk-pnote-hint { font-size: 11px; color: var(--kwk-muted); }
+.kwk-pnote-btns { display: inline-flex; gap: 6px; }
+.kwk-pnote-cancel, .kwk-pnote-save {
+  font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 8px; cursor: pointer;
+}
+.kwk-pnote-cancel { border: 1px solid var(--kwk-border); background: var(--kwk-surface); color: var(--kwk-muted); }
+.kwk-pnote-save   { border: 1px solid var(--kwk-pink); background: var(--kwk-pink); color: #fff; }
+.kwk-pnote-add-wrap { display: flex; justify-content: center; margin-top: 4px; }
+.kwk-pnote-add-btn {
+  border: 1px dashed var(--kwk-border); background: transparent; color: var(--kwk-muted);
+  font-size: 12px; font-weight: 600; padding: 5px 13px; border-radius: 999px; cursor: pointer;
+}
+.kwk-pnote-add-btn:hover { border-color: var(--kwk-pink); color: var(--kwk-pink); background: var(--kwk-pink-soft); }
+
+/* Keisei (形声) Phonetic Component Badges */
+.kwk-chip-phonetic { border-color: var(--kwk-teal); background: var(--kwk-teal-soft); }
+.kwk-chip-ph {
+  font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px;
+  background: var(--kwk-teal); color: #fff; letter-spacing: 0.03em;
+}
+.kwk-chip-ph.is-exc { background: var(--kwk-warn-border); }
+.kwk-keisei {
+  margin-top: 9px; padding: 7px 11px; border-radius: 9px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 8px;
+  font-size: 13px; line-height: 1.4; text-align: center;
+  background: var(--kwk-teal-soft); border: 1px solid rgba(29, 122, 108, 0.32); color: var(--kwk-text);
+}
+.kwk-keisei.is-exc {
+  background: var(--kwk-warn-bg); border-color: var(--kwk-warn-border);
+}
+.kwk-keisei-tag {
+  font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 2px 6px; border-radius: 5px; background: var(--kwk-teal); color: #fff;
+}
+.kwk-keisei.is-exc .kwk-keisei-tag { background: var(--kwk-warn-border); }
+.kwk-keisei-g { font-family: var(--kwk-font-serif); font-size: 16px; }
+.kwk-keisei-rdg { font-family: var(--kwk-font-serif); color: var(--kwk-teal); font-size: 14px; }
+.kwk-keisei.is-exc .kwk-keisei-rdg { color: #b45309; }
+.nightMode .kwk-keisei.is-exc .kwk-keisei-rdg, .night_mode .kwk-keisei.is-exc .kwk-keisei-rdg { color: #fcd34d; }
+.kwk-keisei-stat { font-size: 12px; color: var(--kwk-muted); }
+.kwk-keisei-fam { font-family: var(--kwk-font-serif); font-size: 15px; letter-spacing: 0.04em; }
 """
 
 KIKU_TYPED_KANJI_TEMPLATES = [
@@ -3037,6 +3293,17 @@ SHARED_VOCAB_JS = r"""
 
   function groupRubyWords(rootEl) {
     if (!rootEl) return;
+    function rubyBaseLen(rubyEl) {
+      var len = 0;
+      for (var c = rubyEl.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType === 3) {
+          len += c.nodeValue.trim().length;
+        } else if (c.nodeType === 1 && c.tagName !== "RT" && c.tagName !== "RP") {
+          len += (c.textContent || "").trim().length;
+        }
+      }
+      return len;
+    }
     function processContainer(parent) {
       var children = [];
       for (var n = parent.firstChild; n; n = n.nextSibling) children.push(n);
@@ -3046,9 +3313,18 @@ SHARED_VOCAB_JS = r"""
         if (node.nodeType === 1 && node.tagName === "RUBY") {
           var run = [node];
           var j = i + 1;
-          while (j < children.length && children[j].nodeType === 1 && children[j].tagName === "RUBY") {
-            run.push(children[j]);
-            j++;
+          // Only merge contiguous SINGLE-kanji <ruby> nodes (per-kanji compound furigana like 一生懸命).
+          // A multi-character <ruby> (e.g. 一体[いったい] or 全然[ぜんぜん]) is already a complete word — never fuse it with neighbors!
+          if (rubyBaseLen(node) === 1) {
+            while (
+              j < children.length &&
+              children[j].nodeType === 1 &&
+              children[j].tagName === "RUBY" &&
+              rubyBaseLen(children[j]) === 1
+            ) {
+              run.push(children[j]);
+              j++;
+            }
           }
           var wrap = document.createElement("span");
           wrap.className = run.length > 1 ? "kv-rword is-multi" : "kv-rword";
@@ -3325,7 +3601,7 @@ VOCAB_BACK = (
   <div class="kv-def-wrap">
     <div class="kv-def-head">
       <span id="kv-def-label">Definition</span>
-      <button id="kv-dict-toggle" type="button" class="kv-def-pager" style="display:none" title="Toggle full dictionaries (D cycles tabs)">Dictionaries ▾</button>
+      <button id="kv-dict-toggle" type="button" class="kv-def-pager" style="display:none" title="Show or hide full dictionaries">Dictionaries ▾</button>
     </div>
     <div class="kv-def-box">
       <div class="kv-def-primary">{{MainDefinition}}</div>
@@ -3344,12 +3620,23 @@ VOCAB_BACK = (
     </div>
   </div>
 
-  {{#PersonalNotes}}
-  <div class="kv-pnote">
-    <span class="kv-pnote-lbl">Personal Note</span>
-    <div class="kv-pnote-body">{{PersonalNotes}}</div>
+  <div class="kv-pnote" id="kv-pnote-sec" style="{{^PersonalNotes}}display:none{{/PersonalNotes}}">
+    <div class="kv-pnote-head">
+      <span class="kv-pnote-lbl">Personal Note</span>
+      <button type="button" class="kv-pnote-btn" id="kv-pnote-edit-btn" style="display:none">✎ Edit</button>
+    </div>
+    <div class="kv-pnote-body" id="kv-pnote-body">{{PersonalNotes}}</div>
+    <div class="kv-pnote-editor" id="kv-pnote-editor" style="display:none">
+      <textarea id="kv-pnote-ta" class="kv-pnote-ta" rows="3" placeholder="Write a personal mnemonic or nuance note… (Ctrl+Enter to save)"></textarea>
+      <div class="kv-pnote-acts">
+        <span class="kv-pnote-hint">Ctrl+Enter to save · leave blank to clear</span>
+        <div class="kv-pnote-btns">
+          <button type="button" class="kv-pnote-cancel" id="kv-pnote-cancel">Cancel</button>
+          <button type="button" class="kv-pnote-save" id="kv-pnote-save">Save</button>
+        </div>
+      </div>
+    </div>
   </div>
-  {{/PersonalNotes}}
 
   <!-- Quiet Kanji & Comparison Footer -->
   <div class="kv-foot" id="kv-foot" style="display:none"></div>
@@ -3798,7 +4085,70 @@ VOCAB_BACK = (
       (wordGram.url ? '<a href="' + V.esc(wordGram.url) + '" target="_blank" rel="noopener">Grammar guide ↗</a>' : "");
   }
 
-  // Quiet Kanji + Compare Footer
+  // Inline 1-click PersonalNotes editor (Desktop via Kukkiri Gate pycmd)
+  var pnoteSec = document.getElementById("kv-pnote-sec");
+  var pnoteBody = document.getElementById("kv-pnote-body");
+  var pnoteEditBtn = document.getElementById("kv-pnote-edit-btn");
+  var pnoteEditor = document.getElementById("kv-pnote-editor");
+  var pnoteTa = document.getElementById("kv-pnote-ta");
+  var pnoteSave = document.getElementById("kv-pnote-save");
+  var pnoteCancel = document.getElementById("kv-pnote-cancel");
+  var canEditPnote = Boolean(window.__kukkiriGateActive && typeof window.pycmd === "function");
+  var curPnote = pnoteBody ? (pnoteBody.innerText || pnoteBody.textContent || "").replace(/\r\n/g, "\n").trim() : "";
+
+  function syncPnoteView() {
+    if (!pnoteSec || !pnoteBody) return;
+    var hasVal = Boolean(curPnote);
+    pnoteSec.style.display = hasVal ? "block" : "none";
+    pnoteBody.style.display = "block";
+    pnoteBody.textContent = curPnote;
+    if (pnoteEditor) pnoteEditor.style.display = "none";
+    if (pnoteEditBtn) pnoteEditBtn.style.display = (canEditPnote && hasVal) ? "inline-flex" : "none";
+  }
+
+  function openPnoteEditor() {
+    if (!canEditPnote || !pnoteSec || !pnoteBody || !pnoteEditor || !pnoteTa) return;
+    pnoteSec.style.display = "block";
+    pnoteBody.style.display = "none";
+    if (pnoteEditBtn) pnoteEditBtn.style.display = "none";
+    pnoteEditor.style.display = "block";
+    pnoteTa.value = curPnote;
+    setTimeout(function () { try { pnoteTa.focus(); pnoteTa.setSelectionRange(pnoteTa.value.length, pnoteTa.value.length); } catch (e) {} }, 20);
+  }
+
+  function commitPnoteSave() {
+    if (!canEditPnote || !pnoteTa) return;
+    curPnote = pnoteTa.value.replace(/\r\n/g, "\n").trim();
+    try {
+      window.pycmd("kukkiri_save_pnote:" + JSON.stringify({ text: curPnote }));
+    } catch (e) {}
+    syncPnoteView();
+    renderFooter();
+  }
+
+  if (pnoteTa && !pnoteTa.__kvBound) {
+    pnoteTa.__kvBound = true;
+    ["keydown", "keyup", "keypress"].forEach(function (evName) {
+      pnoteTa.addEventListener(evName, function (ev) {
+        ev.stopPropagation();
+        if (evName === "keydown") {
+          if ((ev.ctrlKey || ev.metaKey) && ev.key === "Enter") {
+            ev.preventDefault();
+            commitPnoteSave();
+          } else if (ev.key === "Escape") {
+            ev.preventDefault();
+            syncPnoteView();
+          }
+        }
+      });
+    });
+  }
+  if (pnoteEditBtn) pnoteEditBtn.addEventListener("click", openPnoteEditor);
+  if (pnoteSave) pnoteSave.addEventListener("click", commitPnoteSave);
+  if (pnoteCancel) pnoteCancel.addEventListener("click", syncPnoteView);
+  syncPnoteView();
+
+  // Quiet Kanji + Compare + Add Note Footer
   var foot = document.getElementById("kv-foot");
   var heroKanji = [];
   var kRe = /[\u4e00-\u9fff\u3400-\u4dbf]/g;
@@ -3824,6 +4174,9 @@ VOCAB_BACK = (
     if (confs.length && res.status !== "trap") {
       items.push('<button type="button" class="kv-foot-btn" id="kv-tog-contrast">' + V.esc(contrastFootLabel()) + "</button>");
     }
+    if (canEditPnote && !curPnote) {
+      items.push('<button type="button" class="kv-foot-btn" id="kv-add-pnote">+ Note</button>');
+    }
     if (items.length) {
       foot.style.display = "flex";
       foot.innerHTML = items.join('<span class="kv-foot-sep">·</span>');
@@ -3837,7 +4190,14 @@ VOCAB_BACK = (
           bindKanjiHovers(foot);
         });
       }
+      var addPn = document.getElementById("kv-add-pnote");
+      if (addPn) {
+        addPn.addEventListener("click", openPnoteEditor);
+      }
       bindKanjiHovers(foot);
+    } else {
+      foot.style.display = "none";
+      foot.innerHTML = "";
     }
   }
 
@@ -4013,8 +4373,7 @@ VOCAB_BACK = (
       '<div class="kv-pref-row"><span>Font shuffle</span><div class="kv-pref-seg">' +
         '<button type="button" data-pk="fontRand" data-pv="1" class="' + (fontOn ? "is-on" : "") + '">On</button>' +
         '<button type="button" data-pk="fontRand" data-pv="0" class="' + (!fontOn ? "is-on" : "") + '">Off</button>' +
-      "</div></div>" +
-      '<div class="kv-pref-keys">Keys: D dict · F furi · T trans · C compare · S/W audio</div>';
+      "</div></div>";
     var pbs = prefsPop.querySelectorAll("button[data-pk]");
     for (var i = 0; i < pbs.length; i++) {
       pbs[i].addEventListener("click", function (ev) {
@@ -4050,56 +4409,17 @@ VOCAB_BACK = (
     });
   }
 
-  // Per-card desktop keyboard shortcut handler (replaces previous card's ref cleanly)
+  // Escape key cleanly dismisses open lightbox, kanji popover, furigana, or settings popover
   window.__kwkVocabKeyHandler = function (ev) {
-    if (ev.ctrlKey || ev.altKey || ev.metaKey) return;
+    if (ev.key !== "Escape") return;
     var tag = ev.target && ev.target.tagName ? ev.target.tagName.toUpperCase() : "";
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (ev.target && ev.target.isContentEditable)) return;
     if (!document.getElementById("kv-root")) return;
-    var key = (ev.key || "").toLowerCase();
-    if (key === "escape") {
-      closeLightbox();
-      clearHoverCard();
-      closeOpenRubies(null);
-      if (prefsPop) prefsPop.style.display = "none";
-      if (prefsBtn) prefsBtn.classList.remove("is-open");
-      return;
-    }
-    if (key === "d" && availTabs.length) {
-      ev.preventDefault();
-      if (!prefs.dictOpen) {
-        prefs.dictOpen = true;
-      } else {
-        var curI = -1;
-        for (var i = 0; i < availTabs.length; i++) if (availTabs[i].id === activeTabId) curI = i;
-        activeTabId = availTabs[(curI + 1) % availTabs.length].id;
-        prefs.dictTab = activeTabId;
-      }
-      V.savePrefs(prefs);
-      renderDicts();
-    } else if (key === "f") {
-      ev.preventDefault();
-      prefs.furiMode = prefs.furiMode === "hover" ? "always" : "hover";
-      V.savePrefs(prefs);
-      applySentencePrefs();
-    } else if (key === "t" && sentEn) {
-      ev.preventDefault();
-      showTransNow = !showTransNow;
-      applySentencePrefs();
-    } else if (key === "c" && confs.length) {
-      ev.preventDefault();
-      manualContrast = !manualContrast;
-      quizOpen = false;
-      renderContrast();
-      renderFooter();
-      bindKanjiHovers(foot);
-    } else if (key === "s") {
-      var saBtn = document.querySelector("#kv-sent-audio .replay-button");
-      if (saBtn) { ev.preventDefault(); saBtn.click(); }
-    } else if (key === "w") {
-      var waBtn = document.querySelector("#kv-word-audio .replay-button");
-      if (waBtn) { ev.preventDefault(); waBtn.click(); }
-    }
+    closeLightbox();
+    clearHoverCard();
+    closeOpenRubies(null);
+    if (prefsPop) prefsPop.style.display = "none";
+    if (prefsBtn) prefsBtn.classList.remove("is-open");
   };
 
   // One-time document-level dismissal & shortcut hooks (safe across Anki card transitions)
@@ -4137,11 +4457,11 @@ VOCAB_BACK = (
 )
 
 KUKKIRI_VOCAB_CSS = r"""@charset "UTF-8";
-@font-face { font-family: "KukkiriTsukuMin"; src: url("_kukkiri_font_tsukumin.otf") format("opentype"); font-display: swap; }
-@font-face { font-family: "KukkiriMatisse";  src: url("_kukkiri_font_matisse.otf")  format("opentype"); font-display: swap; }
-@font-face { font-family: "KukkiriRodin";    src: url("_kukkiri_font_rodin.otf")    format("opentype"); font-display: swap; }
-@font-face { font-family: "KukkiriTsukuRd";  src: url("_kukkiri_font_tsukurd.otf")  format("opentype"); font-display: swap; }
-@font-face { font-family: "KukkiriAnito";    src: url("_kukkiri_font_anito.otf")    format("opentype"); font-display: swap; }
+@font-face { font-family: "KukkiriTsukuMin"; src: url("_kukkiri_font_tsukumin.woff2") format("woff2"), url("_kukkiri_font_tsukumin.otf") format("opentype"); font-display: swap; }
+@font-face { font-family: "KukkiriMatisse";  src: url("_kukkiri_font_matisse.woff2")  format("woff2"), url("_kukkiri_font_matisse.otf")  format("opentype"); font-display: swap; }
+@font-face { font-family: "KukkiriRodin";    src: url("_kukkiri_font_rodin.woff2")    format("woff2"), url("_kukkiri_font_rodin.otf")    format("opentype"); font-display: swap; }
+@font-face { font-family: "KukkiriTsukuRd";  src: url("_kukkiri_font_tsukurd.woff2")  format("woff2"), url("_kukkiri_font_tsukurd.otf")  format("opentype"); font-display: swap; }
+@font-face { font-family: "KukkiriAnito";    src: url("_kukkiri_font_anito.woff2")    format("woff2"), url("_kukkiri_font_anito.otf")    format("opentype"); font-display: swap; }
 :root {
   --kv-bg: #f7f7f9;
   --kv-surface: #ffffff;
@@ -4906,7 +5226,7 @@ body, .card {
 .kv-de-hw { color: var(--kv-accent); font-weight: 600; }
 .kv-de-more { font-size: 11.5px; color: var(--kv-faint); margin-top: 4px; }
 
-/* Font pill, Personal Note, Prefs shortcut hint */
+/* Font pill & Inline Personal Note editor */
 .kv-font-pill {
   font-size: 11px;
   font-weight: 600;
@@ -4917,14 +5237,6 @@ body, .card {
   padding: 1px 8px;
   align-items: center;
 }
-.kv-pref-keys {
-  margin-top: 2px;
-  padding-top: 7px;
-  border-top: 1px solid var(--kv-border);
-  font-size: 10.5px;
-  color: var(--kv-faint);
-  text-align: center;
-}
 .kv-pnote {
   margin-bottom: 16px;
   padding: 11px 14px;
@@ -4934,6 +5246,13 @@ body, .card {
   border-radius: 10px;
   text-align: left;
 }
+.kv-pnote-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
 .kv-pnote-lbl {
   display: block;
   font-size: 11px;
@@ -4941,9 +5260,56 @@ body, .card {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--kv-good);
-  margin-bottom: 4px;
 }
+.kv-pnote-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--kv-border-strong);
+  background: var(--kv-surface-soft);
+  color: var(--kv-muted);
+  cursor: pointer;
+}
+.kv-pnote-btn:hover { border-color: var(--kv-accent); color: var(--kv-accent); }
 .kv-pnote-body { font-size: 13.5px; line-height: 1.55; color: var(--kv-ink); white-space: pre-wrap; }
+.kv-pnote-editor { margin-top: 4px; }
+.kv-pnote-ta {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--kv-border-strong);
+  background: var(--kv-surface-soft);
+  color: var(--kv-ink);
+  padding: 8px 10px;
+  font-family: var(--kv-font-sans);
+  font-size: 13.5px;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+}
+.kv-pnote-ta:focus { border-color: var(--kv-accent); box-shadow: 0 0 0 2px var(--kv-accent-soft); }
+.kv-pnote-acts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 7px;
+  flex-wrap: wrap;
+}
+.kv-pnote-hint { font-size: 11px; color: var(--kv-faint); }
+.kv-pnote-btns { display: inline-flex; gap: 6px; }
+.kv-pnote-cancel, .kv-pnote-save {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.kv-pnote-cancel { border: 1px solid var(--kv-border-strong); background: transparent; color: var(--kv-muted); }
+.kv-pnote-save   { border: 1px solid var(--kv-good); background: var(--kv-good); color: #fff; }
 .kv-def-gram {
   margin-top: 12px;
   padding-top: 10px;

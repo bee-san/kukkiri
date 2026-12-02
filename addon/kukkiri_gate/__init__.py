@@ -17,9 +17,11 @@ from .gate_engine import (
     compute_level_pace,
     mark_levels_known,
     merge_config,
+    save_personal_note,
     sync_gate,
     sync_personal_notes_backup,
     unlock_all_vocab,
+    update_personal_note_backup_entry,
 )
 
 ADDON_DIR = Path(__file__).resolve().parent
@@ -44,13 +46,30 @@ def _addon_pkg_name() -> str:
 
 
 def _available_game_fonts() -> list[dict[str, str]]:
+    """Return available curated game/VN fonts, preferring compact .woff2 over legacy .otf."""
     if not FONTS_DIR.is_dir():
         return []
-    return [f for f in CURATED_GAME_FONTS if (FONTS_DIR / f["file"]).is_file()]
+    out: list[dict[str, str]] = []
+    for f in CURATED_GAME_FONTS:
+        woff2 = f.get("file", "")
+        otf = f.get("legacy_file", "")
+        if woff2 and (FONTS_DIR / woff2).is_file():
+            entry = dict(f)
+            entry["_active_file"] = woff2
+            entry["_format"] = "woff2"
+            entry["_ext"] = ".woff2"
+            out.append(entry)
+        elif otf and (FONTS_DIR / otf).is_file():
+            entry = dict(f)
+            entry["_active_file"] = otf
+            entry["_format"] = "opentype"
+            entry["_ext"] = ".otf"
+            out.append(entry)
+    return out
 
 
 def _inject_kukkiri_fonts(text: str, card, kind: str) -> str:
-    """Inject @font-face rules for local real game/VN OTF fonts and configure front/back font shuffler."""
+    """Inject @font-face rules for local real game/VN fonts, font shuffler config, and inline PersonalNotes bridge flag."""
     try:
         nt = card.note_type()
         nt_name = nt["name"] if nt else ""
@@ -66,10 +85,12 @@ def _inject_kukkiri_fonts(text: str, card, kind: str) -> str:
     css_rules: list[str] = []
     pool: list[dict[str, str]] = []
     for gf in game_fonts:
-        url = f"/_addons/{pkg}/user_files/fonts/{gf['file']}"
+        url = f"/_addons/{pkg}/user_files/fonts/{gf['_active_file']}"
+        fmt = gf["_format"]
+        ext = gf["_ext"]
         css_rules.append(
             f'@font-face{{font-family:"{gf["family"]}";'
-            f'src:url("{url}") format("opentype"),url("_kukkiri_font_{gf["id"]}.otf") format("opentype");'
+            f'src:url("{url}") format("{fmt}"),url("_kukkiri_font_{gf["id"]}{ext}") format("{fmt}");'
             f'font-display:swap;}}'
         )
         pool.append(
@@ -86,6 +107,7 @@ def _inject_kukkiri_fonts(text: str, card, kind: str) -> str:
     style_tag = f"<style id='kukkiri-gate-fonts'>{''.join(css_rules)}</style>" if css_rules else ""
     script_tag = (
         f"<script>(function(){{"
+        f"window.__kukkiriGateActive=true;"
         f"window.__kukkiriAddonFonts={pool_json};"
         f"window.__kukkiriFontRandDefault={enabled_js};"
         f"}})();</script>"
@@ -93,13 +115,31 @@ def _inject_kukkiri_fonts(text: str, card, kind: str) -> str:
     return style_tag + script_tag + text
 
 
-def run_sync(silent: bool = False) -> None:
+def _on_js_message(handled: tuple[bool, object], message: str, context) -> tuple[bool, object]:
+    """Handle inline 1-click PersonalNotes saves from the reviewer webview."""
+    if not isinstance(message, str) or not message.startswith("kukkiri_save_pnote:"):
+        return handled
+    if not mw.col or not mw.reviewer or not mw.reviewer.card:
+        return (True, None)
+    try:
+        payload = json.loads(message[len("kukkiri_save_pnote:") :])
+        text = str(payload.get("text", ""))
+        note = mw.reviewer.card.note()
+        if "PersonalNotes" in note:
+            stored = save_personal_note(mw.col, note, text, NOTES_BACKUP_PATH)
+            tooltip("Personal note saved ✓" if stored else "Personal note cleared", period=1800)
+    except Exception:
+        pass
+    return (True, None)
+
+
+def run_sync(silent: bool = False, sync_pnotes: bool = True) -> None:
     if not mw.col:
         return
     cfg = _get_cfg()
 
     restored_notes = 0
-    if cfg.get("protect_personal_notes", True):
+    if sync_pnotes and cfg.get("protect_personal_notes", True):
         _, restored_notes = sync_personal_notes_backup(mw.col, NOTES_BACKUP_PATH, cfg)
 
     rep = sync_gate(mw.col, cfg)
@@ -185,7 +225,6 @@ def toggle_font_randomization() -> None:
     game_cnt = len(_available_game_fonts())
     total_cnt = game_cnt + len(CURATED_SYSTEM_FONTS)
     state = "ON" if nxt else "OFF"
-    # Sync reviewer localStorage override if reviewer is open so change takes effect right away
     try:
         if mw.reviewer and mw.reviewer.web:
             mw.reviewer.web.eval(
@@ -195,7 +234,7 @@ def toggle_font_randomization() -> None:
         pass
     showInfo(
         f"Kukkiri Font Randomization is now {state}.\n\n"
-        f"Active font pool: {total_cnt} Japanese fonts ({game_cnt} real game/VN OTF fonts + {len(CURATED_SYSTEM_FONTS)} system fonts).\n"
+        f"Active font pool: {total_cnt} Japanese fonts ({game_cnt} real game/VN fonts + {len(CURATED_SYSTEM_FONTS)} system fonts).\n"
         "You can also toggle it per-session via the Aa button on Kanji cards or the gear menu on Vocab cards."
     )
 
@@ -207,7 +246,7 @@ def prompt_mark_levels_known() -> None:
         mw,
         "Kukkiri Gate — Mark Levels 1–N Known",
         "Skip ahead by marking Levels 1 through N as already known.\n"
-        "All Kanji & Vocab in Levels 1..N will be suspended (tagged kukkiri::known_skip)\n"
+        "All Kanji, Vocab & Milestone cards in Levels 1..N will be suspended (tagged kukkiri::known_skip)\n"
         "and dependent vocab in Level N+1 will unlock automatically.\n\n"
         "Enter max level to mark known (1–60):",
         5,
@@ -224,6 +263,7 @@ def prompt_mark_levels_known() -> None:
         f"Marked Levels 1–{res['max_level']} as known (tagged kukkiri::known_skip).\n\n"
         f"Kanji suspended: {res['kanji_skipped']}\n"
         f"Vocab suspended: {res['vocab_skipped']}\n"
+        f"Milestones suspended: {res['milestones_skipped']}\n"
         f"Next-level vocab unlocked now: {res['vocab_unlocked_now']}\n"
         f"Total Guru / Known kanji: {res['guru_kanji_count']}"
     )
@@ -242,13 +282,21 @@ def sync_fonts_to_mobile_media() -> None:
     media_dir = Path(mw.col.media.dir())
     copied = 0
     for gf in game_fonts:
-        src = FONTS_DIR / gf["file"]
-        dst = media_dir / f"_kukkiri_font_{gf['id']}.otf"
+        src = FONTS_DIR / gf["_active_file"]
+        dst = media_dir / f"_kukkiri_font_{gf['id']}{gf['_ext']}"
         if not dst.is_file() or dst.stat().st_size != src.stat().st_size:
             shutil.copy2(src, dst)
             copied += 1
+        # If compact .woff2 is synced, clean up any older huge .otf duplicate from collection.media
+        if gf["_ext"] == ".woff2":
+            old_otf = media_dir / f"_kukkiri_font_{gf['id']}.otf"
+            if old_otf.is_file():
+                try:
+                    old_otf.unlink()
+                except OSError:
+                    pass
     showInfo(
-        f"Synced {len(game_fonts)} real game/VN fonts ({copied} newly copied) to collection.media as `_kukkiri_font_*.otf`.\n\n"
+        f"Synced {len(game_fonts)} real game/VN fonts ({copied} newly copied) to collection.media as `_kukkiri_font_*{game_fonts[0]['_ext']}`.\n\n"
         "Run an AnkiWeb sync to bring the same game/VN fonts onto AnkiMobile & AnkiDroid!\n"
         "(The leading underscore keeps Anki's Check Media from ever flagging them as unused.)"
     )
@@ -271,24 +319,22 @@ def run_personal_notes_sync() -> None:
 def _on_auto_hook(*_args, **_kwargs) -> None:
     cfg = _get_cfg()
     if cfg.get("auto_sync_on_review_end", True):
-        run_sync(silent=True)
+        run_sync(silent=True, sync_pnotes=True)
+
+
+def _on_reviewer_will_end(*_args, **_kwargs) -> None:
+    cfg = _get_cfg()
+    if cfg.get("auto_sync_on_review_end", True):
+        # PersonalNotes edits are already saved in real time via note_will_flush / pycmd
+        run_sync(silent=True, sync_pnotes=False)
 
 
 def _on_note_will_flush(note) -> None:
-    """Keep personal_notes_backup.json fresh whenever the user edits a Kukkiri note's PersonalNotes."""
+    """Keep personal_notes_backup.json fresh whenever the user edits OR intentionally clears PersonalNotes."""
     try:
         if "PersonalNotes" not in note:
             return
-        val = note["PersonalNotes"]
-        if not val.strip():
-            return
-        backup = {}
-        if NOTES_BACKUP_PATH.is_file():
-            backup = json.loads(NOTES_BACKUP_PATH.read_text(encoding="utf-8"))
-        if backup.get(note.guid) != val:
-            backup[note.guid] = val
-            NOTES_BACKUP_PATH.parent.mkdir(parents=True, exist_ok=True)
-            NOTES_BACKUP_PATH.write_text(json.dumps(backup, ensure_ascii=False, indent=2), encoding="utf-8")
+        update_personal_note_backup_entry(note.guid, note["PersonalNotes"], NOTES_BACKUP_PATH)
     except Exception:
         pass
 
@@ -372,7 +418,8 @@ def _setup_menu() -> None:
 
 gui_hooks.main_window_did_init.append(_setup_menu)
 gui_hooks.card_will_show.append(_inject_kukkiri_fonts)
+gui_hooks.webview_did_receive_js_message.append(_on_js_message)
 gui_hooks.profile_did_open.append(_on_auto_hook)
 gui_hooks.sync_did_finish.append(_on_auto_hook)
-gui_hooks.reviewer_will_end.append(_on_auto_hook)
+gui_hooks.reviewer_will_end.append(_on_reviewer_will_end)
 gui_hooks.note_will_flush.append(_on_note_will_flush)
