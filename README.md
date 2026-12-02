@@ -311,6 +311,7 @@ python3 test_templates.py     # Run template JS unit + syntax tests
 python3 test_i1_sentences.py  # Run the i+1 sentence matcher's tests
 python3 test_grammar_breakdown.py  # Run the sentence grammar breakdown tests
 python3 test_sentence_overrides.py  # Run the hand-chosen sentences tool's tests
+python3 test_kana_words.py    # Run the kana word explanations tool's tests
 python3 test_word_audio.py    # Run the word audio tool's tests
 python3 test_reimport.py      # Check a newer deck updates an older one's notes
 python3 build_apkg.py         # Package dist/Kukkiri.apkg & dist/kukkiri_gate.ankiaddon
@@ -348,16 +349,20 @@ python3 tools/check_audio.py --sentences data/i1_candidates.jsonl \
 #    It comes after step 5, as step 4 can't cut the audio of sentences that aren't candidates
 python3 tools/sentence_overrides.py --overrides data/i1_overrides.json
 
-# 7. Give each word its recording from Anki's Local Audio Server add-on (its files are only read).
+# 7. Explain the kana words each sentence uses that the deck hasn't taught (それ, もう, する),
+#    after the hand-written ones. Interjections, grammar and kana spellings of taught words are left out
+python3 tools/kana_words.py
+
+# 8. Give each word its recording from Anki's Local Audio Server add-on (its files are only read).
 #    Forvo's are left out; --reject takes a JSON list of other recordings to leave out
 python3 tools/word_audio.py --local-audio path/to/addons21/1045800357/user_files
 
-# 8. Make the rest with ElevenLabs (needs `elevenlabs`, `python-dotenv` and ELEVENLABS_API_KEY in
+# 9. Make the rest with ElevenLabs (needs `elevenlabs`, `python-dotenv` and ELEVENLABS_API_KEY in
 #    .env, and uses your credits), then set all word audio to the same volume (needs `numpy`)
 python3 tools/tts_audio.py
 python3 tools/even_volume.py
 
-# 9. Build your own deck into build/, which git ignores
+# 10. Build your own deck into build/, which git ignores
 python3 build_apkg.py --curriculum build/curriculum_i1.json --media-dir data/media --out build/Kukkiri-i1.apkg
 ```
 

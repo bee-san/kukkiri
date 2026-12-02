@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Unit tests for tools/kana_words.py: which kana words in a card's sentence get a row, and what meaning."""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
+from kana_words import add_kana_words, meaning
+
+
+def tok(surface: str, start: int, pos: str, pos2: str = "*", base: str = "", form: str = "*") -> dict:
+    return {"surface": surface, "start": start, "end": start + len(surface), "pos": pos, "pos2": pos2,
+            "pos3": "*", "form": form, "base": base or surface}
+
+
+def entry(kanji: list[str], pos: str, gloss: str, kana: bool = True, common: int = 0, jiten: int = 100) -> dict:
+    return {"senses": [{"pos": [pos], "gloss": gloss, "kana": kana}], "common": common, "kanji": kanji, "jiten": jiten}
+
+
+BY_KANA = {
+    "それ": [entry(["其れ"], "pronoun", "that; it")],
+    "きっと": [entry([], "adverb (fukushi)", "surely")],
+    "わる": [entry(["割る"], "Godan verb", "to divide")],
+    "する": [entry(["刷る"], "Godan verb", "to print", kana=False), entry(["為る"], "suru verb", "to do")],
+    "わかる": [entry(["分かる"], "Godan verb", "to understand")],
+    "そう": [entry(["層"], "noun (common)", "layer", kana=False), entry(["然う"], "adverb (fukushi)", "so")],
+    "いる": [entry(["要る"], "Godan verb", "to be needed", common=1), entry(["居る"], "Ichidan verb", "to be")],
+    "そこ": [entry(["底"], "noun (common)", "bottom", kana=False), entry(["其処"], "pronoun", "there", common=1)],
+    "とる": [entry(["撮る"], "Godan verb", "to take (a photo)", jiten=900), entry(["取る"], "Godan verb", "to take", jiten=90)],
+}
+
+
+def card(expr: str, sentence: str, **fields) -> dict:
+    return {"kind": "vocab", "expr": expr, "sentence": sentence, **fields}
+
+
+TOKENS = {
+    # あの人とはそれっきりなんだ: とは, っきり and なんだ have grammar rows, so only それ is left
+    "あの人とはそれっきりなんだ": [
+        tok("あの", 0, "連体詞"), tok("人", 2, "名詞", "一般"), tok("と", 3, "助詞"), tok("は", 4, "助詞"),
+        tok("それ", 5, "名詞", "代名詞"), tok("っきり", 7, "名詞", "非自立"), tok("な", 10, "助動詞", base="だ"),
+        tok("ん", 11, "名詞", "非自立"), tok("だ", 12, "助動詞"),
+    ],
+    # ああ、そ、そう見た: an interjection and a stutter aren't words; そう isn't 層, though 層 is taught
+    "ああ、そ、そう見た": [
+        tok("ああ", 0, "感動詞"), tok("、", 2, "記号"), tok("そ", 3, "名詞", "特殊"), tok("、", 4, "記号"),
+        tok("そう", 5, "副詞", "一般"), tok("見", 7, "動詞", "自立", "見る"), tok("た", 8, "助動詞"),
+    ],
+    # わかった、した: わかる is 分かる, taught; し with た after it is する
+    "わかった、した": [
+        tok("わかっ", 0, "動詞", "自立", "わかる", "連用タ接続"), tok("た", 3, "助動詞"), tok("、", 4, "記号"),
+        tok("し", 5, "動詞", "自立", "する", "連用形"), tok("た", 6, "助動詞"),
+    ],
+    # うっ、きっとわるもの: a cry isn't a verb cut short, and わる and もの are わるもの, which a hand row explains
+    "うっ、きっとわるもの": [
+        tok("うっ", 0, "動詞", "自立", "うつ", "連用タ接続"), tok("、", 2, "記号"), tok("きっと", 3, "副詞", "一般"),
+        tok("わる", 6, "動詞", "自立"), tok("もの", 8, "名詞", "非自立"),
+    ],
+}
+
+curriculum = {"items": [
+    {"kind": "kanji", "kanji": "人"},
+    card("あの人", "<b>あの人</b>とはそれっきりなんだ", sentence_grammar=[
+        {"start": 3, "end": 5}, {"start": 7, "end": 10}, {"start": 10, "end": 13}]),
+    card("層", ""),
+    card("見る", "ああ、そ、そう<b>見た</b>"),
+    card("分かる", ""),
+    card("口", "わかった、した"),
+    card("目", "うっ、きっとわるもの", sentence_words=[["わるもの", "", "bad guy"]]),
+]}
+counts = add_kana_words(curriculum, lambda text: TOKENS[text], BY_KANA)
+rows = {x["expr"]: x.get("sentence_words") for x in curriculum["items"] if x["kind"] == "vocab"}
+
+# 1. Grammar, the card's own word, interjections and stutters get no row; それ does
+assert rows["あの人"] == [["それ", "", "that; it"]], rows["あの人"]
+assert rows["見る"] == [["そう", "", "so"]], rows["見る"]
+
+# 2. A kana spelling of a word taught already gets none, a verb's し does
+assert rows["口"] == [["する", "", "to do"]], rows["口"]
+
+# 3. Hand rows come first, and a word they explain isn't cut up into more
+assert rows["目"] == [["わるもの", "", "bad guy"], ["きっと", "", "surely"]], rows["目"]
+assert counts == {"cards": 4, "rows": 4, "no meaning": 0}, counts
+
+# 4. The meaning is the basic word's (居る, not 要る), of the kind IPADIC found (其処 the pronoun, not 底),
+#    and the one Jiten has most often (取る, not 撮る)
+assert meaning("いる", tok("いる", 0, "動詞", "自立"), BY_KANA) == ("to be", ["居る"])
+assert meaning("そこ", tok("そこ", 0, "名詞", "代名詞"), BY_KANA) == ("there", ["其処"])
+assert meaning("とる", tok("とる", 0, "動詞", "自立"), BY_KANA) == ("to take", ["取る"])
+
+print("ALL KANA WORD TESTS PASSED!")
