@@ -355,8 +355,16 @@ print("TWIN PICKER: BIG CHOICES, AND A PICK FLIPS TO A VERDICT")
 for css in (templates.KIKU_TYPED_KANJI_CSS, templates.KUKKIRI_VOCAB_CSS):
     assert ".card button { margin: 0; }" in css, "Anki's 1em button margin applies"
     buttons = ("kv-def-pager kv-dict-pill kv-dlang-btn kv-foot-btn kv-link-btn kv-pnote-btn kv-pnote-cancel kv-pnote-save "
-               "kv-quiz-btn kv-pref-seg kwk-drill-again kwk-drill-btn kwk-font-btn kwk-pick-tile kwk-pnote-add-btn kwk-pnote-btn "
+               "kv-quiz-btn kv-pref-seg kv-icon-btn kwk-drill-again kwk-drill-btn kwk-font-btn kwk-pick-tile kwk-pnote-add-btn kwk-pnote-btn "
                "kwk-pnote-cancel kwk-pnote-save kwk-word-play").split()
     weak = [b for b in buttons if re.search(r"^\." + b + r"(?![\w-])[^{\n]*\{", css, re.M)]
     assert not weak, f"button rules Anki outranks: {weak}"
 print("CARD BUTTONS OUTRANK ANKI'S BUTTON RULES")
+
+# Anki rewrites the link of every img, audio, source and object tag it finds in a card's text, script strings
+# included: '<img src="' + x + '">' in a script comes out as a syntax error that stops the whole card script
+for label, html_src in all_tmpls:
+    for script in re.findall(r"<script>(.*?)</script>", html_src, re.S):
+        tag = re.search(r"<(?:img|audio|source|object)[^>]*(?:src|data)=", script)
+        assert not tag, f"{label}: script builds a media tag from text ({tag.group(0)!r}); build it as an element"
+print("NO MEDIA TAGS BUILT FROM TEXT IN CARD SCRIPTS")

@@ -101,10 +101,11 @@ body, .card {
   color: var(--kv-muted);
   opacity: 0.78;
 }
-.kv-icon-btn {
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
+.card .kv-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0; /* Anki pads every button 10 px a side, which squeezed the icon to a dot */
+  border-radius: 8px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--kv-muted);
@@ -113,7 +114,7 @@ body, .card {
   justify-content: center;
   cursor: pointer;
 }
-.kv-icon-btn:hover, .kv-icon-btn.is-open {
+.card .kv-icon-btn:hover, .card .kv-icon-btn.is-open {
   background: var(--kv-surface);
   border-color: var(--kv-border-strong);
   color: var(--kv-ink);

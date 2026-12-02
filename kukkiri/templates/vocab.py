@@ -93,7 +93,7 @@ VOCAB_BACK = (
       <span class="kv-font-pill" id="kv-font-pill" style="display:none"></span>
       {{#JitenRank}}<span class="kv-freq" id="kv-freq" title="Jiten global frequency rank">Jiten #{{JitenRank}}</span>{{/JitenRank}}
       <button id="kv-prefs-btn" type="button" class="kv-icon-btn" title="Card preferences" aria-label="Card preferences">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
     </div>
     <div class="kv-prefs-pop" id="kv-prefs-pop" style="display:none"></div>
@@ -864,12 +864,13 @@ VOCAB_BACK = (
     picTile.addEventListener("click", function () {
       var img = picTile.querySelector("img");
       if (!img) return;
-      lbRoot.innerHTML =
-        '<div class="kv-lightbox" id="kv-lb-close">' +
-          '<img src="' + V.esc(img.getAttribute("src") || "") + '" alt="" />' +
-        "</div>";
-      var cl = document.getElementById("kv-lb-close");
-      if (cl) cl.addEventListener("click", closeLightbox);
+      // Built as elements: Anki rewrites any "img src" it finds in a card's text, script strings included
+      var box = document.createElement("div");
+      box.className = "kv-lightbox";
+      box.appendChild(img.cloneNode(false));
+      box.addEventListener("click", closeLightbox);
+      lbRoot.innerHTML = "";
+      lbRoot.appendChild(box);
     });
   }
 
