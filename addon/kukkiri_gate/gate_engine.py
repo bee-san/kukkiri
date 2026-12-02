@@ -81,6 +81,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "other_deck_mature_days": 21,
     "auto_enable_twin_picker_on_lapses": True,
     "twin_picker_lapse_threshold": 2,
+    "twin_picker_again_threshold": 3,
     "auto_retire_twin_picker": True,
     "twin_picker_retire_days": 21,
     "font_randomization_enabled": True,
@@ -234,7 +235,26 @@ def sync_gate(col, raw_config: dict[str, Any] | None = None) -> GateReport:
     twins_to_activate: list[int] = []
     twins_to_retire: list[tuple[int, int]] = []
     lapse_thresh = int(cfg["twin_picker_lapse_threshold"])
+    again_thresh = int(cfg.get("twin_picker_again_threshold", 3))
     auto_twins = bool(cfg["auto_enable_twin_picker_on_lapses"])
+
+    # Count revlog `Again` (ease == 1) presses on already-seen Meaning/Reading cards so
+    # struggling Learning cards (where Anki keeps `cards.lapses == 0`) also activate Twin Picker.
+    agains_by_cid: dict[int, int] = {}
+    if auto_twins and again_thresh > 0:
+        seen_mr_cids = [
+            int(row[0])
+            for row in k_card_rows
+            if int(row[2]) in (0, 1) and int(row[3]) != 0
+        ]
+        for i in range(0, len(seen_mr_cids), 900):
+            chunk = seen_mr_cids[i : i + 900]
+            ph = ",".join("?" for _ in chunk)
+            for cid_r, cnt_r in col.db.all(
+                f"SELECT cid, COUNT(*) FROM revlog WHERE ease = 1 AND cid IN ({ph}) GROUP BY cid",
+                *chunk,
+            ):
+                agains_by_cid[int(cid_r)] = int(cnt_r)
 
     for nid, mid, tags_str, flds_str in k_note_rows:
         fields = flds_str.split("\x1f")
@@ -249,6 +269,7 @@ def sync_gate(col, raw_config: dict[str, Any] | None = None) -> GateReport:
         meaning_ok = False
         reading_ok = False
         max_lapses = 0
+        max_agains = 0
         retired_tag = _has_tag(tags_str, TWIN_RETIRED_TAG)
 
         for cid, _nid, c_ord, c_type, c_queue, c_ivl, c_lapses in cards_by_nid.get(int(nid), ()):
@@ -257,11 +278,17 @@ def sync_gate(col, raw_config: dict[str, Any] | None = None) -> GateReport:
                     meaning_ok = True
                 if c_lapses > max_lapses:
                     max_lapses = c_lapses
+                c_agains = agains_by_cid.get(int(cid), 0)
+                if c_agains > max_agains:
+                    max_agains = c_agains
             elif c_ord == 1:
                 if _is_card_guru(c_type, c_queue, c_ivl, guru_ivl, susp_known):
                     reading_ok = True
                 if c_lapses > max_lapses:
                     max_lapses = c_lapses
+                c_agains = agains_by_cid.get(int(cid), 0)
+                if c_agains > max_agains:
+                    max_agains = c_agains
             elif c_ord == 2:
                 if auto_retire and c_type == 2 and c_queue != -1 and c_ivl >= retire_days and not retired_tag:
                     twins_to_retire.append((int(cid), int(nid)))
@@ -280,11 +307,15 @@ def sync_gate(col, raw_config: dict[str, Any] | None = None) -> GateReport:
         etp_i = fmap.get("EnableTwinPicker")
         has_twins = ht_i is not None and ht_i < len(fields) and bool(fields[ht_i].strip())
         twin_enabled = etp_i is not None and etp_i < len(fields) and bool(fields[etp_i].strip())
+        needs_twin_remediation = (
+            (lapse_thresh > 0 and max_lapses >= lapse_thresh)
+            or (again_thresh > 0 and max_agains >= again_thresh)
+        )
         if (
             auto_twins
             and has_twins
             and not twin_enabled
-            and max_lapses >= lapse_thresh
+            and needs_twin_remediation
             and not _has_tag(tags_str, TWIN_REM_TAG)
         ):
             twins_to_activate.append(int(nid))

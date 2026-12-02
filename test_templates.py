@@ -74,23 +74,45 @@ r = K.gradeMeaning("hold", waitMeanings, waitReadings, waitTwins);
 assert.strictEqual(r.status, "trap");
 assert.strictEqual(r.twin.k, "持");
 
-// Lookalike trap beats fuzzy forgiveness when twin keyword is close! (e.g. "bold" vs "hold" or "not" vs "now")
+// Lookalike trap beats fuzzy forgiveness when twin keyword is close! (e.g. "hold" / "held" on "cold")
 const closeTwins = [{ k: "持", kw: "hold", ms: ["hold"], r: "も", rs: ["も"] }];
 r = K.gradeMeaning("hold", ["cold", "chill"], ["れい"], closeTwins);
 assert.strictEqual(r.status, "trap", "Exact twin match MUST trigger trap before fuzzy forgiveness!");
 assert.strictEqual(r.twin.k, "持");
+r = K.gradeMeaning("held", ["cold", "chill"], ["れい"], closeTwins);
+assert.strictEqual(r.status, "trap", "Stem twin match ('held'->'hold') MUST trigger trap before fuzzy forgiveness on 'cold'!");
+assert.strictEqual(r.twin.k, "持");
 
-// Inflected English Lookalike Trap detection (e.g. typing "writing" / "wrote" / "books" on 事 catches 書 = write!)
+// Inflected, fuzzy-ms, 4-char fuzzy, multi-word, cross-mode, and Meaning Contrast trap detection
 const kotoTwins = [
-  { k: "書", kw: "write", ms: ["write", "book", "document"], r: "しょ", rs: ["しょ", "か"] },
-  { k: "急", kw: "hurry", ms: ["hurry", "sudden"], r: "きゅう", rs: ["きゅう", "いそ"] },
+  { k: "書", kw: "write", ms: ["write", "book", "document"], r: "しょ", rs: ["しょ", "か", "かく"] },
+  { k: "急", kw: "hurry", ms: ["hurry", "emergency", "sudden"], r: "きゅう", rs: ["きゅう", "いそ"] },
+  { k: "物", kind: "meaning", kw: "thing", ms: ["thing", "object", "matter"], r: "ぶつ", rs: ["ぶつ", "もの"], note: "事 is abstract (こと); 物 is physical object (もの)" },
 ];
 r = K.gradeMeaning("writing", ["occurrence", "matter", "thing"], ["じ", "こと"], kotoTwins);
 assert.strictEqual(r.status, "trap", "Inflected 'writing' on 事 must trigger Lookalike Trap for 書!");
 assert.strictEqual(r.twin.k, "書");
+assert.strictEqual(K.gradeMeaning("writting", ["occurrence"], ["じ"], kotoTwins).twin.k, "書", "Stem+typo 'writting' catches 書!");
 assert.strictEqual(K.gradeMeaning("wrote", ["occurrence"], ["じ"], kotoTwins).twin.k, "書");
 assert.strictEqual(K.gradeMeaning("books", ["occurrence"], ["じ"], kotoTwins).twin.k, "書");
+assert.strictEqual(K.gradeMeaning("bookk", ["occurrence"], ["じ"], kotoTwins).twin.k, "書", "4-char twin ms typo 'bookk' catches 書!");
+assert.strictEqual(K.gradeMeaning("documnt", ["occurrence"], ["じ"], kotoTwins).twin.k, "書", "Twin ms typo 'documnt' catches 書!");
+assert.strictEqual(K.gradeMeaning("emergncy", ["occurrence"], ["じ"], kotoTwins).twin.k, "急", "Twin ms typo 'emergncy' catches 急!");
 assert.strictEqual(K.gradeMeaning("hurrying", ["occurrence"], ["じ"], kotoTwins).twin.k, "急");
+// Meaning Contrast trap: typing "object" or 1-edit typo "objectr" on 事 catches 物!
+r = K.gradeMeaning("objectr", ["occurrence", "matter", "thing"], ["じ", "こと"], kotoTwins);
+assert.strictEqual(r.status, "trap", "'objectr' on 事 must trigger Meaning Contrast trap for 物!");
+assert.strictEqual(r.twin.k, "物");
+assert.strictEqual(r.twin.kind, "meaning");
+assert.ok(K.renderTrapBanner("事", "occurrence", [], r.twin, "meaning", "objectr").includes("Meaning Contrast!"));
+// Multi-word inflection on twin & self ("coming together" <-> "come together", "stood up" <-> "standing up")
+const auTwins = [{ k: "合", kw: "come together", ms: ["come together", "fit"], r: "ごう", rs: ["ごう", "あ"] }];
+assert.strictEqual(K.gradeMeaning("coming together", ["meeting"], ["かい"], auTwins).twin.k, "合");
+assert.strictEqual(K.gradeMeaning("stood up", ["standing up"], ["りつ"], []).status, "good");
+// Cross-mode twin traps: typing twin reading on Meaning card or twin meaning on Reading card
+assert.strictEqual(K.gradeMeaning("kaku", ["occurrence"], ["じ", "こと"], kotoTwins).twin.k, "書");
+assert.strictEqual(K.gradeMeaning("しょ", ["occurrence"], ["じ", "こと"], kotoTwins).twin.k, "書");
+assert.strictEqual(K.gradeReading("わいt", ["じ", "こと"], ["occurrence"], kotoTwins, "writing").twin.k, "書");
 // Inflected form on the target kanji itself passes cleanly as good
 assert.strictEqual(K.gradeMeaning("writing", ["write", "book"], ["しょ"], []).status, "good");
 // Short CVC safety: "noting" must NOT falsely match "not"

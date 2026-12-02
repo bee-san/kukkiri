@@ -412,9 +412,11 @@ TWIN_PICKER_FRONT = (
   var fb = document.getElementById("kwk-picker-fb");
   if (!grid) return;
 
+  var visTwins = twins.filter(function (x) { return x.kind !== "meaning"; });
+  var srcTwins = visTwins.length ? visTwins : twins;
   var pool = [{ k: kanji, kw: kw, r: pr, isTarget: true, comps: comps }];
-  for (var i = 0; i < Math.min(5, twins.length); i++) {
-    pool.push({ k: twins[i].k, kw: twins[i].kw, r: twins[i].r, isTarget: false, twin: twins[i] });
+  for (var i = 0; i < Math.min(5, srcTwins.length); i++) {
+    pool.push({ k: srcTwins[i].k, kw: srcTwins[i].kw, r: srcTwins[i].r, isTarget: false, twin: srcTwins[i] });
   }
   var choices = K.shuffle(pool);
 

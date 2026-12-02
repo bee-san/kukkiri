@@ -51,23 +51,34 @@ SHARED_KWK_CORE_JS = (
   }
 
   var IRREG_EN = {
-    wrote: "write", written: "write", held: "hold", spoke: "speak", spoken: "speak",
-    saw: "see", seen: "see", went: "go", gone: "go", came: "come", ate: "eat", eaten: "eat",
-    drank: "drink", drunk: "drink", ran: "run", knew: "know", known: "know", thought: "think",
-    bought: "buy", sold: "sell", made: "make", took: "take", taken: "take", gave: "give",
-    given: "give", told: "tell", heard: "hear", felt: "feel", kept: "keep", left: "leave",
-    found: "find", stood: "stand", sat: "sit", slept: "sleep", died: "die", flew: "fly",
-    flown: "fly", grew: "grow", grown: "grow", built: "build", sent: "send", spent: "spend",
-    lost: "lose", won: "win", broke: "break", broken: "break", chose: "choose", chosen: "choose",
+    wrote: "write", written: "write", writing: "write", held: "hold", spoke: "speak", spoken: "speak",
+    saw: "see", seen: "see", seeing: "see", went: "go", gone: "go", going: "go", goes: "go",
+    did: "do", done: "do", doing: "do", does: "do", being: "be",
+    came: "come", coming: "come", ate: "eat", eaten: "eat", eating: "eat", using: "use",
+    drank: "drink", drunk: "drink", ran: "run", running: "run", knew: "know", known: "know", thought: "think",
+    bought: "buy", sold: "sell", made: "make", making: "make", took: "take", taken: "take", taking: "take",
+    gave: "give", given: "give", giving: "give", having: "have", living: "live", moving: "move", loving: "love",
+    told: "tell", heard: "hear", felt: "feel", kept: "keep", left: "leave",
+    found: "find", stood: "stand", sat: "sit", sitting: "sit", slept: "sleep", died: "die", dying: "die",
+    lying: "lie", tying: "tie", aging: "age", owing: "owe", flew: "fly", flown: "fly",
+    grew: "grow", grown: "grow", built: "build", sent: "send", spent: "spend",
+    lost: "lose", won: "win", winning: "win", broke: "break", broken: "break", chose: "choose", chosen: "choose",
     fell: "fall", fallen: "fall", drew: "draw", drawn: "draw", drove: "drive", driven: "drive",
     wore: "wear", worn: "wear", threw: "throw", thrown: "throw", caught: "catch", taught: "teach",
-    fought: "fight", brought: "bring", met: "meet", paid: "pay", said: "say", sang: "sing",
-    sung: "sing", swam: "swim", swum: "swim", began: "begin", begun: "begin", hid: "hide",
-    hidden: "hide", rode: "ride", ridden: "ride", rose: "rise", risen: "rise", shook: "shake",
+    fought: "fight", brought: "bring", met: "meet", paid: "pay", laid: "lay", said: "say", sang: "sing",
+    sung: "sing", swam: "swim", swum: "swim", swimming: "swim", began: "begin", begun: "begin", beginning: "begin",
+    hid: "hide", hidden: "hide", rode: "ride", ridden: "ride", rose: "rise", risen: "rise", shook: "shake",
     shaken: "shake", shone: "shine", shot: "shoot", sank: "sink", sunk: "sink", stole: "steal",
     stolen: "steal", struck: "strike", swore: "swear", sworn: "swear", tore: "tear", torn: "tear",
-    woke: "wake", woken: "wake", children: "child", men: "man", women: "woman", feet: "foot",
-    teeth: "tooth", mice: "mouse", people: "person", lives: "life", knives: "knife", wives: "wife"
+    woke: "wake", woken: "wake", bent: "bend", burnt: "burn", dealt: "deal", dug: "dig", fed: "feed",
+    fled: "flee", froze: "freeze", frozen: "freeze", hung: "hang", lit: "light", meant: "mean",
+    sought: "seek", shrank: "shrink", slid: "slide", swept: "sweep", swollen: "swell", swung: "swing",
+    wept: "weep", wrung: "wring", forgot: "forget", forgotten: "forget", forgetting: "forget",
+    putting: "put", cutting: "cut", hitting: "hit", setting: "set", getting: "get", letting: "let",
+    stopping: "stop", dropping: "drop", planning: "plan", shipping: "ship",
+    children: "child", men: "man", women: "woman", feet: "foot", teeth: "tooth", mice: "mouse",
+    people: "person", lives: "life", knives: "knife", wives: "wife", leaves: "leaf", halves: "half",
+    shelves: "shelf", wolves: "wolf", thieves: "thief", geese: "goose", oxen: "ox"
   };
 
   // Generate safe English base-form candidates for single-word inflections (writing -> write, books -> book, running -> run)
@@ -108,8 +119,9 @@ SHARED_KWK_CORE_JS = (
     return out;
   }
 
-  function stemsOverlap(a, b) {
-    if (!a || !b || a.indexOf(" ") >= 0 || b.indexOf(" ") >= 0) return false;
+  function singleStemsOverlap(a, b) {
+    if (!a || !b) return false;
+    if (a === b) return true;
     var sa = enStems(a), sb = enStems(b);
     for (var i = 0; i < sa.length; i++) {
       if (sb.indexOf(sa[i]) >= 0) return true;
@@ -117,17 +129,80 @@ SHARED_KWK_CORE_JS = (
     return false;
   }
 
+  function stemsOverlap(a, b) {
+    if (!a || !b) return false;
+    var hasSpaceA = a.indexOf(" ") >= 0;
+    var hasSpaceB = b.indexOf(" ") >= 0;
+    if (!hasSpaceA && !hasSpaceB) return singleStemsOverlap(a, b);
+    if (hasSpaceA && hasSpaceB) {
+      var wa = a.split(" "), wb = b.split(" ");
+      if (wa.length !== wb.length || wa.length > 4) return false;
+      for (var i = 0; i < wa.length; i++) {
+        if (!singleStemsOverlap(wa[i], wb[i])) return false;
+      }
+      return true;
+    }
+    return false;
+  }
 
-  // Grade a Kanji Meaning answer with Lookalike Trap detection BEFORE fuzzy forgiveness
+  function twinNormMeanings(tw) {
+    var raw = [tw.kw].concat(tw.ms || []);
+    var out = [];
+    for (var i = 0; i < raw.length; i++) {
+      var nm = normMeaning(raw[i]);
+      if (nm && out.indexOf(nm) < 0) out.push(nm);
+    }
+    return out;
+  }
+
+  function twinFuzzyDist(nt, ntm) {
+    if (!nt || !ntm) return 99;
+    var best = 99;
+    if (ntm.length >= 4 && nt.length >= 4) {
+      var maxD = allowedTypos(ntm);
+      if (maxD === 2 && nt.length < 6) maxD = 1;
+      if (maxD > 0) {
+        var d = editDist(nt, ntm);
+        if (d <= maxD && d < best) best = d;
+      }
+    }
+    // Single-word stem + 1-edit typo (e.g. "writting" -> stem "writ" ~ "write", "objectrs" -> "objectr" ~ "object")
+    if (best > 1 && nt.indexOf(" ") < 0 && ntm.indexOf(" ") < 0) {
+      var sa = enStems(nt), sb = enStems(ntm);
+      for (var i = 0; i < sa.length; i++) {
+        if (sa[i].length < 4) continue;
+        for (var j = 0; j < sb.length; j++) {
+          if (sb[j].length < 4) continue;
+          if (editDist(sa[i], sb[j]) <= 1) return 1;
+        }
+      }
+    }
+    return best;
+  }
+
+
+  // Grade a Kanji Meaning answer with Lookalike Trap / Meaning Contrast detection BEFORE fuzzy forgiveness
   function gradeMeaning(typedRaw, acceptedMeanings, acceptedReadings, confusables) {
     if (typedRaw === null) return { status: "preview" };
     if (!String(typedRaw || "").trim()) return { status: "none", typed: typedRaw };
     var nt = normMeaning(typedRaw);
+    var confs = confusables || [];
     if (!nt) {
       // Non-Latin input (e.g. kana typed directly on a Meaning card!)
       var asKanaOnly = normReading(typedRaw);
       if (asKanaOnly && acceptedReadings.indexOf(asKanaOnly) >= 0) {
         return { status: "wrong_mode", typed: typedRaw, kana: asKanaOnly };
+      }
+      if (asKanaOnly) {
+        for (var ck = 0; ck < confs.length; ck++) {
+          var twk = confs[ck];
+          var twRsk = [twk.r].concat(twk.rs || []);
+          for (var rk = 0; rk < twRsk.length; rk++) {
+            if (twRsk[rk] && asKanaOnly === toHira(twRsk[rk])) {
+              return { status: "trap", typed: typedRaw, twin: twk, trapKind: "reading" };
+            }
+          }
+        }
       }
       return { status: "bad", typed: typedRaw };
     }
@@ -138,27 +213,49 @@ SHARED_KWK_CORE_JS = (
       if (nm) accList.push({ raw: acceptedMeanings[i], norm: nm, idx: i });
     }
 
-    // 1. Exact meaning match
+    // 1. Exact meaning match on self
     for (var a = 0; a < accList.length; a++) {
       if (nt === accList[a].norm) {
         return { status: "good", typed: typedRaw, matchIdx: accList[a].idx, matched: accList[a].raw, fuzzy: false };
       }
     }
 
-    // 2. Lookalike Trap check (exact match on any visual twin's meaning!)
-    // Checked BEFORE fuzzy match so e.g. typing a twin's close word never gets forgiven!
-    for (var c = 0; c < confusables.length; c++) {
-      var tw = confusables[c];
-      var twMs = [tw.kw].concat(tw.ms || []);
+    // 2. Exact Lookalike Trap / Meaning Contrast check (BEFORE fuzzy self-forgiveness!)
+    for (var c = 0; c < confs.length; c++) {
+      var tw = confs[c];
+      var twMs = twinNormMeanings(tw);
       for (var m = 0; m < twMs.length; m++) {
-        var ntm = normMeaning(twMs[m]);
-        if (ntm && nt === ntm) {
+        if (nt === twMs[m]) {
           return { status: "trap", typed: typedRaw, twin: tw, trapKind: "meaning" };
         }
       }
     }
 
-    // 3. Typo forgiveness (Damerau-Levenshtein)
+    // 3. Inflection/stem match on self accepted meanings (e.g. "writing" for "write", "coming together" for "come together")
+    for (var s1 = 0; s1 < accList.length; s1++) {
+      if (stemsOverlap(nt, accList[s1].norm)) {
+        return {
+          status: "good",
+          typed: typedRaw,
+          matchIdx: accList[s1].idx,
+          matched: accList[s1].raw,
+          fuzzy: false
+        };
+      }
+    }
+
+    // 4. Inflection/stem Lookalike Trap check (BEFORE fuzzy self-forgiveness so e.g. "held" on "cold" catches twin "hold"!)
+    for (var c2 = 0; c2 < confs.length; c2++) {
+      var tw2 = confs[c2];
+      var twMs2 = twinNormMeanings(tw2);
+      for (var m2 = 0; m2 < twMs2.length; m2++) {
+        if (stemsOverlap(nt, twMs2[m2])) {
+          return { status: "trap", typed: typedRaw, twin: tw2, trapKind: "meaning" };
+        }
+      }
+    }
+
+    // 5. Typo forgiveness on self (Damerau-Levenshtein)
     var bestFuzzy = null;
     for (var f = 0; f < accList.length; f++) {
       var maxD = allowedTypos(accList[f].norm);
@@ -179,39 +276,40 @@ SHARED_KWK_CORE_JS = (
       };
     }
 
-    // 3b. Inflection/stem match on accepted meanings (e.g. "writing" for "write", "books" for "book")
-    for (var s1 = 0; s1 < accList.length; s1++) {
-      if (stemsOverlap(nt, accList[s1].norm)) {
-        return {
-          status: "good",
-          typed: typedRaw,
-          matchIdx: accList[s1].idx,
-          matched: accList[s1].raw,
-          fuzzy: false
-        };
-      }
-    }
-
-    // 4. Inflection/stem + fuzzy Lookalike Trap check (e.g. "writing" / "wrote" / "books" on 事 catches 書 = write!)
-    for (var c2 = 0; c2 < confusables.length; c2++) {
-      var tw2 = confusables[c2];
-      var twMs2 = [tw2.kw].concat(tw2.ms || []);
-      for (var m2 = 0; m2 < twMs2.length; m2++) {
-        var ntm2 = normMeaning(twMs2[m2]);
-        if (ntm2 && stemsOverlap(nt, ntm2)) {
-          return { status: "trap", typed: typedRaw, twin: tw2, trapKind: "meaning" };
+    // 6. Fuzzy typo + stem-fuzzy Lookalike Trap check across ALL twin meanings (e.g. "objectr" -> 物, "writting" -> 書, "bookk" -> 書!)
+    var bestTrap = null;
+    for (var c3 = 0; c3 < confs.length; c3++) {
+      var tw3 = confs[c3];
+      var twMs3 = twinNormMeanings(tw3);
+      var kRank = tw3.kind === "meaning" ? 1 : 0;
+      for (var m3 = 0; m3 < twMs3.length; m3++) {
+        var td = twinFuzzyDist(nt, twMs3[m3]);
+        if (td < 99 && (!bestTrap || td < bestTrap.dist || (td === bestTrap.dist && kRank < bestTrap.kRank))) {
+          bestTrap = { dist: td, kRank: kRank, twin: tw3 };
         }
       }
-      var nkw = normMeaning(tw2.kw);
-      if (nkw.length >= 5 && editDist(nt, nkw) <= 1) {
-        return { status: "trap", typed: typedRaw, twin: tw2, trapKind: "meaning" };
-      }
+    }
+    if (bestTrap) {
+      return { status: "trap", typed: typedRaw, twin: bestTrap.twin, trapKind: "meaning" };
     }
 
-    // 5. Wrong-mode notice: did user type a valid READING instead of meaning?
+    // 7. Wrong-mode notice: did user type a valid READING of self instead of meaning?
     var asKana = normReading(typedRaw);
     if (asKana && acceptedReadings.indexOf(asKana) >= 0) {
       return { status: "wrong_mode", typed: typedRaw, kana: asKana };
+    }
+
+    // 8. Cross-mode twin reading check (e.g. typing "sho" / "kaku" on 事 catches 書!)
+    if (asKana) {
+      for (var c4 = 0; c4 < confs.length; c4++) {
+        var tw4 = confs[c4];
+        var twRs4 = [tw4.r].concat(tw4.rs || []);
+        for (var r4 = 0; r4 < twRs4.length; r4++) {
+          if (twRs4[r4] && asKana === toHira(twRs4[r4])) {
+            return { status: "trap", typed: typedRaw, twin: tw4, trapKind: "reading" };
+          }
+        }
+      }
     }
 
     return { status: "bad", typed: typedRaw };
@@ -222,6 +320,7 @@ SHARED_KWK_CORE_JS = (
     if (typedRaw === null) return { status: "preview" };
     var nt = normReading(typedRaw);
     if (!nt) return { status: "none", typed: typedRaw };
+    var confs = confusables || [];
 
     // 1. Accepted reading match
     var hit = acceptedReadings.indexOf(nt);
@@ -229,9 +328,9 @@ SHARED_KWK_CORE_JS = (
       return { status: "good", typed: nt, hitIdx: hit };
     }
 
-    // 2. Lookalike Trap check (typed reading matches a visual twin's reading!)
-    for (var c = 0; c < confusables.length; c++) {
-      var tw = confusables[c];
+    // 2. Lookalike Trap check (typed reading matches a twin's reading!)
+    for (var c = 0; c < confs.length; c++) {
+      var tw = confs[c];
       var twRs = [tw.r].concat(tw.rs || []);
       for (var r = 0; r < twRs.length; r++) {
         if (twRs[r] && nt === toHira(twRs[r])) {
@@ -240,13 +339,24 @@ SHARED_KWK_CORE_JS = (
       }
     }
 
-    // 3. Wrong-mode notice: did user type an English meaning into the reading box?
+    // 3. Wrong-mode notice: did user type an English meaning of self into the reading box?
     var checkAscii = lastRawAscii || typedRaw;
     var nmCheck = normMeaning(checkAscii);
     if (nmCheck) {
       for (var m = 0; m < acceptedMeanings.length; m++) {
-        if (nmCheck === normMeaning(acceptedMeanings[m])) {
+        var nma = normMeaning(acceptedMeanings[m]);
+        if (nma && (nmCheck === nma || stemsOverlap(nmCheck, nma))) {
           return { status: "wrong_mode", typed: checkAscii, expectedMode: "reading" };
+        }
+      }
+      // 4. Cross-mode twin English meaning check (typed twin's English meaning on a Reading card!)
+      for (var c2 = 0; c2 < confs.length; c2++) {
+        var tw2 = confs[c2];
+        var twMs = twinNormMeanings(tw2);
+        for (var tm = 0; tm < twMs.length; tm++) {
+          if (nmCheck === twMs[tm] || stemsOverlap(nmCheck, twMs[tm])) {
+            return { status: "trap", typed: checkAscii, twin: tw2, trapKind: "meaning" };
+          }
         }
       }
     }
@@ -399,6 +509,7 @@ SHARED_KWK_CORE_JS = (
   }
 
   function renderTrapBanner(selfKanji, selfKw, selfComps, twin, trapKind, typed) {
+    var isMeaning = twin.kind === "meaning";
     var diffHtml = "";
     if (twin.note) {
       diffHtml = "<div class=\"kwk-trap-note\">" + esc(twin.note) + "</div>";
@@ -416,8 +527,8 @@ SHARED_KWK_CORE_JS = (
         "</div>";
     }
     return (
-      "<div class=\"kwk-trap-banner\">" +
-        "<div class=\"kwk-trap-head\">⚡ Lookalike Trap!</div>" +
+      "<div class=\"kwk-trap-banner" + (isMeaning ? " is-meaning" : "") + "\">" +
+        "<div class=\"kwk-trap-head\">" + (isMeaning ? "⚡ Meaning Contrast!" : "⚡ Lookalike Trap!") + "</div>" +
         "<div class=\"kwk-trap-sub\">You typed <strong>" + esc(typed) + "</strong> — that belongs to " +
           "<span class=\"kwk-trap-kanji\">" + esc(twin.k) + "</span> (" + esc(twin.kw) + " · " + esc(twin.r) + "), not " +
           "<span class=\"kwk-trap-kanji\">" + esc(selfKanji) + "</span> (" + esc(selfKw) + ")!</div>" +
@@ -440,6 +551,7 @@ SHARED_KWK_CORE_JS = (
     for (var i = 0; i < list.length; i++) {
       var tw = list[i];
       var isTrap = trappedKanji && tw.k === trappedKanji;
+      var isMeaning = tw.kind === "meaning";
       var diffLine = "";
       if (tw.note) {
         diffLine = "<div class=\"kwk-tw-note\">" + esc(tw.note) + "</div>";
@@ -457,12 +569,13 @@ SHARED_KWK_CORE_JS = (
         if (parts.length) diffLine = "<div class=\"kwk-tw-diffs\">" + parts.join("") + "</div>";
       }
 
+      var kindBadge = isMeaning ? "<span class=\"kwk-tw-kind-badge\">Meaning Contrast</span>" : "";
       cards.push(
-        "<div class=\"kwk-tw-card" + (isTrap ? " is-trapped" : "") + "\">" +
+        "<div class=\"kwk-tw-card" + (isTrap ? " is-trapped" : "") + (isMeaning ? " is-meaning" : "") + "\">" +
           "<div class=\"kwk-tw-top\">" +
             "<span class=\"kwk-tw-char\">" + esc(tw.k) + "</span>" +
             "<div class=\"kwk-tw-info\">" +
-              "<div class=\"kwk-tw-kw\">" + esc(tw.kw) + "</div>" +
+              "<div class=\"kwk-tw-kw\">" + esc(tw.kw) + kindBadge + "</div>" +
               "<div class=\"kwk-tw-rdg\">" + esc(tw.r) + (tw.strokes ? " · " + tw.strokes + " strokes" : "") + "</div>" +
             "</div>" +
           "</div>" +
@@ -481,12 +594,14 @@ SHARED_KWK_CORE_JS = (
 
     var btn = document.getElementById("kwk-drill-btn");
     var drillBox = document.getElementById("kwk-drill-box");
+    var visList = list.filter(function (x) { return x.kind !== "meaning"; });
+    var drillList = visList.length ? visList : list;
     if (btn && drillBox) {
       btn.addEventListener("click", function () {
         if (drillBox.style.display === "none") {
           drillBox.style.display = "block";
           btn.textContent = "✕ Close Drill";
-          startInlineTwinDrill(drillBox, selfKanji, selfKw, selfReading, selfComps, list);
+          startInlineTwinDrill(drillBox, selfKanji, selfKw, selfReading, selfComps, drillList);
         } else {
           drillBox.style.display = "none";
           btn.textContent = "⚡ Drill Twins";

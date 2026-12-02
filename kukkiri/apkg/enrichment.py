@@ -104,7 +104,7 @@ def format_kanji_hover_entry(k_item: dict) -> dict:
     diff = ""
     confs = k_item.get("confusables") or []
     if confs:
-        c0 = confs[0]
+        c0 = next((c for c in confs if c.get("kind") != "meaning"), confs[0])
         if c0.get("note"):
             diff = c0["note"]
         elif c0.get("selfDiff") and c0.get("twinDiff"):
@@ -363,6 +363,8 @@ def build_vocab_confusables(
         if not ki:
             continue
         for tw in ki.get("confusables") or []:
+            if tw.get("kind") == "meaning":
+                continue
             tk = tw.get("k") or ""
             if not tk or tk == k:
                 continue

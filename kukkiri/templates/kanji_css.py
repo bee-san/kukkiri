@@ -257,13 +257,19 @@ body, .card {
   margin-bottom: 14px;
   text-align: left;
 }
+.kwk-trap-banner.is-meaning {
+  background: linear-gradient(rgba(29, 122, 108, 0.11), rgba(29, 122, 108, 0.11)), var(--kwk-surface);
+  border-color: var(--kwk-teal);
+}
 .kwk-trap-head {
   font-size: 15px;
   font-weight: 800;
   color: #b45309;
   margin-bottom: 4px;
 }
+.kwk-trap-banner.is-meaning .kwk-trap-head { color: var(--kwk-teal); }
 .nightMode .kwk-trap-head, .night_mode .kwk-trap-head { color: #fbbf24; }
+.nightMode .kwk-trap-banner.is-meaning .kwk-trap-head, .night_mode .kwk-trap-banner.is-meaning .kwk-trap-head { color: var(--kwk-teal); }
 .kwk-trap-sub { font-size: 14px; margin-bottom: 8px; }
 .kwk-trap-kanji {
   font-family: var(--kwk-font-serif);
@@ -382,6 +388,23 @@ body, .card {
 .kwk-tw-card.is-trapped {
   border: 2px solid var(--kwk-warn-border);
   background: var(--kwk-warn-bg);
+}
+.kwk-tw-card.is-meaning.is-trapped {
+  border-color: var(--kwk-teal);
+  background: linear-gradient(rgba(29, 122, 108, 0.12), rgba(29, 122, 108, 0.12)), var(--kwk-surface);
+}
+.kwk-tw-kind-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  vertical-align: middle;
+  color: var(--kwk-teal);
+  background: var(--kwk-teal-soft);
+  border: 1px solid rgba(29, 122, 108, 0.3);
 }
 .kwk-tw-top {
   display: flex;

@@ -440,13 +440,20 @@ class TestKukkiriGateAddonRealAnki(unittest.TestCase):
             actions["Backup / Restore Personal Notes Now"].trigger()
             self.assertTrue(any("PersonalNotes backup complete" in m for m in infos), infos)
 
-            # 10. Twin Picker lapse activation & mature auto-retirement through run_sync
+            # 10. Twin Picker activation on repeated Learning `Again` presses (lapses == 0!) & mature auto-retirement
             k2_nid = self.col.find_notes('tag:kukkiri::kanji "Kanji:晴"')[0]
             k2_card = self.col.get_note(k2_nid).cards()[0]
-            k2_card.type = 2
-            k2_card.queue = 2
-            k2_card.lapses = 2
+            k2_card.type = 1  # Learning state where Anki keeps lapses == 0!
+            k2_card.queue = 1
+            k2_card.lapses = 0
             self.col.update_card(k2_card)
+            # Insert 3 Again (ease=1) revlog rows
+            for idx in range(3):
+                self.col.db.execute(
+                    "INSERT INTO revlog VALUES (?, ?, 0, 1, 0, 0, 2500, 3000, 0)",
+                    1700000000000 + idx,
+                    k2_card.id,
+                )
             mod.run_sync(silent=False)
             self.assertEqual(self.col.get_note(k2_nid)["EnableTwinPicker"], "1")
             twin_cards = [c for c in self.col.get_note(k2_nid).cards() if c.ord == 2]

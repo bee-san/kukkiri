@@ -139,6 +139,9 @@ def main():
             twins_payload = [
                 compute_component_diff(k, t, kanji_info, kiku, kd_all)
                 for t in info["twins_ui"]
+            ] + [
+                compute_component_diff(k, t, kanji_info, kiku, kd_all, kind="meaning")
+                for t in info.get("meaning_twins", ())
             ]
             seen_kanji_stream.add(k)
             stream.append(

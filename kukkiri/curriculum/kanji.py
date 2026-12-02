@@ -5,7 +5,12 @@ from __future__ import annotations
 import re
 from collections import Counter, defaultdict
 
-from kukkiri.curriculum.data import ATOMIC_DIFF_NOTES, GENERIC_RADICALS, RADICAL_NAMES
+from kukkiri.curriculum.data import (
+    ATOMIC_DIFF_NOTES,
+    GENERIC_RADICALS,
+    MEANING_CONTRAST_PAIRS,
+    RADICAL_NAMES,
+)
 from kukkiri.curriculum.sources import clean_meaning_str
 from kukkiri.jp import kata_to_hira
 
@@ -279,9 +284,43 @@ def build_kanji_metadata(target_kanji: set[str], kd_all: dict, kiku: dict, sim_t
             scored.append((score, t, False))
 
         scored.sort(key=lambda x: -x[0])
-        # Keep top 5 twins for UI contrast, and keep full primary twin set for spacing
-        info["twins_ui"] = [t for _, t, _ in scored[:5]]
+        # Keep top 6 visual twins for UI contrast, and keep full primary twin set for spacing
+        info["twins_ui"] = [t for _, t, _ in scored[:6]]
         info["twins_spacing"] = set([t for _, t, is_p in scored if is_p] + [t for _, t, _ in scored[:4]])
+
+        # Fallback: if a kanji still has 0 visual twins, link close-stroke kanji sharing a component or containment
+        if not info["twins_ui"]:
+            fb_scores = Counter()
+            for c in info["components"]:
+                for m in comp_to_kanji.get(c, ()):
+                    if m != k and m in target_kanji:
+                        s_diff = abs(kanji_info[m]["strokes"] - info["strokes"])
+                        if s_diff <= 4:
+                            fb_scores[m] += 10 - s_diff
+            for m in comp_to_kanji.get(k, ()):
+                if m != k and m in target_kanji:
+                    s_diff = abs(kanji_info[m]["strokes"] - info["strokes"])
+                    if s_diff <= 5:
+                        fb_scores[m] += 14 - s_diff
+            for c in info["components"]:
+                if c in target_kanji and c != k:
+                    s_diff = abs(kanji_info[c]["strokes"] - info["strokes"])
+                    if s_diff <= 5:
+                        fb_scores[c] += 14 - s_diff
+            fb_sorted = sorted(fb_scores.items(), key=lambda kv: (-kv[1], kanji_info[kv[0]]["jiten_rank"]))
+            info["twins_ui"] = [t for t, _ in fb_sorted[:3]]
+
+    # 3. Attach curated meaning-contrast pairs (e.g. 事 こと vs 物 もの) without crowding visual twins
+    meaning_links = defaultdict(list)
+    for a, b in MEANING_CONTRAST_PAIRS:
+        if a in target_kanji and b in target_kanji:
+            if b not in meaning_links[a]:
+                meaning_links[a].append(b)
+            if a not in meaning_links[b]:
+                meaning_links[b].append(a)
+    for k in target_kanji:
+        vis_set = set(kanji_info[k]["twins_ui"])
+        kanji_info[k]["meaning_twins"] = [t for t in meaning_links.get(k, ()) if t not in vis_set][:2]
 
     return kanji_info
 
@@ -412,8 +451,33 @@ def order_kanji_anti_blindness(kanji_info: dict, min_twin_gap: int = 25):
 
 
 
-def compute_component_diff(k: str, twin: str, kanji_info: dict, kiku: dict, kd_all: dict):
+def compute_component_diff(
+    k: str,
+    twin: str,
+    kanji_info: dict,
+    kiku: dict,
+    kd_all: dict,
+    *,
+    kind: str = "visual",
+):
     """Compute exact shared vs differentiating components between `k` and `twin`."""
+    t_info = kanji_info[twin]
+    if kind == "meaning":
+        note = MEANING_CONTRAST_PAIRS.get((k, twin)) or MEANING_CONTRAST_PAIRS.get((twin, k)) or ""
+        return {
+            "k": twin,
+            "kind": "meaning",
+            "kw": t_info["keyword"],
+            "ms": [m.lower() for m in t_info["accepted_meanings"]],
+            "r": t_info["primary_reading"],
+            "rs": list(t_info["accepted_readings"]),
+            "shared": [],
+            "selfDiff": [],
+            "twinDiff": [],
+            "note": note,
+            "strokes": t_info["strokes"],
+        }
+
     c_self = kanji_info[k]["components"]
     c_twin = kanji_info[twin]["components"]
     s_self = set(c_self)
@@ -431,17 +495,199 @@ def compute_component_diff(k: str, twin: str, kanji_info: dict, kiku: dict, kd_a
 
     note = ATOMIC_DIFF_NOTES.get((k, twin)) or ATOMIC_DIFF_NOTES.get((twin, k)) or ""
 
-    t_info = kanji_info[twin]
     return {
         "k": twin,
         "kw": t_info["keyword"],
-        "ms": [m.lower() for m in t_info["accepted_meanings"][:6]],
+        "ms": [m.lower() for m in t_info["accepted_meanings"]],
         "r": t_info["primary_reading"],
-        "rs": t_info["accepted_readings"][:6],
+        "rs": list(t_info["accepted_readings"]),
         "shared": fmt(shared),
         "selfDiff": fmt(only_self),
         "twinDiff": fmt(only_twin),
         "note": note,
         "strokes": t_info["strokes"],
     }
+
+
+def refresh_curriculum_confusables(
+    items: list[dict],
+    visual_sim: dict[str, list] | None = None,
+    *,
+    max_visual_twins: int = 6,
+    max_meaning_twins: int = 2,
+) -> dict[str, int]:
+    """
+    Upgrade `confusables` in place on an existing curriculum stream (`curriculum*.json`):
+      1. Preserves existing visual twins and expands with curated `ATOMIC_DIFF_NOTES` pairs (symmetric).
+      2. Fills any zero-twin kanji (and enriches weak 0-note pairs) using `visual_sim` + component containment.
+      3. Restores full un-truncated `accepted_meanings` (`ms`) & `accepted_readings` (`rs`) on every twin.
+      4. Attaches curated `MEANING_CONTRAST_PAIRS` (`kind: "meaning"`, e.g. 事 vs 物) without crowding visual twins.
+    """
+    kanji_items = [x for x in items if x.get("kind") == "kanji"]
+    k_map = {x["kanji"]: x for x in kanji_items}
+    all_ks = set(k_map.keys())
+
+    # Extract clean component lists & labels per kanji (ignore phoneticRoot entries)
+    comp_list_by_k: dict[str, list[dict[str, str]]] = {}
+    comp_inv: dict[str, set[str]] = defaultdict(set)
+    for k, it in k_map.items():
+        clean: list[dict[str, str]] = []
+        seen_g: set[str] = set()
+        for c in it.get("components") or []:
+            if c.get("phoneticRoot"):
+                continue
+            g = c.get("glyph") or c.get("g") or ""
+            n = c.get("name") or c.get("n") or RADICAL_NAMES.get(g, "")
+            if g and g != k and g not in seen_g:
+                seen_g.add(g)
+                clean.append({"g": g, "n": n})
+                comp_inv[g].add(k)
+        comp_list_by_k[k] = clean
+
+    # Collect existing visual twins + reverse mentions + curated ATOMIC_DIFF_NOTES
+    orig_vis: dict[str, list[str]] = {}
+    rev_vis: dict[str, list[str]] = defaultdict(list)
+    for k, it in k_map.items():
+        lst: list[str] = []
+        for tw in it.get("confusables") or []:
+            if tw.get("kind") == "meaning":
+                continue
+            tk = tw.get("k") or ""
+            if tk in all_ks and tk != k and tk not in lst:
+                lst.append(tk)
+                rev_vis[tk].append(k)
+        orig_vis[k] = lst
+
+    atomic_links: dict[str, list[str]] = defaultdict(list)
+    for a, b in ATOMIC_DIFF_NOTES:
+        if a in all_ks and b in all_ks and a != b:
+            if b not in atomic_links[a]:
+                atomic_links[a].append(b)
+            if a not in atomic_links[b]:
+                atomic_links[b].append(a)
+
+    meaning_links: dict[str, list[str]] = defaultdict(list)
+    for a, b in MEANING_CONTRAST_PAIRS:
+        if a in all_ks and b in all_ks and a != b:
+            if b not in meaning_links[a]:
+                meaning_links[a].append(b)
+            if a not in meaning_links[b]:
+                meaning_links[b].append(a)
+
+    def make_entry(k: str, tk: str, kind: str = "visual") -> dict:
+        t_it = k_map[tk]
+        all_ms = list(dict.fromkeys([t_it["keyword"].lower()] + [m.lower() for m in t_it.get("accepted_meanings") or []]))
+        all_rs = list(dict.fromkeys([t_it["primary_reading"]] + list(t_it.get("accepted_readings") or [])))
+        all_rs = [r for r in all_rs if r]
+        if kind == "meaning":
+            note = MEANING_CONTRAST_PAIRS.get((k, tk)) or MEANING_CONTRAST_PAIRS.get((tk, k)) or ""
+            return {
+                "k": tk,
+                "kind": "meaning",
+                "kw": t_it["keyword"],
+                "ms": all_ms,
+                "r": t_it["primary_reading"],
+                "rs": all_rs,
+                "shared": [],
+                "selfDiff": [],
+                "twinDiff": [],
+                "note": note,
+                "strokes": t_it["strokes"],
+            }
+        c_self = comp_list_by_k[k]
+        c_twin = comp_list_by_k[tk]
+        s_self = {c["g"] for c in c_self}
+        s_twin = {c["g"] for c in c_twin}
+        shared = [c for c in c_self if c["g"] in s_twin]
+        self_diff = [c for c in c_self if c["g"] not in s_twin]
+        twin_diff = [c for c in c_twin if c["g"] not in s_self]
+        note = ATOMIC_DIFF_NOTES.get((k, tk)) or ATOMIC_DIFF_NOTES.get((tk, k)) or ""
+        if not note and not self_diff and not twin_diff:
+            # Never leave a twin card with empty diff & empty note
+            s_a, s_b = k_map[k]["strokes"], t_it["strokes"]
+            note = f"{k} ({k_map[k]['keyword']}, {s_a} strokes) vs {tk} ({t_it['keyword']}, {s_b} strokes)"
+        return {
+            "k": tk,
+            "kw": t_it["keyword"],
+            "ms": all_ms,
+            "r": t_it["primary_reading"],
+            "rs": all_rs,
+            "shared": shared,
+            "selfDiff": self_diff,
+            "twinDiff": twin_diff,
+            "note": note,
+            "strokes": t_it["strokes"],
+        }
+
+    stats = {"total": len(kanji_items), "filled_zero": 0, "visual_edges": 0, "meaning_edges": 0, "still_zero": 0}
+    for k, it in k_map.items():
+        was_zero = not orig_vis[k]
+        chosen: list[str] = []
+        seen: set[str] = {k}
+
+        def add_vis(tk: str) -> None:
+            if tk in all_ks and tk not in seen and len(chosen) < max_visual_twins:
+                seen.add(tk)
+                chosen.append(tk)
+
+        # 1. Existing visual twins first (preserve proven WaniKani/sim_tsv links)
+        for tk in orig_vis[k]:
+            add_vis(tk)
+
+        # 2. Curated ATOMIC_DIFF_NOTES pairs (sorted by frequency/level so core lookalikes like 事<->専/当 land cleanly)
+        for tk in sorted(atomic_links.get(k, ()), key=lambda t: (k_map[t]["level"], k_map[t]["jiten_rank"])):
+            add_vis(tk)
+
+        # 3. Reverse-mentioned visual twins (restore symmetry for twins that already list `k`!)
+        for tk in sorted(rev_vis.get(k, ()), key=lambda t: (k_map[t]["level"], k_map[t]["jiten_rank"])):
+            add_vis(tk)
+
+        # 4. Visual glyph similarity + component containment fallback when a kanji still has < 2 visual twins
+        if len(chosen) < 2 and visual_sim:
+            target_n = 3 if not chosen else 2
+            for sc, sim, tk in visual_sim.get(k, ()):
+                if len(chosen) >= target_n:
+                    break
+                if sim >= 0.62 or sc >= 0.72:
+                    add_vis(tk)
+
+        # 5. Final structural fallback if still 0 (component containment or shared components)
+        if not chosen:
+            fb: list[tuple[int, int, str]] = []
+            st_k = it["strokes"]
+            c_glyphs = {c["g"] for c in comp_list_by_k[k]}
+            for m in comp_inv.get(k, ()):
+                if m in all_ks and m not in seen:
+                    fb.append((0, abs(k_map[m]["strokes"] - st_k), m))
+            for g in c_glyphs:
+                if g in all_ks and g not in seen:
+                    fb.append((1, abs(k_map[g]["strokes"] - st_k), g))
+                for m in comp_inv.get(g, ()):
+                    if m in all_ks and m not in seen:
+                        fb.append((2, abs(k_map[m]["strokes"] - st_k), m))
+            fb.sort(key=lambda x: (x[0], x[1], k_map[x[2]]["jiten_rank"]))
+            for _, _, tk in fb:
+                if len(chosen) >= 3:
+                    break
+                add_vis(tk)
+
+        # Reorder slightly so curated ATOMIC_DIFF_NOTES pairs appear near the front
+        chosen_entries = [make_entry(k, tk, "visual") for tk in chosen]
+
+        # Append curated meaning-contrast twins (skipping any already in visual twins)
+        meaning_entries = []
+        for tk in meaning_links.get(k, ()):
+            if tk not in seen and len(meaning_entries) < max_meaning_twins:
+                seen.add(tk)
+                meaning_entries.append(make_entry(k, tk, "meaning"))
+
+        it["confusables"] = chosen_entries + meaning_entries
+        stats["visual_edges"] += len(chosen_entries)
+        stats["meaning_edges"] += len(meaning_entries)
+        if was_zero and chosen_entries:
+            stats["filled_zero"] += 1
+        if not it["confusables"]:
+            stats["still_zero"] += 1
+
+    return stats
 

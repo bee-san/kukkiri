@@ -8,6 +8,7 @@
   "other_deck_mature_days": 21,
   "auto_enable_twin_picker_on_lapses": true,
   "twin_picker_lapse_threshold": 2,
+  "twin_picker_again_threshold": 3,
   "auto_retire_twin_picker": true,
   "twin_picker_retire_days": 21,
   "font_randomization_enabled": true,
