@@ -36,7 +36,7 @@ KUKKIRI_VOCAB_FIELDS = [
 
 VOCAB_FRONT = (
     """<!-- kukkiri_vocab: Front (Typed Reading) -->
-<div class="kv-canvas kv-fade" data-side="front">
+<div class="kv-canvas" data-side="front">
   <div class="kv-meta-row">
     <span id="kv-lvl-lbl">{{#Level}}Level {{Level}}{{/Level}}</span>
     <span></span>
@@ -63,13 +63,18 @@ VOCAB_FRONT = (
   // Optional Sentence-on-Front mode (shown by default; toggleable in card prefs)
   var frontSentEl = document.getElementById("kv-front-sent");
   if (frontSentEl) {
-    try {
-      var rawP = window.localStorage && window.localStorage.getItem("kukkiri_vocab_prefs_v1");
-      if (rawP) {
-        var objP = JSON.parse(rawP);
-        if (objP && objP.frontSent === false) frontSentEl.style.display = "none";
-      }
-    } catch (e) {}
+    var cachedP = window.__kwkVocabPrefsCache;
+    if (cachedP && typeof cachedP.frontSent === "boolean") {
+      if (cachedP.frontSent === false) frontSentEl.style.display = "none";
+    } else {
+      try {
+        var rawP = window.localStorage && window.localStorage.getItem("kukkiri_vocab_prefs_v1");
+        if (rawP) {
+          var objP = JSON.parse(rawP);
+          if (objP && objP.frontSent === false) frontSentEl.style.display = "none";
+        }
+      } catch (e) {}
+    }
   }
   if (window.__kwkFont) {
     window.__kwkFont.applyFront([".kv-front-word", ".kv-front-sent"]);
@@ -82,7 +87,7 @@ VOCAB_FRONT = (
 
 VOCAB_BACK = (
     """<!-- kukkiri_vocab: Back -->
-<div class="kv-canvas kv-fade" id="kv-root" data-side="back">
+<div class="kv-canvas" id="kv-root" data-side="back">
   <div class="kv-meta-row">
     <span id="kv-lvl-lbl">{{#Level}}Level {{Level}}{{/Level}}</span>
     <div class="kv-meta-right">

@@ -108,10 +108,13 @@ SHARED_FONT_JS = r"""
   ];
 
   function isEnabled() {
+    if (typeof window.__kwkFontEnabledCache === "boolean") {
+      return window.__kwkFontEnabledCache;
+    }
     try {
       var raw = window.localStorage && window.localStorage.getItem(KEY);
-      if (raw === "1") return true;
-      if (raw === "0") return false;
+      if (raw === "1") { window.__kwkFontEnabledCache = true; return true; }
+      if (raw === "0") { window.__kwkFontEnabledCache = false; return false; }
     } catch (e) {}
     if (typeof window.__kukkiriFontRandDefault === "boolean") {
       return window.__kukkiriFontRandDefault;
@@ -120,6 +123,7 @@ SHARED_FONT_JS = r"""
   }
 
   function setEnabled(on) {
+    window.__kwkFontEnabledCache = !!on;
     try {
       if (window.localStorage) window.localStorage.setItem(KEY, on ? "1" : "0");
     } catch (e) {}
@@ -391,7 +395,12 @@ SHARED_KANA_JS = r"""
           try { input.setSelectionRange(before.length, before.length); } catch (e) {}
         }
       });
-      setTimeout(function () { try { input.focus(); } catch (e) {} }, 40);
+      try { input.focus(); } catch (e) {}
+      if (typeof requestAnimationFrame === "function") {
+        requestAnimationFrame(function () {
+          if (document.activeElement !== input) { try { input.focus(); } catch (e) {} }
+        });
+      }
     };
   }
 })();

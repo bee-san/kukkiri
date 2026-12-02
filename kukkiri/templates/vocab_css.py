@@ -71,12 +71,6 @@ body, .card {
   text-align: left;
 }
 
-@keyframes kvFade {
-  from { opacity: 0; transform: translateY(3px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.kv-fade { animation: kvFade 0.16s ease-out; }
-
 .kv-canvas {
   max-width: 44rem;
   margin: 0 auto;

@@ -31,12 +31,27 @@ FONTS_DIR = USER_FILES_DIR / "fonts"
 NOTES_BACKUP_PATH = USER_FILES_DIR / "personal_notes_backup.json"
 
 
+_CFG_CACHE: dict | None = None
+_FONT_BUNDLE_CACHE: tuple[str, str, str] | None = None  # (css_rules, pool_json, pkg)
+
+
+def _invalidate_caches() -> None:
+    global _CFG_CACHE, _FONT_BUNDLE_CACHE
+    _CFG_CACHE = None
+    _FONT_BUNDLE_CACHE = None
+
+
 def _get_cfg() -> dict:
-    return merge_config(mw.addonManager.getConfig(__name__))
+    global _CFG_CACHE
+    if _CFG_CACHE is None:
+        _CFG_CACHE = merge_config(mw.addonManager.getConfig(__name__))
+    return _CFG_CACHE
 
 
 def _save_cfg(cfg: dict) -> None:
+    global _CFG_CACHE
     mw.addonManager.writeConfig(__name__, cfg)
+    _CFG_CACHE = merge_config(cfg)
 
 
 def _addon_pkg_name() -> str:
@@ -69,8 +84,42 @@ def _available_game_fonts() -> list[dict[str, str]]:
     return out
 
 
+def _get_font_bundle() -> tuple[str, str]:
+    """Build and cache (css_rules, pool_json) so card flips perform zero disk I/O."""
+    global _FONT_BUNDLE_CACHE
+    pkg = _addon_pkg_name()
+    if _FONT_BUNDLE_CACHE is not None and _FONT_BUNDLE_CACHE[2] == pkg:
+        return _FONT_BUNDLE_CACHE[0], _FONT_BUNDLE_CACHE[1]
+
+    game_fonts = _available_game_fonts()
+    css_rules: list[str] = []
+    pool: list[dict[str, str]] = []
+    for gf in game_fonts:
+        url = f"/_addons/{pkg}/user_files/fonts/{gf['_active_file']}"
+        fmt = gf["_format"]
+        ext = gf["_ext"]
+        gate_fam = f"Gate{gf['family']}"
+        css_rules.append(
+            f'@font-face{{font-family:"{gate_fam}";'
+            f'src:url("{url}") format("{fmt}"),url("_kukkiri_font_{gf["id"]}{ext}") format("{fmt}");'
+            f'font-display:swap;}}'
+        )
+        pool.append(
+            {
+                "id": gf["id"],
+                "label": gf["label"],
+                "stack": f'"{gate_fam}", "{gf["family"]}", {gf["fallback"]}',
+            }
+        )
+    pool.extend(CURATED_SYSTEM_FONTS)
+    css_str = "".join(css_rules)
+    pool_json = json.dumps(pool, ensure_ascii=False).replace("</", "<\\/")
+    _FONT_BUNDLE_CACHE = (css_str, pool_json, pkg)
+    return css_str, pool_json
+
+
 def _inject_kukkiri_fonts(text: str, card, kind: str) -> str:
-    """Inject @font-face rules for local real game/VN fonts, font shuffler config, and inline PersonalNotes bridge flag."""
+    """Inject persistent @font-face rules (once into <head>), font shuffler config, and PersonalNotes bridge flag."""
     try:
         nt = card.note_type()
         nt_name = nt["name"] if nt else ""
@@ -80,41 +129,29 @@ def _inject_kukkiri_fonts(text: str, card, kind: str) -> str:
         return text
 
     cfg = _get_cfg()
-    pkg = _addon_pkg_name()
-    game_fonts = _available_game_fonts()
-
-    css_rules: list[str] = []
-    pool: list[dict[str, str]] = []
-    for gf in game_fonts:
-        url = f"/_addons/{pkg}/user_files/fonts/{gf['_active_file']}"
-        fmt = gf["_format"]
-        ext = gf["_ext"]
-        css_rules.append(
-            f'@font-face{{font-family:"{gf["family"]}";'
-            f'src:url("{url}") format("{fmt}"),url("_kukkiri_font_{gf["id"]}{ext}") format("{fmt}");'
-            f'font-display:swap;}}'
-        )
-        pool.append(
-            {
-                "id": gf["id"],
-                "label": gf["label"],
-                "stack": f'"{gf["family"]}", {gf["fallback"]}',
-            }
-        )
-    pool.extend(CURATED_SYSTEM_FONTS)
+    css_str, pool_json = _get_font_bundle()
 
     enabled_js = "true" if cfg.get("font_randomization_enabled", True) else "false"
     can_edit_js = "true" if kind == "reviewAnswer" else "false"
-    pool_json = json.dumps(pool, ensure_ascii=False).replace("</", "<\\/")
-    style_tag = f"<style id='kukkiri-gate-fonts'>{''.join(css_rules)}</style>" if css_rules else ""
+    # Install @font-face rules ONCE into document.head (outside #qa) so Anki never tears them down between flips
+    head_css_js = ""
+    if css_str:
+        css_json = json.dumps(css_str, ensure_ascii=False).replace("</", "<\\/")
+        head_css_js = (
+            'if(!document.getElementById("kukkiri-gate-fonts")){'
+            'var s=document.createElement("style");s.id="kukkiri-gate-fonts";'
+            f"s.textContent={css_json};(document.head||document.documentElement).appendChild(s);"
+            "}"
+        )
     script_tag = (
         f"<script>(function(){{"
+        f"{head_css_js}"
         f"window.__kukkiriGateActive={can_edit_js};"
         f"window.__kukkiriAddonFonts={pool_json};"
         f"window.__kukkiriFontRandDefault={enabled_js};"
         f"}})();</script>"
     )
-    return style_tag + script_tag + text
+    return script_tag + text
 
 
 def _on_js_message(handled: tuple[bool, object], message: str, context) -> tuple[bool, object]:
@@ -280,6 +317,7 @@ def prompt_mark_levels_known() -> None:
 
 
 def sync_fonts_to_mobile_media() -> None:
+    _invalidate_caches()
     if not mw.col:
         return
     game_fonts = _available_game_fonts()
@@ -327,6 +365,7 @@ def run_personal_notes_sync() -> None:
 
 
 def _on_auto_hook(*_args, **_kwargs) -> None:
+    _invalidate_caches()
     cfg = _get_cfg()
     if cfg.get("auto_sync_on_review_end", True):
         run_sync(silent=True, sync_pnotes=True)

@@ -272,6 +272,19 @@ SHARED_VOCAB_JS = (
 
   var PREFS_KEY = "kukkiri_vocab_prefs_v1";
   function loadPrefs() {
+    if (window.__kwkVocabPrefsCache) {
+      var c = window.__kwkVocabPrefsCache;
+      return {
+        furiMode: c.furiMode,
+        showGram: c.showGram,
+        pitchColor: c.pitchColor,
+        showTrans: c.showTrans,
+        frontSent: c.frontSent,
+        dictTab: c.dictTab,
+        dictLang: c.dictLang,
+        dictOpen: c.dictOpen
+      };
+    }
     var def = {
       furiMode: "hover",
       showGram: true,
@@ -298,10 +311,12 @@ SHARED_VOCAB_JS = (
         }
       }
     } catch (e) {}
+    window.__kwkVocabPrefsCache = def;
     return def;
   }
 
   function savePrefs(p) {
+    window.__kwkVocabPrefsCache = p;
     try {
       if (window.localStorage) window.localStorage.setItem(PREFS_KEY, JSON.stringify(p));
     } catch (e) {}

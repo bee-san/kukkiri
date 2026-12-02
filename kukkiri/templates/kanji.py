@@ -111,7 +111,12 @@ MEANING_FRONT = (
       if (e.key !== "Enter") e.stopPropagation();
     });
   });
-  setTimeout(function () { try { input.focus(); } catch (e) {} }, 40);
+  try { input.focus(); } catch (e) {}
+  if (typeof requestAnimationFrame === "function") {
+    requestAnimationFrame(function () {
+      if (document.activeElement !== input) { try { input.focus(); } catch (e) {} }
+    });
+  }
 })();
 </script>
 """

@@ -322,7 +322,7 @@ body, .card {
 .kwk-badge-reading { background: linear-gradient(135deg, #6d4ec4, #4c3399); }
 .kwk-badge-vocab   { background: linear-gradient(135deg, #1f8a78, #146658); }
 .kwk-intro-hero, .kwk-intro-card {
-  background: var(--kwk-surface);
+  background: rgba(248, 236, 242, 0.96);
   border: 1px solid var(--kwk-border);
   border-radius: 18px;
   padding: 26px 22px;
@@ -330,10 +330,10 @@ body, .card {
   position: relative;
   overflow: hidden;
   box-shadow: 0 12px 32px rgba(74, 35, 53, 0.14);
-  backdrop-filter: blur(10px);
 }
 .nightMode .kwk-intro-hero, .night_mode .kwk-intro-hero,
 .nightMode .kwk-intro-card, .night_mode .kwk-intro-card {
+  background: rgba(39, 27, 35, 0.96);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
 }
 .kwk-intro-card { text-align: left; }
