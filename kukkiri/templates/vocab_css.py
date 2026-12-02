@@ -411,7 +411,6 @@ body, .card {
   box-shadow: var(--kv-shadow);
   padding: 13px 15px;
   text-align: left;
-  animation: kvFade 0.12s ease-out;
 }
 .kv-fk-head { display: flex; align-items: center; gap: 13px; }
 .kv-fk-char { font-family: var(--kv-font-jp); font-size: 44px; line-height: 1; color: var(--kv-ink); flex-shrink: 0; }
