@@ -133,21 +133,21 @@ body, .card {
 }
 .kwk-hero-back.is-good {
   border: 2px solid var(--kwk-good);
-  background: rgba(46, 139, 87, 0.10);
-  box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.12);
+  background: linear-gradient(rgba(46, 139, 87, 0.11), rgba(46, 139, 87, 0.11)), var(--kwk-surface);
+  box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.14);
 }
 .kwk-hero-back.is-bad {
   border: 2px solid var(--kwk-bad);
-  background: rgba(192, 57, 43, 0.10);
-  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12);
+  background: linear-gradient(rgba(192, 57, 43, 0.11), rgba(192, 57, 43, 0.11)), var(--kwk-surface);
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.14);
 }
 .nightMode .kwk-hero-back.is-good, .night_mode .kwk-hero-back.is-good {
-  background: rgba(74, 222, 128, 0.10);
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.14);
+  background: linear-gradient(rgba(74, 222, 128, 0.12), rgba(74, 222, 128, 0.12)), var(--kwk-surface);
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.16);
 }
 .nightMode .kwk-hero-back.is-bad, .night_mode .kwk-hero-back.is-bad {
-  background: rgba(248, 113, 113, 0.11);
-  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.15);
+  background: linear-gradient(rgba(248, 113, 113, 0.13), rgba(248, 113, 113, 0.13)), var(--kwk-surface);
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.16);
 }
 
 .kwk-kanji {

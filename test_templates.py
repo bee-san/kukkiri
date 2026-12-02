@@ -80,6 +80,22 @@ r = K.gradeMeaning("hold", ["cold", "chill"], ["れい"], closeTwins);
 assert.strictEqual(r.status, "trap", "Exact twin match MUST trigger trap before fuzzy forgiveness!");
 assert.strictEqual(r.twin.k, "持");
 
+// Inflected English Lookalike Trap detection (e.g. typing "writing" / "wrote" / "books" on 事 catches 書 = write!)
+const kotoTwins = [
+  { k: "書", kw: "write", ms: ["write", "book", "document"], r: "しょ", rs: ["しょ", "か"] },
+  { k: "急", kw: "hurry", ms: ["hurry", "sudden"], r: "きゅう", rs: ["きゅう", "いそ"] },
+];
+r = K.gradeMeaning("writing", ["occurrence", "matter", "thing"], ["じ", "こと"], kotoTwins);
+assert.strictEqual(r.status, "trap", "Inflected 'writing' on 事 must trigger Lookalike Trap for 書!");
+assert.strictEqual(r.twin.k, "書");
+assert.strictEqual(K.gradeMeaning("wrote", ["occurrence"], ["じ"], kotoTwins).twin.k, "書");
+assert.strictEqual(K.gradeMeaning("books", ["occurrence"], ["じ"], kotoTwins).twin.k, "書");
+assert.strictEqual(K.gradeMeaning("hurrying", ["occurrence"], ["じ"], kotoTwins).twin.k, "急");
+// Inflected form on the target kanji itself passes cleanly as good
+assert.strictEqual(K.gradeMeaning("writing", ["write", "book"], ["しょ"], []).status, "good");
+// Short CVC safety: "noting" must NOT falsely match "not"
+assert.strictEqual(K.gradeMeaning("noting", ["yes"], ["はい"], [{ k: "不", kw: "not", ms: ["not"], r: "ふ", rs: ["ふ"] }]).status, "bad");
+
 // Wrong mode (typed reading on meaning card)
 r = K.gradeMeaning("matsu", waitMeanings, waitReadings, waitTwins);
 assert.strictEqual(r.status, "wrong_mode");

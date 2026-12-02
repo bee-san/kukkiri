@@ -233,21 +233,21 @@ body, .card {
 }
 .kv-word-tile.is-good {
   border: 2px solid var(--kv-good);
-  background: rgba(22, 163, 74, 0.08);
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.10);
+  background: linear-gradient(rgba(22, 163, 74, 0.10), rgba(22, 163, 74, 0.10)), var(--kv-surface);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
 }
 .kv-word-tile.is-bad {
   border: 2px solid var(--kv-bad);
-  background: rgba(220, 38, 38, 0.08);
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.10);
+  background: linear-gradient(rgba(220, 38, 38, 0.10), rgba(220, 38, 38, 0.10)), var(--kv-surface);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
 }
 .nightMode .kv-word-tile.is-good, .night_mode .kv-word-tile.is-good {
-  background: rgba(74, 222, 128, 0.09);
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.12);
+  background: linear-gradient(rgba(74, 222, 128, 0.11), rgba(74, 222, 128, 0.11)), var(--kv-surface);
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.14);
 }
 .nightMode .kv-word-tile.is-bad, .night_mode .kv-word-tile.is-bad {
-  background: rgba(248, 113, 113, 0.10);
-  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.12);
+  background: linear-gradient(rgba(248, 113, 113, 0.12), rgba(248, 113, 113, 0.12)), var(--kv-surface);
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.14);
 }
 .kv-pic-tile {
   border-radius: 12px;

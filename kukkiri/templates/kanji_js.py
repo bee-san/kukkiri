@@ -49,6 +49,73 @@ SHARED_KWK_CORE_JS = (
     return 0;
   }
 
+  var IRREG_EN = {
+    wrote: "write", written: "write", held: "hold", spoke: "speak", spoken: "speak",
+    saw: "see", seen: "see", went: "go", gone: "go", came: "come", ate: "eat", eaten: "eat",
+    drank: "drink", drunk: "drink", ran: "run", knew: "know", known: "know", thought: "think",
+    bought: "buy", sold: "sell", made: "make", took: "take", taken: "take", gave: "give",
+    given: "give", told: "tell", heard: "hear", felt: "feel", kept: "keep", left: "leave",
+    found: "find", stood: "stand", sat: "sit", slept: "sleep", died: "die", flew: "fly",
+    flown: "fly", grew: "grow", grown: "grow", built: "build", sent: "send", spent: "spend",
+    lost: "lose", won: "win", broke: "break", broken: "break", chose: "choose", chosen: "choose",
+    fell: "fall", fallen: "fall", drew: "draw", drawn: "draw", drove: "drive", driven: "drive",
+    wore: "wear", worn: "wear", threw: "throw", thrown: "throw", caught: "catch", taught: "teach",
+    fought: "fight", brought: "bring", met: "meet", paid: "pay", said: "say", sang: "sing",
+    sung: "sing", swam: "swim", swum: "swim", began: "begin", begun: "begin", hid: "hide",
+    hidden: "hide", rode: "ride", ridden: "ride", rose: "rise", risen: "rise", shook: "shake",
+    shaken: "shake", shone: "shine", shot: "shoot", sank: "sink", sunk: "sink", stole: "steal",
+    stolen: "steal", struck: "strike", swore: "swear", sworn: "swear", tore: "tear", torn: "tear",
+    woke: "wake", woken: "wake", children: "child", men: "man", women: "woman", feet: "foot",
+    teeth: "tooth", mice: "mouse", people: "person", lives: "life", knives: "knife", wives: "wife"
+  };
+
+  // Generate safe English base-form candidates for single-word inflections (writing -> write, books -> book, running -> run)
+  function enStems(w) {
+    var out = [w];
+    if (!w || w.indexOf(" ") >= 0 || w.length < 3) return out;
+    if (IRREG_EN[w]) out.push(IRREG_EN[w]);
+    function add(s) { if (s && s.length >= 3 && out.indexOf(s) < 0) out.push(s); }
+    var isShortCvc = function (s) { return s.length === 3 && /^[^aeiou][aeiou][^aeiou]$/.test(s); };
+    if (/ying$/.test(w) && w.length >= 5) {
+      add(w.slice(0, -4) + "ie");
+      add(w.slice(0, -3));
+    } else if (/ing$/.test(w) && w.length >= 6) {
+      var b = w.slice(0, -3);
+      if (b.length >= 4 && b.charAt(b.length - 1) === b.charAt(b.length - 2)) {
+        add(b.slice(0, -1));
+      } else {
+        if (!isShortCvc(b)) add(b);
+        if (/[bcdfghjklmnpqrstvwxz]$/.test(b)) add(b + "e");
+      }
+    } else if (/ied$/.test(w) && w.length >= 5) {
+      add(w.slice(0, -3) + "y");
+    } else if (/ed$/.test(w) && w.length >= 5) {
+      var b2 = w.slice(0, -2);
+      if (b2.length >= 4 && b2.charAt(b2.length - 1) === b2.charAt(b2.length - 2)) {
+        add(b2.slice(0, -1));
+      } else {
+        if (!isShortCvc(b2)) add(b2);
+        add(b2 + "e");
+      }
+    } else if (/ies$/.test(w) && w.length >= 5) {
+      add(w.slice(0, -3) + "y");
+    } else if (/(?:ches|shes|xes|zes|ses)$/.test(w) && w.length >= 5) {
+      add(w.slice(0, -2));
+    } else if (/s$/.test(w) && !/ss$/.test(w) && w.length >= 4) {
+      add(w.slice(0, -1));
+    }
+    return out;
+  }
+
+  function stemsOverlap(a, b) {
+    if (!a || !b || a.indexOf(" ") >= 0 || b.indexOf(" ") >= 0) return false;
+    var sa = enStems(a), sb = enStems(b);
+    for (var i = 0; i < sa.length; i++) {
+      if (sb.indexOf(sa[i]) >= 0) return true;
+    }
+    return false;
+  }
+
 
   // Grade a Kanji Meaning answer with Lookalike Trap detection BEFORE fuzzy forgiveness
   function gradeMeaning(typedRaw, acceptedMeanings, acceptedReadings, confusables) {
@@ -111,9 +178,29 @@ SHARED_KWK_CORE_JS = (
       };
     }
 
-    // 4. Fuzzy Lookalike Trap check (distance 1 on twin's keyword >= 5 chars)
+    // 3b. Inflection/stem match on accepted meanings (e.g. "writing" for "write", "books" for "book")
+    for (var s1 = 0; s1 < accList.length; s1++) {
+      if (stemsOverlap(nt, accList[s1].norm)) {
+        return {
+          status: "good",
+          typed: typedRaw,
+          matchIdx: accList[s1].idx,
+          matched: accList[s1].raw,
+          fuzzy: false
+        };
+      }
+    }
+
+    // 4. Inflection/stem + fuzzy Lookalike Trap check (e.g. "writing" / "wrote" / "books" on 事 catches 書 = write!)
     for (var c2 = 0; c2 < confusables.length; c2++) {
       var tw2 = confusables[c2];
+      var twMs2 = [tw2.kw].concat(tw2.ms || []);
+      for (var m2 = 0; m2 < twMs2.length; m2++) {
+        var ntm2 = normMeaning(twMs2[m2]);
+        if (ntm2 && stemsOverlap(nt, ntm2)) {
+          return { status: "trap", typed: typedRaw, twin: tw2, trapKind: "meaning" };
+        }
+      }
       var nkw = normMeaning(tw2.kw);
       if (nkw.length >= 5 && editDist(nt, nkw) <= 1) {
         return { status: "trap", typed: typedRaw, twin: tw2, trapKind: "meaning" };
