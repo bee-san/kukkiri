@@ -51,6 +51,7 @@ sys.path.insert(0, str(BASE_DIR))
 sys.path.insert(0, str(BASE_DIR / "tools"))
 import templates
 from grammar_breakdown import GrammarMatcher, format_grammar_breakdown_html
+from personal_dicts import build_personal_dict_cache, mora_count as _mora_count, shorten_main_def as _shorten_main_def
 
 
 def media_names(fields: str) -> list[str]:
@@ -251,13 +252,87 @@ def format_kanji_hover_entry(k_item: dict) -> dict:
     }
 
 
-def build_vocab_confusables(item: dict, kanji_map: dict[str, dict], vocab_map: dict[str, dict]) -> list[dict]:
-    """Find real twin-word lookalikes formed by swapping one kanji for its visual twin."""
+VERB_ENDINGS = set("うくぐすつぬぶむる")
+
+
+def _kanji_verb_prefix(expr: str) -> str:
+    """Return leading 1–2 kanji stem for a pure kanji+kana verb (e.g. '決める' -> '決'), else ''."""
+    if len(expr) < 2 or expr[-1] not in VERB_ENDINGS or not KANJI_CHAR_RE.match(expr[0]):
+        return ""
+    i = 0
+    while i < len(expr) and KANJI_CHAR_RE.match(expr[i]):
+        i += 1
+    if not (1 <= i <= 2 and i < len(expr)):
+        return ""
+    if KANJI_CHAR_RE.search(expr[i:]):
+        return ""
+    return expr[:i]
+
+
+def _common_prefix_len(a: str, b: str) -> int:
+    n = 0
+    for ca, cb in zip(a, b):
+        if ca != cb:
+            break
+        n += 1
+    return n
+
+
+def build_verb_pair_index(
+    vocab_items: list[dict],
+    personal_dicts: dict[str, dict[str, str]],
+) -> dict[str, list[tuple[dict, str, str]]]:
+    """
+    Map each verb expression to its best opposite-transitivity partner(s) sharing the same kanji stem,
+    using authoritative `vi`/`vt` POS tags from Sankoku 8 / Daijirin 4 and reading-stem similarity.
+    """
+    by_prefix: dict[str, list[tuple[dict, str, str]]] = {}
+    for v in vocab_items:
+        pref = _kanji_verb_prefix(v["expr"])
+        if not pref:
+            continue
+        rdg = _kata_to_hira(v.get("primary_reading", ""))
+        tr = (personal_dicts.get(f"{v['expr']}|{rdg}") or {}).get("trans", "")
+        if tr in ("vi", "vt"):
+            by_prefix.setdefault(pref, []).append((v, rdg, tr))
+
+    index: dict[str, list[tuple[dict, str, str]]] = {}
+    for pref, group in by_prefix.items():
+        vis = [x for x in group if x[2] == "vi"]
+        vts = [x for x in group if x[2] == "vt"]
+        if not vis or not vts:
+            continue
+        for v, rdg, tr in group:
+            opposites = vts if tr == "vi" else vis
+            # Score by reading prefix similarity & close okurigana length so e.g. 分かれる pairs with 分ける, not 分かる.
+            scored = sorted(
+                opposites,
+                key=lambda o: (
+                    -_common_prefix_len(rdg, o[1]),
+                    abs(len(rdg) - len(o[1])),
+                    o[0].get("jiten_rank") or 999999,
+                ),
+            )
+            # Keep pairs that actually share their initial stem reading (avoids unrelated kun readings of same kanji).
+            good = [o for o in scored if _common_prefix_len(rdg, o[1]) >= 1]
+            if good:
+                index[v["expr"]] = [(good[0][0], tr, good[0][2])]
+    return index
+
+
+def build_vocab_confusables(
+    item: dict,
+    kanji_map: dict[str, dict],
+    vocab_map: dict[str, dict],
+    verb_pairs: dict[str, list[tuple[dict, str, str]]] | None = None,
+) -> list[dict]:
+    """Find twin-kanji lookalikes, swapped 2-kanji compounds, and transitive/intransitive verb pairs."""
     expr = item["expr"]
     acc = {_kata_to_hira(r) for r in item.get("accepted_readings") or [item.get("primary_reading", "")]}
     out: list[dict] = []
     seen: set[str] = {expr}
 
+    # 1. Visual twin-kanji lookalikes (highest priority — fights kanji blindness)
     for k in item.get("kanji") or []:
         ki = kanji_map.get(k)
         if not ki:
@@ -282,10 +357,11 @@ def build_vocab_confusables(item: dict, kanji_map: dict[str, dict], vocab_map: d
 
             out.append(
                 {
+                    "kind": "twin",
                     "word": alt_expr,
                     "reading": tv.get("primary_reading", ""),
                     "readings": tv_rdgs,
-                    "def": tv.get("main_def", ""),
+                    "def": _shorten_main_def(tv.get("main_def", ""), tv.get("in_manabi", False)),
                     "selfK": k,
                     "selfKw": ki.get("keyword", ""),
                     "selfRad": sd.get("g", "") if sd else "",
@@ -297,9 +373,57 @@ def build_vocab_confusables(item: dict, kanji_map: dict[str, dict], vocab_map: d
                     "note": tw.get("note", ""),
                 }
             )
-            if len(out) >= 4:
-                return out
-    return out
+            if len(out) >= 3:
+                break
+        if len(out) >= 3:
+            break
+
+    # 2. Swapped 2-kanji compounds (e.g. 会社 <-> 社会, 実現 <-> 現実, 段階 <-> 階段)
+    if len(expr) == 2 and expr[0] != expr[1] and KANJI_CHAR_RE.match(expr[0]) and KANJI_CHAR_RE.match(expr[1]):
+        rev = expr[1] + expr[0]
+        if rev not in seen and rev in vocab_map:
+            tv = vocab_map[rev]
+            tv_rdgs = [_kata_to_hira(r) for r in tv.get("accepted_readings") or [tv.get("primary_reading", "")]]
+            if not any(r in acc for r in tv_rdgs):
+                seen.add(rev)
+                out.append(
+                    {
+                        "kind": "swap",
+                        "word": rev,
+                        "reading": tv.get("primary_reading", ""),
+                        "readings": tv_rdgs,
+                        "def": _shorten_main_def(tv.get("main_def", ""), tv.get("in_manabi", False)),
+                        "selfK": expr,
+                        "twinK": rev,
+                        "note": f"Same kanji in reverse order: {expr} vs {rev}",
+                    }
+                )
+
+    # 3. Verified transitive / intransitive verb pairs sharing a kanji stem (e.g. 合う <-> 合わせる)
+    if verb_pairs and expr in verb_pairs:
+        for tv, self_tr, twin_tr in verb_pairs[expr]:
+            alt_expr = tv["expr"]
+            if alt_expr in seen:
+                continue
+            tv_rdgs = [_kata_to_hira(r) for r in tv.get("accepted_readings") or [tv.get("primary_reading", "")]]
+            if any(r in acc for r in tv_rdgs):
+                continue
+            seen.add(alt_expr)
+            out.append(
+                {
+                    "kind": "pair",
+                    "word": alt_expr,
+                    "reading": tv.get("primary_reading", ""),
+                    "readings": tv_rdgs,
+                    "def": _shorten_main_def(tv.get("main_def", ""), tv.get("in_manabi", False)),
+                    "selfK": _kanji_verb_prefix(expr) or expr[0],
+                    "twinK": _kanji_verb_prefix(alt_expr) or alt_expr[0],
+                    "selfTrans": self_tr,
+                    "twinTrans": twin_tr,
+                }
+            )
+
+    return out[:4]
 
 
 def format_sentence_words(words: list[list[str]]) -> str:
@@ -395,11 +519,17 @@ def build_apkg(
                     item["sentence_grammar"] = pts
 
     kanji_map = {x["kanji"]: x for x in items if x["kind"] == "kanji"}
-    vocab_map = {x["expr"]: x for x in items if x["kind"] == "vocab"}
+    vocab_items = [x for x in items if x["kind"] == "vocab"]
+    vocab_map = {x["expr"]: x for x in vocab_items}
     kanji_kw_map = {k: v["keyword"] for k, v in kanji_map.items()}
     kanji_hover_cache = {k: format_kanji_hover_entry(v) for k, v in kanji_map.items()}
     jiten = load_jiten()
     pitch_pair = load_kanjium_pitch()
+    # Load Sankoku 8 + Daijirin 4 enrichment cache (fast <0.5s when cached; skipped on tiny synthetic unit tests)
+    personal_dicts: dict[str, dict[str, str]] = {}
+    if not legacy_kiku and len(vocab_items) >= 50:
+        personal_dicts = build_personal_dict_cache(vocab_items)
+    verb_pairs = build_verb_pair_index(vocab_items, personal_dicts) if not legacy_kiku else {}
 
     unlock_counts: dict[str, int] = {}
     for x in items:
@@ -523,12 +653,32 @@ def build_apkg(
                     note["ReadingsJson"] = safe_json_for_script(item["display_readings"])
                     note["ComponentsJson"] = safe_json_for_script(item["components"])
                     note["ConfusablesJson"] = safe_json_for_script(item["confusables"])
-                    note["AnchorWordsJson"] = safe_json_for_script(item["anchor_words"])
+                    # Enrich each anchor word with its already-bundled word audio filename (0 extra bytes) & pitch
+                    enriched_anchors = []
+                    for aw in item["anchor_words"]:
+                        aw_copy = dict(aw)
+                        v_ref = vocab_map.get(aw.get("expr", ""))
+                        if v_ref:
+                            ea_m = SOUND_RE.search(v_ref.get("expression_audio", ""))
+                            if ea_m:
+                                aw_copy["audio"] = ea_m.group(1)
+                            v_rdg = _kata_to_hira(v_ref.get("primary_reading", ""))
+                            aw_pitch = (
+                                v_ref.get("pitch_pos")
+                                or pitch_pair.get((v_ref["expr"], v_rdg))
+                                or (personal_dicts.get(f"{v_ref['expr']}|{v_rdg}") or {}).get("pitch")
+                                or ""
+                            )
+                            if aw_pitch:
+                                aw_copy["pitch"] = str(aw_pitch)
+                        enriched_anchors.append(aw_copy)
+                    note["AnchorWordsJson"] = safe_json_for_script(enriched_anchors)
                     note["Level"] = lvl_str
                     note["Meta"] = format_kanji_meta(item)
                     note["HasTwins"] = has_twins
                     note["UnlockWordsCount"] = str(unlock_counts.get(k, 0))
                     note["EnableTwinPicker"] = ""
+                    note["PersonalNotes"] = ""
 
                     note.tags = [
                         "kukkiri",
@@ -554,7 +704,11 @@ def build_apkg(
                     note["ExpressionFurigana"] = item["furigana"]
                     note["ExpressionReading"] = item["primary_reading"]
                     note["AcceptedReadings"] = "/".join(item["accepted_readings"])
-                    note["MainDefinition"] = item["main_def"]
+                    note["MainDefinition"] = (
+                        item["main_def"]
+                        if legacy_kiku
+                        else _shorten_main_def(item["main_def"], item.get("in_manabi", False))
+                    )
                     note["ExpressionAudio"] = item.get("expression_audio", "")
                     note["Sentence"] = item.get("sentence", "")
                     note["SentenceFurigana"] = item.get("sentence_furigana", "")
@@ -574,13 +728,21 @@ def build_apkg(
                         uk_kw = kanji_kw_map.get(uk, "")
                         note["MiscInfo"] = f"Level {cur_lvl} · {uk} ({uk_kw})"
                     else:
+                        pd_entry = personal_dicts.get(f"{expr}|{rdg_hira}") or {}
                         pitch_pos = (
                             item.get("pitch_pos")
                             or pitch_pair.get((expr, rdg_hira))
+                            or pd_entry.get("pitch")
                             or ""
                         )
+                        if pitch_pos and str(pitch_pos).isdigit():
+                            mc = _mora_count(rdg_hira)
+                            if mc > 0 and int(pitch_pos) > mc:
+                                pitch_pos = ""
                         note["PitchPosition"] = str(pitch_pos)
                         note["Glossary"] = format_clean_vocab_glossary(item)
+                        note["Sankoku"] = pd_entry.get("sk", "")
+                        note["Daijirin"] = pd_entry.get("dj", "")
                         note["WordGrammarJson"] = (
                             safe_json_for_script(item["word_grammar"]) if item.get("word_grammar") else ""
                         )
@@ -599,8 +761,9 @@ def build_apkg(
                                 hover_kanji[k_ch] = kanji_hover_cache[k_ch]
                         note["KanjiJson"] = safe_json_for_script(hover_kanji) if hover_kanji else ""
 
-                        v_confs = build_vocab_confusables(item, kanji_map, vocab_map)
+                        v_confs = build_vocab_confusables(item, kanji_map, vocab_map, verb_pairs=verb_pairs)
                         note["ConfusablesJson"] = safe_json_for_script(v_confs) if v_confs else ""
+                        note["PersonalNotes"] = ""
 
                     note.tags = [
                         "kukkiri",
@@ -666,7 +829,7 @@ def package_addon() -> Path:
     addon_out = DIST_DIR / "kukkiri_gate.ankiaddon"
     with zipfile.ZipFile(addon_out, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         for p in sorted(ADDON_SRC_DIR.rglob("*")):
-            if p.is_file() and "__pycache__" not in p.parts:
+            if p.is_file() and "__pycache__" not in p.parts and "user_files" not in p.parts:
                 zf.write(p, p.relative_to(ADDON_SRC_DIR))
     print(f"4. Packaged add-on {addon_out} ({addon_out.stat().st_size / 1024:.1f} KB)")
     return addon_out

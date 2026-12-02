@@ -7,3 +7,5 @@ __pycache__/
 *.part
 # Local secrets written by `elevenlabs onboard`
 /.env
+# Local add-on user files (harvested real game/VN fonts, personal notes backups) — never commit to git
+addon/kukkiri_gate/user_files/

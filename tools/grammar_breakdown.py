@@ -193,8 +193,11 @@ def clean_summary(summary: str, expression: str = "", max_len: int = 86) -> str:
     first_sent = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9「\"“(])", s, maxsplit=1)[0].strip()
     if 15 <= len(first_sent) <= max_len:
         s = first_sent
+    elif 15 <= len(first_sent) <= max_len + 54 and max_len >= 100:
+        s = first_sent
     s = s.rstrip(" ,;:-—–…")
     if len(s) > max_len:
+        # Prefer a clean clause break before hard-truncating mid-sentence.
         cut = s[: max_len - 1].rsplit(" ", 1)[0]
         if len(cut) < max_len // 2:
             cut = s[: max_len - 1]
@@ -572,7 +575,7 @@ class GrammarMatcher:
                 if len(parts) != 2 or min(len(p) for p in parts) < 2 or sum(len(p) for p in parts) < 4:
                     continue
                 pat = re.escape(parts[0]) + r"[^。、！？!?]{2,12}" + re.escape(parts[1])
-                gloss = clean_summary(rec.get("summary", ""), expr)
+                gloss = clean_summary(rec.get("summary", ""), expr, max_len=140)
                 if not gloss:
                     continue
                 seen_exprs.add(expr)
@@ -849,7 +852,7 @@ class GrammarMatcher:
             return None
         if len(rec.get("sources", [])) < 3:
             return None
-        gloss = clean_summary(rec.get("summary", ""), expr)
+        gloss = clean_summary(rec.get("summary", ""), expr, max_len=140)
         if not gloss:
             return None
         return {

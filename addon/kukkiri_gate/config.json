@@ -3,10 +3,15 @@
   "wk_lock_enabled": true,
   "guru_interval_days": 5,
   "require_both_meaning_and_reading": true,
+  "treat_suspended_kanji_as_known": true,
   "count_mature_other_decks": false,
   "other_deck_mature_days": 21,
   "auto_enable_twin_picker_on_lapses": true,
   "twin_picker_lapse_threshold": 2,
+  "auto_retire_twin_picker": true,
+  "twin_picker_retire_days": 21,
+  "font_randomization_enabled": true,
+  "protect_personal_notes": true,
   "auto_sync_on_review_end": true,
   "level60_celebrated": false
 }

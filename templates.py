@@ -853,7 +853,108 @@ KIKU_TYPED_KANJI_FIELDS = [
     "HasTwins",
     "UnlockWordsCount",
     "EnableTwinPicker",
+    "PersonalNotes",
 ]
+
+# Shared anti-kanji-blindness Font Randomizer (uses real game/VN OTFs via Kukkiri Gate add-on or
+# synced `_kukkiri_font_*.otf` files when present, gracefully falling back to diverse system fonts).
+SHARED_FONT_JS = r"""
+(function () {
+  if (window.__kwkFont) return;
+  var KEY = "kukkiri_font_rand_v1";
+  var FALLBACK_FONTS = [
+    { id: "tsukumin", label: "Tsukushi Mincho", stack: '"KukkiriTsukuMin", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", serif' },
+    { id: "matisse", label: "Matisse / BIZ Mincho", stack: '"KukkiriMatisse", "BIZ UDMincho", "Shippori Mincho", "Noto Serif JP", serif' },
+    { id: "rodin", label: "Rodin / Gothic", stack: '"KukkiriRodin", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Noto Sans JP", "BIZ UDGothic", sans-serif' },
+    { id: "tsukurd", label: "Tsukushi Round", stack: '"KukkiriTsukuRd", "Hiragino Maru Gothic ProN", "Meiryo", "Yu Gothic", sans-serif' },
+    { id: "anito", label: "Anito / Kyokasho", stack: '"KukkiriAnito", "UD Digi Kyokasho N-R", "UD Digi Kyokasho NK-R", "Klee One", serif' },
+    { id: "kyokasho", label: "UD Digi Kyokasho", stack: '"UD Digi Kyokasho N-R", "UD Digi Kyokasho NK-R", "Klee One", "Hiragino Maru Gothic ProN", serif' }
+  ];
+
+  function isEnabled() {
+    try {
+      var raw = window.localStorage && window.localStorage.getItem(KEY);
+      if (raw === "1") return true;
+      if (raw === "0") return false;
+    } catch (e) {}
+    if (typeof window.__kukkiriFontRandDefault === "boolean") {
+      return window.__kukkiriFontRandDefault;
+    }
+    return false;
+  }
+
+  function setEnabled(on) {
+    try {
+      if (window.localStorage) window.localStorage.setItem(KEY, on ? "1" : "0");
+    } catch (e) {}
+  }
+
+  function getPool() {
+    if (Array.isArray(window.__kukkiriAddonFonts) && window.__kukkiriAddonFonts.length) {
+      return window.__kukkiriAddonFonts;
+    }
+    return FALLBACK_FONTS;
+  }
+
+  function pickFont() {
+    var pool = getPool();
+    var prevId = window.__kukkiriLastFontId || "";
+    var idx = Math.floor(Math.random() * pool.length);
+    if (pool.length > 1 && pool[idx].id === prevId) {
+      idx = (idx + 1) % pool.length;
+    }
+    var picked = pool[idx];
+    window.__kukkiriLastFontId = picked.id;
+    window.__kukkiriCardFont = picked;
+    return picked;
+  }
+
+  function applyTo(selectors, fontObj) {
+    if (typeof document === "undefined") return;
+    for (var i = 0; i < selectors.length; i++) {
+      var els = document.querySelectorAll(selectors[i]);
+      for (var j = 0; j < els.length; j++) {
+        els[j].style.fontFamily = fontObj ? fontObj.stack : "";
+      }
+    }
+  }
+
+  function applyFront(selectors) {
+    if (!isEnabled()) {
+      window.__kukkiriCardFont = null;
+      applyTo(selectors, null);
+      return null;
+    }
+    var picked = pickFont();
+    applyTo(selectors, picked);
+    return picked;
+  }
+
+  function applyBack(selectors, badgeEl) {
+    if (!isEnabled()) {
+      applyTo(selectors, null);
+      if (badgeEl) { badgeEl.textContent = ""; badgeEl.style.display = "none"; }
+      return null;
+    }
+    var picked = window.__kukkiriCardFont || pickFont();
+    applyTo(selectors, picked);
+    if (badgeEl) {
+      badgeEl.textContent = picked.label || "";
+      badgeEl.style.display = picked.label ? "inline-flex" : "none";
+    }
+    return picked;
+  }
+
+  window.__kwkFont = {
+    isEnabled: isEnabled,
+    setEnabled: setEnabled,
+    getPool: getPool,
+    pickFont: pickFont,
+    applyFront: applyFront,
+    applyBack: applyBack
+  };
+})();
+"""
 
 # Shared romaji <-> kana engine (identical behavior to kiku_typed's __tmwKana + __ktRomaji)
 SHARED_KANA_JS = r"""
@@ -1362,13 +1463,41 @@ SHARED_KWK_CORE_JS = r"""
     renderRound();
   }
 
+  function playAnchorAudio(filename, btnEl) {
+    if (!filename || typeof Audio === "undefined") return;
+    try {
+      if (window.__kwkAnchorAudio) {
+        window.__kwkAnchorAudio.pause();
+        window.__kwkAnchorAudio.currentTime = 0;
+      }
+      var a = new Audio(filename);
+      window.__kwkAnchorAudio = a;
+      if (btnEl) {
+        btnEl.classList.add("is-playing");
+        var clear = function () { btnEl.classList.remove("is-playing"); };
+        a.addEventListener("ended", clear);
+        a.addEventListener("error", clear);
+      }
+      var p = a.play();
+      if (p && p.catch) p.catch(function () { if (btnEl) btnEl.classList.remove("is-playing"); });
+    } catch (e) {}
+  }
+
   function renderAnchorWords(container, words) {
     if (!container || !words || !words.length) return;
     var items = words.map(function (w) {
+      var audioBtn = w.audio
+        ? "<button type=\"button\" class=\"kwk-word-play\" data-audio=\"" + esc(w.audio) + "\" title=\"Play pronunciation\" aria-label=\"Play pronunciation\">▶</button>"
+        : "";
+      var pitchChip = (w.pitch != null && w.pitch !== "")
+        ? "<span class=\"kwk-word-pitch\">[" + esc(w.pitch) + "]</span>"
+        : "";
       return (
-        "<div class=\"kwk-word-pill\">" +
+        "<div class=\"kwk-word-pill" + (w.audio ? " has-audio" : "") + "\"" + (w.audio ? " data-audio=\"" + esc(w.audio) + "\"" : "") + ">" +
+          audioBtn +
           "<span class=\"kwk-word-expr\">" + esc(w.expr) + "</span>" +
           "<span class=\"kwk-word-rdg\">" + esc(w.rdg) + "</span>" +
+          pitchChip +
           "<span class=\"kwk-word-def\">" + esc(w.def) + "</span>" +
         "</div>"
       );
@@ -1376,6 +1505,22 @@ SHARED_KWK_CORE_JS = r"""
     container.innerHTML =
       "<div class=\"kwk-sec-head\"><span class=\"kwk-sec-title\">Anchor Words in Deck</span></div>" +
       "<div class=\"kwk-word-list\">" + items + "</div>";
+    var btns = container.querySelectorAll(".kwk-word-play");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var btn = ev.currentTarget;
+        playAnchorAudio(btn.getAttribute("data-audio"), btn);
+      });
+    }
+    var pills = container.querySelectorAll(".kwk-word-pill.has-audio");
+    for (var j = 0; j < pills.length; j++) {
+      pills[j].addEventListener("click", function (ev) {
+        if (window.getSelection && String(window.getSelection()).length) return;
+        var pill = ev.currentTarget;
+        playAnchorAudio(pill.getAttribute("data-audio"), pill.querySelector(".kwk-word-play"));
+      });
+    }
   }
 
   function renderReadingsRow(container, displayReadings, hitReading) {
@@ -1487,6 +1632,7 @@ MEANING_FRONT = (
     <span class="kwk-lvl" data-lvl="{{Level}}">LEVEL {{Level}}</span>
     <span class="kwk-badge kwk-badge-meaning">KANJI MEANING</span>
     {{#HasTwins}}<span class="kwk-twin-alert" title="Has visually similar twins — inspect radicals carefully">⚠ twins</span>{{/HasTwins}}
+    <button type="button" class="kwk-font-btn" id="kwk-font-btn" title="Toggle random Japanese fonts">Aa</button>
   </div>
 
   <div class="kwk-hero">
@@ -1501,8 +1647,29 @@ MEANING_FRONT = (
 <script>
 """
     + SHARED_LVL_DECORATE_JS
+    + "\n"
+    + SHARED_FONT_JS
     + r"""
 (function () {
+  var F = window.__kwkFont;
+  var fBtn = document.getElementById("kwk-font-btn");
+  function syncFontBtn() {
+    if (!F || !fBtn) return;
+    var on = F.isEnabled();
+    fBtn.classList.toggle("is-on", on);
+    fBtn.title = on ? "Font shuffle: ON (click to disable)" : "Font shuffle: OFF (click to enable)";
+  }
+  if (F) {
+    F.applyFront([".kwk-kanji"]);
+    syncFontBtn();
+    if (fBtn) {
+      fBtn.addEventListener("click", function () {
+        F.setEnabled(!F.isEnabled());
+        F.applyFront([".kwk-kanji"]);
+        syncFontBtn();
+      });
+    }
+  }
   var input = document.getElementById("typeans");
   if (!input || input.tagName !== "INPUT" || input.__kwkInit) return;
   input.__kwkInit = true;
@@ -1528,6 +1695,7 @@ MEANING_BACK = (
     <span class="kwk-lvl" data-lvl="{{Level}}">LEVEL {{Level}}</span>
     <span class="kwk-badge kwk-badge-meaning">KANJI MEANING</span>
     <span class="kwk-meta-top">{{Meta}}</span>
+    <span class="kwk-font-pill" id="kwk-font-pill" style="display:none"></span>
   </div>
 
   <div class="kwk-hero kwk-hero-back">
@@ -1541,6 +1709,13 @@ MEANING_BACK = (
 
   <div class="kwk-type-hidden">{{type:Keyword}}</div>
   <div id="kwk-trap-slot"></div>
+
+  {{#PersonalNotes}}
+  <div class="kwk-card-sec kwk-pnote-sec">
+    <div class="kwk-sec-head"><span class="kwk-sec-title">Personal Note / Mnemonic</span></div>
+    <div class="kwk-pnote-body">{{PersonalNotes}}</div>
+  </div>
+  {{/PersonalNotes}}
 
   <div class="kwk-card-sec" id="kwk-comp-sec" style="display:none">
     <div class="kwk-sec-head"><span class="kwk-sec-title">Components</span></div>
@@ -1570,10 +1745,13 @@ MEANING_BACK = (
 """
     + SHARED_KANA_JS
     + "\n"
+    + SHARED_FONT_JS
+    + "\n"
     + SHARED_KWK_CORE_JS
     + r"""
 (function () {
   var K = window.__kwk;
+  if (window.__kwkFont) window.__kwkFont.applyBack([".kwk-kanji"], document.getElementById("kwk-font-pill"));
   var kanji = (document.getElementById("kwk-d-kanji").textContent || "").trim();
   var kw = (document.getElementById("kwk-d-kw").textContent || "").trim();
   var pr = (document.getElementById("kwk-d-pr").textContent || "").trim();
@@ -1653,6 +1831,7 @@ READING_FRONT = (
     <span class="kwk-lvl" data-lvl="{{Level}}">LEVEL {{Level}}</span>
     <span class="kwk-badge kwk-badge-reading">KANJI READING</span>
     {{#HasTwins}}<span class="kwk-twin-alert" title="Has visually similar twins — inspect radicals carefully">⚠ twins</span>{{/HasTwins}}
+    <button type="button" class="kwk-font-btn" id="kwk-font-btn" title="Toggle random Japanese fonts">Aa</button>
   </div>
 
   <div class="kwk-hero">
@@ -1668,9 +1847,30 @@ READING_FRONT = (
 """
     + SHARED_LVL_DECORATE_JS
     + "\n"
+    + SHARED_FONT_JS
+    + "\n"
     + SHARED_KANA_JS
     + r"""
 (function () {
+  var F = window.__kwkFont;
+  var fBtn = document.getElementById("kwk-font-btn");
+  function syncFontBtn() {
+    if (!F || !fBtn) return;
+    var on = F.isEnabled();
+    fBtn.classList.toggle("is-on", on);
+    fBtn.title = on ? "Font shuffle: ON (click to disable)" : "Font shuffle: OFF (click to enable)";
+  }
+  if (F) {
+    F.applyFront([".kwk-kanji"]);
+    syncFontBtn();
+    if (fBtn) {
+      fBtn.addEventListener("click", function () {
+        F.setEnabled(!F.isEnabled());
+        F.applyFront([".kwk-kanji"]);
+        syncFontBtn();
+      });
+    }
+  }
   var convert = window.__tmwKana;
   window.__kwkLastRaw = "";
 
@@ -1734,6 +1934,7 @@ READING_BACK = (
     <span class="kwk-lvl" data-lvl="{{Level}}">LEVEL {{Level}}</span>
     <span class="kwk-badge kwk-badge-reading">KANJI READING</span>
     <span class="kwk-meta-top">{{Meta}}</span>
+    <span class="kwk-font-pill" id="kwk-font-pill" style="display:none"></span>
   </div>
 
   <div class="kwk-hero kwk-hero-back">
@@ -1748,6 +1949,13 @@ READING_BACK = (
 
   <div class="kwk-type-hidden">{{type:PrimaryReading}}</div>
   <div id="kwk-trap-slot"></div>
+
+  {{#PersonalNotes}}
+  <div class="kwk-card-sec kwk-pnote-sec">
+    <div class="kwk-sec-head"><span class="kwk-sec-title">Personal Note / Mnemonic</span></div>
+    <div class="kwk-pnote-body">{{PersonalNotes}}</div>
+  </div>
+  {{/PersonalNotes}}
 
   <div class="kwk-card-sec">
     <div class="kwk-sec-head"><span class="kwk-sec-title">Accepted Readings (real-world usage)</span></div>
@@ -1778,10 +1986,13 @@ READING_BACK = (
 """
     + SHARED_KANA_JS
     + "\n"
+    + SHARED_FONT_JS
+    + "\n"
     + SHARED_KWK_CORE_JS
     + r"""
 (function () {
   var K = window.__kwk;
+  if (window.__kwkFont) window.__kwkFont.applyBack([".kwk-kanji"], document.getElementById("kwk-font-pill"));
   var kanji = (document.getElementById("kwk-d-kanji").textContent || "").trim();
   var kw = (document.getElementById("kwk-d-kw").textContent || "").trim();
   var pr = K.toHira((document.getElementById("kwk-d-pr").textContent || "").trim());
@@ -1963,6 +2174,13 @@ TWIN_PICKER_BACK = (
     </div>
   </div>
 
+  {{#PersonalNotes}}
+  <div class="kwk-card-sec kwk-pnote-sec">
+    <div class="kwk-sec-head"><span class="kwk-sec-title">Personal Note / Mnemonic</span></div>
+    <div class="kwk-pnote-body">{{PersonalNotes}}</div>
+  </div>
+  {{/PersonalNotes}}
+
   <div class="kwk-card-sec" id="kwk-comp-sec" style="display:none">
     <div class="kwk-sec-head"><span class="kwk-sec-title">Components</span></div>
     <div class="kwk-comp-row" id="kwk-comp-row"></div>
@@ -2028,6 +2246,11 @@ KIKU_TYPED_KANJI_CSS = r"""@charset "UTF-8";
   src: url("_kiku_font_ibm-plex-sans-jp.woff2") format("woff2");
   font-display: swap;
 }
+@font-face { font-family: "KukkiriTsukuMin"; src: url("_kukkiri_font_tsukumin.otf") format("opentype"); font-display: swap; }
+@font-face { font-family: "KukkiriMatisse";  src: url("_kukkiri_font_matisse.otf")  format("opentype"); font-display: swap; }
+@font-face { font-family: "KukkiriRodin";    src: url("_kukkiri_font_rodin.otf")    format("opentype"); font-display: swap; }
+@font-face { font-family: "KukkiriTsukuRd";  src: url("_kukkiri_font_tsukurd.otf")  format("opentype"); font-display: swap; }
+@font-face { font-family: "KukkiriAnito";    src: url("_kukkiri_font_anito.otf")    format("opentype"); font-display: swap; }
 
 :root {
   --kwk-bg: oklch(97% 0.014 343.198);
@@ -2503,7 +2726,7 @@ body, .card {
 .kwk-word-pill {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
   padding: 7px 10px;
   border-radius: 10px;
@@ -2511,9 +2734,61 @@ body, .card {
   border: 1px solid var(--kwk-border);
   text-align: left;
 }
+.kwk-word-pill.has-audio { cursor: pointer; transition: border-color 0.14s ease; }
+.kwk-word-pill.has-audio:hover { border-color: var(--kwk-pink); }
+.kwk-word-play {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid var(--kwk-border);
+  background: var(--kwk-surface);
+  color: var(--kwk-pink);
+  font-size: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 0 1px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+.kwk-word-play:hover, .kwk-word-play.is-playing {
+  background: var(--kwk-pink);
+  border-color: var(--kwk-pink);
+  color: #fff;
+}
 .kwk-word-expr { font-family: var(--kwk-font-serif); font-size: 20px; font-weight: 700; }
 .kwk-word-rdg  { font-size: 14px; color: var(--kwk-pink); font-weight: 600; }
+.kwk-word-pitch { font-size: 11px; color: var(--kwk-muted); font-variant-numeric: tabular-nums; opacity: 0.78; }
 .kwk-word-def  { font-size: 13px; color: var(--kwk-muted); }
+
+/* Font shuffle button + badge + personal notes */
+.kwk-font-btn {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--kwk-border);
+  background: var(--kwk-surface);
+  color: var(--kwk-muted);
+  cursor: pointer;
+}
+.kwk-font-btn.is-on {
+  border-color: var(--kwk-pink);
+  background: var(--kwk-pink-soft);
+  color: var(--kwk-pink);
+}
+.kwk-font-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--kwk-surface);
+  border: 1px solid var(--kwk-border);
+  color: var(--kwk-muted);
+}
+.kwk-pnote-sec { border-left: 3px solid var(--kwk-pink); text-align: left; }
+.kwk-pnote-body { font-size: 14px; line-height: 1.55; color: var(--kwk-text); white-space: pre-wrap; }
 """
 
 KIKU_TYPED_KANJI_TEMPLATES = [
@@ -2552,6 +2827,9 @@ KUKKIRI_VOCAB_FIELDS = [
     "KanjiJson",
     "ConfusablesJson",
     "SentenceWords",
+    "Sankoku",
+    "Daijirin",
+    "PersonalNotes",
 ]
 
 SHARED_VOCAB_JS = r"""
@@ -2757,6 +3035,49 @@ SHARED_VOCAB_JS = r"""
     }
   }
 
+  function groupRubyWords(rootEl) {
+    if (!rootEl) return;
+    function processContainer(parent) {
+      var children = [];
+      for (var n = parent.firstChild; n; n = n.nextSibling) children.push(n);
+      var i = 0;
+      while (i < children.length) {
+        var node = children[i];
+        if (node.nodeType === 1 && node.tagName === "RUBY") {
+          var run = [node];
+          var j = i + 1;
+          while (j < children.length && children[j].nodeType === 1 && children[j].tagName === "RUBY") {
+            run.push(children[j]);
+            j++;
+          }
+          var wrap = document.createElement("span");
+          wrap.className = run.length > 1 ? "kv-rword is-multi" : "kv-rword";
+          parent.insertBefore(wrap, run[0]);
+          var combinedRt = "";
+          for (var r = 0; r < run.length; r++) {
+            var rt = run[r].querySelector("rt");
+            if (rt) combinedRt += rt.textContent || "";
+            wrap.appendChild(run[r]);
+          }
+          if (run.length > 1 && combinedRt) {
+            var rtSpan = document.createElement("span");
+            rtSpan.className = "kv-rword-rt";
+            rtSpan.setAttribute("aria-hidden", "true");
+            rtSpan.textContent = combinedRt;
+            wrap.appendChild(rtSpan);
+          }
+          i = j;
+        } else {
+          if (node.nodeType === 1 && node.tagName !== "RUBY" && !(node.classList && node.classList.contains("kv-rword"))) {
+            processContainer(node);
+          }
+          i++;
+        }
+      }
+    }
+    processContainer(rootEl);
+  }
+
   function wrapKanjiForHover(rootEl, kanjiMap) {
     if (!rootEl || !kanjiMap) return;
     var KANJI_RE = /[\u4e00-\u9fff\u3400-\u4dbf]/;
@@ -2766,7 +3087,11 @@ SHARED_VOCAB_JS = r"""
         if (!node.nodeValue || !KANJI_RE.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
         var p = node.parentNode;
         while (p && p !== rootEl) {
-          if (p.tagName === "RT" || p.tagName === "RP" || (p.classList && p.classList.contains("kv-khover"))) {
+          if (
+            p.tagName === "RT" ||
+            p.tagName === "RP" ||
+            (p.classList && (p.classList.contains("kv-khover") || p.classList.contains("kv-rword-rt")))
+          ) {
             return NodeFilter.FILTER_REJECT;
           }
           p = p.parentNode;
@@ -2798,7 +3123,16 @@ SHARED_VOCAB_JS = r"""
 
   var PREFS_KEY = "kukkiri_vocab_prefs_v1";
   function loadPrefs() {
-    var def = { furiMode: "hover", showGram: true, pitchColor: true, showTrans: false };
+    var def = {
+      furiMode: "hover",
+      showGram: true,
+      pitchColor: true,
+      showTrans: false,
+      frontSent: true,
+      dictTab: "sankoku",
+      dictLang: "both",
+      dictOpen: true
+    };
     try {
       var raw = window.localStorage && window.localStorage.getItem(PREFS_KEY);
       if (raw) {
@@ -2808,6 +3142,10 @@ SHARED_VOCAB_JS = r"""
           if (typeof obj.showGram === "boolean") def.showGram = obj.showGram;
           if (typeof obj.pitchColor === "boolean") def.pitchColor = obj.pitchColor;
           if (typeof obj.showTrans === "boolean") def.showTrans = obj.showTrans;
+          if (typeof obj.frontSent === "boolean") def.frontSent = obj.frontSent;
+          if (obj.dictTab === "sankoku" || obj.dictTab === "daijirin" || obj.dictTab === "jmdict") def.dictTab = obj.dictTab;
+          if (obj.dictLang === "both" || obj.dictLang === "en" || obj.dictLang === "jp") def.dictLang = obj.dictLang;
+          if (typeof obj.dictOpen === "boolean") def.dictOpen = obj.dictOpen;
         }
       }
     } catch (e) {}
@@ -2832,6 +3170,7 @@ SHARED_VOCAB_JS = r"""
     renderPitchGraph: renderPitchGraph,
     gradeVocab: gradeVocab,
     applyGrammarSpans: applyGrammarSpans,
+    groupRubyWords: groupRubyWords,
     wrapKanjiForHover: wrapKanjiForHover,
     loadPrefs: loadPrefs,
     savePrefs: savePrefs
@@ -2849,7 +3188,7 @@ VOCAB_FRONT = (
   <div class="kv-front-center">
     <div class="kv-front-word">{{Expression}}</div>
     <!-- The sentence, with the word in bold, but no readings or audio: they'd give the answer away -->
-    {{#Sentence}}<div class="kv-front-sent">{{Sentence}}</div>{{/Sentence}}
+    {{#Sentence}}<div class="kv-front-sent" id="kv-front-sent">{{Sentence}}</div>{{/Sentence}}
     <div class="kv-type-wrap">{{type:ExpressionReading}}</div>
   </div>
 </div>
@@ -2857,11 +3196,27 @@ VOCAB_FRONT = (
 <script>
 """
     + SHARED_KANA_JS
+    + "\n"
+    + SHARED_FONT_JS
     + r"""
 (function () {
   var lvlEl = document.getElementById("kv-lvl-lbl");
   if (lvlEl && lvlEl.textContent) {
     lvlEl.textContent = lvlEl.textContent.replace(/Level\s+0+(\d)/, "Level $1");
+  }
+  // Optional Sentence-on-Front mode (shown by default; toggleable in card prefs)
+  var frontSentEl = document.getElementById("kv-front-sent");
+  if (frontSentEl) {
+    try {
+      var rawP = window.localStorage && window.localStorage.getItem("kukkiri_vocab_prefs_v1");
+      if (rawP) {
+        var objP = JSON.parse(rawP);
+        if (objP && objP.frontSent === false) frontSentEl.style.display = "none";
+      }
+    } catch (e) {}
+  }
+  if (window.__kwkFont) {
+    window.__kwkFont.applyFront([".kv-front-word", ".kv-front-sent"]);
   }
   var convert = window.__tmwKana;
   window.__kwkLastRaw = "";
@@ -2924,6 +3279,7 @@ VOCAB_BACK = (
   <div class="kv-meta-row">
     <span id="kv-lvl-lbl">{{#Level}}Level {{Level}}{{/Level}}</span>
     <div class="kv-meta-right">
+      <span class="kv-font-pill" id="kv-font-pill" style="display:none"></span>
       {{#JitenRank}}<span class="kv-freq" id="kv-freq" title="Jiten global frequency rank">Jiten #{{JitenRank}}</span>{{/JitenRank}}
       <button id="kv-prefs-btn" type="button" class="kv-icon-btn" title="Card preferences" aria-label="Card preferences">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -2937,7 +3293,7 @@ VOCAB_BACK = (
     <div class="kv-word-tile">
       <div class="kv-word-line">
         <div id="kv-hero-word" class="kv-back-word">{{#ExpressionFurigana}}{{furigana:ExpressionFurigana}}{{/ExpressionFurigana}}{{^ExpressionFurigana}}{{Expression}}{{/ExpressionFurigana}}</div>
-        {{#ExpressionAudio}}<span class="kv-audio-slot">{{ExpressionAudio}}</span>{{/ExpressionAudio}}
+        {{#ExpressionAudio}}<span class="kv-audio-slot" id="kv-word-audio">{{ExpressionAudio}}</span>{{/ExpressionAudio}}
       </div>
       <div class="kv-sub-row" id="kv-sub-row"></div>
     </div>
@@ -2946,7 +3302,7 @@ VOCAB_BACK = (
 
   <div class="kv-type-hidden">{{type:ExpressionReading}}</div>
 
-  <!-- Confused-Kanji Contrast (auto-shown on lookalike miss, or toggled from footer) -->
+  <!-- Confused-Kanji / Verb-Pair / Swapped-Kanji Contrast -->
   <div id="kv-contrast-slot"></div>
 
   <!-- Full-Width Example Sentence + Inline Grammar -->
@@ -2954,7 +3310,7 @@ VOCAB_BACK = (
   <div class="kv-sent-block" id="kv-sent-block">
     <div class="kv-sent-line">
       <div id="kv-sent-jp" class="kv-sent-jp">{{#SentenceFurigana}}{{furigana:SentenceFurigana}}{{/SentenceFurigana}}{{^SentenceFurigana}}{{Sentence}}{{/SentenceFurigana}}</div>
-      {{#SentenceAudio}}<span class="kv-audio-slot kv-audio-sm">{{SentenceAudio}}</span>{{/SentenceAudio}}
+      {{#SentenceAudio}}<span class="kv-audio-slot kv-audio-sm" id="kv-sent-audio">{{SentenceAudio}}</span>{{/SentenceAudio}}
     </div>
     {{#SentenceTranslation}}
     <div id="kv-sent-en" class="kv-sent-en"></div>
@@ -2965,20 +3321,35 @@ VOCAB_BACK = (
   </div>
   {{/Sentence}}
 
-  <!-- Full-Width Definition Box (Kiku Left-Accent + Lapis 1/2 Cycle) -->
+  <!-- Full-Width Definition Box (Crisp Short Gloss + Senren/Kiku/Lapis Multi-Dict Nuance Tabs) -->
   <div class="kv-def-wrap">
     <div class="kv-def-head">
       <span id="kv-def-label">Definition</span>
-      <button id="kv-def-pager" type="button" class="kv-def-pager" style="display:none">1 / 2 ▸</button>
+      <button id="kv-dict-toggle" type="button" class="kv-def-pager" style="display:none" title="Toggle full dictionaries (D cycles tabs)">Dictionaries ▾</button>
     </div>
     <div class="kv-def-box">
-      <div id="kv-def-page0">
-        <div class="kv-def-primary">{{MainDefinition}}</div>
+      <div class="kv-def-primary">{{MainDefinition}}</div>
+      <div id="kv-dict-sec" class="kv-dict-sec" style="display:none">
+        <div class="kv-dict-bar">
+          <div class="kv-dict-pills" id="kv-dict-pills"></div>
+          <button id="kv-dlang-btn" type="button" class="kv-dlang-btn" style="display:none" title="Toggle English / Japanese dictionary text">EN+JP</button>
+        </div>
+        <div id="kv-dict-panes" class="kv-dict-panes">
+          <div id="kv-pane-sankoku" class="kv-dict-pane" style="display:none">{{Sankoku}}</div>
+          <div id="kv-pane-daijirin" class="kv-dict-pane" style="display:none">{{Daijirin}}</div>
+          <div id="kv-pane-jmdict" class="kv-dict-pane kv-def-glossary" style="display:none">{{Glossary}}</div>
+        </div>
       </div>
-      <div id="kv-def-page1" class="kv-def-glossary" style="display:none">{{Glossary}}</div>
       <div id="kv-word-gram" class="kv-def-gram" style="display:none"></div>
     </div>
   </div>
+
+  {{#PersonalNotes}}
+  <div class="kv-pnote">
+    <span class="kv-pnote-lbl">Personal Note</span>
+    <div class="kv-pnote-body">{{PersonalNotes}}</div>
+  </div>
+  {{/PersonalNotes}}
 
   <!-- Quiet Kanji & Comparison Footer -->
   <div class="kv-foot" id="kv-foot" style="display:none"></div>
@@ -3004,6 +3375,8 @@ VOCAB_BACK = (
 """
     + SHARED_KANA_JS
     + "\n"
+    + SHARED_FONT_JS
+    + "\n"
     + SHARED_VOCAB_JS
     + r"""
 (function () {
@@ -3025,6 +3398,9 @@ VOCAB_BACK = (
     freqEl.textContent = freqEl.textContent.replace(/#(\d+)/, function (_, num) {
       return "#" + Number(num).toLocaleString();
     });
+  }
+  if (window.__kwkFont) {
+    window.__kwkFont.applyBack([".kv-back-word", ".kv-sent-jp"], document.getElementById("kv-font-pill"));
   }
 
   var expr = (document.getElementById("kv-d-expr").textContent || "").trim();
@@ -3091,28 +3467,49 @@ VOCAB_BACK = (
   }
   renderHeroAndSub();
 
-  // Confused-Kanji Contrast Box
+  // Confused-Kanji / Verb-Pair / Swapped-Kanji Contrast Box
   var contrastSlot = document.getElementById("kv-contrast-slot");
   var manualContrast = false;
+  var contrastIdx = 0;
   var quizOpen = false;
+
+  function transBadge(code, cls) {
+    if (code === "vi") return '<div class="kv-rad-callout ' + cls + '"><span>Intransitive (自動詞)</span></div>';
+    if (code === "vt") return '<div class="kv-rad-callout ' + cls + '"><span>Transitive (他動詞)</span></div>';
+    return "";
+  }
 
   function renderContrast() {
     if (!contrastSlot) return;
-    var cf = (res.status === "trap" && res.conf) ? res.conf : (manualContrast && confs.length ? confs[0] : null);
+    var cf = (res.status === "trap" && res.conf && !manualContrast)
+      ? res.conf
+      : (manualContrast && confs.length ? confs[contrastIdx % confs.length] : null);
     if (!cf) {
       contrastSlot.innerHTML = "";
       return;
     }
-    var lead = res.status === "trap"
-      ? '<span>You typed <strong>' + V.esc(res.typed) + '</strong> — that’s <strong>' + V.esc(cf.word) + '</strong>, not <strong>' + V.esc(expr) + "</strong></span>"
-      : '<span>Easily confused with <strong>' + V.esc(cf.word) + "</strong></span>";
+    var kind = cf.kind || "twin";
+    var lead;
+    if (res.status === "trap" && res.conf === cf) {
+      lead = '<span>You typed <strong>' + V.esc(res.typed) + '</strong> — that’s <strong>' + V.esc(cf.word) + '</strong>, not <strong>' + V.esc(expr) + "</strong></span>";
+    } else if (kind === "pair") {
+      lead = '<span>Transitive / Intransitive pair with <strong>' + V.esc(cf.word) + "</strong></span>";
+    } else if (kind === "swap") {
+      lead = '<span>Swapped-kanji pair with <strong>' + V.esc(cf.word) + "</strong></span>";
+    } else {
+      lead = '<span>Easily confused with <strong>' + V.esc(cf.word) + "</strong></span>";
+    }
 
-    var selfRadHtml = cf.selfRad
-      ? '<div class="kv-rad-callout kv-rad-a"><span class="kv-rad-glyph">' + V.esc(cf.selfRad) + "</span><span>" + V.esc(cf.selfRadName || "") + "</span></div>"
-      : "";
-    var twinRadHtml = cf.twinRad
-      ? '<div class="kv-rad-callout kv-rad-b"><span class="kv-rad-glyph">' + V.esc(cf.twinRad) + "</span><span>" + V.esc(cf.twinRadName || "") + "</span></div>"
-      : "";
+    var selfRadHtml = kind === "pair"
+      ? transBadge(cf.selfTrans, "kv-rad-a")
+      : (cf.selfRad
+        ? '<div class="kv-rad-callout kv-rad-a"><span class="kv-rad-glyph">' + V.esc(cf.selfRad) + "</span><span>" + V.esc(cf.selfRadName || "") + "</span></div>"
+        : "");
+    var twinRadHtml = kind === "pair"
+      ? transBadge(cf.twinTrans, "kv-rad-b")
+      : (cf.twinRad
+        ? '<div class="kv-rad-callout kv-rad-b"><span class="kv-rad-glyph">' + V.esc(cf.twinRad) + "</span><span>" + V.esc(cf.twinRadName || "") + "</span></div>"
+        : "");
 
     var diffLine = "";
     if (cf.note) {
@@ -3132,24 +3529,32 @@ VOCAB_BACK = (
         '<span class="k-big">' + V.esc(cf.twinK) + '</span> has <span class="r-b">' + V.esc(cf.twinRad) + " " + V.esc(cf.twinRadName || "") + "</span> (" + V.esc(cf.twinKw || "") + ")";
     }
 
+    var nextBtn = (manualContrast && confs.length > 1)
+      ? '<button id="kv-conf-next" type="button" class="kv-link-btn">' + ((contrastIdx % confs.length) + 1) + " / " + confs.length + " ▸</button>"
+      : "";
+    var leftGlyph = kind === "swap" ? expr : (cf.selfK || expr.charAt(0));
+    var rightGlyph = kind === "swap" ? cf.word : (cf.twinK || (cf.word || "").charAt(0));
+    var glyphCls = kind === "swap" ? "kv-contrast-kanji is-wide" : "kv-contrast-kanji";
+
     contrastSlot.innerHTML =
       '<div class="kv-contrast">' +
         '<div class="kv-contrast-top">' +
           lead +
-          '<button id="kv-quiz-btn" type="button" class="kv-link-btn">' + (quizOpen ? "Close" : "Quick check") + "</button>" +
+          '<div class="kv-contrast-acts">' + nextBtn +
+          '<button id="kv-quiz-btn" type="button" class="kv-link-btn">' + (quizOpen ? "Close" : "Quick check") + "</button></div>" +
         "</div>" +
         '<div class="kv-contrast-pair">' +
           '<div class="kv-contrast-side">' +
-            '<div class="kv-contrast-kanji">' + V.esc(cf.selfK || expr.charAt(0)) + "</div>" +
+            '<div class="' + glyphCls + '">' + V.esc(leftGlyph) + "</div>" +
             "<div>" +
               '<div class="kv-contrast-word">' + V.esc(expr) + '<span class="kv-contrast-rdg">' + V.esc(primaryRdg) + "</span></div>" +
               '<div class="kv-contrast-def">' + V.esc(mainDef) + "</div>" +
               selfRadHtml +
             "</div>" +
           "</div>" +
-          '<div class="kv-vs">vs</div>' +
+          '<div class="kv-vs">' + (kind === "pair" ? "↔" : "vs") + "</div>" +
           '<div class="kv-contrast-side">' +
-            '<div class="kv-contrast-kanji">' + V.esc(cf.twinK || (cf.word || "").charAt(0)) + "</div>" +
+            '<div class="' + glyphCls + '">' + V.esc(rightGlyph) + "</div>" +
             "<div>" +
               '<div class="kv-contrast-word">' + V.esc(cf.word) + '<span class="kv-contrast-rdg">' + V.esc(cf.reading) + "</span></div>" +
               '<div class="kv-contrast-def">' + V.esc(cf.def || "") + "</div>" +
@@ -3161,6 +3566,14 @@ VOCAB_BACK = (
         '<div id="kv-quiz-slot"></div>' +
       "</div>";
 
+    var nBtn = document.getElementById("kv-conf-next");
+    if (nBtn) {
+      nBtn.addEventListener("click", function () {
+        contrastIdx = (contrastIdx + 1) % confs.length;
+        quizOpen = false;
+        renderContrast();
+      });
+    }
     var qBtn = document.getElementById("kv-quiz-btn");
     if (qBtn) {
       qBtn.addEventListener("click", function () {
@@ -3189,20 +3602,21 @@ VOCAB_BACK = (
           btn.classList.add(pick.ok ? "is-ok" : "is-err");
           qFb.style.color = pick.ok ? "var(--kv-good)" : "var(--kv-bad)";
           qFb.textContent = pick.ok
-            ? "✓ " + (cf.selfK || expr) + (cf.selfRad ? " (" + cf.selfRad + " " + (cf.selfRadName || "") + ")" : "")
-            : "That’s " + (cf.twinKw || cf.def || cf.word) + (cf.twinRad ? " (" + cf.twinRad + " " + (cf.twinRadName || "") + ")" : "");
+            ? "✓ " + expr + (cf.selfRad ? " (" + cf.selfRad + " " + (cf.selfRadName || "") + ")" : "")
+            : "That’s " + cf.word + " (" + (cf.def || cf.twinKw || "") + ")";
         });
       }
     }
   }
   renderContrast();
 
-  // Example Sentence: Furigana mode, Translation toggle, Grammar Spans + Notes
+  // Example Sentence: Per-word Hover Furigana, Translation toggle, Grammar Spans + Notes
   var sentJp = document.getElementById("kv-sent-jp");
   var sentEn = document.getElementById("kv-sent-en");
   var gramNotesEl = document.getElementById("kv-gram-notes");
   var activeGramIdx = null;
   var showTransNow = prefs.showTrans;
+  var lastPointerType = "mouse";
 
   function setActiveGram(idx) {
     activeGramIdx = (activeGramIdx === idx) ? null : idx;
@@ -3216,10 +3630,19 @@ VOCAB_BACK = (
     }
   }
 
+  function closeOpenRubies(exceptEl) {
+    if (!sentJp) return;
+    var open = sentJp.querySelectorAll(".kv-rword.is-furi-open");
+    for (var i = 0; i < open.length; i++) {
+      if (open[i] !== exceptEl) open[i].classList.remove("is-furi-open");
+    }
+  }
+
   function applySentencePrefs() {
     if (sentJp) {
       sentJp.classList.toggle("furi-hover", prefs.furiMode === "hover");
       sentJp.classList.toggle("hide-gram", !prefs.showGram);
+      if (prefs.furiMode !== "hover") closeOpenRubies(null);
     }
     if (gramNotesEl && sentGram && sentGram.length) {
       gramNotesEl.style.display = prefs.showGram ? "flex" : "none";
@@ -3227,7 +3650,6 @@ VOCAB_BACK = (
     if (sentEn) {
       var trEl = document.getElementById("kv-d-tr");
       var tr = trEl ? (trEl.textContent || "").trim() : "";
-      // Blurred until hovered, or tapped on a phone
       sentEn.classList.toggle("is-hidden", !showTransNow);
       sentEn.textContent = tr;
     }
@@ -3261,6 +3683,30 @@ VOCAB_BACK = (
       }
     }
   }
+  // Group contiguous compound <ruby> tags into single word-level hover targets AFTER grammar spans
+  if (sentJp) {
+    V.groupRubyWords(sentJp);
+    sentJp.addEventListener("pointerdown", function (ev) {
+      lastPointerType = ev.pointerType || "mouse";
+    }, true);
+    var rwords = sentJp.querySelectorAll(".kv-rword");
+    for (var rw = 0; rw < rwords.length; rw++) {
+      rwords[rw].addEventListener("click", function (ev) {
+        if (!sentJp.classList.contains("furi-hover")) return;
+        var isTouch = lastPointerType === "touch" || (window.matchMedia && window.matchMedia("(hover: none)").matches);
+        if (!isTouch) return;
+        var el = ev.currentTarget;
+        if (!el.classList.contains("is-furi-open")) {
+          // Tap 1 on phone: show this word's reading cleanly WITHOUT popping the big kanji modal
+          closeOpenRubies(el);
+          clearHoverCard();
+          el.classList.add("is-furi-open");
+          el.__justOpenedFuri = true;
+          setTimeout(function () { el.__justOpenedFuri = false; }, 0);
+        }
+      }, true);
+    }
+  }
   if (sentEn) {
     sentEn.addEventListener("click", function () {
       showTransNow = !showTransNow;
@@ -3269,22 +3715,81 @@ VOCAB_BACK = (
   }
   applySentencePrefs();
 
-  // Definition 1/2 Cycle + Word Grammar Row
-  var pager = document.getElementById("kv-def-pager");
-  var defLabel = document.getElementById("kv-def-label");
-  var page0 = document.getElementById("kv-def-page0");
-  var page1 = document.getElementById("kv-def-page1");
-  var defPage = 0;
-  if (pager && glossTxt && glossTxt !== mainDef) {
-    pager.style.display = "inline-block";
-    pager.addEventListener("click", function () {
-      defPage = defPage === 0 ? 1 : 0;
-      if (defLabel) defLabel.textContent = defPage === 0 ? "Definition" : "Dictionary";
-      pager.textContent = (defPage + 1) + " / 2 ▸";
-      if (page0) page0.style.display = defPage === 0 ? "block" : "none";
-      if (page1) page1.style.display = defPage === 1 ? "block" : "none";
+  // Multi-Dictionary Section (Sankoku 8 / Daijirin 4 / JMdict) + Word Grammar Row
+  var dictSec = document.getElementById("kv-dict-sec");
+  var dictPills = document.getElementById("kv-dict-pills");
+  var dictPanes = document.getElementById("kv-dict-panes");
+  var dictToggle = document.getElementById("kv-dict-toggle");
+  var dlangBtn = document.getElementById("kv-dlang-btn");
+  var paneSk = document.getElementById("kv-pane-sankoku");
+  var paneDj = document.getElementById("kv-pane-daijirin");
+  var paneJm = document.getElementById("kv-pane-jmdict");
+
+  var availTabs = [];
+  if (paneSk && (paneSk.innerHTML || "").trim()) availTabs.push({ id: "sankoku", label: "Sankoku 8", el: paneSk, bilingual: true });
+  if (paneDj && (paneDj.innerHTML || "").trim()) availTabs.push({ id: "daijirin", label: "Daijirin 4", el: paneDj, bilingual: true });
+  if (paneJm && glossTxt && (availTabs.length > 0 || glossTxt !== mainDef)) {
+    availTabs.push({ id: "jmdict", label: "JMdict", el: paneJm, bilingual: false });
+  }
+
+  var activeTabId = prefs.dictTab;
+  if (!availTabs.some(function (t) { return t.id === activeTabId; }) && availTabs.length) {
+    activeTabId = availTabs[0].id;
+  }
+
+  function renderDicts() {
+    if (!dictSec || !availTabs.length) return;
+    if (dictToggle) {
+      dictToggle.style.display = "inline-block";
+      dictToggle.textContent = prefs.dictOpen ? "Dictionaries ▾" : "Dictionaries ▸";
+    }
+    dictSec.style.display = prefs.dictOpen ? "block" : "none";
+    if (!prefs.dictOpen) return;
+
+    if (dictPills) {
+      dictPills.innerHTML = availTabs.map(function (t) {
+        return '<button type="button" class="kv-dict-pill' + (t.id === activeTabId ? " is-on" : "") + '" data-dtab="' + t.id + '">' + t.label + "</button>";
+      }).join("");
+      var pBtns = dictPills.querySelectorAll("button[data-dtab]");
+      for (var p = 0; p < pBtns.length; p++) {
+        pBtns[p].addEventListener("click", function (ev) {
+          activeTabId = ev.currentTarget.getAttribute("data-dtab");
+          prefs.dictTab = activeTabId;
+          V.savePrefs(prefs);
+          renderDicts();
+        });
+      }
+    }
+    var curTab = null;
+    for (var ti = 0; ti < availTabs.length; ti++) {
+      var isAct = availTabs[ti].id === activeTabId;
+      availTabs[ti].el.style.display = isAct ? "block" : "none";
+      if (isAct) curTab = availTabs[ti];
+    }
+    if (dictPanes) dictPanes.setAttribute("data-dlang", prefs.dictLang || "both");
+    if (dlangBtn) {
+      dlangBtn.style.display = (curTab && curTab.bilingual) ? "inline-flex" : "none";
+      dlangBtn.textContent = prefs.dictLang === "en" ? "EN" : (prefs.dictLang === "jp" ? "JP" : "EN+JP");
+    }
+  }
+  if (dictToggle) {
+    dictToggle.addEventListener("click", function () {
+      prefs.dictOpen = !prefs.dictOpen;
+      V.savePrefs(prefs);
+      renderDicts();
     });
   }
+  if (dlangBtn) {
+    dlangBtn.addEventListener("click", function () {
+      var order = ["both", "en", "jp"];
+      var nxt = order[(order.indexOf(prefs.dictLang) + 1) % order.length];
+      prefs.dictLang = nxt;
+      V.savePrefs(prefs);
+      renderDicts();
+    });
+  }
+  renderDicts();
+
   var wordGramEl = document.getElementById("kv-word-gram");
   if (wordGramEl && wordGram && wordGram.gloss) {
     wordGramEl.style.display = "flex";
@@ -3301,6 +3806,14 @@ VOCAB_BACK = (
   while ((km = kRe.exec(expr)) !== null) {
     if (kanjiMap[km[0]] && heroKanji.indexOf(km[0]) < 0) heroKanji.push(km[0]);
   }
+  function contrastFootLabel() {
+    if (manualContrast) return "Hide comparison";
+    var c0 = confs[0];
+    if (!c0) return "Compare";
+    if (c0.kind === "pair") return "Pair: " + c0.word + (c0.twinTrans ? " (" + c0.twinTrans + ")" : "");
+    if (c0.kind === "swap") return "Swapped: " + c0.word;
+    return "Compare with " + c0.word;
+  }
   function renderFooter() {
     if (!foot) return;
     var items = [];
@@ -3309,11 +3822,7 @@ VOCAB_BACK = (
       items.push('<button type="button" class="kv-foot-btn" data-kanji="' + V.esc(ch) + '">' + V.esc(ch) + " " + V.esc(kanjiMap[ch].kw || "") + "</button>");
     }
     if (confs.length && res.status !== "trap") {
-      items.push(
-        '<button type="button" class="kv-foot-btn" id="kv-tog-contrast">' +
-        (manualContrast ? "Hide comparison" : "Compare with " + V.esc(confs[0].word)) +
-        "</button>"
-      );
+      items.push('<button type="button" class="kv-foot-btn" id="kv-tog-contrast">' + V.esc(contrastFootLabel()) + "</button>");
     }
     if (items.length) {
       foot.style.display = "flex";
@@ -3392,9 +3901,13 @@ VOCAB_BACK = (
     var left = rect.left + rect.width / 2 - pw / 2;
     left = Math.max(10, Math.min(window.innerWidth - pw - 10, left));
     var top = rect.bottom + 8;
-    // Above a word in the sentence, the card stays clear of the word's reading
-    var ruby = anchorEl.closest ? anchorEl.closest("ruby") : null;
-    var rt = ruby ? ruby.querySelector("rt") : null;
+    // Stay clear of both single-ruby <rt> and multi-kanji word-level .kv-rword-rt when flipping above
+    var rword = anchorEl.closest ? anchorEl.closest(".kv-rword") : null;
+    var rt = rword ? (rword.querySelector(".kv-rword-rt") || rword.querySelector("rt")) : null;
+    if (!rt && anchorEl.closest) {
+      var ruby = anchorEl.closest("ruby");
+      rt = ruby ? ruby.querySelector("rt") : null;
+    }
     var above = rt ? Math.min(rect.top, rt.getBoundingClientRect().top) : rect.top;
     if (top + ph > window.innerHeight - 10 && above - ph - 8 > 10) {
       top = above - ph - 8;
@@ -3415,15 +3928,16 @@ VOCAB_BACK = (
       if (els[i].__kvHoverBound) continue;
       els[i].__kvHoverBound = true;
       els[i].addEventListener("pointerenter", function (ev) {
-        // A tap opens the card with its click. Opening it here too would have the click shut it again.
         if (ev.pointerType === "touch") return;
         var el = ev.currentTarget;
         showKanjiHover(el.getAttribute("data-kanji"), el);
       });
       els[i].addEventListener("mouseleave", scheduleHide);
-      // The click goes on to a grammar note the kanji is part of
+      // Click opens kanji card (except Tap 1 on a phone in hover-furigana sentence, which shows reading first)
       els[i].addEventListener("click", function (ev) {
         var el = ev.currentTarget;
+        var rword = el.closest ? el.closest(".kv-rword") : null;
+        if (rword && rword.__justOpenedFuri) return;
         if (activeAnchor === el) clearHoverCard();
         else showKanjiHover(el.getAttribute("data-kanji"), el);
       });
@@ -3454,28 +3968,53 @@ VOCAB_BACK = (
     });
   }
 
-  // Quiet Settings Popover
+  // Quiet Settings Popover (hides Translation row automatically if note has no translation)
   var prefsBtn = document.getElementById("kv-prefs-btn");
   var prefsPop = document.getElementById("kv-prefs-pop");
   function renderPrefsPop() {
     if (!prefsPop) return;
+    var fontOn = window.__kwkFont ? window.__kwkFont.isEnabled() : false;
+    var transRow = sentEn
+      ? '<div class="kv-pref-row"><span>Translation</span><div class="kv-pref-seg">' +
+          '<button type="button" data-pk="showTrans" data-pv="0" class="' + (!prefs.showTrans ? "is-on" : "") + '">Blur</button>' +
+          '<button type="button" data-pk="showTrans" data-pv="1" class="' + (prefs.showTrans ? "is-on" : "") + '">Always</button>' +
+        "</div></div>"
+      : "";
+    var dictRows = availTabs.length
+      ? '<div class="kv-pref-row"><span>Full dicts</span><div class="kv-pref-seg">' +
+          '<button type="button" data-pk="dictOpen" data-pv="1" class="' + (prefs.dictOpen ? "is-on" : "") + '">Show</button>' +
+          '<button type="button" data-pk="dictOpen" data-pv="0" class="' + (!prefs.dictOpen ? "is-on" : "") + '">Hide</button>' +
+        "</div></div>" +
+        '<div class="kv-pref-row"><span>Dict text</span><div class="kv-pref-seg">' +
+          '<button type="button" data-pk="dictLang" data-pv="both" class="' + (prefs.dictLang === "both" ? "is-on" : "") + '">EN+JP</button>' +
+          '<button type="button" data-pk="dictLang" data-pv="en" class="' + (prefs.dictLang === "en" ? "is-on" : "") + '">EN</button>' +
+          '<button type="button" data-pk="dictLang" data-pv="jp" class="' + (prefs.dictLang === "jp" ? "is-on" : "") + '">JP</button>' +
+        "</div></div>"
+      : "";
     prefsPop.innerHTML =
       '<div class="kv-pref-row"><span>Sentence furigana</span><div class="kv-pref-seg">' +
         '<button type="button" data-pk="furiMode" data-pv="hover" class="' + (prefs.furiMode === "hover" ? "is-on" : "") + '">Hover</button>' +
         '<button type="button" data-pk="furiMode" data-pv="always" class="' + (prefs.furiMode === "always" ? "is-on" : "") + '">Always</button>' +
       "</div></div>" +
+      '<div class="kv-pref-row"><span>Front sentence</span><div class="kv-pref-seg">' +
+        '<button type="button" data-pk="frontSent" data-pv="1" class="' + (prefs.frontSent ? "is-on" : "") + '">Show</button>' +
+        '<button type="button" data-pk="frontSent" data-pv="0" class="' + (!prefs.frontSent ? "is-on" : "") + '">Hide</button>' +
+      "</div></div>" +
       '<div class="kv-pref-row"><span>Grammar notes</span><div class="kv-pref-seg">' +
         '<button type="button" data-pk="showGram" data-pv="1" class="' + (prefs.showGram ? "is-on" : "") + '">Show</button>' +
         '<button type="button" data-pk="showGram" data-pv="0" class="' + (!prefs.showGram ? "is-on" : "") + '">Hide</button>' +
       "</div></div>" +
-      '<div class="kv-pref-row"><span>Translation</span><div class="kv-pref-seg">' +
-        '<button type="button" data-pk="showTrans" data-pv="0" class="' + (!prefs.showTrans ? "is-on" : "") + '">Blur</button>' +
-        '<button type="button" data-pk="showTrans" data-pv="1" class="' + (prefs.showTrans ? "is-on" : "") + '">Always</button>' +
-      "</div></div>" +
+      transRow +
+      dictRows +
       '<div class="kv-pref-row"><span>Pitch color</span><div class="kv-pref-seg">' +
         '<button type="button" data-pk="pitchColor" data-pv="1" class="' + (prefs.pitchColor ? "is-on" : "") + '">On</button>' +
         '<button type="button" data-pk="pitchColor" data-pv="0" class="' + (!prefs.pitchColor ? "is-on" : "") + '">Off</button>' +
-      "</div></div>";
+      "</div></div>" +
+      '<div class="kv-pref-row"><span>Font shuffle</span><div class="kv-pref-seg">' +
+        '<button type="button" data-pk="fontRand" data-pv="1" class="' + (fontOn ? "is-on" : "") + '">On</button>' +
+        '<button type="button" data-pk="fontRand" data-pv="0" class="' + (!fontOn ? "is-on" : "") + '">Off</button>' +
+      "</div></div>" +
+      '<div class="kv-pref-keys">Keys: D dict · F furi · T trans · C compare · S/W audio</div>';
     var pbs = prefsPop.querySelectorAll("button[data-pk]");
     for (var i = 0; i < pbs.length; i++) {
       pbs[i].addEventListener("click", function (ev) {
@@ -3483,13 +4022,21 @@ VOCAB_BACK = (
         var k = ev.currentTarget.getAttribute("data-pk");
         var v = ev.currentTarget.getAttribute("data-pv");
         if (k === "furiMode") prefs.furiMode = v;
+        else if (k === "frontSent") prefs.frontSent = (v === "1");
         else if (k === "showGram") prefs.showGram = (v === "1");
         else if (k === "showTrans") { prefs.showTrans = (v === "1"); showTransNow = prefs.showTrans; }
+        else if (k === "dictOpen") prefs.dictOpen = (v === "1");
+        else if (k === "dictLang") prefs.dictLang = v;
         else if (k === "pitchColor") prefs.pitchColor = (v === "1");
+        else if (k === "fontRand" && window.__kwkFont) {
+          window.__kwkFont.setEnabled(v === "1");
+          window.__kwkFont.applyBack([".kv-back-word", ".kv-sent-jp"], document.getElementById("kv-font-pill"));
+        }
         V.savePrefs(prefs);
         renderPrefsPop();
         renderHeroAndSub();
         applySentencePrefs();
+        renderDicts();
       });
     }
   }
@@ -3503,7 +4050,59 @@ VOCAB_BACK = (
     });
   }
 
-  // One-time document-level dismissal hooks (safe across Anki card transitions)
+  // Per-card desktop keyboard shortcut handler (replaces previous card's ref cleanly)
+  window.__kwkVocabKeyHandler = function (ev) {
+    if (ev.ctrlKey || ev.altKey || ev.metaKey) return;
+    var tag = ev.target && ev.target.tagName ? ev.target.tagName.toUpperCase() : "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (ev.target && ev.target.isContentEditable)) return;
+    if (!document.getElementById("kv-root")) return;
+    var key = (ev.key || "").toLowerCase();
+    if (key === "escape") {
+      closeLightbox();
+      clearHoverCard();
+      closeOpenRubies(null);
+      if (prefsPop) prefsPop.style.display = "none";
+      if (prefsBtn) prefsBtn.classList.remove("is-open");
+      return;
+    }
+    if (key === "d" && availTabs.length) {
+      ev.preventDefault();
+      if (!prefs.dictOpen) {
+        prefs.dictOpen = true;
+      } else {
+        var curI = -1;
+        for (var i = 0; i < availTabs.length; i++) if (availTabs[i].id === activeTabId) curI = i;
+        activeTabId = availTabs[(curI + 1) % availTabs.length].id;
+        prefs.dictTab = activeTabId;
+      }
+      V.savePrefs(prefs);
+      renderDicts();
+    } else if (key === "f") {
+      ev.preventDefault();
+      prefs.furiMode = prefs.furiMode === "hover" ? "always" : "hover";
+      V.savePrefs(prefs);
+      applySentencePrefs();
+    } else if (key === "t" && sentEn) {
+      ev.preventDefault();
+      showTransNow = !showTransNow;
+      applySentencePrefs();
+    } else if (key === "c" && confs.length) {
+      ev.preventDefault();
+      manualContrast = !manualContrast;
+      quizOpen = false;
+      renderContrast();
+      renderFooter();
+      bindKanjiHovers(foot);
+    } else if (key === "s") {
+      var saBtn = document.querySelector("#kv-sent-audio .replay-button");
+      if (saBtn) { ev.preventDefault(); saBtn.click(); }
+    } else if (key === "w") {
+      var waBtn = document.querySelector("#kv-word-audio .replay-button");
+      if (waBtn) { ev.preventDefault(); waBtn.click(); }
+    }
+  };
+
+  // One-time document-level dismissal & shortcut hooks (safe across Anki card transitions)
   if (!window.__kwkVocabGlobalBound) {
     window.__kwkVocabGlobalBound = true;
     document.addEventListener("click", function (ev) {
@@ -3515,6 +4114,10 @@ VOCAB_BACK = (
         var hs = document.querySelectorAll(".kv-khover.is-hovered");
         for (var i = 0; i < hs.length; i++) hs[i].classList.remove("is-hovered");
       }
+      if (!t.closest(".kv-rword")) {
+        var rws = document.querySelectorAll(".kv-rword.is-furi-open");
+        for (var j = 0; j < rws.length; j++) rws[j].classList.remove("is-furi-open");
+      }
       if (!t.closest("#kv-prefs-pop") && !t.closest("#kv-prefs-btn")) {
         var pp = document.getElementById("kv-prefs-pop");
         var pb = document.getElementById("kv-prefs-btn");
@@ -3523,11 +4126,8 @@ VOCAB_BACK = (
       }
     });
     document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape") {
-        var lr = document.getElementById("kv-lb-root");
-        if (lr) lr.innerHTML = "";
-        var fr = document.getElementById("kv-float-root");
-        if (fr) fr.innerHTML = "";
+      if (typeof window.__kwkVocabKeyHandler === "function") {
+        window.__kwkVocabKeyHandler(ev);
       }
     });
   }
@@ -3537,6 +4137,11 @@ VOCAB_BACK = (
 )
 
 KUKKIRI_VOCAB_CSS = r"""@charset "UTF-8";
+@font-face { font-family: "KukkiriTsukuMin"; src: url("_kukkiri_font_tsukumin.otf") format("opentype"); font-display: swap; }
+@font-face { font-family: "KukkiriMatisse";  src: url("_kukkiri_font_matisse.otf")  format("opentype"); font-display: swap; }
+@font-face { font-family: "KukkiriRodin";    src: url("_kukkiri_font_rodin.otf")    format("opentype"); font-display: swap; }
+@font-face { font-family: "KukkiriTsukuRd";  src: url("_kukkiri_font_tsukurd.otf")  format("opentype"); font-display: swap; }
+@font-face { font-family: "KukkiriAnito";    src: url("_kukkiri_font_anito.otf")    format("opentype"); font-display: swap; }
 :root {
   --kv-bg: #f7f7f9;
   --kv-surface: #ffffff;
@@ -3566,6 +4171,7 @@ KUKKIRI_VOCAB_CSS = r"""@charset "UTF-8";
 }
 
 .nightMode, .night_mode {
+  color-scheme: dark;
   --kv-bg: #18191d;
   --kv-surface: #202228;
   --kv-surface-soft: #262931;
@@ -3967,6 +4573,8 @@ body, .card {
   background: var(--kv-surface-soft);
 }
 .kv-contrast-kanji { font-family: var(--kv-font-jp); font-size: 54px; line-height: 1; font-weight: 500; color: var(--kv-ink); flex-shrink: 0; }
+.kv-contrast-kanji.is-wide { font-size: 36px; }
+.kv-contrast-acts { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
 .kv-contrast-word { font-size: 16px; font-weight: 700; color: var(--kv-ink); }
 .kv-contrast-rdg  { font-weight: 500; color: var(--kv-muted); margin-left: 4px; font-size: 14px; }
 .kv-contrast-def  { font-size: 13px; color: var(--kv-muted); margin-top: 1px; }
@@ -4032,17 +4640,22 @@ body, .card {
   color: var(--kv-ink);
 }
 .kv-sent-jp b { color: var(--kv-accent); font-weight: 600; }
-.kv-sent-jp ruby rt {
+.kv-sent-jp ruby rt,
+.kv-sent-jp .kv-rword-rt {
   font-family: var(--kv-font-sans);
   font-size: 0.48em;
+  font-weight: 400;
   color: var(--kv-muted);
   transition: opacity 0.15s ease;
 }
-/* Hover mode: a reading takes no room, so the sentence keeps its spacing, and shows above its own
-   word while that word is hovered, over its neighbours if it's long. The pointer is a hand so that
-   a tap on an iPhone shows it too. */
+/* In "Always" mode, native <ruby> renders untouched and the combined word overlay stays hidden */
+.kv-sent-jp .kv-rword-rt { display: none; }
+/* Hover mode: readings take zero horizontal room, and compounds (e.g. 一生懸命) reveal one
+   centered reading over the whole word when any kanji in it is hovered or tapped */
+.kv-sent-jp.furi-hover .kv-rword { display: inline-block; position: relative; line-height: 1; cursor: pointer; }
 .kv-sent-jp.furi-hover ruby { display: inline-block; position: relative; line-height: 1; cursor: pointer; }
-.kv-sent-jp.furi-hover ruby rt {
+.kv-sent-jp.furi-hover ruby rt,
+.kv-sent-jp.furi-hover .kv-rword.is-multi .kv-rword-rt {
   position: absolute;
   bottom: 100%;
   left: 50%;
@@ -4050,10 +4663,18 @@ body, .card {
   white-space: nowrap;
   line-height: 1;
   opacity: 0;
-  /* A hidden reading isn't something to hover */
   pointer-events: none;
 }
-.kv-sent-jp.furi-hover ruby:hover rt { opacity: 1; }
+.kv-sent-jp.furi-hover .kv-rword.is-multi .kv-rword-rt { display: block; }
+/* Suppress per-kanji <rt> inside multi-kanji compounds in hover mode so combined reading never collides */
+.kv-sent-jp.furi-hover .kv-rword.is-multi ruby rt { display: none; }
+@media (hover: hover) {
+  .kv-sent-jp.furi-hover .kv-rword:not(.is-multi):hover ruby rt,
+  .kv-sent-jp.furi-hover .kv-rword.is-multi:hover .kv-rword-rt,
+  .kv-sent-jp.furi-hover ruby:hover rt { opacity: 1; z-index: 4; }
+}
+.kv-sent-jp.furi-hover .kv-rword:not(.is-multi).is-furi-open ruby rt,
+.kv-sent-jp.furi-hover .kv-rword.is-multi.is-furi-open .kv-rword-rt { opacity: 1; z-index: 4; }
 .kv-gspan {
   border-bottom: 1.5px solid var(--kv-gram-line);
   padding-bottom: 1px;
@@ -4140,6 +4761,189 @@ body, .card {
 }
 .kv-def-primary { font-size: 19px; font-weight: 600; color: var(--kv-ink); line-height: 1.4; }
 .kv-def-glossary { font-size: 14px; color: var(--kv-ink); line-height: 1.65; }
+
+/* Senren / Kiku / Lapis Multi-Dictionary Nuance Section */
+.kv-dict-sec {
+  margin-top: 13px;
+  padding-top: 11px;
+  border-top: 1px solid var(--kv-border);
+}
+.kv-dict-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.kv-dict-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.kv-dict-pill {
+  border: 1px solid var(--kv-border);
+  background: var(--kv-surface-soft);
+  color: var(--kv-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.kv-dict-pill:hover { color: var(--kv-ink); border-color: var(--kv-border-strong); }
+.kv-dict-pill.is-on {
+  background: var(--kv-accent-soft);
+  border-color: var(--kv-accent);
+  color: var(--kv-accent);
+}
+.kv-dlang-btn {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--kv-border);
+  background: transparent;
+  color: var(--kv-muted);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.kv-dlang-btn:hover { color: var(--kv-ink); border-color: var(--kv-border-strong); }
+.kv-dict-panes {
+  max-height: 19rem;
+  overflow-y: auto;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--kv-border-strong) transparent;
+}
+.kv-dict-panes::-webkit-scrollbar { width: 6px; }
+.kv-dict-panes::-webkit-scrollbar-track { background: transparent; }
+.kv-dict-panes::-webkit-scrollbar-thumb { background: var(--kv-border-strong); border-radius: 999px; }
+.kv-de-entry + .kv-de-entry {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--kv-border);
+}
+.kv-de-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.kv-de-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+}
+.kv-de-badge.is-core { background: var(--kv-accent-soft); color: var(--kv-accent); }
+.kv-de-badge.is-key  { background: var(--kv-surface-soft); color: var(--kv-muted); border: 1px solid var(--kv-border); }
+.kv-de-pos {
+  font-size: 11px;
+  color: var(--kv-muted);
+  background: var(--kv-surface-soft);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.kv-de-acc {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--kv-faint);
+}
+.kv-de-sense {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-bottom: 7px;
+  line-height: 1.5;
+}
+.kv-de-sense:last-child { margin-bottom: 0; }
+.kv-de-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--kv-accent);
+  flex-shrink: 0;
+}
+.kv-de-body { min-width: 0; flex: 1; }
+.kv-de-en {
+  display: block;
+  font-size: 13.5px;
+  color: var(--kv-ink);
+}
+.kv-de-jp {
+  display: block;
+  font-size: 12.5px;
+  color: var(--kv-muted);
+  margin-top: 1px;
+}
+.kv-dict-panes[data-dlang="en"] .kv-de-jp { display: none; }
+.kv-dict-panes[data-dlang="jp"] .kv-de-en { display: none; }
+.kv-dict-panes[data-dlang="jp"] .kv-de-jp { font-size: 13.5px; color: var(--kv-ink); margin-top: 0; }
+.kv-de-rel {
+  display: inline-block;
+  font-size: 11.5px;
+  color: var(--kv-faint);
+  margin-top: 2px;
+}
+.kv-de-exs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 4px;
+}
+.kv-de-ex {
+  font-size: 12px;
+  color: var(--kv-muted);
+  background: var(--kv-surface-soft);
+  padding: 1px 7px;
+  border-radius: 5px;
+}
+.kv-de-hw { color: var(--kv-accent); font-weight: 600; }
+.kv-de-more { font-size: 11.5px; color: var(--kv-faint); margin-top: 4px; }
+
+/* Font pill, Personal Note, Prefs shortcut hint */
+.kv-font-pill {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--kv-muted);
+  background: var(--kv-surface);
+  border: 1px solid var(--kv-border);
+  border-radius: 999px;
+  padding: 1px 8px;
+  align-items: center;
+}
+.kv-pref-keys {
+  margin-top: 2px;
+  padding-top: 7px;
+  border-top: 1px solid var(--kv-border);
+  font-size: 10.5px;
+  color: var(--kv-faint);
+  text-align: center;
+}
+.kv-pnote {
+  margin-bottom: 16px;
+  padding: 11px 14px;
+  background: var(--kv-surface);
+  border: 1px solid var(--kv-border);
+  border-left: 3px solid var(--kv-good);
+  border-radius: 10px;
+  text-align: left;
+}
+.kv-pnote-lbl {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--kv-good);
+  margin-bottom: 4px;
+}
+.kv-pnote-body { font-size: 13.5px; line-height: 1.55; color: var(--kv-ink); white-space: pre-wrap; }
 .kv-def-gram {
   margin-top: 12px;
   padding-top: 10px;

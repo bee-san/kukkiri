@@ -1,14 +1,31 @@
-"""Anki Desktop entry point for Kukkiri Gate."""
+"""Anki Desktop entry point for Kukkiri Gate (Kanji->Vocab Gate, Real Game Font Shuffler, Onboarding & PersonalNotes)."""
 
 from __future__ import annotations
 
+import json
+import shutil
 import time
+from pathlib import Path
 
 from aqt import gui_hooks, mw
-from aqt.qt import QAction, QMenu
+from aqt.qt import QAction, QInputDialog, QMenu
 from aqt.utils import showInfo, tooltip
 
-from .gate_engine import compute_level_pace, merge_config, sync_gate, unlock_all_vocab
+from .gate_engine import (
+    CURATED_GAME_FONTS,
+    CURATED_SYSTEM_FONTS,
+    compute_level_pace,
+    mark_levels_known,
+    merge_config,
+    sync_gate,
+    sync_personal_notes_backup,
+    unlock_all_vocab,
+)
+
+ADDON_DIR = Path(__file__).resolve().parent
+USER_FILES_DIR = ADDON_DIR / "user_files"
+FONTS_DIR = USER_FILES_DIR / "fonts"
+NOTES_BACKUP_PATH = USER_FILES_DIR / "personal_notes_backup.json"
 
 
 def _get_cfg() -> dict:
@@ -19,12 +36,80 @@ def _save_cfg(cfg: dict) -> None:
     mw.addonManager.writeConfig(__name__, cfg)
 
 
+def _addon_pkg_name() -> str:
+    try:
+        return mw.addonManager.addonFromModule(__name__)
+    except Exception:
+        return ADDON_DIR.name
+
+
+def _available_game_fonts() -> list[dict[str, str]]:
+    if not FONTS_DIR.is_dir():
+        return []
+    return [f for f in CURATED_GAME_FONTS if (FONTS_DIR / f["file"]).is_file()]
+
+
+def _inject_kukkiri_fonts(text: str, card, kind: str) -> str:
+    """Inject @font-face rules for local real game/VN OTF fonts and configure front/back font shuffler."""
+    try:
+        nt = card.note_type()
+        nt_name = nt["name"] if nt else ""
+    except Exception:
+        return text
+    if nt_name not in ("kukkiri_kanji", "kukkiri_vocab"):
+        return text
+
+    cfg = _get_cfg()
+    pkg = _addon_pkg_name()
+    game_fonts = _available_game_fonts()
+
+    css_rules: list[str] = []
+    pool: list[dict[str, str]] = []
+    for gf in game_fonts:
+        url = f"/_addons/{pkg}/user_files/fonts/{gf['file']}"
+        css_rules.append(
+            f'@font-face{{font-family:"{gf["family"]}";'
+            f'src:url("{url}") format("opentype"),url("_kukkiri_font_{gf["id"]}.otf") format("opentype");'
+            f'font-display:swap;}}'
+        )
+        pool.append(
+            {
+                "id": gf["id"],
+                "label": gf["label"],
+                "stack": f'"{gf["family"]}", {gf["fallback"]}',
+            }
+        )
+    pool.extend(CURATED_SYSTEM_FONTS)
+
+    enabled_js = "true" if cfg.get("font_randomization_enabled", True) else "false"
+    pool_json = json.dumps(pool, ensure_ascii=False).replace("</", "<\\/")
+    style_tag = f"<style id='kukkiri-gate-fonts'>{''.join(css_rules)}</style>" if css_rules else ""
+    script_tag = (
+        f"<script>(function(){{"
+        f"window.__kukkiriAddonFonts={pool_json};"
+        f"window.__kukkiriFontRandDefault={enabled_js};"
+        f"}})();</script>"
+    )
+    return style_tag + script_tag + text
+
+
 def run_sync(silent: bool = False) -> None:
     if not mw.col:
         return
     cfg = _get_cfg()
+
+    restored_notes = 0
+    if cfg.get("protect_personal_notes", True):
+        _, restored_notes = sync_personal_notes_backup(mw.col, NOTES_BACKUP_PATH, cfg)
+
     rep = sync_gate(mw.col, cfg)
-    if rep.vocab_unlocked_now or rep.vocab_locked_now or rep.twin_pickers_activated:
+    if (
+        rep.vocab_unlocked_now
+        or rep.vocab_locked_now
+        or rep.twin_pickers_activated
+        or rep.twin_pickers_retired
+        or restored_notes
+    ):
         mw.reset()
 
     if rep.level60_complete and not cfg.get("level60_celebrated", False):
@@ -46,15 +131,23 @@ def run_sync(silent: bool = False) -> None:
         if rep.vocab_locked_now:
             parts.append(f"Locked {rep.vocab_locked_now} new vocab")
         if rep.twin_pickers_activated:
-            parts.append(f"Activated {rep.twin_pickers_activated} Twin Picker cards")
+            parts.append(f"Activated {rep.twin_pickers_activated} Twin Pickers")
+        if rep.twin_pickers_retired:
+            parts.append(f"Retired {rep.twin_pickers_retired} mature Twin Pickers")
+        if restored_notes:
+            parts.append(f"Restored {restored_notes} PersonalNotes")
         parts.append(f"Locked remaining: {rep.vocab_still_locked}")
         tooltip("Kukkiri Gate · " + " | ".join(parts), period=4500)
-    elif rep.vocab_unlocked_now or rep.twin_pickers_activated:
+    elif rep.vocab_unlocked_now or rep.twin_pickers_activated or rep.twin_pickers_retired or restored_notes:
         msg = [f"[{rep.vision_rank}]"]
         if rep.vocab_unlocked_now:
             msg.append(f"Unlocked {rep.vocab_unlocked_now} vocab cards")
         if rep.twin_pickers_activated:
-            msg.append(f"Activated {rep.twin_pickers_activated} Twin Picker cards")
+            msg.append(f"Activated {rep.twin_pickers_activated} Twin Pickers")
+        if rep.twin_pickers_retired:
+            msg.append(f"Retired {rep.twin_pickers_retired} Twin Pickers")
+        if restored_notes:
+            msg.append(f"Restored {restored_notes} PersonalNotes")
         tooltip("Kukkiri Gate · " + " · ".join(msg), period=4000)
 
 
@@ -84,10 +177,120 @@ def toggle_gate_mode() -> None:
         )
 
 
+def toggle_font_randomization() -> None:
+    cfg = _get_cfg()
+    nxt = not bool(cfg.get("font_randomization_enabled", True))
+    cfg["font_randomization_enabled"] = nxt
+    _save_cfg(cfg)
+    game_cnt = len(_available_game_fonts())
+    total_cnt = game_cnt + len(CURATED_SYSTEM_FONTS)
+    state = "ON" if nxt else "OFF"
+    # Sync reviewer localStorage override if reviewer is open so change takes effect right away
+    try:
+        if mw.reviewer and mw.reviewer.web:
+            mw.reviewer.web.eval(
+                f'try{{localStorage.setItem("kukkiri_font_rand_v1","{"1" if nxt else "0"}");}}catch(e){{}}'
+            )
+    except Exception:
+        pass
+    showInfo(
+        f"Kukkiri Font Randomization is now {state}.\n\n"
+        f"Active font pool: {total_cnt} Japanese fonts ({game_cnt} real game/VN OTF fonts + {len(CURATED_SYSTEM_FONTS)} system fonts).\n"
+        "You can also toggle it per-session via the Aa button on Kanji cards or the gear menu on Vocab cards."
+    )
+
+
+def prompt_mark_levels_known() -> None:
+    if not mw.col:
+        return
+    lv, ok = QInputDialog.getInt(
+        mw,
+        "Kukkiri Gate — Mark Levels 1–N Known",
+        "Skip ahead by marking Levels 1 through N as already known.\n"
+        "All Kanji & Vocab in Levels 1..N will be suspended (tagged kukkiri::known_skip)\n"
+        "and dependent vocab in Level N+1 will unlock automatically.\n\n"
+        "Enter max level to mark known (1–60):",
+        5,
+        1,
+        60,
+        1,
+    )
+    if not ok:
+        return
+    cfg = _get_cfg()
+    res = mark_levels_known(mw.col, lv, cfg)
+    mw.reset()
+    showInfo(
+        f"Marked Levels 1–{res['max_level']} as known (tagged kukkiri::known_skip).\n\n"
+        f"Kanji suspended: {res['kanji_skipped']}\n"
+        f"Vocab suspended: {res['vocab_skipped']}\n"
+        f"Next-level vocab unlocked now: {res['vocab_unlocked_now']}\n"
+        f"Total Guru / Known kanji: {res['guru_kanji_count']}"
+    )
+
+
+def sync_fonts_to_mobile_media() -> None:
+    if not mw.col:
+        return
+    game_fonts = _available_game_fonts()
+    if not game_fonts:
+        showInfo(
+            f"No local game/VN font files found in:\n{FONTS_DIR}\n\n"
+            "System Japanese fonts (UD Digi Kyokasho, Gothic, Mincho) still work automatically."
+        )
+        return
+    media_dir = Path(mw.col.media.dir())
+    copied = 0
+    for gf in game_fonts:
+        src = FONTS_DIR / gf["file"]
+        dst = media_dir / f"_kukkiri_font_{gf['id']}.otf"
+        if not dst.is_file() or dst.stat().st_size != src.stat().st_size:
+            shutil.copy2(src, dst)
+            copied += 1
+    showInfo(
+        f"Synced {len(game_fonts)} real game/VN fonts ({copied} newly copied) to collection.media as `_kukkiri_font_*.otf`.\n\n"
+        "Run an AnkiWeb sync to bring the same game/VN fonts onto AnkiMobile & AnkiDroid!\n"
+        "(The leading underscore keeps Anki's Check Media from ever flagging them as unused.)"
+    )
+
+
+def run_personal_notes_sync() -> None:
+    if not mw.col:
+        return
+    saved, restored = sync_personal_notes_backup(mw.col, NOTES_BACKUP_PATH, _get_cfg())
+    if restored:
+        mw.reset()
+    showInfo(
+        f"PersonalNotes backup complete.\n\n"
+        f"Saved notes in backup: {saved}\n"
+        f"Restored to collection now: {restored}\n\n"
+        f"Backup file: {NOTES_BACKUP_PATH}"
+    )
+
+
 def _on_auto_hook(*_args, **_kwargs) -> None:
     cfg = _get_cfg()
     if cfg.get("auto_sync_on_review_end", True):
         run_sync(silent=True)
+
+
+def _on_note_will_flush(note) -> None:
+    """Keep personal_notes_backup.json fresh whenever the user edits a Kukkiri note's PersonalNotes."""
+    try:
+        if "PersonalNotes" not in note:
+            return
+        val = note["PersonalNotes"]
+        if not val.strip():
+            return
+        backup = {}
+        if NOTES_BACKUP_PATH.is_file():
+            backup = json.loads(NOTES_BACKUP_PATH.read_text(encoding="utf-8"))
+        if backup.get(note.guid) != val:
+            backup[note.guid] = val
+            NOTES_BACKUP_PATH.parent.mkdir(parents=True, exist_ok=True)
+            NOTES_BACKUP_PATH.write_text(json.dumps(backup, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
 
 
 def show_level_pace() -> None:
@@ -101,7 +304,7 @@ def show_level_pace() -> None:
 
     lines = [
         f"Stage: {info['vision_rank']}",
-        f"Guru kanji: {info['total_guru']} / {info['total_kanji']}",
+        f"Guru / Known kanji: {info['total_guru']} / {info['total_kanji']}",
         f"Levels cleared (all kanji started): {info['last_completed_level']} / 60",
     ]
     if info["first_review_ms"] and info["last_completed_level"] > 0:
@@ -129,7 +332,9 @@ def show_level_pace() -> None:
 
 
 def _setup_menu() -> None:
+    mw.addonManager.setWebExports(__name__, r"user_files/fonts/.*\.(otf|ttf|woff2)")
     menu = QMenu("Kukkiri Gate", mw)
+
     act_sync = QAction("Sync Kanji Unlocks Now", mw)
     act_sync.triggered.connect(lambda: run_sync(silent=False))
     menu.addAction(act_sync)
@@ -142,10 +347,32 @@ def _setup_menu() -> None:
     act_toggle.triggered.connect(toggle_gate_mode)
     menu.addAction(act_toggle)
 
+    menu.addSeparator()
+
+    act_fonts = QAction("Toggle Font Randomization (On/Off)", mw)
+    act_fonts.triggered.connect(toggle_font_randomization)
+    menu.addAction(act_fonts)
+
+    act_mobile_fonts = QAction("Sync Game Fonts to Mobile (collection.media)", mw)
+    act_mobile_fonts.triggered.connect(sync_fonts_to_mobile_media)
+    menu.addAction(act_mobile_fonts)
+
+    menu.addSeparator()
+
+    act_skip = QAction("Mark Levels 1–N Known…", mw)
+    act_skip.triggered.connect(prompt_mark_levels_known)
+    menu.addAction(act_skip)
+
+    act_pnotes = QAction("Backup / Restore Personal Notes Now", mw)
+    act_pnotes.triggered.connect(run_personal_notes_sync)
+    menu.addAction(act_pnotes)
+
     mw.form.menuTools.addMenu(menu)
 
 
 gui_hooks.main_window_did_init.append(_setup_menu)
+gui_hooks.card_will_show.append(_inject_kukkiri_fonts)
 gui_hooks.profile_did_open.append(_on_auto_hook)
 gui_hooks.sync_did_finish.append(_on_auto_hook)
 gui_hooks.reviewer_will_end.append(_on_auto_hook)
+gui_hooks.note_will_flush.append(_on_note_will_flush)

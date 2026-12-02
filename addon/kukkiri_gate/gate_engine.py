@@ -1,24 +1,84 @@
-"""Pure Anki Collection engine for Kukkiri Gate (Kanji->Vocab unlock & Twin Picker remediation)."""
+"""Pure Anki Collection engine for Kukkiri Gate (Kanji->Vocab unlock, Twin Picker, Onboarding & PersonalNotes)."""
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 KANJI_RE = re.compile(r"[\u4e00-\u9fff\u3400-\u4dbf]")
 LOCK_TAG = "kukkiri::locked"
 TWIN_REM_TAG = "kukkiri::twin_remediation"
+TWIN_RETIRED_TAG = "kukkiri::twin_retired"
+KNOWN_SKIP_TAG = "kukkiri::known_skip"
+
+CURATED_GAME_FONTS: list[dict[str, str]] = [
+    {
+        "id": "tsukumin",
+        "family": "KukkiriTsukuMin",
+        "file": "kukkiri_tsukumin.otf",
+        "label": "Tsukushi Mincho · 7'scarlet",
+        "fallback": '"Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif',
+    },
+    {
+        "id": "matisse",
+        "family": "KukkiriMatisse",
+        "file": "kukkiri_matisse.otf",
+        "label": "SCE Matisse · Vita",
+        "fallback": '"Hiragino Mincho ProN", "Noto Serif JP", serif',
+    },
+    {
+        "id": "rodin",
+        "family": "KukkiriRodin",
+        "file": "kukkiri_rodin.otf",
+        "label": "SCE Rodin · Vita",
+        "fallback": '"Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif',
+    },
+    {
+        "id": "tsukurd",
+        "family": "KukkiriTsukuRd",
+        "file": "kukkiri_tsukurd.otf",
+        "label": "Tsukushi Round · Ayakashi Gohan",
+        "fallback": '"Hiragino Maru Gothic ProN", "Meiryo", sans-serif',
+    },
+    {
+        "id": "anito",
+        "family": "KukkiriAnito",
+        "file": "kukkiri_anito.otf",
+        "label": "FOT-Anito · Goes!",
+        "fallback": '"UD Digi Kyokasho N-R", "Noto Sans JP", sans-serif',
+    },
+]
+
+CURATED_SYSTEM_FONTS: list[dict[str, str]] = [
+    {
+        "id": "kyokasho",
+        "label": "UD Digi Kyokasho",
+        "stack": '"UD Digi Kyokasho N-R", "UD Digi Kyokasho NK-R", "Klee One", "Hiragino Maru Gothic ProN", serif',
+    },
+    {
+        "id": "gothic",
+        "label": "BIZ UDGothic / Noto Sans",
+        "stack": '"BIZ UDGothic", "Noto Sans CJK JP", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif',
+    },
+]
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "deck_name": "Kukkiri",
     "wk_lock_enabled": True,
     "guru_interval_days": 5,
     "require_both_meaning_and_reading": True,
+    "treat_suspended_kanji_as_known": True,
     "count_mature_other_decks": False,
     "other_deck_mature_days": 21,
     "auto_enable_twin_picker_on_lapses": True,
     "twin_picker_lapse_threshold": 2,
+    "auto_retire_twin_picker": True,
+    "twin_picker_retire_days": 21,
+    "font_randomization_enabled": True,
+    "protect_personal_notes": True,
     "auto_sync_on_review_end": True,
     "level60_celebrated": False,
 }
@@ -50,6 +110,7 @@ class GateReport:
     vocab_locked_now: int = 0
     vocab_still_locked: int = 0
     twin_pickers_activated: int = 0
+    twin_pickers_retired: int = 0
     vision_rank: str = "ぼんやり (L01–10)"
     level60_complete: bool = False
 
@@ -84,16 +145,21 @@ def sync_gate(col, raw_config: dict[str, Any] | None = None) -> GateReport:
     """
     Synchronize WaniKani-style kanji->vocab locks and lapse-triggered Twin Picker remediation.
     Safe & idempotent:
-      - Never touches `kukkiri::intro` cards.
+      - Never touches `kukkiri::intro` or `kukkiri::milestone` cards.
       - Only suspends NEW (type == 0) vocab cards, tagging them with `kukkiri::locked`.
       - Only unsuspends vocab cards carrying `kukkiri::locked` (never overrides manual suspends).
-      - Automatically sets `EnableTwinPicker = 1` on kanji notes with lapses >= threshold.
+      - Treats manually suspended kanji cards as known when `treat_suspended_kanji_as_known` is enabled.
+      - Activates `EnableTwinPicker = 1` on kanji with lapses >= threshold, and auto-retires (suspends)
+        mature Twin Picker cards once their interval reaches `twin_picker_retire_days`.
     """
     cfg = merge_config(raw_config)
     report = GateReport()
     deck_name = cfg["deck_name"]
     guru_ivl = int(cfg["guru_interval_days"])
     req_both = bool(cfg["require_both_meaning_and_reading"])
+    susp_known = bool(cfg.get("treat_suspended_kanji_as_known", True))
+    auto_retire = bool(cfg.get("auto_retire_twin_picker", True))
+    retire_days = int(cfg.get("twin_picker_retire_days", 21))
 
     kanji_nids = col.find_notes(f'deck:"{deck_name}" tag:kukkiri::kanji')
     if not kanji_nids:
@@ -106,6 +172,7 @@ def sync_gate(col, raw_config: dict[str, Any] | None = None) -> GateReport:
         )
 
     twins_to_activate: list[int] = []
+    twins_to_retire: list[tuple[int, int]] = []
     lapse_thresh = int(cfg["twin_picker_lapse_threshold"])
     auto_twins = bool(cfg["auto_enable_twin_picker_on_lapses"])
 
@@ -125,13 +192,21 @@ def sync_gate(col, raw_config: dict[str, Any] | None = None) -> GateReport:
 
         for c in cards:
             if c.ord == 0:
-                if c.queue == 2 and c.ivl >= guru_ivl:
+                if (c.queue == 2 and c.ivl >= guru_ivl) or (susp_known and c.queue == -1):
                     meaning_ok = True
                 max_lapses = max(max_lapses, c.lapses)
             elif c.ord == 1:
-                if c.queue == 2 and c.ivl >= guru_ivl:
+                if (c.queue == 2 and c.ivl >= guru_ivl) or (susp_known and c.queue == -1):
                     reading_ok = True
                 max_lapses = max(max_lapses, c.lapses)
+            elif c.ord == 2:
+                if (
+                    auto_retire
+                    and c.queue == 2
+                    and c.ivl >= retire_days
+                    and not note.has_tag(TWIN_RETIRED_TAG)
+                ):
+                    twins_to_retire.append((c.id, nid))
 
         is_guru = (meaning_ok and reading_ok) if req_both else (meaning_ok or reading_ok)
         if is_guru:
@@ -164,6 +239,14 @@ def sync_gate(col, raw_config: dict[str, Any] | None = None) -> GateReport:
                     c.due = 5  # right after intro cards, front of new queue
                     col.update_card(c)
         report.twin_pickers_activated = len(twins_to_activate)
+
+    if twins_to_retire:
+        col.sched.suspend_cards([cid for cid, _ in twins_to_retire])
+        for _, nid in twins_to_retire:
+            note = col.get_note(nid)
+            note.add_tag(TWIN_RETIRED_TAG)
+            col.update_note(note)
+        report.twin_pickers_retired = len(twins_to_retire)
 
     vocab_nids = col.find_notes(f'deck:"{deck_name}" tag:kukkiri::vocab')
     if not vocab_nids:
@@ -227,6 +310,112 @@ def unlock_all_vocab(col, raw_config: dict[str, Any] | None = None) -> int:
     return rep.vocab_unlocked_now
 
 
+def mark_levels_known(col, max_level: int, raw_config: dict[str, Any] | None = None) -> dict[str, Any]:
+    """
+    Non-beginner onboarding: suspend all kanji & vocab in Levels 1..max_level (tagging them
+    `kukkiri::known_skip` and clearing any `kukkiri::locked` tag), then run `sync_gate` so
+    dependent vocab in Level max_level+1 unlocks immediately.
+    """
+    cfg = merge_config(raw_config)
+    deck_name = cfg["deck_name"]
+    max_level = max(1, min(60, int(max_level)))
+
+    cids_to_suspend: list[int] = []
+    kanji_skipped = 0
+    vocab_skipped = 0
+
+    for lv in range(1, max_level + 1):
+        lv_tag = f"kukkiri::level::{lv:02d}"
+        nids = col.find_notes(f'deck:"{deck_name}" tag:{lv_tag} (tag:kukkiri::kanji OR tag:kukkiri::vocab)')
+        for nid in nids:
+            note = col.get_note(nid)
+            changed = False
+            if note.has_tag(LOCK_TAG):
+                note.remove_tag(LOCK_TAG)
+                changed = True
+            if not note.has_tag(KNOWN_SKIP_TAG):
+                note.add_tag(KNOWN_SKIP_TAG)
+                changed = True
+            if changed:
+                col.update_note(note)
+            is_kanji = note.has_tag("kukkiri::kanji")
+            any_susp = False
+            for c in note.cards():
+                if c.queue != -1:
+                    cids_to_suspend.append(c.id)
+                    any_susp = True
+            if any_susp:
+                if is_kanji:
+                    kanji_skipped += 1
+                else:
+                    vocab_skipped += 1
+
+    if cids_to_suspend:
+        col.sched.suspend_cards(cids_to_suspend)
+
+    rep = sync_gate(col, cfg)
+    return {
+        "max_level": max_level,
+        "kanji_skipped": kanji_skipped,
+        "vocab_skipped": vocab_skipped,
+        "cards_suspended": len(cids_to_suspend),
+        "vocab_unlocked_now": rep.vocab_unlocked_now,
+        "guru_kanji_count": rep.guru_kanji_count,
+    }
+
+
+def sync_personal_notes_backup(
+    col,
+    backup_path: Path,
+    raw_config: dict[str, Any] | None = None,
+) -> tuple[int, int]:
+    """
+    Preserve user-written `PersonalNotes` across deck `.apkg` re-imports:
+      - Any non-empty `PersonalNotes` in the collection is saved to `backup_path` keyed by note `guid`.
+      - If a note's `PersonalNotes` is empty in the collection (e.g. overwritten by a deck update)
+        while `backup_path` has saved text for its `guid`, restore it automatically.
+    Returns `(saved_total, restored_now)`.
+    """
+    cfg = merge_config(raw_config)
+    deck_name = cfg["deck_name"]
+
+    backup: dict[str, str] = {}
+    if backup_path.is_file():
+        try:
+            raw = json.loads(backup_path.read_text(encoding="utf-8"))
+            if isinstance(raw, dict):
+                backup = {str(k): str(v) for k, v in raw.items() if str(v).strip()}
+        except Exception:
+            backup = {}
+
+    nids = col.find_notes(f'deck:"{deck_name}" (tag:kukkiri::kanji OR tag:kukkiri::vocab)')
+    restored = 0
+    dirty = False
+
+    for nid in nids:
+        note = col.get_note(nid)
+        if "PersonalNotes" not in note:
+            continue
+        val = note["PersonalNotes"]
+        guid = note.guid
+        if val.strip():
+            if backup.get(guid) != val:
+                backup[guid] = val
+                dirty = True
+        elif guid in backup:
+            note["PersonalNotes"] = backup[guid]
+            col.update_note(note)
+            restored += 1
+
+    if dirty or (backup and not backup_path.is_file()):
+        backup_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = backup_path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(backup, ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp.replace(backup_path)
+
+    return len(backup), restored
+
+
 def compute_level_pace(col, raw_config: dict[str, Any] | None = None) -> dict[str, Any]:
     """
     Compute cross-device per-level progress and elapsed times directly from Anki's
@@ -236,6 +425,7 @@ def compute_level_pace(col, raw_config: dict[str, Any] | None = None) -> dict[st
     deck_name = cfg["deck_name"]
     guru_ivl = int(cfg["guru_interval_days"])
     req_both = bool(cfg["require_both_meaning_and_reading"])
+    susp_known = bool(cfg.get("treat_suspended_kanji_as_known", True))
 
     level_stats: list[dict[str, Any]] = []
     first_overall_ms: int | None = None
@@ -258,11 +448,11 @@ def compute_level_pace(col, raw_config: dict[str, Any] | None = None) -> dict[st
             for c in note.cards():
                 if c.ord in (0, 1):
                     cids_all.append(c.id)
-                    if c.type != 0:
+                    if c.type != 0 or (susp_known and c.queue == -1):
                         any_seen = True
-                    if c.ord == 0 and c.queue == 2 and c.ivl >= guru_ivl:
+                    if c.ord == 0 and ((c.queue == 2 and c.ivl >= guru_ivl) or (susp_known and c.queue == -1)):
                         m_ok = True
-                    elif c.ord == 1 and c.queue == 2 and c.ivl >= guru_ivl:
+                    elif c.ord == 1 and ((c.queue == 2 and c.ivl >= guru_ivl) or (susp_known and c.queue == -1)):
                         r_ok = True
             if any_seen:
                 lvl_started += 1

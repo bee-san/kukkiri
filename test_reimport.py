@@ -59,6 +59,10 @@ def notes(col: Collection) -> dict[str, int]:
     return by_guid
 
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent / "addon" / "kukkiri_gate"))
+import gate_engine
+
 # 1. An ID is the same in every build, on every machine. These two must never change:
 #    every note of every deck already imported would be added again.
 assert note_guid("kanji", "人") == "614d1ba99293fe6c"
@@ -66,9 +70,6 @@ assert note_guid("vocab", "人") == "2ff3a5db0df1d92d"
 
 with tempfile.TemporaryDirectory(prefix="kukkiri_reimport_") as tmp:
     first_deck = build(Path(tmp), "first", FIRST)
-    # Anki updates a note only from one changed later, and keeps those times in whole seconds.
-    time.sleep(1)
-    second_deck = build(Path(tmp), "second", SECOND)
 
     col = Collection(str(Path(tmp) / "collection.anki2"))
     try:
@@ -78,6 +79,21 @@ with tempfile.TemporaryDirectory(prefix="kukkiri_reimport_") as tmp:
         # 4 intro slides, the level 1 card, the finale, 2 kanji and 2 words.
         assert len(first) == 10, len(first)
         assert first.keys() >= {note_guid("kanji", "人"), note_guid("vocab", "人"), note_guid("slide", "intro 1"), note_guid("slide", "level 60")}
+
+        # User writes a PersonalNotes mnemonic on 人 and 見る BEFORE a newer deck is built later
+        backup_json = Path(tmp) / "personal_notes_backup.json"
+        k_note = col.get_note(first[note_guid("kanji", "人")])
+        k_note["PersonalNotes"] = "Two legs walking — person!"
+        col.update_note(k_note)
+        v_note = col.get_note(first[note_guid("vocab", "見る")])
+        v_note["PersonalNotes"] = "Watch closely!"
+        col.update_note(v_note)
+        saved_n, restored_n = gate_engine.sync_personal_notes_backup(col, backup_json)
+        assert saved_n == 2 and restored_n == 0
+
+        # Anki updates a note only from one changed later, and keeps those times in whole seconds.
+        time.sleep(1.2)
+        second_deck = build(Path(tmp), "second", SECOND)
 
         col.import_anki_package(ImportAnkiPackageRequest(package_path=str(second_deck)))
         second = notes(col)
@@ -89,7 +105,32 @@ with tempfile.TemporaryDirectory(prefix="kukkiri_reimport_") as tmp:
         assert col.card_count() == cards + 1
         # 4. ...and the note that changed has what the newer deck gives it.
         assert col.get_note(second[note_guid("vocab", "見る")])["Sentence"] == "人を<b>見る</b>"
+
+        # 5. Kukkiri Gate restores PersonalNotes automatically after the newer deck overwrote them!
+        saved_n2, restored_n2 = gate_engine.sync_personal_notes_backup(col, backup_json)
+        assert saved_n2 == 2 and restored_n2 == 2, (saved_n2, restored_n2)
+        assert col.get_note(second[note_guid("kanji", "人")])["PersonalNotes"] == "Two legs walking — person!"
+        assert col.get_note(second[note_guid("vocab", "見る")])["PersonalNotes"] == "Watch closely!"
+
+        # 6. Suspended-kanji-as-known + mark_levels_known unlocks Level 2 vocab after skipping Level 1!
+        gate_engine.sync_gate(col)
+        skip_res = gate_engine.mark_levels_known(col, 1)
+        assert skip_res["kanji_skipped"] == 1 and skip_res["guru_kanji_count"] == 1
+
+        # 7. Auto-retire mature Twin Picker cards
+        kn2 = col.get_note(second[note_guid("kanji", "見")])
+        kn2["HasTwins"] = "1"
+        kn2["EnableTwinPicker"] = "1"
+        col.update_note(kn2)
+        tp_card = [c for c in kn2.cards() if c.ord == 2][0]
+        tp_card.type = 2
+        tp_card.queue = 2
+        tp_card.ivl = 25
+        col.update_card(tp_card)
+        rep_ret = gate_engine.sync_gate(col)
+        assert rep_ret.twin_pickers_retired == 1
+        assert col.get_card(tp_card.id).queue == -1
     finally:
         col.close()
 
-print("ALL RE-IMPORT TESTS PASSED!")
+print("ALL RE-IMPORT & KUKKIRI GATE TESTS PASSED!")

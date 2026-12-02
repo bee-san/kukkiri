@@ -1,10 +1,16 @@
 # Kukkiri Gate Configuration
 
-- **`deck_name`**: Name of your Kukkiri deck (default: `"Kukkiri"`).
-- **`wk_lock_enabled`**: When `true`, new `kukkiri::vocab` cards stay suspended (`kukkiri::locked`) until all their constituent kanji reach Guru.
-- **`guru_interval_days`**: Minimum scheduled interval in days on Kanji cards to count as Guru (default: `5`).
-- **`require_both_meaning_and_reading`**: Require both `Kanji Meaning` and `Kanji Reading` cards to reach Guru before unlocking vocab (default: `true`).
-- **`count_mature_other_decks`**: If `true`, kanji already present in mature (`>= other_deck_mature_days`) cards in your other Japanese decks also count as unlocked.
-- **`auto_enable_twin_picker_on_lapses`**: Automatically set `EnableTwinPicker = 1` on a kanji note if its Meaning or Reading card lapses `>= twin_picker_lapse_threshold` times (default: `true`, threshold `2`).
-- **`auto_sync_on_review_end`**: Re-check unlocks automatically when finishing reviews, opening your profile, or syncing.
-- **`level60_celebrated`**: Automatically set to `true` after showing your one-time Level 60 completion message.
+- **`deck_name`**: Name of your Kukkiri deck (`"Kukkiri"`).
+- **`wk_lock_enabled`**: Keep new vocab cards suspended (`kukkiri::locked`) until all their constituent kanji reach Guru.
+- **`guru_interval_days`**: Minimum review interval in days for a kanji card to count as Guru (default `5`).
+- **`require_both_meaning_and_reading`**: Require both Kanji Meaning and Kanji Reading cards to reach Guru before unlocking vocab.
+- **`treat_suspended_kanji_as_known`**: Treat manually suspended kanji cards as already known so skipping familiar kanji doesn't lock dependent vocab (default `true`).
+- **`count_mature_other_decks`**: Give automatic Guru credit for kanji already mature in your other Anki decks (default `false`).
+- **`other_deck_mature_days`**: Interval threshold in days for other-deck kanji credit (default `21`).
+- **`auto_enable_twin_picker_on_lapses`**: Automatically activate a kanji's Twin Picker visual discrimination card when it lapses repeatedly.
+- **`twin_picker_lapse_threshold`**: Number of lapses needed to activate Twin Picker (default `2`).
+- **`auto_retire_twin_picker`**: Automatically suspend activated Twin Picker cards once they reach maturity (default `true`).
+- **`twin_picker_retire_days`**: Maturity interval in days at which Twin Picker cards are retired (default `21`).
+- **`font_randomization_enabled`**: Default state for anti-kanji-blindness Japanese font randomization across Kanji and Vocab cards (default `true`; uses local real game/VN OTF fonts in `user_files/fonts/` plus system fonts).
+- **`protect_personal_notes`**: Automatically back up and restore user-written `PersonalNotes` across deck `.apkg` re-imports (default `true`).
+- **`auto_sync_on_review_end`**: Automatically run Kukkiri Gate on profile open, after AnkiWeb sync, and when leaving a review session.

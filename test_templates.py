@@ -14,6 +14,8 @@ globalThis.window = globalThis;
 """
     + templates.SHARED_KANA_JS
     + "\n"
+    + templates.SHARED_FONT_JS
+    + "\n"
     + templates.SHARED_KWK_CORE_JS
     + "\n"
     + templates.SHARED_VOCAB_JS
@@ -189,6 +191,18 @@ assert.strictEqual(V.gradeVocab("わいt", ["まつ"], "to wait", matsuConfs, "w
 assert.strictEqual(V.gradeVocab("tachi", ["まつ"], "to wait", matsuConfs, "").status, "bad");
 assert.strictEqual(V.gradeVocab("", ["まつ"], "to wait", matsuConfs, "").status, "none");
 assert.strictEqual(V.gradeVocab(null, ["まつ"], "to wait", matsuConfs, "").status, "preview");
+
+// 8. Font shuffler & expanded vocab prefs defaults
+const F = window.__kwkFont;
+assert.ok(F && F.getPool().length >= 5);
+const f1 = F.pickFont();
+const f2 = F.pickFont();
+assert.notStrictEqual(f1.id, f2.id, "consecutive font picks should vary");
+const defs = V.loadPrefs();
+assert.strictEqual(defs.frontSent, true);
+assert.strictEqual(defs.dictTab, "sankoku");
+assert.strictEqual(defs.dictLang, "both");
+assert.strictEqual(defs.dictOpen, true);
 
 console.log("ALL TEMPLATE JS UNIT TESTS PASSED!");
 """
