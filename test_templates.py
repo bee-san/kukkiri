@@ -350,10 +350,11 @@ assert "window.__kwkTwinPick" in tp["qfmt"] and 'window.pycmd("ans")' in tp["qfm
 assert "window.__kwkTwinPick" in tp["afmt"] and 'id="kwk-verdict"' in tp["afmt"], "the back doesn't show the pick's verdict"
 print("TWIN PICKER: BIG CHOICES, AND A PICK FLIPS TO A VERDICT")
 
-# Anki's ".isWin button" (font size), "button:hover" (background) and reviewer "button" (margin) rules outrank a
-# one-class button rule; card button rules carry ".card " so they win
+# Anki's ".isWin button" (font size), "button:hover" (background), ".fancy button" (shadow) and reviewer "button"
+# (margin) rules outrank a one-class button rule; card button rules carry ".card " so they win
 for css in (templates.KIKU_TYPED_KANJI_CSS, templates.KUKKIRI_VOCAB_CSS):
-    assert ".card button { margin: 0; }" in css, "Anki's 1em button margin applies"
+    assert ".card button, .card button:hover { margin: 0; box-shadow: none; }" in css, \
+        "Anki's 1em button margin or its \".fancy button\" shadow applies"
     buttons = ("kv-def-pager kv-dict-pill kv-dlang-btn kv-foot-btn kv-link-btn kv-pnote-btn kv-pnote-cancel kv-pnote-save "
                "kv-quiz-btn kv-pref-seg kv-icon-btn kwk-drill-again kwk-drill-btn kwk-font-btn kwk-pick-tile kwk-pnote-add-btn kwk-pnote-btn "
                "kwk-pnote-cancel kwk-pnote-save kwk-word-play").split()

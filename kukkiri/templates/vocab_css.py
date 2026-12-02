@@ -141,9 +141,10 @@ body, .card {
   font-size: 12px;
   color: var(--kv-ink);
 }
-/* Anki's reviewer gives every button "margin: 1em .5em"; ".card " lifts the rules below above its
-   ".isWin button" (12 px) and "button:hover" (grey) rules */
-.card button { margin: 0; }
+/* Anki's reviewer gives every button "margin: 1em .5em", and its ".fancy button" a drop shadow that draws
+   arcs through borderless buttons; ".card " lifts the rules below above its ".isWin button" (12 px) and
+   "button:hover" (grey) rules */
+.card button, .card button:hover { margin: 0; box-shadow: none; }
 .card .kv-pref-seg {
   display: inline-flex;
   background: var(--kv-surface-soft);

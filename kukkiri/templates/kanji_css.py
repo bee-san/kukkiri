@@ -428,9 +428,10 @@ body, .card {
 .kwk-tw-diffs { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: 12px; }
 
 /* Inline Drill Twins */
-/* Anki's reviewer gives every button "margin: 1em .5em"; ".card " lifts the rules below above its
-   ".isWin button" (12 px) and "button:hover" (grey) rules */
-.card button { margin: 0; }
+/* Anki's reviewer gives every button "margin: 1em .5em", and its ".fancy button" a drop shadow that draws
+   arcs through borderless buttons; ".card " lifts the rules below above its ".isWin button" (12 px) and
+   "button:hover" (grey) rules */
+.card button, .card button:hover { margin: 0; box-shadow: none; }
 .card .kwk-drill-btn {
   border: 1px solid var(--kwk-pink);
   background: var(--kwk-pink-soft);
