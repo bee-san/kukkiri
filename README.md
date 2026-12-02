@@ -117,6 +117,12 @@ With kanji blindness, your eyes scan the overall outline of a character instead 
 3. **Lookalike-Trap feedback:** Confusing a twin triggers a specific alert naming the other kanji and isolating the differing component.
 4. **Component Diff & inline Drill Twins:** Every kanji with lookalikes shows its twins side-by-side on the back, with a 1-click **Drill Twins** mini-quiz whenever you want to sharpen the difference right after a miss.
 5. **Twin Picker cards only when you need them:** You don't get flooded with extra multiple-choice cards for kanji you already know. If a kanji with lookalikes keeps lapsing, a dedicated **Twin Picker** card spawns just for that kanji.
+6. **Randomised Japanese fonts (including real game & VN typefaces):** Reading every card in one font trains silhouette memorisation; shuffling typefaces forces your brain to recognise structural components. Toggle **Aa** on Kanji / Twin Picker fronts or **Font shuffle** in Vocab Settings to randomise the typeface on every review (never repeating the same font twice in a row) and see `Font: <name>` on the back. Out of the box it cycles across cross-platform system typefaces (`UD Digi Kyokasho`, `BIZ UDGothic / Noto Sans`, Mincho, and Round Gothic). With **Kukkiri Gate**, you can drop your own local `.woff2` / `.otf` game or VN fonts into `user_files/fonts/` — the private build pairs two system fonts with five subsetted PlayStation Vita / visual-novel fonts (0 missing kanji across all 2,227 kanji):
+   - **Tsukushi Mincho** (`FOT-TsukuMin Pr5N B`) — *7'scarlet* (PS Vita)
+   - **Tsukushi Round** (`FOT-TsukuARdGothicStd-D`) — *Ayakashi Gohan ~Oomori!~* (*あやかしごはん ～おおもりっ！～*, PS Vita)
+   - **FOT-Anito** (`FOT-AnitoStd-M`) — *Goes!* (PS Vita)
+   - **SCE Matisse** (`SCE Matisse JPN Regular`) — PlayStation Vita system font
+   - **SCE Rodin** (`SCE Rodin Cattleya JPN Regular`) — PlayStation Vita system font
 
 <p align="center">
   <img src="docs/images/chart-twin-spacing.png" alt="Histogram of spacing between visually similar kanji in Kukkiri" width="96%">
@@ -210,6 +216,7 @@ Why install the optional **Kukkiri Gate** Desktop add-on? In WaniKani, vocab doe
 
 - **Kanji-to-vocab gating:** Keeps unseen vocab suspended until all of its kanji reach a 5-day interval (configurable). Because unlocks are ordinary Anki card states, they sync to AnkiDroid and AnkiMobile automatically through AnkiWeb.
 - **Automatic Twin Picker drills:** When a kanji with lookalikes lapses twice, Kukkiri Gate activates its **Twin Picker** card and puts it near the front of your queue.
+- **Anti-blindness font shuffling & mobile sync:** Randomises Japanese typefaces across Kanji, Twin Picker, and Vocab cards (**Tools → Kukkiri Gate → Toggle Font Randomization**). Automatically loads any local `.woff2` / `.otf` fonts placed in `addons21/kukkiri_gate/user_files/fonts/` (`kukkiri_tsukumin`, `kukkiri_matisse`, `kukkiri_rodin`, `kukkiri_tsukurd`, `kukkiri_anito`) and syncs them to AnkiDroid / AnkiMobile via **Tools → Kukkiri Gate → Sync Fonts to Mobile Media…** (no commercial fonts are bundled in the repo or `.ankiaddon`).
 - **Cross-device pace & ETA:** Adds **Tools → Kukkiri Gate → View Level Pace & ETA** using your synced review history.
 - **Optional credit for kanji you already know:** If you already have mature Japanese cards in other decks, you can enable `count_mature_other_decks` so you don't have to wait to unlock vocab for kanji you already know.
 - **Safe & reversible:** It never touches your manual suspends, never locks intro or level-complete cards, and can be switched off in one click (**Tools → Kukkiri Gate → Toggle Vocab Auto-Lock**).
@@ -358,7 +365,7 @@ python3 build_apkg.py --curriculum build/curriculum_i1.json --media-dir data/med
 
 ### Kukkiri Gate Options (`addon/kukkiri_gate/config.json`)
 
-See [`addon/kukkiri_gate/config.md`](addon/kukkiri_gate/config.md) for all configurable options (`guru_interval_days`, `require_both_meaning_and_reading`, `count_mature_other_decks`, `twin_picker_lapse_threshold`, etc.).
+See [`addon/kukkiri_gate/config.md`](addon/kukkiri_gate/config.md) for all configurable options (`guru_interval_days`, `require_both_meaning_and_reading`, `count_mature_other_decks`, `twin_picker_lapse_threshold`, `font_randomization_enabled`, `protect_personal_notes`, etc.).
 
 </details>
 
