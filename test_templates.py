@@ -349,3 +349,14 @@ assert re.search(r"\.kwk-picker-grid \.kwk-picker-btn \{[^}]*font-size: \d+px", 
 assert "window.__kwkTwinPick" in tp["qfmt"] and 'window.pycmd("ans")' in tp["qfmt"], "a pick doesn't flip the card"
 assert "window.__kwkTwinPick" in tp["afmt"] and 'id="kwk-verdict"' in tp["afmt"], "the back doesn't show the pick's verdict"
 print("TWIN PICKER: BIG CHOICES, AND A PICK FLIPS TO A VERDICT")
+
+# Anki's ".isWin button" (font size), "button:hover" (background) and reviewer "button" (margin) rules outrank a
+# one-class button rule; card button rules carry ".card " so they win
+for css in (templates.KIKU_TYPED_KANJI_CSS, templates.KUKKIRI_VOCAB_CSS):
+    assert ".card button { margin: 0; }" in css, "Anki's 1em button margin applies"
+    buttons = ("kv-def-pager kv-dict-pill kv-dlang-btn kv-foot-btn kv-link-btn kv-pnote-btn kv-pnote-cancel kv-pnote-save "
+               "kv-quiz-btn kv-pref-seg kwk-drill-again kwk-drill-btn kwk-font-btn kwk-pick-tile kwk-pnote-add-btn kwk-pnote-btn "
+               "kwk-pnote-cancel kwk-pnote-save kwk-word-play").split()
+    weak = [b for b in buttons if re.search(r"^\." + b + r"(?![\w-])[^{\n]*\{", css, re.M)]
+    assert not weak, f"button rules Anki outranks: {weak}"
+print("CARD BUTTONS OUTRANK ANKI'S BUTTON RULES")

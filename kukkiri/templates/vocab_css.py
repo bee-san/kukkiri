@@ -140,14 +140,17 @@ body, .card {
   font-size: 12px;
   color: var(--kv-ink);
 }
-.kv-pref-seg {
+/* Anki's reviewer gives every button "margin: 1em .5em"; ".card " lifts the rules below above its
+   ".isWin button" (12 px) and "button:hover" (grey) rules */
+.card button { margin: 0; }
+.card .kv-pref-seg {
   display: inline-flex;
   background: var(--kv-surface-soft);
   border-radius: 6px;
   padding: 2px;
   gap: 2px;
 }
-.kv-pref-seg button {
+.card .kv-pref-seg button {
   border: none;
   background: transparent;
   color: var(--kv-muted);
@@ -156,7 +159,7 @@ body, .card {
   border-radius: 4px;
   cursor: pointer;
 }
-.kv-pref-seg button.is-on {
+.card .kv-pref-seg button.is-on {
   background: var(--kv-surface);
   color: var(--kv-ink);
   font-weight: 600;
@@ -491,8 +494,8 @@ body, .card {
 .kv-diff-sentence .k-big { font-family: var(--kv-font-jp); font-size: 24px; font-weight: 600; vertical-align: -1px; }
 .kv-diff-sentence .r-a { color: var(--kv-diff-a); font-weight: 700; }
 .kv-diff-sentence .r-b { color: var(--kv-diff-b); font-weight: 700; }
-.kv-link-btn { font-size: 12px; font-weight: 600; color: var(--kv-accent); background: transparent; border: none; padding: 0; cursor: pointer; }
-.kv-link-btn:hover { text-decoration: underline; }
+.card .kv-link-btn { font-size: 12px; font-weight: 600; color: var(--kv-accent); background: transparent; border: none; padding: 0; cursor: pointer; }
+.card .kv-link-btn:hover { text-decoration: underline; }
 .kv-quiz-row {
   margin-top: 13px;
   padding-top: 13px;
@@ -504,7 +507,7 @@ body, .card {
   gap: 10px;
   font-size: 14px;
 }
-.kv-quiz-btn {
+.card .kv-quiz-btn {
   font-family: var(--kv-font-jp);
   font-size: 22px;
   padding: 6px 16px;
@@ -514,8 +517,8 @@ body, .card {
   color: var(--kv-ink);
   cursor: pointer;
 }
-.kv-quiz-btn.is-ok  { border-color: var(--kv-good); color: var(--kv-good); }
-.kv-quiz-btn.is-err { border-color: var(--kv-bad); color: var(--kv-bad); opacity: 0.65; }
+.card .kv-quiz-btn.is-ok { border-color: var(--kv-good); color: var(--kv-good); }
+.card .kv-quiz-btn.is-err { border-color: var(--kv-bad); color: var(--kv-bad); opacity: 0.65; }
 
 /* Full-width Sentence + Inline Grammar */
 .kv-sent-block {
@@ -650,7 +653,7 @@ body, .card {
   font-size: 12px;
   color: var(--kv-muted);
 }
-.kv-def-pager {
+.card .kv-def-pager {
   color: var(--kv-muted);
   cursor: pointer;
   background: transparent;
@@ -659,7 +662,7 @@ body, .card {
   font-variant-numeric: tabular-nums;
   padding: 0;
 }
-.kv-def-pager:hover { color: var(--kv-accent); }
+.card .kv-def-pager:hover { color: var(--kv-accent); }
 .kv-def-box {
   background: transparent;
   border: none;
@@ -690,7 +693,7 @@ body, .card {
   gap: 5px;
   flex-wrap: wrap;
 }
-.kv-dict-pill {
+.card .kv-dict-pill {
   border: 1px solid var(--kv-border);
   background: var(--kv-surface-soft);
   color: var(--kv-muted);
@@ -701,13 +704,13 @@ body, .card {
   cursor: pointer;
   transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
-.kv-dict-pill:hover { color: var(--kv-ink); border-color: var(--kv-border-strong); }
-.kv-dict-pill.is-on {
+.card .kv-dict-pill:hover { color: var(--kv-ink); border-color: var(--kv-border-strong); }
+.card .kv-dict-pill.is-on {
   background: var(--kv-accent-soft);
   border-color: var(--kv-accent);
   color: var(--kv-accent);
 }
-.kv-dlang-btn {
+.card .kv-dlang-btn {
   display: inline-flex;
   align-items: center;
   border: 1px solid var(--kv-border);
@@ -719,7 +722,7 @@ body, .card {
   border-radius: 6px;
   cursor: pointer;
 }
-.kv-dlang-btn:hover { color: var(--kv-ink); border-color: var(--kv-border-strong); }
+.card .kv-dlang-btn:hover { color: var(--kv-ink); border-color: var(--kv-border-strong); }
 .kv-dict-panes {
   max-height: 19rem;
   overflow-y: auto;
@@ -849,7 +852,7 @@ body, .card {
   letter-spacing: 0.06em;
   color: var(--kv-good);
 }
-.kv-pnote-btn {
+.card .kv-pnote-btn {
   display: inline-flex;
   align-items: center;
   gap: 3px;
@@ -862,7 +865,7 @@ body, .card {
   color: var(--kv-muted);
   cursor: pointer;
 }
-.kv-pnote-btn:hover { border-color: var(--kv-accent); color: var(--kv-accent); }
+.card .kv-pnote-btn:hover { border-color: var(--kv-accent); color: var(--kv-accent); }
 .kv-pnote-body { font-size: 13.5px; line-height: 1.55; color: var(--kv-ink); white-space: pre-wrap; }
 .kv-pnote-editor { margin-top: 4px; }
 .kv-pnote-ta {
@@ -889,15 +892,15 @@ body, .card {
 }
 .kv-pnote-hint { font-size: 11px; color: var(--kv-faint); }
 .kv-pnote-btns { display: inline-flex; gap: 6px; }
-.kv-pnote-cancel, .kv-pnote-save {
+.card .kv-pnote-cancel, .card .kv-pnote-save {
   font-size: 12px;
   font-weight: 600;
   padding: 4px 11px;
   border-radius: 7px;
   cursor: pointer;
 }
-.kv-pnote-cancel { border: 1px solid var(--kv-border-strong); background: transparent; color: var(--kv-muted); }
-.kv-pnote-save   { border: 1px solid var(--kv-good); background: var(--kv-good); color: #fff; }
+.card .kv-pnote-cancel { border: 1px solid var(--kv-border-strong); background: transparent; color: var(--kv-muted); }
+.card .kv-pnote-save { border: 1px solid var(--kv-good); background: var(--kv-good); color: #fff; }
 .kv-def-gram {
   margin-top: 12px;
   padding-top: 10px;
@@ -927,8 +930,8 @@ body, .card {
   color: var(--kv-faint);
 }
 .kv-foot-sep { opacity: 0.45; }
-.kv-foot-btn { background: transparent; border: none; color: var(--kv-muted); font-size: 12px; cursor: pointer; padding: 0; }
-.kv-foot-btn:hover { color: var(--kv-accent); }
+.card .kv-foot-btn { background: transparent; border: none; color: var(--kv-muted); font-size: 12px; cursor: pointer; padding: 0; }
+.card .kv-foot-btn:hover { color: var(--kv-accent); }
 
 /* Lightbox */
 .kv-lightbox {

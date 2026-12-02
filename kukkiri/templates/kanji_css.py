@@ -428,7 +428,10 @@ body, .card {
 .kwk-tw-diffs { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: 12px; }
 
 /* Inline Drill Twins */
-.kwk-drill-btn {
+/* Anki's reviewer gives every button "margin: 1em .5em"; ".card " lifts the rules below above its
+   ".isWin button" (12 px) and "button:hover" (grey) rules */
+.card button { margin: 0; }
+.card .kwk-drill-btn {
   border: 1px solid var(--kwk-pink);
   background: var(--kwk-pink-soft);
   color: var(--kwk-pink);
@@ -449,7 +452,7 @@ body, .card {
 .kwk-drill-prompt { font-size: 15px; margin-bottom: 10px; }
 .kwk-drill-rdg { color: var(--kwk-muted); }
 .kwk-pick-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-.kwk-pick-tile {
+.card .kwk-pick-tile {
   font-family: var(--kwk-font-serif);
   font-size: 34px;
   width: 58px;
@@ -460,11 +463,11 @@ body, .card {
   color: var(--kwk-text);
   cursor: pointer;
 }
-.kwk-pick-tile.is-correct {
+.card .kwk-pick-tile.is-correct {
   border-color: var(--kwk-good);
   background: linear-gradient(rgba(46, 139, 87, 0.20), rgba(46, 139, 87, 0.20)), var(--kwk-surface);
 }
-.kwk-pick-tile.is-wrong {
+.card .kwk-pick-tile.is-wrong {
   border-color: var(--kwk-bad);
   background: linear-gradient(rgba(192, 57, 43, 0.16), rgba(192, 57, 43, 0.16)), var(--kwk-surface);
   color: var(--kwk-muted);
@@ -473,7 +476,7 @@ body, .card {
 .kwk-fb-ok  { color: var(--kwk-good); }
 .kwk-fb-bad { color: var(--kwk-bad); }
 .kwk-drill-done { font-weight: 700; color: var(--kwk-good); }
-.kwk-drill-again { margin-left: 8px; border: 1px solid var(--kwk-border); background: var(--kwk-surface); color: var(--kwk-text); border-radius: 6px; padding: 2px 8px; cursor: pointer; }
+.card .kwk-drill-again { margin-left: 8px; border: 1px solid var(--kwk-border); background: var(--kwk-surface); color: var(--kwk-text); border-radius: 6px; padding: 2px 8px; cursor: pointer; }
 
 /* Card 3: Twin Picker Front */
 .kwk-twin-prompt-card {
@@ -549,7 +552,7 @@ body, .card {
 }
 .kwk-word-pill.has-audio { cursor: pointer; transition: border-color 0.14s ease; }
 .kwk-word-pill.has-audio:hover { border-color: var(--kwk-pink); }
-.kwk-word-play {
+.card .kwk-word-play {
   width: 24px;
   height: 24px;
   border-radius: 999px;
@@ -565,7 +568,7 @@ body, .card {
   flex-shrink: 0;
   transition: background-color 0.14s ease, color 0.14s ease;
 }
-.kwk-word-play:hover, .kwk-word-play.is-playing {
+.card .kwk-word-play:hover, .card .kwk-word-play.is-playing {
   background: var(--kwk-pink);
   border-color: var(--kwk-pink);
   color: #fff;
@@ -576,7 +579,7 @@ body, .card {
 .kwk-word-def  { font-size: 13px; color: var(--kwk-muted); }
 
 /* Font shuffle button + badge + personal notes */
-.kwk-font-btn {
+.card .kwk-font-btn {
   font-size: 11px;
   font-weight: 700;
   padding: 3px 8px;
@@ -586,7 +589,7 @@ body, .card {
   color: var(--kwk-muted);
   cursor: pointer;
 }
-.kwk-font-btn.is-on {
+.card .kwk-font-btn.is-on {
   border-color: var(--kwk-pink);
   background: var(--kwk-pink-soft);
   color: var(--kwk-pink);
@@ -602,12 +605,12 @@ body, .card {
 }
 .kwk-pnote-sec { border-left: 3px solid var(--kwk-pink); text-align: left; }
 .kwk-pnote-body { font-size: 14px; line-height: 1.55; color: var(--kwk-text); white-space: pre-wrap; }
-.kwk-pnote-btn {
+.card .kwk-pnote-btn {
   display: inline-flex; align-items: center; gap: 4px;
   font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
   border: 1px solid var(--kwk-border); background: var(--kwk-card); color: var(--kwk-muted); cursor: pointer;
 }
-.kwk-pnote-btn:hover { border-color: var(--kwk-pink); color: var(--kwk-pink); }
+.card .kwk-pnote-btn:hover { border-color: var(--kwk-pink); color: var(--kwk-pink); }
 .kwk-pnote-editor { margin-top: 4px; }
 .kwk-pnote-ta {
   width: 100%; border-radius: 9px; border: 1.5px solid var(--kwk-border);
@@ -618,17 +621,17 @@ body, .card {
 .kwk-pnote-acts { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 7px; flex-wrap: wrap; }
 .kwk-pnote-hint { font-size: 11px; color: var(--kwk-muted); }
 .kwk-pnote-btns { display: inline-flex; gap: 6px; }
-.kwk-pnote-cancel, .kwk-pnote-save {
+.card .kwk-pnote-cancel, .card .kwk-pnote-save {
   font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 8px; cursor: pointer;
 }
-.kwk-pnote-cancel { border: 1px solid var(--kwk-border); background: var(--kwk-surface); color: var(--kwk-muted); }
-.kwk-pnote-save   { border: 1px solid var(--kwk-pink); background: var(--kwk-pink); color: #fff; }
+.card .kwk-pnote-cancel { border: 1px solid var(--kwk-border); background: var(--kwk-surface); color: var(--kwk-muted); }
+.card .kwk-pnote-save { border: 1px solid var(--kwk-pink); background: var(--kwk-pink); color: #fff; }
 .kwk-pnote-add-wrap { display: flex; justify-content: center; margin-top: 4px; }
-.kwk-pnote-add-btn {
+.card .kwk-pnote-add-btn {
   border: 1px dashed var(--kwk-border); background: var(--kwk-surface); color: var(--kwk-muted);
   font-size: 12px; font-weight: 600; padding: 5px 13px; border-radius: 999px; cursor: pointer;
 }
-.kwk-pnote-add-btn:hover { border-color: var(--kwk-pink); color: var(--kwk-pink); background: var(--kwk-pink-soft); }
+.card .kwk-pnote-add-btn:hover { border-color: var(--kwk-pink); color: var(--kwk-pink); background: var(--kwk-pink-soft); }
 
 /* Keisei (形声) Phonetic Component Badges */
 .kwk-chip-phonetic { border-color: var(--kwk-teal); background: var(--kwk-teal-soft); }
