@@ -3389,8 +3389,12 @@ VOCAB_BACK = (
     var left = rect.left + rect.width / 2 - pw / 2;
     left = Math.max(10, Math.min(window.innerWidth - pw - 10, left));
     var top = rect.bottom + 8;
-    if (top + ph > window.innerHeight - 10 && rect.top - ph - 8 > 10) {
-      top = rect.top - ph - 8;
+    // Above a word in the sentence, the card stays clear of the word's reading
+    var ruby = anchorEl.closest ? anchorEl.closest("ruby") : null;
+    var rt = ruby ? ruby.querySelector("rt") : null;
+    var above = rt ? Math.min(rect.top, rt.getBoundingClientRect().top) : rect.top;
+    if (top + ph > window.innerHeight - 10 && above - ph - 8 > 10) {
+      top = above - ph - 8;
     }
     pop.style.left = Math.round(left) + "px";
     pop.style.top = Math.round(top) + "px";
@@ -3407,13 +3411,15 @@ VOCAB_BACK = (
     for (var i = 0; i < els.length; i++) {
       if (els[i].__kvHoverBound) continue;
       els[i].__kvHoverBound = true;
-      els[i].addEventListener("mouseenter", function (ev) {
+      els[i].addEventListener("pointerenter", function (ev) {
+        // A tap opens the card with its click. Opening it here too would have the click shut it again.
+        if (ev.pointerType === "touch") return;
         var el = ev.currentTarget;
         showKanjiHover(el.getAttribute("data-kanji"), el);
       });
       els[i].addEventListener("mouseleave", scheduleHide);
+      // The click goes on to a grammar note the kanji is part of
       els[i].addEventListener("click", function (ev) {
-        ev.stopPropagation();
         var el = ev.currentTarget;
         if (activeAnchor === el) clearHoverCard();
         else showKanjiHover(el.getAttribute("data-kanji"), el);
@@ -4020,8 +4026,9 @@ body, .card {
   transition: opacity 0.15s ease;
 }
 /* Hover mode: a reading takes no room, so the sentence keeps its spacing, and shows above its own
-   word while that word is hovered, over its neighbours if it's long */
-.kv-sent-jp.furi-hover ruby { display: inline-block; position: relative; line-height: 1; }
+   word while that word is hovered, over its neighbours if it's long. The pointer is a hand so that
+   a tap on an iPhone shows it too. */
+.kv-sent-jp.furi-hover ruby { display: inline-block; position: relative; line-height: 1; cursor: pointer; }
 .kv-sent-jp.furi-hover ruby rt {
   position: absolute;
   bottom: 100%;
@@ -4030,6 +4037,8 @@ body, .card {
   white-space: nowrap;
   line-height: 1;
   opacity: 0;
+  /* A hidden reading isn't something to hover */
+  pointer-events: none;
 }
 .kv-sent-jp.furi-hover ruby:hover rt { opacity: 1; }
 .kv-gspan {

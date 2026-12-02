@@ -58,6 +58,7 @@ SPOKEN_RE = re.compile(r"[\u3041-\u3096\u30a1-\u30fc\u4e00-\u9fff\u3400-\u4dbf�
 KATAKANA_WORD_RE = re.compile(r"[\u30a1-\u30fc]{2,}")
 INVISIBLE = "\u200e\u200f\ufeff"
 SPACES = " \u3000"
+NAN_BEFORE = set("だでどとてのならじ")
 
 
 def kata_to_hira(text: str) -> str:
@@ -394,7 +395,12 @@ def furigana_segments(text: str, tokens: list[dict], deck_spans: list[tuple[str,
         if any(token["start"] < e and s < token["end"] for s, e in taken):
             continue
         at = token["start"]
-        for part, reading in split_ruby(token["surface"], token["reading"]):
+        reading = token["reading"]
+        # 何 is said なん before だ, で, と, の, な and the like (何の, 何て, 何です, 何なの, 何らか), where IPADIC
+        # often reads なに
+        if token["surface"] == "何" and text[token["end"]:token["end"] + 1] in NAN_BEFORE:
+            reading = "なん"
+        for part, reading in split_ruby(token["surface"], reading):
             pieces.append((at, part, reading))
             at += len(part)
     pieces.sort()

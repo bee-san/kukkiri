@@ -243,9 +243,11 @@ CORE_GRAMMAR_RULES: list[tuple[str, str, str, dict]] = [
     ("ちゃう", rf"(?:ちゃ|{_after_voiced_stem('じゃ')})(?:う|った|って|えば|おう|わない|えない|います|いました)", "do completely / accidentally (casual てしまう)", {"after_pred": True, "fallback_level": "N4"}),
     ("ている", TE_OR_VOICED_DE + r"(?:い(?:る|た|て|ない|なかった|ます|ました|ません|れば|よう))", "ongoing action or resulting state", {"after_pred": True}),
     ("てる", rf"(?:{_after_te_stem('て')}|{_after_voiced_stem('で')})" + r"(?:る|た|ない|なかった)(?=$|[。、！？!?…\s」』のんだよねかなとが])", "ongoing / resulting state (casual ている)", {"after_pred": True, "fallback_level": "N5"}),
-    ("ておく", TE_OR_VOICED_DE + r"お(?:く|いた|いて|けば|こう|かない|ける|きます|きました|きません)", "do ~ in advance / leave as is", {"after_pred": True}),
+    # Not おくんなさい, “please”
+    ("ておく", TE_OR_VOICED_DE + r"お(?:く(?!んな[させ])|いた|いて|けば|こう|かない|ける|きます|きました|きません)", "do ~ in advance / leave as is", {"after_pred": True}),
     ("とく", rf"(?:{_after_te_stem('と')}|{_after_voiced_stem('ど')})(?:く|いた|いて|け|こう|かない)(?=$|[。、！？!?…\sよなのねか])", "do ~ in advance (casual ておく)", {"after_pred": True, "fallback_level": "N4"}),
-    ("てみる", TE_OR_VOICED_DE + r"(?:み|見)(?:る|た|て|ない|ます|ました|ません|よう|れば|ろ)", "try doing ~ (to see what happens)", {"after_pred": True}),
+    # Written in kana. 見 after て is “see”: 見て見て, 使って見ていた
+    ("てみる", TE_OR_VOICED_DE + r"み(?:る|た|て|ない|ます|ました|ません|よう|れば|ろ)", "try doing ~ (to see what happens)", {"after_pred": True}),
     ("てくる", TE_OR_VOICED_DE + r"(?:くる|きた|きて|こない|きます|きました|きません|来(?:る|た|て|ない))", "come to ~ / start to ~ / do and come back", {"after_pred": True}),
     ("ていく", TE_OR_VOICED_DE + NOT_NOUN_TTE + r"(?:いく|いった|いって|いかない|いきます|いきました|行(?:く|った|って|かない))", "go on ~ing / continue into the future", {"after_pred": True}),
     ("てある", TE_OR_VOICED_DE + NOT_NOUN_TTE + r"あ(?:る|った|って|ります|りました)", "has been done (and remains in that state)", {"after_pred": True}),
@@ -271,12 +273,14 @@ CORE_GRAMMAR_RULES: list[tuple[str, str, str, dict]] = [
     ("にとって", r"にとって(?:は|も|の)?", "for / to (from someone's perspective)", {"after_pred": True}),
     ("に対して", r"に(?:対して|たいして)(?:は|も|の)?", "toward / against / in contrast to ~", {"after_pred": True}),
     ("によって", r"によって(?:は|も)?|による", "by / depending on / due to ~", {"after_pred": True}),
-    ("として", r"と(?<!っと)して(?:は|も|の)?", "as / in the capacity of ~", {"after_pred": True, "not_quote": True}),
+    # After a noun: 王として, not 逃げようとして or 届けたとしても
+    ("として", r"と(?<!っと)して(?:は|も|の)?", "as / in the capacity of ~", {"after_pred": True, "not_quote": True, "after": ("名詞",)}),
     ("にしては", r"にしては", "for ~ / considering that it's ~", {"after_pred": True}),
     ("にしても", r"に(?<!死に)しても", "even if / even considering ~", {"after_pred": True}),
     ("において", r"において(?:は|も)?|における", "in / at / regarding ~ (formal)", {"after_pred": True}),
     ("にわたって", r"にわたって|に渡って|にわたる", "spanning / over (a period or range)", {"after_pred": True}),
-    ("につれて", r"につれて|に連れて", "as ~ progresses, ...", {"after_pred": True}),
+    # Not someone taken somewhere: どこに連れて行くの
+    ("につれて", r"に(?:つれて|連れて)(?![行来帰戻]|い[かきくけこっ]|き[たてま]|こ[ないよ])", "as ~ progresses, ...", {"after_pred": True}),
     ("にしたがって", r"に(?:したがって|従って)", "in accordance with / as ~", {"after_pred": True}),
     ("を通じて", r"を(?:通じて|通して|つうじて|とおして)", "through / throughout ~", {"after_pred": True}),
     ("をめぐって", r"をめぐって|を巡って", "concerning / over (a dispute or topic)", {"after_pred": True}),
@@ -306,7 +310,8 @@ CORE_GRAMMAR_RULES: list[tuple[str, str, str, dict]] = [
     ("つつある", r"つつあ(?:る|った|ります)", "in the process of ~ing", {"after_pred": True}),
     ("つつ", r"つつ(?:も)?", "while ~ing / although ~ (formal)", {"after_pred": True}),
     ("ものの", r"ものの", "although / even though ~", {"after_pred": True}),
-    ("ものなら", r"ものなら", "if ~ (hypothetical / challenging)", {"after_pred": True}),
+    # After a potential or volitional verb: できるものなら, しようものなら. Not おいしいものなら.
+    ("ものなら", r"(?<=[るう])ものなら", "if ~ (hypothetical / challenging)", {"after_pred": True}),
     ("ものを", r"ものを", "even though ~ (regret / dissatisfaction)", {"after_pred": True}),
     ("からには", r"からには", "now that / since ~", {"after_pred": True}),
     ("きり", r"っきり|きり(?:だ|で|な)", "only ~ / ever since ~", {"after_pred": True}),
@@ -412,7 +417,15 @@ TIER2_BLOCKLIST = {
     "としての", "における", "による", "にわたる", "を通して",
     # Mostly “on top of”, not “in terms of”: 畳の上で
     "の上で",
+    # Mostly a plain word and a particle, not the grammar point: 先生のところに来る, 言うことには従う,
+    # 太ももに当たって, 関東には当たらない, タクシーにしたらどう, なんでもない, 爆発によるものではない,
+    # 触れてはいけないものがある, 探すことから始める, 仕事ってことだろう
+    "ところに", "ことには", "に当たって", "には当たらない", "にしたら", "なんでも", "ものではない", "ものがある",
+    "ことから", "ことだろう",
 }
+
+# Tier 2 points that follow one kind of word: 探しに行く and 巡回に行く, not 学校に行く
+TIER2_FLAGS = {"に行く": {"after": ("動詞", "名詞,サ変接続")}}
 
 # I-adjectives ending in らしい that are ordinary adjectives, not grammar suffix らしい
 ADJ_RASHII_STEMS = ("すば", "めず", "あた", "いや", "かわい", "みすぼ", "ばか", "くだ", "いや", "素晴", "誇", "愛", "憎た")
@@ -449,6 +462,9 @@ def _tier2_pattern(expr: str) -> str:
         first = rf"の(?:{_plain_form_before('の')}|(?<=んの))"
     elif re.match(r"ん(?:だ|じゃ)", expr):
         first = VERB_N
+    elif expr.startswith("うと"):
+        # A volitional う: 行こうと思う, not 違うと思う or だろうと
+        first = r"う(?<=[おこごそぞとどのほぼぽもよろょ]う)(?<!だろう)(?<!でしょう)"
     return first + re.escape(expr[1:]) + {"で": r"(?!す|しょ|した)", "か": r"(?!ら)"}.get(expr[-1], "")
 
 
@@ -593,7 +609,7 @@ class GrammarMatcher:
                 url=self._entry_url(rec),
                 sources=srcs,
                 tier=2,
-                flags={},
+                flags=TIER2_FLAGS.get(clean_expr, {}),
                 literal=clean_expr,
             )
             self.rules.append(rule)
@@ -689,8 +705,23 @@ class GrammarMatcher:
             return False
         if rule.expression == "だけ" and text[max(0, start - 2) : end].endswith("いただけ"):
             return False
-        if rule.expression == "として" and prev_ch == "然":
-            # 平然として is how 平然 is said as an adverb, not “as 平然”
+        if rule.expression == "として" and (prev_ch == "然" or prev_ch == "々" and not text[:start].endswith(("我々", "人々"))):
+            # 平然として and 嬉々として are how 平然 and 嬉々 are said as adverbs, not “as 平然”. 我々として is “as us”.
+            return False
+        if rule.expression == "にかけて" and "から" not in text[:start]:
+            # Over a time or place runs from one to another (夜から朝にかけて), not ふるいにかけて
+            return False
+        if rule.expression == "得ない" and prev_ch not in "いきぎしじちにびみりえけげせぜてでねへべめれ":
+            # It follows a verb's stem (あり得ない). 要領を得ない is the verb 得る.
+            return False
+        if rule.expression == "ときには" and prev_ch and JP_WORD_CHAR_RE.match(prev_ch):
+            # “At times” starts a clause. After a word it's “when”: 終えたときには
+            return False
+        if rule.expression == "というもの" and next_ch in "だでかじ":
+            # That's というものだ, “that's what ~ is”: 済むというものか
+            return False
+        if rule.expression == "みたいだ" and prev_ch in "てで":
+            # 見てみたい is てみる and たい
             return False
         if rule.expression == "ことなく" and next_ch == "て":
             # 大したことなくて -> ない te-form, not N2 ことなく ("without ~ing")
@@ -709,6 +740,11 @@ class GrammarMatcher:
             # A quoting と isn't として: 必要としている, 行おうとしてる
             if rule.flags.get("not_quote") and any(ms == start and part.endswith("引用") for ms, _, part in mecab_spans):
                 return False
+            # The word before is the kind the point follows, if MeCab knows it
+            if rule.flags.get("after"):
+                before = [part for _, me, part in mecab_spans if me == start]
+                if any(ms < start < me for ms, me, _ in mecab_spans) or (before and not before[-1].startswith(rule.flags["after"])):
+                    return False
 
         return True
 

@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
 from apply_i1_sentences import KANJI_RE, apply_i1_sentences, deck_lemma
-from telly_candidates import left_out_words
+from telly_candidates import furigana_segments, left_out_words
 
 
 def kanji(char: str, level: int) -> dict:
@@ -93,5 +93,15 @@ line = [token("何", 0, pos2="代名詞"), token("を", 1), token("言っ", 2, "
 assert left_out_words(line, [("言う", 2, 5)], [("言う", 2, 5)]) == [("何", 0, 1)]
 assert left_out_words([token("二", 0, pos2="数"), token("山田", 1, pos3="人名"), token("は", 3)], [], []) == []
 assert left_out_words([token("何", 0), token("人", 1, pos2="接尾")], [], [("何人", 0, 2), ("何", 0, 1)]) == [("何人", 0, 2)]
+
+
+# 9. 何 is read なん before だ, で, と, の and the like, whatever IPADIC says, and なに before the rest
+def read(surface: str, start: int, reading: str = "") -> dict:
+    return {"surface": surface, "start": start, "end": start + len(surface), "reading": reading}
+
+
+for said, rest in (("なん", "の"), ("なん", "です"), ("なん", "なの"), ("なに", "を"), ("なに", "って"), ("なに", "")):
+    tokens = [read("何", 0, "なに")] + ([read(rest, 1)] if rest else [])
+    assert furigana_segments("何" + rest, tokens, [], None)[0] == (0, "何", said), rest
 
 print("ALL i+1 SENTENCE MATCHER TESTS PASSED!")
