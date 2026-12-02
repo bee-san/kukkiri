@@ -939,7 +939,7 @@ SHARED_FONT_JS = r"""
     var picked = window.__kukkiriCardFont || pickFont();
     applyTo(selectors, picked);
     if (badgeEl) {
-      badgeEl.textContent = picked.label || "";
+      badgeEl.textContent = picked.label ? ("Font: " + picked.label) : "";
       badgeEl.style.display = picked.label ? "inline-flex" : "none";
     }
     return picked;
@@ -1694,9 +1694,9 @@ SHARED_KWK_CORE_JS = r"""
       el.classList.add("kwk-lvl-t" + r.tier);
       if (r.max) {
         el.classList.add("kwk-lvl-max");
-        el.textContent = "L" + pad + " · " + r.jp + " ★";
+        el.textContent = "L" + pad + " ★";
       } else {
-        el.textContent = "L" + pad + " · " + r.jp;
+        el.textContent = "L" + pad;
       }
     }
   }
@@ -1739,18 +1739,18 @@ SHARED_LVL_DECORATE_JS = r"""
     var el = els[i];
     var n = parseInt((el.getAttribute("data-lvl") || "").trim(), 10) || 1;
     var pad = (n < 10 ? "0" : "") + n;
-    var t = n <= 10 ? [1, "ぼんやり"]
-      : n <= 20 ? [2, "うっすら"]
-      : n <= 30 ? [3, "すっきり"]
-      : n <= 40 ? [4, "はっきり"]
-      : n <= 50 ? [5, "くっきり"]
-      : [6, "ばっちり"];
-    el.classList.add("kwk-lvl-t" + t[0]);
+    var tier = n <= 10 ? 1
+      : n <= 20 ? 2
+      : n <= 30 ? 3
+      : n <= 40 ? 4
+      : n <= 50 ? 5
+      : 6;
+    el.classList.add("kwk-lvl-t" + tier);
     if (n >= 60) {
       el.classList.add("kwk-lvl-max");
-      el.textContent = "L" + pad + " · " + t[1] + " ★";
+      el.textContent = "L" + pad + " ★";
     } else {
-      el.textContent = "L" + pad + " · " + t[1];
+      el.textContent = "L" + pad;
     }
   }
 })();
@@ -1763,9 +1763,8 @@ MEANING_FRONT = (
     """<!-- kiku_typed_kanji: Card 1 - Kanji Meaning (Typed English) -->
 <div class="kwk-wrap kwk-mode-meaning" data-side="front">
   <div class="kwk-topbar">
-    <span class="kwk-lvl" data-lvl="{{Level}}">LEVEL {{Level}}</span>
+    <span class="kwk-lvl" data-lvl="{{Level}}">L{{Level}}</span>
     <span class="kwk-badge kwk-badge-meaning">KANJI MEANING</span>
-    {{#HasTwins}}<span class="kwk-twin-alert" title="Has visually similar twins — inspect radicals carefully">⚠ twins</span>{{/HasTwins}}
     <button type="button" class="kwk-font-btn" id="kwk-font-btn" title="Toggle random Japanese fonts">Aa</button>
   </div>
 
@@ -1917,23 +1916,30 @@ MEANING_BACK = (
 
   var res = K.gradeMeaning(typedRaw, accM, accR, twins);
   var vBox = document.getElementById("kwk-verdict");
+  var heroBox = document.querySelector(".kwk-hero-back");
   var trapSlot = document.getElementById("kwk-trap-slot");
   var trappedK = null;
 
+  if (heroBox) {
+    heroBox.classList.remove("is-good", "is-bad");
+    if (res.status === "good") heroBox.classList.add("is-good");
+    else if (res.status === "bad" || res.status === "trap" || res.status === "wrong_mode") heroBox.classList.add("is-bad");
+  }
+
   if (vBox) {
     if (res.status === "good") {
-      var note = res.fuzzy ? " <span class=\"kwk-v-sub\">(typo forgiven: " + K.esc(res.typed) + ")</span>" : "";
-      vBox.innerHTML = "<div class=\"tmw-verdict good\"><span class=\"tmw-mark\">✓</span>" + K.esc(res.matched) + note + "</div>";
+      var note = res.fuzzy ? " <span class=\"kwk-v-sub\">(typo: " + K.esc(res.typed) + ")</span>" : "";
+      vBox.innerHTML = "<div class=\"tmw-verdict good\"><span class=\"tmw-mark\">✓</span>Correct · " + K.esc(res.matched) + note + "</div>";
     } else if (res.status === "trap") {
       trappedK = res.twin.k;
-      vBox.innerHTML = "<div class=\"tmw-verdict bad\"><span class=\"tmw-mark\">✗</span><s>" + K.esc(res.typed) + "</s></div>";
+      vBox.innerHTML = "<div class=\"tmw-verdict bad\"><span class=\"tmw-mark\">✗</span>Wrong · <s>" + K.esc(res.typed) + "</s></div>";
       if (trapSlot) trapSlot.innerHTML = K.renderTrapBanner(kanji, kw, comps, res.twin, "meaning", res.typed);
     } else if (res.status === "wrong_mode") {
-      vBox.innerHTML = "<div class=\"tmw-verdict info\">ℹ Typed reading (" + K.esc(res.kana) + ") — this card asks for MEANING</div>";
+      vBox.innerHTML = "<div class=\"tmw-verdict bad\"><span class=\"tmw-mark\">✗</span>Wrong · typed reading (" + K.esc(res.kana) + ")</div>";
     } else if (res.status === "none") {
       vBox.innerHTML = "<div class=\"tmw-verdict none\">No answer</div>";
     } else if (res.status === "bad") {
-      vBox.innerHTML = "<div class=\"tmw-verdict bad\"><span class=\"tmw-mark\">✗</span><s>" + K.esc(res.typed) + "</s></div>";
+      vBox.innerHTML = "<div class=\"tmw-verdict bad\"><span class=\"tmw-mark\">✗</span>Wrong · <s>" + K.esc(res.typed) + "</s></div>";
     }
   }
 
@@ -1980,9 +1986,8 @@ READING_FRONT = (
     """<!-- kiku_typed_kanji: Card 2 - Kanji Reading (Typed Kana/Romaji) -->
 <div class="kwk-wrap kwk-mode-reading" data-side="front">
   <div class="kwk-topbar">
-    <span class="kwk-lvl" data-lvl="{{Level}}">LEVEL {{Level}}</span>
+    <span class="kwk-lvl" data-lvl="{{Level}}">L{{Level}}</span>
     <span class="kwk-badge kwk-badge-reading">KANJI READING</span>
-    {{#HasTwins}}<span class="kwk-twin-alert" title="Has visually similar twins — inspect radicals carefully">⚠ twins</span>{{/HasTwins}}
     <button type="button" class="kwk-font-btn" id="kwk-font-btn" title="Toggle random Japanese fonts">Aa</button>
   </div>
 
@@ -2189,24 +2194,31 @@ READING_BACK = (
   window.__kwkLastRaw = "";
 
   var vBox = document.getElementById("kwk-verdict");
+  var heroBox = document.querySelector(".kwk-hero-back");
   var trapSlot = document.getElementById("kwk-trap-slot");
   var trappedK = null;
   var hitRdg = null;
 
+  if (heroBox) {
+    heroBox.classList.remove("is-good", "is-bad");
+    if (res.status === "good") heroBox.classList.add("is-good");
+    else if (res.status === "bad" || res.status === "trap" || res.status === "wrong_mode") heroBox.classList.add("is-bad");
+  }
+
   if (vBox) {
     if (res.status === "good") {
       hitRdg = res.typed;
-      vBox.innerHTML = "<div class=\"tmw-verdict good\"><span class=\"tmw-mark\">✓</span>" + K.esc(res.typed) + "</div>";
+      vBox.innerHTML = "<div class=\"tmw-verdict good\"><span class=\"tmw-mark\">✓</span>Correct · " + K.esc(res.typed) + "</div>";
     } else if (res.status === "trap") {
       trappedK = res.twin.k;
-      vBox.innerHTML = "<div class=\"tmw-verdict bad\"><span class=\"tmw-mark\">✗</span><s>" + K.esc(res.typed) + "</s></div>";
+      vBox.innerHTML = "<div class=\"tmw-verdict bad\"><span class=\"tmw-mark\">✗</span>Wrong · <s>" + K.esc(res.typed) + "</s></div>";
       if (trapSlot) trapSlot.innerHTML = K.renderTrapBanner(kanji, kw, comps, res.twin, "reading", res.typed);
     } else if (res.status === "wrong_mode") {
-      vBox.innerHTML = "<div class=\"tmw-verdict info\">ℹ Typed meaning (" + K.esc(res.typed) + ") — this card asks for READING</div>";
+      vBox.innerHTML = "<div class=\"tmw-verdict bad\"><span class=\"tmw-mark\">✗</span>Wrong · typed meaning (" + K.esc(res.typed) + ")</div>";
     } else if (res.status === "none") {
       vBox.innerHTML = "<div class=\"tmw-verdict none\">No answer</div>";
     } else if (res.status === "bad") {
-      vBox.innerHTML = "<div class=\"tmw-verdict bad\"><span class=\"tmw-mark\">✗</span><s>" + K.esc(res.typed) + "</s></div>";
+      vBox.innerHTML = "<div class=\"tmw-verdict bad\"><span class=\"tmw-mark\">✗</span>Wrong · <s>" + K.esc(res.typed) + "</s></div>";
     }
   }
 
@@ -2568,17 +2580,6 @@ body, .card {
 .kwk-badge-reading { background: linear-gradient(135deg, #6d4ec4, #4c3399); }
 .kwk-badge-twin    { background: linear-gradient(135deg, #1f8a78, #146658); }
 
-.kwk-twin-alert {
-  font-size: 12px;
-  font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: var(--kwk-warn-bg);
-  border: 1px solid var(--kwk-warn-border);
-  color: #b45309;
-}
-.nightMode .kwk-twin-alert, .night_mode .kwk-twin-alert { color: #fcd34d; }
-
 .kwk-meta-top {
   font-size: 12px;
   color: var(--kwk-muted);
@@ -2600,6 +2601,25 @@ body, .card {
   justify-content: center;
   gap: 20px;
   padding: 18px 20px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.kwk-hero-back.is-good {
+  border: 2px solid var(--kwk-good);
+  background: rgba(46, 139, 87, 0.10);
+  box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.12);
+}
+.kwk-hero-back.is-bad {
+  border: 2px solid var(--kwk-bad);
+  background: rgba(192, 57, 43, 0.10);
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12);
+}
+.nightMode .kwk-hero-back.is-good, .night_mode .kwk-hero-back.is-good {
+  background: rgba(74, 222, 128, 0.10);
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.14);
+}
+.nightMode .kwk-hero-back.is-bad, .night_mode .kwk-hero-back.is-bad {
+  background: rgba(248, 113, 113, 0.11);
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.15);
 }
 
 .kwk-kanji {
@@ -3750,9 +3770,16 @@ VOCAB_BACK = (
 
   // Pitch accent color on hero word + sub-row (verdict + pitch graph + alt readings)
   var heroEl = document.getElementById("kv-hero-word");
+  var wordTile = document.querySelector(".kv-word-tile");
   var subRow = document.getElementById("kv-sub-row");
   var moras = V.splitMoras(primaryRdg);
   var pCat = V.pitchCategory(moras.length, pitchPos);
+
+  if (wordTile) {
+    wordTile.classList.remove("is-good", "is-bad");
+    if (res.status === "good") wordTile.classList.add("is-good");
+    else if (res.status === "bad" || res.status === "trap" || res.status === "wrong_mode") wordTile.classList.add("is-bad");
+  }
 
   function renderHeroAndSub() {
     if (heroEl && pCat) {
@@ -3762,14 +3789,17 @@ VOCAB_BACK = (
     if (!subRow) return;
     var parts = [];
     if (res.status === "good") {
-      parts.push('<span class="kv-verdict is-good">✓ ' + V.esc(res.typed) + "</span>");
+      parts.push('<span class="kv-verdict is-good">✓ Correct · ' + V.esc(res.typed) + "</span>");
     } else if (res.status === "trap" || res.status === "bad") {
       parts.push(
-        '<span class="kv-verdict is-bad">✗ <s>' + V.esc(res.typed) + '</s> <span class="kv-arrow">→</span> ' +
+        '<span class="kv-verdict is-bad">✗ Wrong · <s>' + V.esc(res.typed) + '</s> <span class="kv-arrow">→</span> ' +
         '<span class="kv-correct-rdg">' + V.esc(primaryRdg) + "</span></span>"
       );
     } else if (res.status === "wrong_mode") {
-      parts.push('<span class="kv-verdict is-info">Entered English (“' + V.esc(res.typed) + "”) — type the reading</span>");
+      parts.push(
+        '<span class="kv-verdict is-bad">✗ Wrong · typed English (<s>' + V.esc(res.typed) + '</s>) <span class="kv-arrow">→</span> ' +
+        '<span class="kv-correct-rdg">' + V.esc(primaryRdg) + "</span></span>"
+      );
     } else if (primaryRdg) {
       parts.push('<span class="kv-verdict is-none">' + V.esc(primaryRdg) + "</span>");
     }
@@ -4725,6 +4755,25 @@ body, .card {
   align-items: center;
   justify-content: center;
   text-align: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.kv-word-tile.is-good {
+  border: 2px solid var(--kv-good);
+  background: rgba(22, 163, 74, 0.08);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.10);
+}
+.kv-word-tile.is-bad {
+  border: 2px solid var(--kv-bad);
+  background: rgba(220, 38, 38, 0.08);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.10);
+}
+.nightMode .kv-word-tile.is-good, .night_mode .kv-word-tile.is-good {
+  background: rgba(74, 222, 128, 0.09);
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.12);
+}
+.nightMode .kv-word-tile.is-bad, .night_mode .kv-word-tile.is-bad {
+  background: rgba(248, 113, 113, 0.10);
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.12);
 }
 .kv-pic-tile {
   border-radius: 12px;
@@ -4818,11 +4867,25 @@ body, .card {
   margin-top: 10px;
   font-size: 14px;
 }
-.kv-verdict { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
-.kv-verdict.is-good { color: var(--kv-good); }
-.kv-verdict.is-bad  { color: var(--kv-bad); }
+.kv-verdict { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; }
+.kv-verdict.is-good {
+  color: #fff;
+  background: #2e8b57;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+.kv-verdict.is-bad {
+  color: #fff;
+  background: #c0392b;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+.kv-verdict.is-bad .kv-arrow { color: rgba(255, 255, 255, 0.78); }
+.kv-verdict.is-bad .kv-correct-rdg { color: #fff; }
 .kv-verdict.is-info { color: var(--kv-accent); }
-.kv-verdict.is-none { color: var(--kv-muted); }
+.kv-verdict.is-none { color: var(--kv-muted); font-weight: 600; }
 .kv-verdict s { opacity: 0.72; text-decoration-thickness: 1.5px; }
 .kv-arrow { color: var(--kv-faint); font-weight: 400; }
 .kv-correct-rdg { color: var(--kv-ink); font-weight: 600; }

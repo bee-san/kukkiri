@@ -289,4 +289,11 @@ print(f"VERIFIED JS SYNTAX OF ALL {script_count} TEMPLATE SCRIPTS!")
 front = templates.KUKKIRI_VOCAB_TEMPLATES[0]["qfmt"]
 assert "{{Sentence}}" in front, "the front has no sentence"
 assert not re.search(r"\{\{[^}]*(?:Furigana|Audio|Reading)\}\}", front.replace("{{type:ExpressionReading}}", "")), "the front gives the reading away"
+
+# Clean UI assertions: no twins pill on kanji fronts, no verbose "this card asks for" copy, Font: prefix
+for t in templates.KIKU_TYPED_KANJI_TEMPLATES[:2]:
+    assert "kwk-twin-alert" not in t["qfmt"], f"Twins alert still on {t['name']} front!"
+    assert "this card asks for" not in t["afmt"], f"Slop wrong-mode text still on {t['name']} back!"
+assert "Font: " in templates.SHARED_FONT_JS, "Missing Font: prefix on back font pill!"
+assert "L01 · " not in templates.SHARED_LVL_DECORATE_JS and "ぼんやり" not in templates.SHARED_LVL_DECORATE_JS, "Hiragana still on level pill!"
 print("THE FRONT SHOWS THE SENTENCE, AND NO READING")
