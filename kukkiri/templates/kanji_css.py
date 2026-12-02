@@ -495,9 +495,12 @@ body, .card {
   max-width: 22rem;
   margin: 0 auto 14px;
 }
-.kwk-picker-btn {
+/* Grid-scoped so Anki's ".isWin button { font-size: 12px }" can't shrink the kanji */
+.kwk-picker-grid .kwk-picker-btn {
   font-family: var(--kwk-font-serif);
-  font-size: 46px;
+  font-size: 52px;
+  line-height: 1.2;
+  margin: 0;
   padding: 14px 8px;
   border-radius: 14px;
   border: 2px solid var(--kwk-border);

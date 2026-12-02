@@ -411,6 +411,7 @@ TWIN_PICKER_FRONT = (
   var grid = document.getElementById("kwk-picker-grid");
   var fb = document.getElementById("kwk-picker-fb");
   if (!grid) return;
+  window.__kwkTwinPick = null;
 
   var visTwins = twins.filter(function (x) { return x.kind !== "meaning"; });
   var srcTwins = visTwins.length ? visTwins : twins;
@@ -433,6 +434,15 @@ TWIN_PICKER_FRONT = (
       if (solved) return;
       var btn = ev.currentTarget;
       var pk = btn.getAttribute("data-k");
+      // The first pick counts: hand it to the back, which shows right or wrong, and flip at once
+      var item0 = pool.filter(function (x) { return x.k === pk; })[0] || {};
+      if (!window.__kwkTwinPick) window.__kwkTwinPick = { card: kanji, k: pk, kw: item0.kw || "", r: item0.r || "", note: (item0.twin && item0.twin.note) || "" };
+      if (typeof window.pycmd === "function") {
+        solved = true;
+        btn.classList.add(pk === kanji ? "is-correct" : "is-wrong");
+        window.pycmd("ans");
+        return;
+      }
       if (pk === kanji) {
         solved = true;
         btn.classList.add("is-correct");
@@ -467,6 +477,7 @@ TWIN_PICKER_BACK = (
   <div class="kwk-hero kwk-hero-back">
     <div class="kwk-kanji kwk-kanji-sm">{{Kanji}}</div>
     <div class="kwk-answer-col">
+      <div id="kwk-verdict"></div>
       <div class="kwk-primary-ans">{{Keyword}}</div>
       <div class="kwk-kw-sub">Reading: <strong>{{PrimaryReading}}</strong></div>
     </div>
@@ -506,7 +517,25 @@ TWIN_PICKER_BACK = (
   var twins = K.readJson("kwk-j-twins", []);
   var words = K.readJson("kwk-j-words", []);
 
-  K.renderKanjiBackSections(kanji, kw, pr, comps, twins, words, null);
+  // The front's first pick: right or wrong, and the picked twin floated to the top of the twins list
+  var pick = window.__kwkTwinPick;
+  window.__kwkTwinPick = null;
+  var trappedK = null;
+  var vBox = document.getElementById("kwk-verdict");
+  if (pick && pick.card === kanji && vBox) {
+    var good = pick.k === kanji;
+    K.applyHeroResultState(document.querySelector(".kwk-hero-back"), good ? "good" : "bad");
+    if (good) {
+      vBox.innerHTML = "<div class=\"tmw-verdict good\"><span class=\"tmw-mark\">✓</span>Correct</div>";
+    } else {
+      trappedK = pick.k;
+      vBox.innerHTML = "<div class=\"tmw-verdict bad\"><span class=\"tmw-mark\">✗</span>Wrong · picked " + K.esc(pick.k) +
+        " <span class=\"kwk-v-sub\">(" + K.esc(pick.kw) + " · " + K.esc(pick.r) + ")</span></div>" +
+        (pick.note ? "<div class=\"kwk-picker-tip\">" + K.esc(pick.note) + "</div>" : "");
+    }
+  }
+
+  K.renderKanjiBackSections(kanji, kw, pr, comps, twins, words, trappedK);
 })();
 </script>"""
 )

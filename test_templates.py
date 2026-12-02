@@ -341,3 +341,11 @@ for label, html_src in all_tmpls:
     assert "application/json" not in html_src, f"Dummy <script type=application/json> still in {label}!"
     assert not html_src.endswith("\n"), f"Trailing newline in {label} causes AJT Japanese to dirty models on startup!"
 print("THE FRONT SHOWS THE SENTENCE, AND NO READING")
+
+# Twin Picker: Anki's ".isWin button { font-size: 12px }" must not shrink the choices, and the first pick flips to
+# the back, which shows right or wrong
+tp = templates.KIKU_TYPED_KANJI_TEMPLATES[2]
+assert re.search(r"\.kwk-picker-grid \.kwk-picker-btn \{[^}]*font-size: \d+px", templates.KIKU_TYPED_KANJI_CSS), "picker size loses to .isWin button"
+assert "window.__kwkTwinPick" in tp["qfmt"] and 'window.pycmd("ans")' in tp["qfmt"], "a pick doesn't flip the card"
+assert "window.__kwkTwinPick" in tp["afmt"] and 'id="kwk-verdict"' in tp["afmt"], "the back doesn't show the pick's verdict"
+print("TWIN PICKER: BIG CHOICES, AND A PICK FLIPS TO A VERDICT")
