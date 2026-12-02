@@ -226,3 +226,9 @@ for label, html_src in all_tmpls:
             sys.exit(1)
         script_count += 1
 print(f"VERIFIED JS SYNTAX OF ALL {script_count} TEMPLATE SCRIPTS!")
+
+# The word card's front shows the sentence with its word in bold, and nothing that gives the reading away
+front = templates.KUKKIRI_VOCAB_TEMPLATES[0]["qfmt"]
+assert "{{Sentence}}" in front, "the front has no sentence"
+assert not re.search(r"\{\{[^}]*(?:Furigana|Audio|Reading)\}\}", front.replace("{{type:ExpressionReading}}", "")), "the front gives the reading away"
+print("THE FRONT SHOWS THE SENTENCE, AND NO READING")

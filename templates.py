@@ -2848,6 +2848,8 @@ VOCAB_FRONT = (
   </div>
   <div class="kv-front-center">
     <div class="kv-front-word">{{Expression}}</div>
+    <!-- The sentence, with the word in bold, but no readings or audio: they'd give the answer away -->
+    {{#Sentence}}<div class="kv-front-sent">{{Sentence}}</div>{{/Sentence}}
     <div class="kv-type-wrap">{{type:ExpressionReading}}</div>
   </div>
 </div>
@@ -3225,8 +3227,9 @@ VOCAB_BACK = (
     if (sentEn) {
       var trEl = document.getElementById("kv-d-tr");
       var tr = trEl ? (trEl.textContent || "").trim() : "";
+      // Blurred until hovered, or tapped on a phone
       sentEn.classList.toggle("is-hidden", !showTransNow);
-      sentEn.textContent = showTransNow ? tr : "Show translation";
+      sentEn.textContent = tr;
     }
   }
 
@@ -3466,7 +3469,7 @@ VOCAB_BACK = (
         '<button type="button" data-pk="showGram" data-pv="0" class="' + (!prefs.showGram ? "is-on" : "") + '">Hide</button>' +
       "</div></div>" +
       '<div class="kv-pref-row"><span>Translation</span><div class="kv-pref-seg">' +
-        '<button type="button" data-pk="showTrans" data-pv="0" class="' + (!prefs.showTrans ? "is-on" : "") + '">Tap</button>' +
+        '<button type="button" data-pk="showTrans" data-pv="0" class="' + (!prefs.showTrans ? "is-on" : "") + '">Blur</button>' +
         '<button type="button" data-pk="showTrans" data-pv="1" class="' + (prefs.showTrans ? "is-on" : "") + '">Always</button>' +
       "</div></div>" +
       '<div class="kv-pref-row"><span>Pitch color</span><div class="kv-pref-seg">' +
@@ -3712,6 +3715,16 @@ body, .card {
   color: var(--kv-ink);
   text-align: center;
 }
+.kv-front-sent {
+  margin-top: -12px;
+  max-width: 34rem;
+  font-family: var(--kv-font-jp);
+  font-size: clamp(1.2rem, 4vw, 1.5rem);
+  line-height: 1.7;
+  color: var(--kv-ink);
+  text-align: center;
+}
+.kv-front-sent b { color: var(--kv-accent); font-weight: 600; }
 .kv-type-wrap { width: 100%; text-align: center; }
 .kv-type-hidden { display: none; }
 #typeans {
@@ -4057,7 +4070,9 @@ body, .card {
   background: transparent !important;
 }
 .kv-sent-en { margin-top: 4px; font-size: 14px; color: var(--kv-muted); cursor: pointer; }
-.kv-sent-en.is-hidden { color: var(--kv-faint); font-size: 12px; }
+.kv-sent-en.is-hidden { filter: blur(5px); user-select: none; transition: filter 0.15s; }
+/* Only where there's a real pointer: on a phone a tap clears it, and a sticky hover would fight that tap */
+@media (hover: hover) { .kv-sent-en.is-hidden:hover { filter: none; } }
 
 .kv-new-words {
   margin: 10px auto 0;
