@@ -20,10 +20,15 @@ import math
 import os
 import shutil
 import subprocess
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from sentence_audio import SOUND_RE
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+
+from kukkiri.jp import SOUND_RE
 
 RATE = 48000
 # 10 ms.

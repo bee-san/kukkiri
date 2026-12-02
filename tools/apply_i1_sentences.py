@@ -40,20 +40,18 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import sys
 from collections import defaultdict
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+_TOOLS_DIR = str(Path(__file__).resolve().parent)
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+for _p in (_REPO_ROOT, _TOOLS_DIR):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
 from grammar_breakdown import DEFAULT_GRAMMAR_INDEX, GrammarMatcher, grammar_difficulty
-
-KANJI_RE = re.compile(r"[\u4e00-\u9fff\u3400-\u4dbf]")
-TAG_RE = re.compile(r"<[^>]+>")
-SOUND_RE = re.compile(r"\[sound:([^\]]+)\]")
-
-# A る-verb whose stem ends in one of these may be the potential form of a う-verb: 言える → 言う.
-POTENTIAL = dict(zip("えけげせてねべめれ", "うくぐすつぬぶむる"))
+from kukkiri.jp import KANJI_RE, POTENTIAL, SOUND_RE, strip_html
 
 # A candidate's key → the curriculum key build_apkg.py reads.
 FIELDS = {
@@ -64,10 +62,6 @@ FIELDS = {
     "Picture": "picture",
     "SentenceTranslation": "sentence_translation",
 }
-
-
-def strip_html(s: str) -> str:
-    return TAG_RE.sub("", s or "")
 
 
 def sentence_kanji(sentence: str) -> set[str]:

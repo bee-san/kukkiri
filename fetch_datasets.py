@@ -2,12 +2,11 @@
 """Fetch open-source Japanese word and pitch datasets into ./data/. Put Jiten's frequency_list_global.csv there yourself."""
 
 import json
-import os
-import sys
 import urllib.request
 from pathlib import Path
 
-DATA_DIR = Path(__file__).resolve().parent / "data"
+from kukkiri.paths import DATA_DIR
+
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 HEADERS = {

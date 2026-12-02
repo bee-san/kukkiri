@@ -17,13 +17,18 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import shutil
 import subprocess
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-SOUND_RE = re.compile(r"\[sound:([^\]]+)\]")
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+
+from kukkiri.jp import SOUND_RE
+
 ENCODE = ["-vn", "-sn", "-ac", "1", "-ar", "48000", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:a", "libopus", "-b:a", "32k", "-f", "opus"]
 # An Opus file under this many bytes holds its header and no sound.
 EMPTY = 2000

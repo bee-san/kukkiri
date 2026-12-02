@@ -34,10 +34,14 @@ import wave
 from collections import defaultdict
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from apply_i1_sentences import strip_html
-from sentence_audio import SOUND_RE
-from telly_candidates import Reader, kata_to_hira
+_TOOLS_DIR = str(Path(__file__).resolve().parent)
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+for _p in (_REPO_ROOT, _TOOLS_DIR):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+from kukkiri.jp import SOUND_RE, kata_to_hira, strip_html
+from telly_candidates import Reader
 
 RATE = 16000
 # Silence between clips, so whisper.cpp ends one line before it starts the next.

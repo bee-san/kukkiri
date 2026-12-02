@@ -17,30 +17,26 @@ import collections
 import html
 import json
 import re
+import sys
 import zipfile
 from pathlib import Path
 from typing import Any
 
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+
+from kukkiri.jp import MORA_BASE_RE, SMALL_KANA, kata_to_hira as to_hira, mora_count
+from kukkiri.paths import DEFAULT_PERSONAL_DICTS_CACHE as DEFAULT_CACHE_PATH
+
 DEFAULT_DOWNLOADS = Path.home() / "Downloads"
 DEFAULT_SANKOKU_ZIP = DEFAULT_DOWNLOADS / "sankoku8-gpt-5.6-luna v2 en-jp.zip"
 DEFAULT_DAIJIRIN_ZIP = DEFAULT_DOWNLOADS / "daijirin4-gpt-6-luna-en-jp-v3.zip"
-DEFAULT_CACHE_PATH = Path(__file__).resolve().parent.parent / "build" / "personal_dicts_cache.json"
 
-SMALL_KANA = set("ぁぃぅぇぉゃゅょゎァィゥェォャュョヮ")
-MORA_BASE_RE = re.compile(r"[\u3041-\u3096\u30a1-\u30f6ー]")
 JP_CHAR_RE = re.compile(r"[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9fff\u3400-\u4dbf]")
 LATIN_WORD_RE = re.compile(r"[A-Za-z]{2,}")
 EMPTY_PARENS_RE = re.compile(r"\s*\(\s*\)|\s*（\s*）")
 MULTI_SPACE_RE = re.compile(r"\s{2,}")
-
-
-def to_hira(s: str) -> str:
-    return "".join(chr(ord(c) - 0x60) if 0x30A1 <= ord(c) <= 0x30F6 else c for c in (s or ""))
-
-
-def mora_count(kana: str) -> int:
-    s = to_hira(kana)
-    return sum(1 for c in s if MORA_BASE_RE.match(c) and c not in SMALL_KANA)
 
 
 def _split_outside_parens(text: str, sep: str) -> list[str]:

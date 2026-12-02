@@ -35,8 +35,14 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from apply_i1_sentences import KANJI_RE, deck_lemma
+_TOOLS_DIR = str(Path(__file__).resolve().parent)
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+for _p in (_REPO_ROOT, _TOOLS_DIR):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+from apply_i1_sentences import deck_lemma
+from kukkiri.jp import KANJI_RE, kata_to_hira
 
 # Room for an episode's lines among telly-lines.sqlite's rowids.
 PER_EPISODE = 1_000_000
@@ -59,10 +65,6 @@ KATAKANA_WORD_RE = re.compile(r"[\u30a1-\u30fc]{2,}")
 INVISIBLE = "\u200e\u200f\ufeff"
 SPACES = " \u3000"
 NAN_BEFORE = set("だでどとてのならじ")
-
-
-def kata_to_hira(text: str) -> str:
-    return "".join(chr(ord(c) - 0x60) if "\u30a1" <= c <= "\u30f6" else c for c in text)
 
 
 def kanji_of(text: str) -> str:

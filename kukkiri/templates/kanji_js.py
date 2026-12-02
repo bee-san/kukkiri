@@ -1,0 +1,622 @@
+"""Core client-side JS for `kukkiri_kanji` cards (grading, traps, twin drills, personal notes)."""
+
+from __future__ import annotations
+
+from kukkiri.templates.shared import SHARED_LVL_DECORATE_JS, SHARED_UTIL_JS
+
+# Shared grading, twin-diff rendering, and inline "Drill Twins" helper library
+SHARED_KWK_CORE_JS = (
+    SHARED_UTIL_JS
+    + "\n"
+    + SHARED_LVL_DECORATE_JS
+    + r"""
+(function () {
+  if (window.__kwk) return;
+  var U = window.__kwkUtil;
+  var esc = U.esc;
+  var toHira = U.toHira;
+  var normMeaning = U.normEn;
+  var normReading = U.normReading;
+  var readJson = U.readJson;
+  var extractTypedFromCode = U.extractTypedFromCode;
+
+  // Optimal string alignment (Damerau-Levenshtein) distance for WK-style typo tolerance
+  function editDist(a, b) {
+    var la = a.length, lb = b.length;
+    if (la === 0) return lb;
+    if (lb === 0) return la;
+    var dp = [];
+    for (var i = 0; i <= la; i++) {
+      dp[i] = [i];
+      for (var j = 1; j <= lb; j++) dp[i][j] = i === 0 ? j : 0;
+    }
+    for (var i2 = 1; i2 <= la; i2++) {
+      for (var j2 = 1; j2 <= lb; j2++) {
+        var cost = a.charAt(i2 - 1) === b.charAt(j2 - 1) ? 0 : 1;
+        var val = Math.min(dp[i2 - 1][j2] + 1, dp[i2][j2 - 1] + 1, dp[i2 - 1][j2 - 1] + cost);
+        if (i2 > 1 && j2 > 1 && a.charAt(i2 - 1) === b.charAt(j2 - 2) && a.charAt(i2 - 2) === b.charAt(j2 - 1)) {
+          val = Math.min(val, dp[i2 - 2][j2 - 2] + 1);
+        }
+        dp[i2][j2] = val;
+      }
+    }
+    return dp[la][lb];
+  }
+
+  function allowedTypos(target) {
+    if (target.length >= 8) return 2;
+    if (target.length >= 4) return 1;
+    return 0;
+  }
+
+
+  // Grade a Kanji Meaning answer with Lookalike Trap detection BEFORE fuzzy forgiveness
+  function gradeMeaning(typedRaw, acceptedMeanings, acceptedReadings, confusables) {
+    if (typedRaw === null) return { status: "preview" };
+    if (!String(typedRaw || "").trim()) return { status: "none", typed: typedRaw };
+    var nt = normMeaning(typedRaw);
+    if (!nt) {
+      // Non-Latin input (e.g. kana typed directly on a Meaning card!)
+      var asKanaOnly = normReading(typedRaw);
+      if (asKanaOnly && acceptedReadings.indexOf(asKanaOnly) >= 0) {
+        return { status: "wrong_mode", typed: typedRaw, kana: asKanaOnly };
+      }
+      return { status: "bad", typed: typedRaw };
+    }
+
+    var accList = [];
+    for (var i = 0; i < acceptedMeanings.length; i++) {
+      var nm = normMeaning(acceptedMeanings[i]);
+      if (nm) accList.push({ raw: acceptedMeanings[i], norm: nm, idx: i });
+    }
+
+    // 1. Exact meaning match
+    for (var a = 0; a < accList.length; a++) {
+      if (nt === accList[a].norm) {
+        return { status: "good", typed: typedRaw, matchIdx: accList[a].idx, matched: accList[a].raw, fuzzy: false };
+      }
+    }
+
+    // 2. Lookalike Trap check (exact match on any visual twin's meaning!)
+    // Checked BEFORE fuzzy match so e.g. typing a twin's close word never gets forgiven!
+    for (var c = 0; c < confusables.length; c++) {
+      var tw = confusables[c];
+      var twMs = [tw.kw].concat(tw.ms || []);
+      for (var m = 0; m < twMs.length; m++) {
+        var ntm = normMeaning(twMs[m]);
+        if (ntm && nt === ntm) {
+          return { status: "trap", typed: typedRaw, twin: tw, trapKind: "meaning" };
+        }
+      }
+    }
+
+    // 3. Typo forgiveness (Damerau-Levenshtein)
+    var bestFuzzy = null;
+    for (var f = 0; f < accList.length; f++) {
+      var maxD = allowedTypos(accList[f].norm);
+      if (maxD > 0) {
+        var d = editDist(nt, accList[f].norm);
+        if (d <= maxD && (!bestFuzzy || d < bestFuzzy.dist)) {
+          bestFuzzy = { dist: d, item: accList[f] };
+        }
+      }
+    }
+    if (bestFuzzy) {
+      return {
+        status: "good",
+        typed: typedRaw,
+        matchIdx: bestFuzzy.item.idx,
+        matched: bestFuzzy.item.raw,
+        fuzzy: true
+      };
+    }
+
+    // 4. Fuzzy Lookalike Trap check (distance 1 on twin's keyword >= 5 chars)
+    for (var c2 = 0; c2 < confusables.length; c2++) {
+      var tw2 = confusables[c2];
+      var nkw = normMeaning(tw2.kw);
+      if (nkw.length >= 5 && editDist(nt, nkw) <= 1) {
+        return { status: "trap", typed: typedRaw, twin: tw2, trapKind: "meaning" };
+      }
+    }
+
+    // 5. Wrong-mode notice: did user type a valid READING instead of meaning?
+    var asKana = normReading(typedRaw);
+    if (asKana && acceptedReadings.indexOf(asKana) >= 0) {
+      return { status: "wrong_mode", typed: typedRaw, kana: asKana };
+    }
+
+    return { status: "bad", typed: typedRaw };
+  }
+
+  // Grade a Kanji Reading answer with multi-reading + Lookalike Trap detection
+  function gradeReading(typedRaw, acceptedReadings, acceptedMeanings, confusables, lastRawAscii) {
+    if (typedRaw === null) return { status: "preview" };
+    var nt = normReading(typedRaw);
+    if (!nt) return { status: "none", typed: typedRaw };
+
+    // 1. Accepted reading match
+    var hit = acceptedReadings.indexOf(nt);
+    if (hit >= 0) {
+      return { status: "good", typed: nt, hitIdx: hit };
+    }
+
+    // 2. Lookalike Trap check (typed reading matches a visual twin's reading!)
+    for (var c = 0; c < confusables.length; c++) {
+      var tw = confusables[c];
+      var twRs = [tw.r].concat(tw.rs || []);
+      for (var r = 0; r < twRs.length; r++) {
+        if (twRs[r] && nt === toHira(twRs[r])) {
+          return { status: "trap", typed: nt, twin: tw, trapKind: "reading" };
+        }
+      }
+    }
+
+    // 3. Wrong-mode notice: did user type an English meaning into the reading box?
+    var checkAscii = lastRawAscii || typedRaw;
+    var nmCheck = normMeaning(checkAscii);
+    if (nmCheck) {
+      for (var m = 0; m < acceptedMeanings.length; m++) {
+        if (nmCheck === normMeaning(acceptedMeanings[m])) {
+          return { status: "wrong_mode", typed: checkAscii, expectedMode: "reading" };
+        }
+      }
+    }
+
+    return { status: "bad", typed: nt };
+  }
+
+  function renderCompChips(list, cls) {
+    if (!list || !list.length) return "";
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].phoneticRoot) continue;
+      var g = list[i].glyph || list[i].g || "";
+      var n = list[i].name || list[i].n || "";
+      var ph = list[i].phonetic;
+      var phBadge = ph
+        ? "<span class=\"kwk-chip-ph" + (ph.match ? "" : " is-exc") + "\" title=\"形声 phonetic component\">" + esc(ph.r) + "</span>"
+        : "";
+      out.push(
+        "<span class=\"kwk-chip " + (cls || "") + (ph ? " kwk-chip-phonetic" : "") + "\">" +
+          "<span class=\"kwk-chip-g\">" + esc(g) + "</span>" +
+          (n ? "<span class=\"kwk-chip-n\">" + esc(n) + "</span>" : "") +
+          phBadge +
+        "</span>"
+      );
+    }
+    return out.join("");
+  }
+
+  function renderPhoneticBox(container, selfKanji, comps) {
+    if (!container || !comps || !comps.length) return false;
+    var phComp = null;
+    var rootComp = null;
+    for (var i = 0; i < comps.length; i++) {
+      if (comps[i].phonetic) { phComp = comps[i]; break; }
+      if (comps[i].phoneticRoot) { rootComp = comps[i]; }
+    }
+    if (phComp) {
+      var ph = phComp.phonetic;
+      var g = phComp.glyph || phComp.g || "";
+      var fam = (ph.family || []).join("・");
+      if (ph.match) {
+        container.innerHTML =
+          "<div class=\"kwk-keisei is-match\">" +
+            "<span class=\"kwk-keisei-tag\">形声 Phonetic</span>" +
+            "<span><strong class=\"kwk-keisei-g\">" + esc(g) + "</strong> → <strong class=\"kwk-keisei-rdg\">" + esc(ph.r) + "</strong> " +
+            "<span class=\"kwk-keisei-stat\">(" + ph.hit + "/" + ph.total + ")</span>" +
+            (fam ? " · <span class=\"kwk-keisei-fam\">" + esc(fam) + "</span>" : "") +
+            "</span>" +
+          "</div>";
+      } else {
+        container.innerHTML =
+          "<div class=\"kwk-keisei is-exc\">" +
+            "<span class=\"kwk-keisei-tag\">形声 Exception</span>" +
+            "<span><strong class=\"kwk-keisei-g\">" + esc(g) + "</strong> usually reads <strong class=\"kwk-keisei-rdg\">" + esc(ph.r) + "</strong> " +
+            "<span class=\"kwk-keisei-stat\">(" + ph.hit + "/" + ph.total + (fam ? ": " + esc(fam) : "") + ")</span> — watch <strong>" + esc(selfKanji) + "</strong>’s reading</span>" +
+          "</div>";
+      }
+      container.style.display = "block";
+      return true;
+    }
+    if (rootComp) {
+      var rfam = (rootComp.family || []).join("・");
+      container.innerHTML =
+        "<div class=\"kwk-keisei is-root\">" +
+          "<span class=\"kwk-keisei-tag\">形声 Phonetic Root</span>" +
+          "<span><strong class=\"kwk-keisei-g\">" + esc(rootComp.g || selfKanji) + "</strong> gives <strong class=\"kwk-keisei-rdg\">" + esc(rootComp.r) + "</strong> " +
+          "<span class=\"kwk-keisei-stat\">(" + rootComp.hit + "/" + rootComp.total + ")</span>" +
+          (rfam ? " in <span class=\"kwk-keisei-fam\">" + esc(rfam) + "</span>" : "") +
+          "</span>" +
+        "</div>";
+      container.style.display = "block";
+      return true;
+    }
+    container.style.display = "none";
+    container.innerHTML = "";
+    return false;
+  }
+
+  function setupKanjiPersonalNote() {
+    var sec = document.getElementById("kwk-pnote-sec");
+    var body = document.getElementById("kwk-pnote-body");
+    var editBtn = document.getElementById("kwk-pnote-edit-btn");
+    var addWrap = document.getElementById("kwk-pnote-add-wrap");
+    var addBtn = document.getElementById("kwk-pnote-add-btn");
+    var editor = document.getElementById("kwk-pnote-editor");
+    var ta = document.getElementById("kwk-pnote-ta");
+    var saveBtn = document.getElementById("kwk-pnote-save");
+    var cancelBtn = document.getElementById("kwk-pnote-cancel");
+    var statusEl = document.getElementById("kwk-pnote-status");
+    if (!sec || !body) return;
+
+    var canEdit = Boolean(window.__kukkiriGateActive && typeof window.pycmd === "function");
+    var curText = (body.innerText || body.textContent || "").replace(/\r\n/g, "\n").trim();
+
+    function syncView() {
+      var hasVal = Boolean(curText);
+      sec.style.display = hasVal ? "block" : "none";
+      body.style.display = "block";
+      body.textContent = curText;
+      if (editor) editor.style.display = "none";
+      if (editBtn) editBtn.style.display = (canEdit && hasVal) ? "inline-flex" : "none";
+      if (addWrap) addWrap.style.display = (canEdit && !hasVal) ? "flex" : "none";
+    }
+
+    function openEditor() {
+      if (!canEdit || !editor || !ta) return;
+      sec.style.display = "block";
+      body.style.display = "none";
+      if (editBtn) editBtn.style.display = "none";
+      if (addWrap) addWrap.style.display = "none";
+      editor.style.display = "block";
+      ta.value = curText;
+      if (statusEl) statusEl.textContent = "";
+      setTimeout(function () { try { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {} }, 20);
+    }
+
+    function commitSave() {
+      if (!canEdit || !ta) return;
+      var nextVal = ta.value.replace(/\r\n/g, "\n").trim();
+      curText = nextVal;
+      try {
+        window.pycmd("kukkiri_save_pnote:" + JSON.stringify({ text: nextVal }));
+      } catch (e) {}
+      syncView();
+    }
+
+    if (ta && !ta.__kwkBound) {
+      ta.__kwkBound = true;
+      ["keydown", "keyup", "keypress"].forEach(function (evName) {
+        ta.addEventListener(evName, function (ev) {
+          ev.stopPropagation();
+          if (evName === "keydown") {
+            if ((ev.ctrlKey || ev.metaKey) && ev.key === "Enter") {
+              ev.preventDefault();
+              commitSave();
+            } else if (ev.key === "Escape") {
+              ev.preventDefault();
+              syncView();
+            }
+          }
+        });
+      });
+    }
+    if (editBtn) editBtn.addEventListener("click", openEditor);
+    if (addBtn) addBtn.addEventListener("click", openEditor);
+    if (saveBtn) saveBtn.addEventListener("click", commitSave);
+    if (cancelBtn) cancelBtn.addEventListener("click", syncView);
+    syncView();
+  }
+
+  function renderTrapBanner(selfKanji, selfKw, selfComps, twin, trapKind, typed) {
+    var diffHtml = "";
+    if (twin.note) {
+      diffHtml = "<div class=\"kwk-trap-note\">" + esc(twin.note) + "</div>";
+    } else if ((twin.selfDiff && twin.selfDiff.length) || (twin.twinDiff && twin.twinDiff.length)) {
+      diffHtml =
+        "<div class=\"kwk-trap-diff\">" +
+          "<div><strong>" + esc(selfKanji) + "</strong> (" + esc(selfKw) + "): " +
+            renderCompChips(twin.selfDiff, "kwk-chip-diff") +
+            (twin.shared && twin.shared.length ? " + " + renderCompChips(twin.shared, "kwk-chip-shared") : "") +
+          "</div>" +
+          "<div><strong>" + esc(twin.k) + "</strong> (" + esc(twin.kw) + "): " +
+            renderCompChips(twin.twinDiff, "kwk-chip-twin") +
+            (twin.shared && twin.shared.length ? " + " + renderCompChips(twin.shared, "kwk-chip-shared") : "") +
+          "</div>" +
+        "</div>";
+    }
+    return (
+      "<div class=\"kwk-trap-banner\">" +
+        "<div class=\"kwk-trap-head\">⚡ Lookalike Trap!</div>" +
+        "<div class=\"kwk-trap-sub\">You typed <strong>" + esc(typed) + "</strong> — that belongs to " +
+          "<span class=\"kwk-trap-kanji\">" + esc(twin.k) + "</span> (" + esc(twin.kw) + " · " + esc(twin.r) + "), not " +
+          "<span class=\"kwk-trap-kanji\">" + esc(selfKanji) + "</span> (" + esc(selfKw) + ")!</div>" +
+        diffHtml +
+      "</div>"
+    );
+  }
+
+  function renderConfusablesSection(container, selfKanji, selfKw, selfReading, selfComps, confusables, trappedKanji) {
+    if (!container || !confusables || !confusables.length) return;
+    // Float trapped twin to the front if present
+    var list = confusables.slice();
+    if (trappedKanji) {
+      list.sort(function (a, b) {
+        return (a.k === trappedKanji ? -1 : 0) - (b.k === trappedKanji ? -1 : 0);
+      });
+    }
+
+    var cards = [];
+    for (var i = 0; i < list.length; i++) {
+      var tw = list[i];
+      var isTrap = trappedKanji && tw.k === trappedKanji;
+      var diffLine = "";
+      if (tw.note) {
+        diffLine = "<div class=\"kwk-tw-note\">" + esc(tw.note) + "</div>";
+      } else {
+        var parts = [];
+        if (tw.selfDiff && tw.selfDiff.length) {
+          parts.push("<span class=\"kwk-tw-tag-self\">" + esc(selfKanji) + ": " + renderCompChips(tw.selfDiff, "kwk-chip-diff kwk-chip-sm") + "</span>");
+        }
+        if (tw.twinDiff && tw.twinDiff.length) {
+          parts.push("<span class=\"kwk-tw-tag-twin\">" + esc(tw.k) + ": " + renderCompChips(tw.twinDiff, "kwk-chip-twin kwk-chip-sm") + "</span>");
+        }
+        if (tw.shared && tw.shared.length) {
+          parts.push("<span class=\"kwk-tw-tag-shared\">shared: " + renderCompChips(tw.shared, "kwk-chip-shared kwk-chip-sm") + "</span>");
+        }
+        if (parts.length) diffLine = "<div class=\"kwk-tw-diffs\">" + parts.join("") + "</div>";
+      }
+
+      cards.push(
+        "<div class=\"kwk-tw-card" + (isTrap ? " is-trapped" : "") + "\">" +
+          "<div class=\"kwk-tw-top\">" +
+            "<span class=\"kwk-tw-char\">" + esc(tw.k) + "</span>" +
+            "<div class=\"kwk-tw-info\">" +
+              "<div class=\"kwk-tw-kw\">" + esc(tw.kw) + "</div>" +
+              "<div class=\"kwk-tw-rdg\">" + esc(tw.r) + (tw.strokes ? " · " + tw.strokes + " strokes" : "") + "</div>" +
+            "</div>" +
+          "</div>" +
+          diffLine +
+        "</div>"
+      );
+    }
+
+    container.innerHTML =
+      "<div class=\"kwk-sec-head\">" +
+        "<span class=\"kwk-sec-title\">Visual Twins &amp; Component Diff</span>" +
+        "<button type=\"button\" class=\"kwk-drill-btn\" id=\"kwk-drill-btn\">⚡ Drill Twins</button>" +
+      "</div>" +
+      "<div id=\"kwk-drill-box\" class=\"kwk-drill-box\" style=\"display:none\"></div>" +
+      "<div class=\"kwk-tw-grid\">" + cards.join("") + "</div>";
+
+    var btn = document.getElementById("kwk-drill-btn");
+    var drillBox = document.getElementById("kwk-drill-box");
+    if (btn && drillBox) {
+      btn.addEventListener("click", function () {
+        if (drillBox.style.display === "none") {
+          drillBox.style.display = "block";
+          btn.textContent = "✕ Close Drill";
+          startInlineTwinDrill(drillBox, selfKanji, selfKw, selfReading, selfComps, list);
+        } else {
+          drillBox.style.display = "none";
+          btn.textContent = "⚡ Drill Twins";
+        }
+      });
+    }
+  }
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function startInlineTwinDrill(box, selfKanji, selfKw, selfReading, selfComps, twins) {
+    // Build pool of self + up to 4 twins
+    var pool = [{ k: selfKanji, kw: selfKw, r: selfReading, comps: selfComps }];
+    for (var i = 0; i < Math.min(4, twins.length); i++) {
+      pool.push({ k: twins[i].k, kw: twins[i].kw, r: twins[i].r, note: twins[i].note, twinDiff: twins[i].twinDiff, selfDiff: twins[i].selfDiff });
+    }
+    // 2 quick rounds: target self first, then a random twin
+    var rounds = [pool[0]];
+    if (pool.length > 1) rounds.push(pool[1 + Math.floor(Math.random() * (pool.length - 1))]);
+    var rIdx = 0;
+
+    function renderRound() {
+      if (rIdx >= rounds.length) {
+        box.innerHTML = "<div class=\"kwk-drill-done\">✓ Twin check sharp! <button type=\"button\" class=\"kwk-drill-again\">Again</button></div>";
+        var ag = box.querySelector(".kwk-drill-again");
+        if (ag) ag.addEventListener("click", function () { startInlineTwinDrill(box, selfKanji, selfKw, selfReading, selfComps, twins); });
+        return;
+      }
+      var target = rounds[rIdx];
+      var choices = shuffle(pool);
+      var btns = choices.map(function (ch) {
+        return "<button type=\"button\" class=\"kwk-pick-tile\" data-k=\"" + esc(ch.k) + "\">" + esc(ch.k) + "</button>";
+      }).join("");
+      box.innerHTML =
+        "<div class=\"kwk-drill-prompt\">Tap the kanji for <strong>" + esc(target.kw) + "</strong> <span class=\"kwk-drill-rdg\">(" + esc(target.r) + ")</span></div>" +
+        "<div class=\"kwk-pick-row\">" + btns + "</div>" +
+        "<div class=\"kwk-drill-fb\"></div>";
+      var fb = box.querySelector(".kwk-drill-fb");
+      var tiles = box.querySelectorAll(".kwk-pick-tile");
+      for (var t = 0; t < tiles.length; t++) {
+        tiles[t].addEventListener("click", function (ev) {
+          var el = ev.currentTarget;
+          var picked = el.getAttribute("data-k");
+          if (picked === target.k) {
+            el.classList.add("is-correct");
+            fb.innerHTML = "<span class=\"kwk-fb-ok\">✓ " + esc(target.k) + " = " + esc(target.kw) + "</span>";
+            setTimeout(function () { rIdx++; renderRound(); }, 520);
+          } else {
+            el.classList.add("is-wrong");
+            var info = pool.filter(function (x) { return x.k === picked; })[0];
+            fb.innerHTML = "<span class=\"kwk-fb-bad\">✗ That's " + esc(picked) + " (" + esc(info ? info.kw : "") + ") — check the radical!</span>";
+          }
+        });
+      }
+    }
+    renderRound();
+  }
+
+  function playAnchorAudio(filename, btnEl) {
+    if (!filename || typeof Audio === "undefined") return;
+    try {
+      if (window.__kwkAnchorAudio) {
+        window.__kwkAnchorAudio.pause();
+        window.__kwkAnchorAudio.currentTime = 0;
+      }
+      var a = new Audio(filename);
+      window.__kwkAnchorAudio = a;
+      if (btnEl) {
+        btnEl.classList.add("is-playing");
+        var clear = function () { btnEl.classList.remove("is-playing"); };
+        a.addEventListener("ended", clear);
+        a.addEventListener("error", clear);
+      }
+      var p = a.play();
+      if (p && p.catch) p.catch(function () { if (btnEl) btnEl.classList.remove("is-playing"); });
+    } catch (e) {}
+  }
+
+  function renderAnchorWords(container, words) {
+    if (!container || !words || !words.length) return;
+    var items = words.map(function (w) {
+      var audioBtn = w.audio
+        ? "<button type=\"button\" class=\"kwk-word-play\" data-audio=\"" + esc(w.audio) + "\" title=\"Play pronunciation\" aria-label=\"Play pronunciation\">▶</button>"
+        : "";
+      var pitchChip = (w.pitch != null && w.pitch !== "")
+        ? "<span class=\"kwk-word-pitch\">[" + esc(w.pitch) + "]</span>"
+        : "";
+      return (
+        "<div class=\"kwk-word-pill" + (w.audio ? " has-audio" : "") + "\"" + (w.audio ? " data-audio=\"" + esc(w.audio) + "\"" : "") + ">" +
+          audioBtn +
+          "<span class=\"kwk-word-expr\">" + esc(w.expr) + "</span>" +
+          "<span class=\"kwk-word-rdg\">" + esc(w.rdg) + "</span>" +
+          pitchChip +
+          "<span class=\"kwk-word-def\">" + esc(w.def) + "</span>" +
+        "</div>"
+      );
+    }).join("");
+    container.innerHTML =
+      "<div class=\"kwk-sec-head\"><span class=\"kwk-sec-title\">Anchor Words in Deck</span></div>" +
+      "<div class=\"kwk-word-list\">" + items + "</div>";
+    var btns = container.querySelectorAll(".kwk-word-play");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var btn = ev.currentTarget;
+        playAnchorAudio(btn.getAttribute("data-audio"), btn);
+      });
+    }
+    var pills = container.querySelectorAll(".kwk-word-pill.has-audio");
+    for (var j = 0; j < pills.length; j++) {
+      pills[j].addEventListener("click", function (ev) {
+        if (window.getSelection && String(window.getSelection()).length) return;
+        var pill = ev.currentTarget;
+        playAnchorAudio(pill.getAttribute("data-audio"), pill.querySelector(".kwk-word-play"));
+      });
+    }
+  }
+
+  function renderReadingsRow(container, displayReadings, hitReading) {
+    if (!container || !displayReadings || !displayReadings.length) return;
+    var pills = displayReadings.map(function (r) {
+      var isHit = hitReading && toHira(r.reading) === toHira(hitReading);
+      var romSrc = (r.label || r.reading || "").replace(/[()（）]/g, "");
+      var rom = window.__ktRomaji ? window.__ktRomaji(romSrc) : "";
+      return (
+        "<span class=\"kwk-rdg-pill kwk-rdg-" + esc(r.kind) + (isHit ? " is-hit" : "") + "\">" +
+          "<span class=\"kwk-rdg-kind\">" + (r.kind === "on" ? "ON" : "KUN") + "</span>" +
+          "<span class=\"kwk-rdg-txt\">" + esc(r.label || r.reading) + "</span>" +
+          (rom ? "<span class=\"kwk-rdg-rom\">" + esc(rom) + "</span>" : "") +
+          (r.pct ? "<span class=\"kwk-rdg-pct\">" + r.pct + "%</span>" : "") +
+        "</span>"
+      );
+    }).join("");
+    container.innerHTML = pills;
+  }
+
+  function getVisionRealm(levelNum) {
+    var n = parseInt(levelNum, 10) || 1;
+    if (n <= 10) return { tier: 1, jp: "ぼんやり", max: false };
+    if (n <= 20) return { tier: 2, jp: "うっすら", max: false };
+    if (n <= 30) return { tier: 3, jp: "すっきり", max: false };
+    if (n <= 40) return { tier: 4, jp: "はっきり", max: false };
+    if (n <= 50) return { tier: 5, jp: "くっきり", max: false };
+    return { tier: 6, jp: "ばっちり", max: n >= 60 };
+  }
+
+
+
+  function decorateLevelBadges() {
+    if (window.__kwkDecorateLevels) window.__kwkDecorateLevels();
+  }
+
+  function applyHeroResultState(heroBox, status) {
+    if (!heroBox) return;
+    heroBox.classList.remove("is-good", "is-bad");
+    if (status === "good") heroBox.classList.add("is-good");
+    else if (status === "bad" || status === "trap" || status === "wrong_mode") heroBox.classList.add("is-bad");
+  }
+
+  function renderKanjiBackSections(kanji, kw, pr, comps, twins, words, trappedK) {
+    var compChipsHtml = renderCompChips(comps, "kwk-chip-base");
+    var hasKeisei = renderPhoneticBox(document.getElementById("kwk-keisei-slot"), kanji, comps);
+    if (compChipsHtml || hasKeisei) {
+      document.getElementById("kwk-comp-sec").style.display = "block";
+      document.getElementById("kwk-comp-row").innerHTML = compChipsHtml;
+    }
+    if (twins.length) {
+      var twSec = document.getElementById("kwk-twins-sec");
+      twSec.style.display = "block";
+      renderConfusablesSection(twSec, kanji, kw, pr, comps, twins, trappedK);
+    }
+    if (words.length) {
+      var wSec = document.getElementById("kwk-words-sec");
+      wSec.style.display = "block";
+      renderAnchorWords(wSec, words);
+    }
+    setupKanjiPersonalNote();
+    decorateLevelBadges();
+  }
+
+  // Ensure Level 1 start timer is seeded even if user skipped Intro 1/4
+  try {
+    if (window.localStorage && !window.localStorage.getItem("kukkiri_tracker_v1")) {
+      window.localStorage.setItem("kukkiri_tracker_v1", JSON.stringify({ startTs: Date.now(), goalDate: "", done: {} }));
+    }
+  } catch (e) {}
+
+  window.__kwk = {
+    esc: esc,
+    toHira: toHira,
+    normMeaning: normMeaning,
+    normReading: normReading,
+    editDist: editDist,
+    readJson: readJson,
+    extractTypedFromCode: extractTypedFromCode,
+    gradeMeaning: gradeMeaning,
+    gradeReading: gradeReading,
+    renderCompChips: renderCompChips,
+    renderPhoneticBox: renderPhoneticBox,
+    setupKanjiPersonalNote: setupKanjiPersonalNote,
+    renderTrapBanner: renderTrapBanner,
+    renderConfusablesSection: renderConfusablesSection,
+    renderAnchorWords: renderAnchorWords,
+    renderReadingsRow: renderReadingsRow,
+    getVisionRealm: getVisionRealm,
+    decorateLevelBadges: decorateLevelBadges,
+    applyHeroResultState: applyHeroResultState,
+    renderKanjiBackSections: renderKanjiBackSections,
+    shuffle: shuffle
+  };
+})();
+"""
+)
+

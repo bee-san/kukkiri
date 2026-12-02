@@ -34,9 +34,15 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from apply_i1_sentences import KANJI_RE, Candidate, load_candidates
-from telly_candidates import KANA_RE, SPOKEN_RE, Deck, furigana_segments, kata_to_hira, sentence_furigana, sokuon_verbs, stands_clear
+_TOOLS_DIR = str(Path(__file__).resolve().parent)
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+for _p in (_REPO_ROOT, _TOOLS_DIR):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+from apply_i1_sentences import Candidate, load_candidates
+from kukkiri.jp import KANJI_RE, kata_to_hira
+from telly_candidates import KANA_RE, SPOKEN_RE, Deck, furigana_segments, sentence_furigana, sokuon_verbs, stands_clear
 
 API = "https://api.nadeshiko.co/v1"
 # Seconds between searches: 30 a minute at most. Nadeshiko documents 150 a minute for a

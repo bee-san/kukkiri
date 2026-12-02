@@ -26,8 +26,15 @@ import json
 import re
 import shutil
 import sqlite3
+import sys
 from collections import Counter
 from pathlib import Path
+
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+
+from kukkiri.jp import kata_to_hira
 
 # The add-on's own order (its default_config.json), without Forvo: the dictionaries, then the rest.
 SOURCES = ["nhk16", "shinmeikai8", "daijisen", "taas", "jpod", "ozk5"]
@@ -48,8 +55,7 @@ VOWEL = {kana: vowel for vowel, row in ROWS.items() for kana in row}
 
 def spoken(text: str) -> str:
     """Kana as it sounds, so that オビフー and おびふう are the same."""
-    text = NASAL.sub(lambda m: VOICED[m[1]], text)
-    text = "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in text)
+    text = kata_to_hira(NASAL.sub(lambda m: VOICED[m[1]], text))
     out, vowel = "", ""
     for c in NOT_KANA.sub("", text).translate(SAME_SOUND):
         if c == vowel or (c, vowel) in (("う", "お"), ("い", "え")):
