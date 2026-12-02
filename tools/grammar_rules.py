@@ -105,6 +105,8 @@ JLPT_BADGE_COLORS = {
 
 # ---- Tier 1: High-precision conjugation-aware core grammar rules ----
 # Each entry: (canonical_expression_in_dict, regex_pattern, concise_gloss, flags_dict)
+OPENERS_NEED_GAP = {"それに", "それで", "それでは", "ただ"}
+
 CORE_GRAMMAR_RULES: list[tuple[str, str, str, dict]] = [
     # Obligation / necessity / prohibition / permission
     ("なければならない", r"(?:なければ|なきゃ|なくちゃ)(?:ならない|なりません|ならなかった|いけない|いけません|いけなかった|だめ)", "must / have to", {}),
@@ -252,6 +254,23 @@ CORE_GRAMMAR_RULES: list[tuple[str, str, str, dict]] = [
     ("たい", r"(?<=[いきぎしじちびみにり])た(?:い|かった|くない|くなかった|くて)(?=$|[。、！？!?…\s」』のんだよねかなと])", "want to ~", {"after_pred": True, "not_mitai": True}),
     ("あげく", r"(?:あげく|挙げ句|挙句)(?:に|の果て)?", "in the end / after all that ~ (bad result)", {"allow_kanji_left": True}),
     ("言わば", r"(?:言わば|いわば)", "so to speak / as it were", {"allow_kanji_left": True, "fallback_level": "N2"}),
+    # Words that open a sentence and join it to the last one. Only at the very start, and only when a
+    # space, a comma or a non-hiragana word follows, so never ただの, ではない or でも in 誰でも. The ones in
+    # OPENERS_NEED_GAP are also plain words (それに文字が見える), so those need the space or comma.
+    *[
+        (w, rf"(?:^|(?<=[。！？!?…「『])|(?<=[。！？!?…「『][\s　])){w}(?=[\s　、,]" + ("" if w in OPENERS_NEED_GAP else r"|[^ぁ-ゖ\s　、,。！？!?…」』]") + ")", gloss, {"opener": True})
+        for w, gloss in [
+            ("だが", "but / however"), ("でも", "but / however"), ("しかし", "but / however"),
+            ("だけど", "but / though"), ("けれども", "but / however"), ("けど", "but / though"),
+            ("ところが", "but / and yet"), ("それでも", "even so / still"), ("それなのに", "and yet / despite that"),
+            ("しかしながら", "however / nevertheless"), ("ただし", "but / provided that"), ("ただ", "but / only"),
+            ("だから", "so / that's why"), ("それで", "so / and then"), ("すると", "then / thereupon"),
+            ("ならば", "if so / then"), ("そして", "and / and then"), ("それに", "besides / what's more"),
+            ("しかも", "moreover / on top of that"), ("つまり", "in other words / in short"),
+            ("だって", "because / but"), ("では", "well then"), ("それでは", "well then"), ("じゃあ", "well then"),
+            ("さて", "well / now"), ("ところで", "by the way"),
+        ]
+    ],
 ]
 
 # Everyday adverbs / common verbs / overly generic frames excluded from Tier 2 auto-matching

@@ -14,6 +14,13 @@ import grammar_breakdown as gb
 
 # Minimal self-contained fixture mirroring Bee's Ultimate Grammar Dictionary search.json
 MOCK_INDEX = [
+    {"expression": "だが", "reading": "だが", "levels": ["N4"], "sources": ["bunpro", "dojg"], "summary": "But, however.", "alias": False, "path": "en/grammar/aec2d5b924ef0ba4bf28/"},
+    {"expression": "そして", "reading": "そして", "levels": ["N4"], "sources": ["bunpro", "dojg"], "summary": "And then.", "alias": False, "path": "en/grammar/soshite/"},
+    {"expression": "では", "reading": "では", "levels": ["N4"], "sources": ["bunpro", "dojg"], "summary": "Well then.", "alias": False, "path": "en/grammar/dewa/"},
+    {"expression": "だから", "reading": "だから", "levels": ["N4"], "sources": ["bunpro", "dojg"], "summary": "So.", "alias": False, "path": "en/grammar/dakara/"},
+    {"expression": "ただ", "reading": "ただ", "levels": ["N4"], "sources": ["bunpro", "dojg"], "summary": "But, only.", "alias": False, "path": "en/grammar/tada/"},
+    {"expression": "でも", "reading": "でも", "levels": ["N4"], "sources": ["bunpro", "dojg"], "summary": "But.", "alias": False, "path": "en/grammar/demo/"},
+    {"expression": "それに", "reading": "それに", "levels": ["N4"], "sources": ["bunpro", "dojg"], "summary": "Besides.", "alias": False, "path": "en/grammar/soreni/"},
     {"expression": "ている", "reading": "ている", "levels": ["N5", "N4"], "sources": ["dojg", "hjgp", "bunpro"], "summary": "Ongoing action or state.", "alias": False, "path": "en/grammar/teiru/"},
     {"expression": "てしまう", "reading": "てしまう", "levels": ["N4", "N3"], "sources": ["dojg", "hjgp", "bunpro"], "summary": "Do completely or regrettably.", "alias": False, "path": "en/grammar/teshimau/"},
     {"expression": "ちゃう", "reading": "ちゃう", "levels": [], "sources": ["bunpro", "edewakaru", "dojg"], "summary": "Colloquial form of てしまう.", "alias": False, "path": "en/grammar/chau/"},
@@ -71,13 +78,18 @@ with tempfile.TemporaryDirectory(prefix="kukkiri_grammar_test_") as tmp:
     assert [p["expression"] for p in pts] == ["んだ"], pts  # NOT てくる!
 
     # 4. Lexical false-positive guards (すばらしい, さよなら, なるほど, だから start, とんでもない, ことなくて, 食事を始めよう)
-    assert matcher.analyze_sentence("そして<b>最も</b>すばらしいのは…", target_expr="最も") == []
+    assert [p["expression"] for p in matcher.analyze_sentence("そして<b>最も</b>すばらしいのは…", target_expr="最も")] == ["そして"]
     assert matcher.analyze_sentence("さよなら 小さな<b>恋</b>の花", target_expr="恋") == []
     assert matcher.analyze_sentence("なるほど <b>大体</b>わかった", target_expr="大体") == []
     assert matcher.analyze_sentence("大したことなくて よかった") == []
-    assert matcher.analyze_sentence("では 食事を始めようか") == []
+    assert [p["expression"] for p in matcher.analyze_sentence("では 食事を始めようか")] == ["では"]
     pts = matcher.analyze_sentence("だから　<b>賢者</b>の石に求めてはいけない", target_expr="賢者")
-    assert [p["expression"] for p in pts] == ["てはいけない"], pts  # sentence-initial だから skipped
+    assert [p["expression"] for p in pts] == ["だから", "てはいけない"], pts  # だから opens the sentence: not 〜から
+    # A word that opens a sentence links to its entry; the same kana inside a sentence does not
+    pts = matcher.analyze_sentence("だが　アメストリスの<b>人々</b>には", target_expr="人々")
+    assert [(p["surface"], p["expression"]) for p in pts] == [("だが", "だが")] and pts[0]["url"].endswith("/aec2d5b924ef0ba4bf28/"), pts
+    for inside in ("ただの<b>人</b>だ", "ただ惰性で<b>生</b>きる", "ではない", "<b>誰</b>でも いい", "<b>雨</b>だが 行く", "それに<b>文字</b>が見える"):
+        assert not [p for p in matcher.analyze_sentence(inside) if p["expression"] in ("ただ", "では", "でも", "だが", "それに")], inside
 
     # 5. Discontinuous pattern & kanji-adjacent 言わば
     pts = matcher.analyze_sentence("長老言わばあの樹は<b>麻薬</b>です", target_expr="麻薬")
