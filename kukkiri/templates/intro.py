@@ -329,6 +329,12 @@ body, .card {
   text-align: center;
   position: relative;
   overflow: hidden;
+  box-shadow: 0 12px 32px rgba(74, 35, 53, 0.14);
+  backdrop-filter: blur(10px);
+}
+.nightMode .kwk-intro-hero, .night_mode .kwk-intro-hero,
+.nightMode .kwk-intro-card, .night_mode .kwk-intro-card {
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
 }
 .kwk-intro-card { text-align: left; }
 .kwk-intro-title { font-size: clamp(1.55rem, 5vw, 2.15rem); font-weight: 800; margin-bottom: 10px; color: var(--kwk-text); }
@@ -527,7 +533,18 @@ body, .card {
   85%  { opacity: 0.95; }
   100% { transform: translateY(420px) rotate(320deg) scale(1.05); opacity: 0; }
 }
-.kwk-intro-cta { text-align: center; margin-top: 14px; font-size: 13px; color: var(--kwk-muted); }
+.kwk-intro-cta {
+  width: fit-content;
+  margin: 14px auto 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--kwk-surface);
+  border: 1px solid var(--kwk-border);
+  box-shadow: 0 4px 12px rgba(74, 35, 53, 0.08);
+  text-align: center;
+  font-size: 13px;
+  color: var(--kwk-muted);
+}
 """
 
 KUKKIRI_INTRO_TEMPLATES = [
