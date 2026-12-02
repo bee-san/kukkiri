@@ -85,6 +85,10 @@ body, .card {
   font-size: 12px;
   color: var(--kv-muted);
   margin-bottom: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--kv-surface);
+  border: 1px solid var(--kv-border);
   position: relative;
 }
 .kv-meta-right {
@@ -165,8 +169,12 @@ body, .card {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 46px 0 42px;
-  gap: 28px;
+  background: var(--kv-surface);
+  border: 1px solid var(--kv-border-strong);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(15, 18, 28, 0.10);
+  padding: 36px 24px 32px;
+  gap: 24px;
 }
 .kv-front-word {
   font-family: var(--kv-font-jp);
@@ -278,10 +286,11 @@ body, .card {
 }
 .kv-back-word {
   font-family: var(--kv-font-jp);
-  font-size: clamp(2.6rem, 9vw, 3.8rem);
+  font-size: clamp(2.1rem, 6vw, 3.1rem);
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: 0.02em;
+  white-space: nowrap;
   color: var(--kv-ink);
 }
 .kv-back-word.pitch-heiban    { color: var(--kv-pitch-heiban); }
@@ -510,8 +519,11 @@ body, .card {
 
 /* Full-width Sentence + Inline Grammar */
 .kv-sent-block {
-  margin: 4px 0 18px;
-  padding: 6px 4px;
+  margin: 0 0 16px;
+  padding: 14px 18px;
+  background: var(--kv-surface);
+  border: 1px solid var(--kv-border);
+  border-radius: 12px;
   text-align: center;
 }
 .kv-sent-line {
@@ -620,12 +632,21 @@ body, .card {
 .kv-gram-ext:hover { color: var(--kv-accent); }
 
 /* Full-width Definition Box (Kiku Left-Accent + Lapis 1/2 Cycle) */
-.kv-def-wrap { margin-bottom: 18px; }
+.kv-def-wrap {
+  margin-bottom: 16px;
+  background: var(--kv-surface);
+  border: 1px solid var(--kv-border);
+  border-left: 3px solid var(--kv-accent);
+  border-radius: 12px;
+  padding: 12px 18px 16px;
+}
 .kv-def-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 2px 6px;
+  padding: 0 0 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--kv-border);
   font-size: 12px;
   color: var(--kv-muted);
 }
@@ -640,11 +661,10 @@ body, .card {
 }
 .kv-def-pager:hover { color: var(--kv-accent); }
 .kv-def-box {
-  background: var(--kv-surface);
-  border: 1px solid var(--kv-border);
-  border-left: 3px solid var(--kv-accent);
-  border-radius: 10px;
-  padding: 15px 18px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
   text-align: left;
 }
 .kv-def-primary { font-size: 19px; font-weight: 600; color: var(--kv-ink); line-height: 1.4; }
@@ -895,8 +915,10 @@ body, .card {
 
 /* Quiet Footer */
 .kv-foot {
-  padding-top: 12px;
-  border-top: 1px solid var(--kv-border);
+  padding: 7px 14px;
+  background: var(--kv-surface);
+  border: 1px solid var(--kv-border);
+  border-radius: 999px;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;

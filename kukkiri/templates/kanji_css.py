@@ -111,6 +111,10 @@ body, .card {
 .kwk-meta-top {
   font-size: 12px;
   color: var(--kwk-muted);
+  background: var(--kwk-surface);
+  border: 1px solid var(--kwk-border);
+  border-radius: 999px;
+  padding: 2px 9px;
 }
 
 .kwk-hero {
@@ -456,8 +460,15 @@ body, .card {
   color: var(--kwk-text);
   cursor: pointer;
 }
-.kwk-pick-tile.is-correct { border-color: var(--kwk-good); background: rgba(46, 139, 87, 0.2); }
-.kwk-pick-tile.is-wrong   { border-color: var(--kwk-bad);  background: rgba(192, 57, 43, 0.16); opacity: 0.65; }
+.kwk-pick-tile.is-correct {
+  border-color: var(--kwk-good);
+  background: linear-gradient(rgba(46, 139, 87, 0.20), rgba(46, 139, 87, 0.20)), var(--kwk-surface);
+}
+.kwk-pick-tile.is-wrong {
+  border-color: var(--kwk-bad);
+  background: linear-gradient(rgba(192, 57, 43, 0.16), rgba(192, 57, 43, 0.16)), var(--kwk-surface);
+  color: var(--kwk-muted);
+}
 .kwk-drill-fb { margin-top: 8px; min-height: 20px; font-size: 13px; font-weight: 700; }
 .kwk-fb-ok  { color: var(--kwk-good); }
 .kwk-fb-bad { color: var(--kwk-bad); }
@@ -479,9 +490,9 @@ body, .card {
 
 .kwk-picker-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+  grid-template-columns: repeat(3, minmax(5.2rem, 1fr));
   gap: 12px;
-  max-width: 26rem;
+  max-width: 22rem;
   margin: 0 auto 14px;
 }
 .kwk-picker-btn {
@@ -490,16 +501,31 @@ body, .card {
   padding: 14px 8px;
   border-radius: 14px;
   border: 2px solid var(--kwk-border);
-  background: var(--kwk-card);
+  background: var(--kwk-surface);
   color: var(--kwk-text);
   cursor: pointer;
 }
 .kwk-picker-btn:hover { border-color: var(--kwk-teal); }
-.kwk-picker-btn.is-correct { border-color: var(--kwk-good); background: rgba(46, 139, 87, 0.22); }
-.kwk-picker-btn.is-wrong   { border-color: var(--kwk-bad);  background: rgba(192, 57, 43, 0.16); opacity: 0.55; }
+.kwk-picker-btn.is-correct {
+  border-color: var(--kwk-good);
+  background: linear-gradient(rgba(46, 139, 87, 0.20), rgba(46, 139, 87, 0.20)), var(--kwk-surface);
+}
+.kwk-picker-btn.is-wrong {
+  border-color: var(--kwk-bad);
+  background: linear-gradient(rgba(192, 57, 43, 0.16), rgba(192, 57, 43, 0.16)), var(--kwk-surface);
+  color: var(--kwk-muted);
+}
 .kwk-picker-fb { text-align: center; min-height: 44px; }
+.kwk-picker-fb:not(:empty) {
+  background: var(--kwk-surface);
+  border: 1px solid var(--kwk-border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  max-width: 28rem;
+  margin: 0 auto;
+}
 .kwk-picker-comps { margin-top: 8px; }
-.kwk-picker-tip { margin-top: 6px; font-size: 13px; color: var(--kwk-muted); }
+.kwk-picker-tip { margin-top: 6px; font-size: 13px; color: var(--kwk-text); line-height: 1.45; }
 
 /* Anchor words */
 .kwk-word-list {
@@ -596,7 +622,7 @@ body, .card {
 .kwk-pnote-save   { border: 1px solid var(--kwk-pink); background: var(--kwk-pink); color: #fff; }
 .kwk-pnote-add-wrap { display: flex; justify-content: center; margin-top: 4px; }
 .kwk-pnote-add-btn {
-  border: 1px dashed var(--kwk-border); background: transparent; color: var(--kwk-muted);
+  border: 1px dashed var(--kwk-border); background: var(--kwk-surface); color: var(--kwk-muted);
   font-size: 12px; font-weight: 600; padding: 5px 13px; border-radius: 999px; cursor: pointer;
 }
 .kwk-pnote-add-btn:hover { border-color: var(--kwk-pink); color: var(--kwk-pink); background: var(--kwk-pink-soft); }
