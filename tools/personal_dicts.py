@@ -145,6 +145,11 @@ def _tidy_text(s: str) -> str:
     return s.strip()
 
 
+JP_START_RE = re.compile(
+    r'^[(\[「『（〔〈《【"\'“”\s]*(?:[A-Z0-9]{1,4}(?=[\u3040-\u30ff\u4e00-\u9fff]))?[\u3040-\u30ff\u4e00-\u9fff]'
+)
+
+
 def _split_en_jp_gloss(content: Any) -> tuple[str, str]:
     """
     Split a `語釈` structured-content node from `sankoku8 en-jp` / `daijirin4 en-jp`
@@ -160,16 +165,18 @@ def _split_en_jp_gloss(content: Any) -> tuple[str, str]:
     else:
         parts = [content]
 
-    # Look for an explicit single-space boundary token between Latin-dominant prefix and JP-dominant suffix.
+    # Look for an explicit single-space boundary token between EN prefix and JP suffix (or duplicated JP-only stub).
     split_idx = None
     for i, item in enumerate(parts):
         if item == " " and i > 0 and i < len(parts) - 1:
             left = _tidy_text(_extract_plain(parts[:i]))
             right = _tidy_text(_extract_plain(parts[i + 1 :]))
+            # Deduplicate identical JP-only abbreviations like `←大学. ←大学。`
+            if left and right and not LATIN_WORD_RE.search(left) and left.rstrip(".。 ") == right.rstrip(".。 "):
+                return "", right
             if LATIN_WORD_RE.search(left) and JP_CHAR_RE.search(right):
-                # Ensure the right side actually starts as Japanese (not another English sentence with a kanji quote).
-                right_head = re.sub(r"^[「『（\(\[〔〈《【\"'“”\s]+", "", right)[:12]
-                if right_head and JP_CHAR_RE.search(right_head) and not LATIN_WORD_RE.match(right_head):
+                # Ensure the right side actually starts as Japanese (allowing short acronyms like `SFなどで` or `(お)い茂る`).
+                if JP_START_RE.match(right):
                     split_idx = i
                     break
 
@@ -182,8 +189,12 @@ def _split_en_jp_gloss(content: Any) -> tuple[str, str]:
     full = _tidy_text(_extract_plain(parts))
     if not full:
         return "", ""
+    # Deduplicate flat `X. X。` Japanese-only stubs
+    m_dup = re.match(r"^([^A-Za-z]{2,40})[.。]\s+\1[.。]?$", full)
+    if m_dup:
+        return "", m_dup.group(1) + "。"
     m = re.search(
-        r'(?<=[.!?;”"\)\]])\s+(?=[「『（〔〈《【\u3040-\u30ff\u4e00-\u9fff])',
+        r'(?<=[.!?;”"\)\]])\s+(?=[(\[「『（〔〈《【\u3040-\u30ff\u4e00-\u9fff]|(?:[A-Z0-9]{1,4}[\u3040-\u30ff\u4e00-\u9fff]))',
         full,
     )
     if m:
@@ -431,10 +442,13 @@ def _render_dict_entry(
                 if snum:
                     line_parts.append(f'<span class="kv-de-num">{html.escape(snum)}</span>')
                 body_parts = []
-                if en_txt:
+                if en_txt and jp_txt:
                     body_parts.append(f'<span class="kv-de-en">{html.escape(en_txt)}</span>')
-                if jp_txt:
                     body_parts.append(f'<span class="kv-de-jp">{html.escape(jp_txt)}</span>')
+                elif en_txt:
+                    body_parts.append(f'<span class="kv-de-both">{html.escape(en_txt)}</span>')
+                elif jp_txt:
+                    body_parts.append(f'<span class="kv-de-both">{html.escape(jp_txt)}</span>')
                 if ant_txt:
                     body_parts.append(f'<span class="kv-de-rel">{html.escape(ant_txt)}</span>')
                 if ex_items:
@@ -526,7 +540,7 @@ def build_personal_dict_cache(
     sig = {
         "sk": sankoku_zip.stat().st_mtime_ns if sankoku_zip.is_file() else 0,
         "dj": daijirin_zip.stat().st_mtime_ns if daijirin_zip.is_file() else 0,
-        "v": 3,
+        "v": 4,
     }
     if not force_rebuild and cache_path.is_file():
         try:

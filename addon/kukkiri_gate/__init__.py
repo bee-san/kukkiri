@@ -103,11 +103,12 @@ def _inject_kukkiri_fonts(text: str, card, kind: str) -> str:
     pool.extend(CURATED_SYSTEM_FONTS)
 
     enabled_js = "true" if cfg.get("font_randomization_enabled", True) else "false"
+    can_edit_js = "true" if kind == "reviewAnswer" else "false"
     pool_json = json.dumps(pool, ensure_ascii=False).replace("</", "<\\/")
     style_tag = f"<style id='kukkiri-gate-fonts'>{''.join(css_rules)}</style>" if css_rules else ""
     script_tag = (
         f"<script>(function(){{"
-        f"window.__kukkiriGateActive=true;"
+        f"window.__kukkiriGateActive={can_edit_js};"
         f"window.__kukkiriAddonFonts={pool_json};"
         f"window.__kukkiriFontRandDefault={enabled_js};"
         f"}})();</script>"
@@ -116,10 +117,10 @@ def _inject_kukkiri_fonts(text: str, card, kind: str) -> str:
 
 
 def _on_js_message(handled: tuple[bool, object], message: str, context) -> tuple[bool, object]:
-    """Handle inline 1-click PersonalNotes saves from the reviewer webview."""
+    """Handle inline 1-click PersonalNotes saves from the live reviewer webview only."""
     if not isinstance(message, str) or not message.startswith("kukkiri_save_pnote:"):
         return handled
-    if not mw.col or not mw.reviewer or not mw.reviewer.card:
+    if context is not mw.reviewer or not mw.col or not mw.reviewer or not mw.reviewer.card:
         return (True, None)
     try:
         payload = json.loads(message[len("kukkiri_save_pnote:") :])

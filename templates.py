@@ -972,8 +972,11 @@ SHARED_KANA_JS = r"""
       if (k !== "\u0000") T[rc + rv] = k;
     }
     var extra = {
-      shi: "し", chi: "ち", tsu: "つ", fu: "ふ", ji: "じ", wo: "を",
+      shi: "し", chi: "ち", tsu: "つ", fu: "ふ", ji: "じ", wo: "を", dzu: "づ",
       fa: "ふぁ", fi: "ふぃ", fe: "ふぇ", fo: "ふぉ", she: "しぇ", che: "ちぇ", je: "じぇ",
+      thi: "てぃ", thu: "てゅ", dhi: "でぃ", dhu: "でゅ", twu: "とぅ", dwu: "どぅ",
+      tsa: "つぁ", tsi: "つぃ", tse: "つぇ", tso: "つぉ",
+      wha: "うぁ", whi: "うぃ", whe: "うぇ", who: "うぉ",
       ye: "いぇ", wi: "うぃ", we: "うぇ", va: "ゔぁ", vi: "ゔぃ", vu: "ゔ", ve: "ゔぇ", vo: "ゔぉ",
       xa: "ぁ", xi: "ぃ", xu: "ぅ", xe: "ぇ", xo: "ぉ", la: "ぁ", li: "ぃ", lu: "ぅ", le: "ぇ", lo: "ぉ",
       xya: "ゃ", xyu: "ゅ", xyo: "ょ", lya: "ゃ", lyu: "ゅ", lyo: "ょ",
@@ -1655,7 +1658,8 @@ SHARED_KWK_CORE_JS = r"""
     if (!container || !displayReadings || !displayReadings.length) return;
     var pills = displayReadings.map(function (r) {
       var isHit = hitReading && toHira(r.reading) === toHira(hitReading);
-      var rom = window.__ktRomaji ? window.__ktRomaji(r.reading) : "";
+      var romSrc = (r.label || r.reading || "").replace(/[()（）]/g, "");
+      var rom = window.__ktRomaji ? window.__ktRomaji(romSrc) : "";
       return (
         "<span class=\"kwk-rdg-pill kwk-rdg-" + esc(r.kind) + (isHit ? " is-hit" : "") + "\">" +
           "<span class=\"kwk-rdg-kind\">" + (r.kind === "on" ? "ON" : "KUN") + "</span>" +
@@ -2054,10 +2058,17 @@ READING_FRONT = (
   var composing = false;
   input.addEventListener("compositionstart", function () { composing = true; });
   input.addEventListener("compositionend", function () { composing = false; });
+  input.addEventListener("keydown", function (ev) {
+    if (composing || ev.ctrlKey || ev.altKey || ev.metaKey) return;
+    if (ev.key === "Backspace") {
+      window.__kwkLastRaw = (window.__kwkLastRaw || "").slice(0, -1);
+    } else if (ev.key && ev.key.length === 1 && /^[a-zA-Z\s'-]$/.test(ev.key)) {
+      window.__kwkLastRaw = (window.__kwkLastRaw || "") + ev.key;
+    }
+  });
   input.addEventListener("input", function () {
     if (composing) return;
-    // Track simple raw ASCII letters in case user accidentally types English meaning
-    if (/^[a-zA-Z\s]+$/.test(input.value)) window.__kwkLastRaw = input.value;
+    if (!input.value) window.__kwkLastRaw = "";
     var val = input.value;
     var pos = input.selectionStart;
     if (pos == null) { input.value = convert(val, false); return; }
@@ -2328,7 +2339,8 @@ TWIN_PICKER_FRONT = (
       if (pk === kanji) {
         solved = true;
         btn.classList.add("is-correct");
-        var cHtml = comps.length ? " = " + K.renderCompChips(comps, "kwk-chip-base kwk-chip-sm") : "";
+        var chips = K.renderCompChips(comps, "kwk-chip-base kwk-chip-sm");
+        var cHtml = chips ? " = " + chips : "";
         fb.innerHTML = "<div class=\"tmw-verdict good\"><span class=\"tmw-mark\">✓</span>" + K.esc(kanji) + " (" + K.esc(kw) + ")</div>" +
           (cHtml ? "<div class=\"kwk-picker-comps\">" + cHtml + "</div>" : "");
       } else {
@@ -3158,7 +3170,7 @@ SHARED_VOCAB_JS = r"""
 
   function splitMoras(kana) {
     var s = toHira(kana || "");
-    var m = s.match(/.[ゃゅょぁぃぅぇぉ]?/g);
+    var m = s.match(/.[ゃゅょぁぃぅぇぉゎ]?/g);
     return m && m.length ? m : (s ? [s] : []);
   }
 
@@ -3268,26 +3280,38 @@ SHARED_VOCAB_JS = r"""
       nodes.push({ node: cur, start: off, end: off + cur.nodeValue.length });
       off += cur.nodeValue.length;
     }
-    for (var pi = sorted.length - 1; pi >= 0; pi--) {
-      var pt = sorted[pi];
-      for (var ni = nodes.length - 1; ni >= 0; ni--) {
-        var tn = nodes[ni];
+    // Replace each text node AT MOST ONCE even when multiple grammar points fall inside the same text node!
+    for (var ni = nodes.length - 1; ni >= 0; ni--) {
+      var tn = nodes[ni];
+      if (!tn.node.parentNode) continue;
+      var hits = [];
+      for (var pi = 0; pi < sorted.length; pi++) {
+        var pt = sorted[pi];
         var s = Math.max(pt.start, tn.start);
         var e = Math.min(pt.end, tn.end);
-        if (s >= e) continue;
-        var ls = s - tn.start;
-        var le = e - tn.start;
-        var txt = tn.node.nodeValue;
-        var frag = document.createDocumentFragment();
-        if (ls > 0) frag.appendChild(document.createTextNode(txt.slice(0, ls)));
+        if (s < e) {
+          hits.push({ ls: s - tn.start, le: e - tn.start, idx: pi });
+        }
+      }
+      if (!hits.length) continue;
+      hits.sort(function (a, b) { return a.ls - b.ls; });
+      var txt = tn.node.nodeValue;
+      var frag = document.createDocumentFragment();
+      var cursor = 0;
+      for (var hi = 0; hi < hits.length; hi++) {
+        var h = hits[hi];
+        var ls = Math.max(cursor, h.ls);
+        if (ls >= h.le) continue;
+        if (ls > cursor) frag.appendChild(document.createTextNode(txt.slice(cursor, ls)));
         var sp = document.createElement("span");
         sp.className = "kv-gspan";
-        sp.setAttribute("data-gidx", String(pi));
-        sp.textContent = txt.slice(ls, le);
+        sp.setAttribute("data-gidx", String(h.idx));
+        sp.textContent = txt.slice(ls, h.le);
         frag.appendChild(sp);
-        if (le < txt.length) frag.appendChild(document.createTextNode(txt.slice(le)));
-        tn.node.parentNode.replaceChild(frag, tn.node);
+        cursor = h.le;
       }
+      if (cursor < txt.length) frag.appendChild(document.createTextNode(txt.slice(cursor)));
+      tn.node.parentNode.replaceChild(frag, tn.node);
     }
   }
 
@@ -3529,9 +3553,17 @@ VOCAB_FRONT = (
   var composing = false;
   input.addEventListener("compositionstart", function () { composing = true; });
   input.addEventListener("compositionend", function () { composing = false; });
+  input.addEventListener("keydown", function (ev) {
+    if (composing || ev.ctrlKey || ev.altKey || ev.metaKey) return;
+    if (ev.key === "Backspace") {
+      window.__kwkLastRaw = (window.__kwkLastRaw || "").slice(0, -1);
+    } else if (ev.key && ev.key.length === 1 && /^[a-zA-Z\s'-]$/.test(ev.key)) {
+      window.__kwkLastRaw = (window.__kwkLastRaw || "") + ev.key;
+    }
+  });
   input.addEventListener("input", function () {
     if (composing) return;
-    if (/^[a-zA-Z\s]+$/.test(input.value)) window.__kwkLastRaw = input.value;
+    if (!input.value) window.__kwkLastRaw = "";
     var val = input.value;
     var pos = input.selectionStart;
     if (pos == null) { input.value = convert(val, false); return; }
@@ -5190,7 +5222,7 @@ body, .card {
   flex-shrink: 0;
 }
 .kv-de-body { min-width: 0; flex: 1; }
-.kv-de-en {
+.kv-de-en, .kv-de-both {
   display: block;
   font-size: 13.5px;
   color: var(--kv-ink);

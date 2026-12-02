@@ -63,6 +63,14 @@ en2, jp2 = pd._split_en_jp_gloss(
 assert en2 == "A somewhat formal way of saying “大事(だいじ) [2].”", en2
 assert jp2 == "「大事」の、やや改まった言い方。", jp2
 
+# 2b. Duplicated JP-only abbreviation dedup + ASCII-acronym JP start (宇宙人: SFなどで, 森: (お)い茂る)
+en3, jp3 = pd._split_en_jp_gloss(["←大学.", " ", "←大学。"])
+assert en3 == "" and jp3 == "←大学。", (en3, jp3)
+en4, jp4 = pd._split_en_jp_gloss(["SF fiction: intelligent alien.", " ", "SFなどで、地球以外の天体に存在すると考えられている生命体。"])
+assert en4 == "SF fiction: intelligent alien." and jp4.startswith("SFなどで"), (en4, jp4)
+en5, jp5 = pd._split_en_jp_gloss("A place where many trees grow. (お)い茂っている所。")
+assert en5 == "A place where many trees grow." and jp5 == "(お)い茂っている所。", (en5, jp5)
+
 # 3. Mora counting for pitch validation
 assert pd.mora_count("しょうらい") == 4
 assert pd.mora_count("じかん") == 3

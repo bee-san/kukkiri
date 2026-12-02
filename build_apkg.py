@@ -504,14 +504,16 @@ def enrich_kanji_components_with_keisei(k_item: dict, keisei_series: dict[str, d
         g = comps[best_idx].get("glyph") or comps[best_idx].get("g") or ""
         s = keisei_series[g]
         is_match = k in s["hit_set"]
-        peers = [m for m in s["family"] if m != k][:6]
-        comps[best_idx]["phonetic"] = {
-            "r": s["r"],
-            "hit": s["hit"],
-            "total": s["total"],
-            "match": is_match,
-            "family": peers,
-        }
+        # Only emit an Exception warning for strong phonetic series (hit >= 3), avoiding weak 2/3 noise (e.g. 真/具)
+        if is_match or s["hit"] >= 3:
+            peers = [m for m in s["family"] if m != k][:6]
+            comps[best_idx]["phonetic"] = {
+                "r": s["r"],
+                "hit": s["hit"],
+                "total": s["total"],
+                "match": is_match,
+                "family": peers,
+            }
     elif k in keisei_series:
         s = keisei_series[k]
         peers = [m for m in s["family"] if m != k][:7]
@@ -862,17 +864,32 @@ def build_apkg(
                     note["AcceptedMeanings"] = "/".join(item["accepted_meanings"])
                     note["PrimaryReading"] = item["primary_reading"]
                     note["AcceptedReadings"] = "/".join(item["accepted_readings"])
-                    note["ReadingsJson"] = safe_json_for_script(item["display_readings"])
+                    # Deduplicate display_readings by (kind, label) merging pct sums cleanly (zero duplicate pills!)
+                    dedup_rdgs: list[dict] = []
+                    seen_rdg_idx: dict[tuple[str, str], int] = {}
+                    for r in item["display_readings"]:
+                        key_r = (r.get("kind", ""), r.get("label") or r.get("reading") or "")
+                        if key_r in seen_rdg_idx:
+                            prev = dedup_rdgs[seen_rdg_idx[key_r]]
+                            if r.get("pct"):
+                                prev["pct"] = (prev.get("pct") or 0) + r["pct"]
+                        else:
+                            seen_rdg_idx[key_r] = len(dedup_rdgs)
+                            dedup_rdgs.append(dict(r))
+                    note["ReadingsJson"] = safe_json_for_script(dedup_rdgs)
                     note["ComponentsJson"] = safe_json_for_script(
                         enrich_kanji_components_with_keisei(item, keisei_series)
                     )
                     note["ConfusablesJson"] = safe_json_for_script(item["confusables"])
-                    # Enrich each anchor word with its already-bundled word audio filename (0 extra bytes) & pitch
+                    # Enrich each anchor word with its clean shortened gloss, bundled word audio (0 extra bytes) & pitch
                     enriched_anchors = []
                     for aw in item["anchor_words"]:
                         aw_copy = dict(aw)
                         v_ref = vocab_map.get(aw.get("expr", ""))
                         if v_ref:
+                            aw_copy["def"] = _shorten_main_def(
+                                v_ref.get("main_def", ""), v_ref.get("in_manabi", False)
+                            )
                             ea_m = SOUND_RE.search(v_ref.get("expression_audio", ""))
                             if ea_m:
                                 aw_copy["audio"] = ea_m.group(1)
@@ -885,6 +902,8 @@ def build_apkg(
                             )
                             if aw_pitch:
                                 aw_copy["pitch"] = str(aw_pitch)
+                        else:
+                            aw_copy["def"] = _shorten_main_def(aw_copy.get("def", ""), False)
                         enriched_anchors.append(aw_copy)
                     note["AnchorWordsJson"] = safe_json_for_script(enriched_anchors)
                     note["Level"] = lvl_str

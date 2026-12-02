@@ -30,6 +30,8 @@ assert.strictEqual(window.__tmwKana("matsu", true), "まつ");
 assert.strictEqual(window.__tmwKana("choku", true), "ちょく");
 assert.strictEqual(window.__tmwKana("shun", true), "しゅん");
 assert.strictEqual(window.__tmwKana("gakkou", true), "がっこう");
+assert.strictEqual(window.__tmwKana("dzu", true), "づ");
+assert.strictEqual(window.__tmwKana("thi", true), "てぃ");
 assert.strictEqual(window.__tmwKana("マ", true), "ま");
 assert.strictEqual(window.__ktRomaji("しゅん"), "shun");
 assert.strictEqual(window.__ktRomaji("ちょく"), "choku");
@@ -170,6 +172,7 @@ assert.strictEqual(pacePast.valid, false);
 // 7. Native kukkiri_vocab grading & pitch accent tests
 const V = window.__kwkVocab;
 assert.deepStrictEqual(V.splitMoras("しょうらい"), ["しょ", "う", "ら", "い"]);
+assert.deepStrictEqual(V.splitMoras("くゎし"), ["くゎ", "し"]);
 assert.strictEqual(V.parsePitchPos("1,0"), 1);
 assert.strictEqual(V.parsePitchPos(""), null);
 assert.strictEqual(V.pitchCategory(3, 0), "heiban");
@@ -203,6 +206,47 @@ assert.strictEqual(defs.frontSent, true);
 assert.strictEqual(defs.dictTab, "sankoku");
 assert.strictEqual(defs.dictLang, "both");
 assert.strictEqual(defs.dictOpen, true);
+
+// 9. applyGrammarSpans regression test: multiple grammar points inside ONE text node (e.g. あの人: とはそれっきりなんだ)
+// Build tiny DOM mock supporting createTreeWalker, createDocumentFragment, createTextNode, createElement, replaceChild
+(function testMultiGrammarOneTextNode() {
+  function makeNode(type, text) {
+    return { nodeType: type, nodeValue: text, parentNode: null, children: [], tagName: type === 1 ? "SPAN" : undefined,
+      attrs: {}, setAttribute(k, v) { this.attrs[k] = v; },
+      appendChild(ch) { if (ch.nodeType === 11) { ch.children.forEach(c => this.appendChild(c)); return; } ch.parentNode = this; this.children.push(ch); },
+      replaceChild(frag, oldChild) {
+        const i = this.children.indexOf(oldChild);
+        if (i < 0) throw new Error("replaceChild called on detached node!");
+        oldChild.parentNode = null;
+        const ins = frag.nodeType === 11 ? frag.children : [frag];
+        ins.forEach(c => { c.parentNode = this; });
+        this.children.splice(i, 1, ...ins);
+      },
+      get textContent() { return this.nodeType === 3 ? this.nodeValue : this.children.map(c => c.textContent).join(""); },
+      set textContent(v) { this.children = [makeNode(3, v)]; this.children[0].parentNode = this; }
+    };
+  }
+  const root = makeNode(1, "");
+  const tn = makeNode(3, "とはそれっきりなんだ");
+  root.appendChild(tn);
+  globalThis.NodeFilter = { SHOW_TEXT: 4, FILTER_ACCEPT: 1, FILTER_REJECT: 2 };
+  globalThis.document = {
+    createTreeWalker: () => { let done = false; return { nextNode: () => (done ? null : (done = true, tn)) }; },
+    createDocumentFragment: () => makeNode(11, ""),
+    createTextNode: (t) => makeNode(3, t),
+    createElement: () => makeNode(1, ""),
+  };
+  V.applyGrammarSpans(root, [
+    { start: 0, end: 2, surface: "とは" },
+    { start: 4, end: 7, surface: "っきり" },
+    { start: 7, end: 10, surface: "なんだ" },
+  ]);
+  assert.strictEqual(root.textContent, "とはそれっきりなんだ");
+  const gspans = root.children.filter(c => c.className === "kv-gspan").map(c => c.textContent);
+  assert.deepStrictEqual(gspans, ["とは", "っきり", "なんだ"]);
+  delete globalThis.document;
+  delete globalThis.NodeFilter;
+})();
 
 console.log("ALL TEMPLATE JS UNIT TESTS PASSED!");
 """
