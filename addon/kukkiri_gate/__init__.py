@@ -8,7 +8,8 @@ import time
 from pathlib import Path
 
 from aqt import gui_hooks, mw
-from aqt.qt import QAction, QInputDialog, QMenu
+from anki import hooks as anki_hooks
+from aqt.qt import QAction, QInputDialog, QMenu, QTimer, qconnect
 from aqt.utils import showInfo, tooltip
 
 from .gate_engine import (
@@ -134,7 +135,12 @@ def _on_js_message(handled: tuple[bool, object], message: str, context) -> tuple
     return (True, None)
 
 
-def run_sync(silent: bool = False, sync_pnotes: bool = True) -> None:
+def _safe_deferred_reset() -> None:
+    if mw and mw.col and getattr(mw, "state", None) in ("deckBrowser", "overview"):
+        mw.reset()
+
+
+def run_sync(silent: bool = False, sync_pnotes: bool = True, defer_reset: bool = False) -> None:
     if not mw.col:
         return
     cfg = _get_cfg()
@@ -151,7 +157,10 @@ def run_sync(silent: bool = False, sync_pnotes: bool = True) -> None:
         or rep.twin_pickers_retired
         or restored_notes
     ):
-        mw.reset()
+        if defer_reset:
+            QTimer.singleShot(0, _safe_deferred_reset)
+        else:
+            mw.reset()
 
     if rep.level60_complete and not cfg.get("level60_celebrated", False):
         cfg["level60_celebrated"] = True
@@ -326,16 +335,20 @@ def _on_auto_hook(*_args, **_kwargs) -> None:
 def _on_reviewer_will_end(*_args, **_kwargs) -> None:
     cfg = _get_cfg()
     if cfg.get("auto_sync_on_review_end", True):
-        # PersonalNotes edits are already saved in real time via note_will_flush / pycmd
-        run_sync(silent=True, sync_pnotes=False)
+        # PersonalNotes edits are already saved in real time via anki.hooks.note_will_flush / pycmd;
+        # defer mw.reset() so we never trigger a reset mid-state-transition inside _reviewCleanup.
+        run_sync(silent=True, sync_pnotes=False, defer_reset=True)
 
 
 def _on_note_will_flush(note) -> None:
     """Keep personal_notes_backup.json fresh whenever the user edits OR intentionally clears PersonalNotes."""
     try:
-        if "PersonalNotes" not in note:
+        if not getattr(note, "guid", None) or "PersonalNotes" not in note:
             return
-        update_personal_note_backup_entry(note.guid, note["PersonalNotes"], NOTES_BACKUP_PATH)
+        val = note["PersonalNotes"]
+        if not val.strip() and not NOTES_BACKUP_PATH.is_file():
+            return
+        update_personal_note_backup_entry(note.guid, val, NOTES_BACKUP_PATH)
     except Exception:
         pass
 
@@ -378,49 +391,55 @@ def show_level_pace() -> None:
     showInfo("\n".join(lines), title="Kukkiri Gate — Level Pace & ETA")
 
 
+def _register_web_exports() -> None:
+    if mw and getattr(mw, "addonManager", None):
+        mw.addonManager.setWebExports(__name__, r"user_files/fonts/.*\.(otf|ttf|woff2)")
+
+
 def _setup_menu() -> None:
-    mw.addonManager.setWebExports(__name__, r"user_files/fonts/.*\.(otf|ttf|woff2)")
+    _register_web_exports()
     menu = QMenu("Kukkiri Gate", mw)
 
     act_sync = QAction("Sync Kanji Unlocks Now", mw)
-    act_sync.triggered.connect(lambda: run_sync(silent=False))
+    qconnect(act_sync.triggered, lambda: run_sync(silent=False))
     menu.addAction(act_sync)
 
     act_pace = QAction("View Level Pace & ETA", mw)
-    act_pace.triggered.connect(show_level_pace)
+    qconnect(act_pace.triggered, show_level_pace)
     menu.addAction(act_pace)
 
     act_toggle = QAction("Toggle Vocab Auto-Lock (On/Off)", mw)
-    act_toggle.triggered.connect(toggle_gate_mode)
+    qconnect(act_toggle.triggered, toggle_gate_mode)
     menu.addAction(act_toggle)
 
     menu.addSeparator()
 
     act_fonts = QAction("Toggle Font Randomization (On/Off)", mw)
-    act_fonts.triggered.connect(toggle_font_randomization)
+    qconnect(act_fonts.triggered, toggle_font_randomization)
     menu.addAction(act_fonts)
 
     act_mobile_fonts = QAction("Sync Game Fonts to Mobile (collection.media)", mw)
-    act_mobile_fonts.triggered.connect(sync_fonts_to_mobile_media)
+    qconnect(act_mobile_fonts.triggered, sync_fonts_to_mobile_media)
     menu.addAction(act_mobile_fonts)
 
     menu.addSeparator()
 
     act_skip = QAction("Mark Levels 1–N Known…", mw)
-    act_skip.triggered.connect(prompt_mark_levels_known)
+    qconnect(act_skip.triggered, prompt_mark_levels_known)
     menu.addAction(act_skip)
 
     act_pnotes = QAction("Backup / Restore Personal Notes Now", mw)
-    act_pnotes.triggered.connect(run_personal_notes_sync)
+    qconnect(act_pnotes.triggered, run_personal_notes_sync)
     menu.addAction(act_pnotes)
 
     mw.form.menuTools.addMenu(menu)
 
 
+_register_web_exports()
 gui_hooks.main_window_did_init.append(_setup_menu)
 gui_hooks.card_will_show.append(_inject_kukkiri_fonts)
 gui_hooks.webview_did_receive_js_message.append(_on_js_message)
 gui_hooks.profile_did_open.append(_on_auto_hook)
 gui_hooks.sync_did_finish.append(_on_auto_hook)
 gui_hooks.reviewer_will_end.append(_on_reviewer_will_end)
-gui_hooks.note_will_flush.append(_on_note_will_flush)
+anki_hooks.note_will_flush.append(_on_note_will_flush)
