@@ -243,12 +243,13 @@ Kukkiri works on standard Anki, **but we recommend [`JSchoreels/anki`](https://g
 | **Fallback : Due-Date Calculator** *(with `RWKV-Instant`)* | **`Curve`** *(or `FSRS`)* | Keeps day-based intervals working for mobile sync, stats, and Kukkiri Gate's 5-day Guru threshold |
 | **RWKV Model Size** | **`Small`** *(or `Tiny`)* | `Small` is most accurate; `Tiny` replays ~40% faster at nearly the same accuracy |
 | **New card gather order** | **`Ascending position`** | Keeps Kanji strictly before the vocab they unlock |
-| **Bury new & review siblings** | **`ON`** | Separates Kanji Meaning and Kanji Reading onto different days so one doesn't give away the other |
+| **Bury new siblings** | **`OFF`** | Introduces Kanji Meaning and Reading in the same session (matching WaniKani) so fast learners can unlock vocab right away on Day 1 |
+| **Bury review siblings** | **`ON`** | Keeps review Meaning and Reading cards on separate days so one doesn't prime the other during actual SRS reviews |
 | **New cards / day** | **Use Intro 1/4's Goal Calculator** | Typically `15–25/day` depending on when you want to reach Level 60 |
 | **New cards ignore minimum reviews** *(`JSchoreels/anki`, if using a review minimum)* | **`ON`** | Stops pulled-forward reviews from blocking your daily new cards |
 | **Study suspended cards under new-card limit** *(`JSchoreels/anki`)* | **`OFF`** | Prevents Anki from pulling Kukkiri Gate's locked vocab ahead of their kanji |
 
-*On official Anki instead of `JSchoreels/anki`?* Turn **FSRS ON** and keep `Ascending position` + sibling burying `ON`.
+*On official Anki instead of `JSchoreels/anki`?* Turn **FSRS ON** and keep `Ascending position`, `Bury new siblings` **OFF**, and `Bury review siblings` **ON**.
 
 ### Should You Suspend Cards?
 

@@ -567,7 +567,7 @@ KUKKIRI_INTRO_CARDS = [
             '<li><strong>Recommended Anki Deck Options:</strong>'
             '<div class="kwk-intro-grid">'
             '<div class="kwk-intro-tile"><strong>Gather Order</strong>Ascending position (keeps Kanji before Vocab)</div>'
-            '<div class="kwk-intro-tile"><strong>Sibling Burying</strong>Bury new &amp; review siblings: ON</div>'
+            '<div class="kwk-intro-tile"><strong>Sibling Burying</strong>Bury new siblings: <strong>OFF</strong> (Meaning + Reading together); Bury review siblings: <strong>ON</strong></div>'
             '<div class="kwk-intro-tile"><strong>Scheduler</strong><code>RWKV-Instant</code> + <code>Curve</code> fallback (via <strong>JSchoreels/anki</strong>) — or FSRS ON</div>'
             '<div class="kwk-intro-tile"><strong>Suspended Cards</strong>Keep <em>Study suspended under new limit</em> <strong>OFF</strong> (in JSchoreels/anki). Suspend intro/milestone cards &amp; already-known vocab freely!</div>'
             '</div></li>'

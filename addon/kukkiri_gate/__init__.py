@@ -172,6 +172,27 @@ def _on_js_message(handled: tuple[bool, object], message: str, context) -> tuple
     return (True, None)
 
 
+def _half_guru_summary(waiting_reading: int, waiting_meaning: int, verbose: bool = False) -> str:
+    """Format a concise diagnostic when kanji have one Guru side while waiting on their sibling."""
+    chunks: list[str] = []
+    if waiting_reading > 0:
+        chunks.append(f"{waiting_reading} kanji waiting on Reading")
+    if waiting_meaning > 0:
+        chunks.append(f"{waiting_meaning} kanji waiting on Meaning")
+    if not chunks:
+        return ""
+    base = ", ".join(chunks)
+    if verbose:
+        return (
+            f"Waiting on sibling card: {base} "
+            "(turn 'Bury new siblings' OFF in Deck Options to study both in one session, "
+            "or finish tomorrow's sibling cards)."
+        )
+    if waiting_reading > 0:
+        return f"{base} (check 'Bury new siblings: OFF' or finish Reading cards)"
+    return base
+
+
 def _safe_deferred_reset() -> None:
     if mw and mw.col and getattr(mw, "state", None) in ("deckBrowser", "overview"):
         mw.reset()
@@ -223,8 +244,10 @@ def run_sync(silent: bool = False, sync_pnotes: bool = True, defer_reset: bool =
             parts.append(f"Retired {rep.twin_pickers_retired} mature Twin Pickers")
         if restored_notes:
             parts.append(f"Restored {restored_notes} PersonalNotes")
+        if rep.half_guru_count:
+            parts.append(_half_guru_summary(rep.waiting_on_reading, rep.waiting_on_meaning, verbose=False))
         parts.append(f"Locked remaining: {rep.vocab_still_locked}")
-        tooltip("Kukkiri Gate · " + " | ".join(parts), period=4500)
+        tooltip("Kukkiri Gate · " + " | ".join(parts), period=6000 if rep.half_guru_count else 4500)
     elif rep.vocab_unlocked_now or rep.twin_pickers_activated or rep.twin_pickers_retired or restored_notes:
         msg = [f"[{rep.vision_rank}]"]
         if rep.vocab_unlocked_now:
@@ -256,11 +279,14 @@ def toggle_gate_mode() -> None:
         _save_cfg(cfg)
         rep = sync_gate(mw.col, cfg)
         mw.reset()
+        extra = ""
+        if rep.half_guru_count:
+            extra = "\n" + _half_guru_summary(rep.waiting_on_reading, rep.waiting_on_meaning, verbose=True)
         showInfo(
             f"Kukkiri Gate Auto-Lock is now ON (Guru threshold: {cfg['guru_interval_days']} days).\n\n"
             f"Guru kanji: {rep.guru_kanji_count}/{rep.total_kanji_count}\n"
             f"Locked new vocab waiting on kanji: {rep.vocab_still_locked}\n"
-            f"Unlocked right now: {rep.vocab_unlocked_now}"
+            f"Unlocked right now: {rep.vocab_unlocked_now}{extra}"
         )
 
 
@@ -406,6 +432,8 @@ def show_level_pace() -> None:
         f"Guru / Known kanji: {info['total_guru']} / {info['total_kanji']}",
         f"Levels cleared (all kanji started): {info['last_completed_level']} / 60",
     ]
+    if info.get("half_guru_count"):
+        lines.append(_half_guru_summary(info["waiting_on_reading"], info["waiting_on_meaning"], verbose=True))
     if info["first_review_ms"] and info["last_completed_level"] > 0:
         now_ms = int(time.time() * 1000)
         elapsed_days = max(0.1, (now_ms - info["first_review_ms"]) / 86_400_000)

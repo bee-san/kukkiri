@@ -112,6 +112,8 @@ def get_vision_rank(guru_count: int, total_count: int) -> tuple[str, bool]:
 class GateReport:
     guru_kanji_count: int = 0
     total_kanji_count: int = 0
+    waiting_on_reading: int = 0
+    waiting_on_meaning: int = 0
     vocab_unlocked_now: int = 0
     vocab_locked_now: int = 0
     vocab_still_locked: int = 0
@@ -119,6 +121,10 @@ class GateReport:
     twin_pickers_retired: int = 0
     vision_rank: str = "ぼんやり (L01–10)"
     level60_complete: bool = False
+
+    @property
+    def half_guru_count(self) -> int:
+        return self.waiting_on_reading + self.waiting_on_meaning
 
 
 def merge_config(raw: dict[str, Any] | None) -> dict[str, Any]:
@@ -263,6 +269,11 @@ def sync_gate(col, raw_config: dict[str, Any] | None = None) -> GateReport:
         is_guru = (meaning_ok and reading_ok) if req_both else (meaning_ok or reading_ok)
         if is_guru:
             guru_kanji.add(kanji_ch)
+        elif req_both and kanji_ch not in guru_kanji:
+            if meaning_ok and not reading_ok:
+                report.waiting_on_reading += 1
+            elif reading_ok and not meaning_ok:
+                report.waiting_on_meaning += 1
 
         fmap = fld_idx.get(int(mid), {})
         ht_i = fmap.get("HasTwins")
@@ -600,6 +611,9 @@ def compute_level_pace(col, raw_config: dict[str, Any] | None = None) -> dict[st
             "level60_complete": False,
             "total_kanji": 0,
             "total_guru": 0,
+            "waiting_on_reading": 0,
+            "waiting_on_meaning": 0,
+            "half_guru_count": 0,
             "last_completed_level": 0,
             "first_review_ms": None,
             "levels": [],
@@ -625,6 +639,8 @@ def compute_level_pace(col, raw_config: dict[str, Any] | None = None) -> dict[st
     last_completed_lvl = 0
     total_guru = 0
     total_kanji = 0
+    total_waiting_reading = 0
+    total_waiting_meaning = 0
 
     for lvl in range(1, 61):
         lv_nids = nids_by_lvl.get(lvl)
@@ -650,6 +666,11 @@ def compute_level_pace(col, raw_config: dict[str, Any] | None = None) -> dict[st
                 lvl_started += 1
             if (m_ok and r_ok) if req_both else (m_ok or r_ok):
                 lvl_guru += 1
+            elif req_both:
+                if m_ok and not r_ok:
+                    total_waiting_reading += 1
+                elif r_ok and not m_ok:
+                    total_waiting_meaning += 1
 
         total_kanji += lvl_total
         total_guru += lvl_guru
@@ -686,6 +707,9 @@ def compute_level_pace(col, raw_config: dict[str, Any] | None = None) -> dict[st
         "level60_complete": l60_done,
         "total_kanji": total_kanji,
         "total_guru": total_guru,
+        "waiting_on_reading": total_waiting_reading,
+        "waiting_on_meaning": total_waiting_meaning,
+        "half_guru_count": total_waiting_reading + total_waiting_meaning,
         "last_completed_level": last_completed_lvl,
         "first_review_ms": first_overall_ms,
         "levels": level_stats,

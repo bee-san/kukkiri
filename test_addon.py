@@ -345,12 +345,27 @@ class TestKukkiriGateAddonRealAnki(unittest.TestCase):
             gui_hooks.sync_did_finish()
             self.assertEqual(self.col.get_note(n_edit.id)["PersonalNotes"], "survives reimport")
 
-            # 8. reviewer_will_end unlocks newly-Guru'd vocab WITHOUT calling synchronous mw.reset()!
-            for c in self.col.get_note(k1_card.nid).cards():
-                c.type = 2
-                c.queue = 2
-                c.ivl = 7
-                self.col.update_card(c)
+            # 8a. Half-Guru diagnostic: Meaning Guru while Reading is sibling-buried/new -> waiting_on_reading == 1
+            k1_cards = sorted(self.col.get_note(k1_card.nid).cards(), key=lambda x: x.ord)
+            k1_cards[0].type = 2
+            k1_cards[0].queue = 2
+            k1_cards[0].ivl = 7
+            self.col.update_card(k1_cards[0])
+            k1_cards[1].type = 0
+            k1_cards[1].queue = -2
+            self.col.update_card(k1_cards[1])
+            tooltips.clear()
+            infos.clear()
+            actions["Sync Kanji Unlocks Now"].trigger()
+            self.assertTrue(any("1 kanji waiting on Reading" in t for t in tooltips), tooltips)
+            actions["View Level Pace & ETA"].trigger()
+            self.assertTrue(any("1 kanji waiting on Reading" in m for m in infos), infos)
+
+            # 8b. Guru Reading too -> reviewer_will_end unlocks newly-Guru'd vocab WITHOUT synchronous mw.reset()!
+            k1_cards[1].type = 2
+            k1_cards[1].queue = 2
+            k1_cards[1].ivl = 7
+            self.col.update_card(k1_cards[1])
             self.mw.state = "review"
             resets_before = self.mw.reset_calls
             gui_hooks.reviewer_will_end()
