@@ -4019,8 +4019,19 @@ body, .card {
   color: var(--kv-muted);
   transition: opacity 0.15s ease;
 }
-.kv-sent-jp.furi-hover ruby rt { opacity: 0; }
-.kv-sent-jp.furi-hover:hover ruby rt { opacity: 1; }
+/* Hover mode: a reading takes no room, so the sentence keeps its spacing, and shows above its own
+   word while that word is hovered, over its neighbours if it's long */
+.kv-sent-jp.furi-hover ruby { display: inline-block; position: relative; line-height: 1; }
+.kv-sent-jp.furi-hover ruby rt {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  line-height: 1;
+  opacity: 0;
+}
+.kv-sent-jp.furi-hover ruby:hover rt { opacity: 1; }
 .kv-gspan {
   border-bottom: 1.5px solid var(--kv-gram-line);
   padding-bottom: 1px;
