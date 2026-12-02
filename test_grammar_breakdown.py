@@ -39,6 +39,8 @@ MOCK_INDEX = [
     {"expression": "を始め", "reading": "をはじめ", "levels": ["N2"], "sources": ["dojg", "hjgp", "bunpro"], "summary": "Starting with ~; including ~.", "alias": False, "path": "en/grammar/wohajime/"},
     {"expression": "あまり〜ない", "reading": "あまりない", "levels": ["N5"], "sources": ["dojg", "hjgp", "bunpro"], "summary": "Not very ~.", "alias": False, "path": "en/grammar/amarinai/"},
     {"expression": "上", "reading": "うえ", "levels": ["N3"], "sources": ["dojg", "hjgp", "bunpro"], "summary": "Upon doing ~.", "alias": False, "path": "en/grammar/ue/"},
+    {"expression": "風", "reading": "ふう", "levels": ["N4"], "sources": ["dojg", "hjgp", "bunpro"], "summary": "-style.", "alias": False, "path": "en/grammar/fuu/"},
+    {"expression": "と比べて", "reading": "にくらべて", "levels": ["N4"], "sources": ["dojg", "hjgp", "bunpro"], "summary": "Compared with ~.", "alias": False, "path": "en/grammar/tokurabete/"},
 ]
 
 with tempfile.TemporaryDirectory(prefix="kukkiri_grammar_test_") as tmp:
@@ -88,6 +90,10 @@ with tempfile.TemporaryDirectory(prefix="kukkiri_grammar_test_") as tmp:
     wg = matcher.match_vocab_grammar("に対して")
     assert wg is not None and wg["url"].endswith("en/grammar/nitaishite/")
     assert matcher.match_vocab_grammar("上") is None
+    # A word in kanji alone needs the entry's reading, so 風 (かぜ) isn't 〜風 (ふう)
+    assert matcher.match_vocab_grammar("風", "かぜ") is None
+    assert matcher.match_vocab_grammar("風", "ふう") is not None
+    assert matcher.match_vocab_grammar("と比べて", "とくらべて") is not None
 
     # 7. HTML rendering includes highlighted sentence, deep links, JLPT badges, and glosses
     sent_html = "<b>動作</b>にしながら気付き始めていた"
@@ -105,8 +111,8 @@ with tempfile.TemporaryDirectory(prefix="kukkiri_grammar_test_") as tmp:
         "items": [
             {"kind": "kanji", "kanji": "人", "level": 1},
             {"kind": "kanji", "kanji": "見", "level": 1},
-            {"kind": "vocab", "expr": "人", "level": 1, "kanji": ["人"]},
-            {"kind": "vocab", "expr": "見る", "level": 1, "kanji": ["見"]},
+            {"kind": "vocab", "expr": "人", "primary_reading": "ひと", "level": 1, "kanji": ["人"]},
+            {"kind": "vocab", "expr": "見る", "primary_reading": "みる", "level": 1, "kanji": ["見"]},
         ]
     }
     cands = {
@@ -138,7 +144,7 @@ WORD_INDEX = [
     for i, e in enumerate(
         "しか たが最後 ともなく のに って だけ ので ないで なければ のか のだ んだ んだろう だろう てる ている てある ていく てくる "
         "てもらう ていただく ても てもいい とは とか として と思う なら たら みたいだ たい らしい そうだ けれど かな ほど まで がち とく "
-        "から んじゃないか 次第で というか".split()
+        "から んじゃないか 次第で というか てみる たりする せいで の上で".split()
     )
 ]
 next(r for r in WORD_INDEX if r["expression"] == "なければ")["summary"] = "「する」 has the form 「せねば」 in addition to 「しなければ」."
@@ -165,6 +171,7 @@ NOT_MATCHED = [
     ("みたいだ", "これを頼みたい"), ("らしい", "とても素晴らしい朝"), ("そうだ", "猫がかわいそうだ"),
     ("かな", "とても穏やかな 朝"), ("ほど", "私は先ほど着いた"), ("まで", "それはあくまで予想だ"), ("がち", "音がちょっと大きい"),
     ("とく", "矢のごとく"), ("次第で", "ご報告に来た次第です"), ("というか", "彼が来るというから待った"),
+    ("として", "平然としている"), ("の上で", "畳の上で寝る"),
 ]
 STILL_MATCHED = [
     ("しか", "水しか飲まない"), ("しか", "これしかしない"), ("たが最後", "言ったが最後、戻れない"),
@@ -181,6 +188,7 @@ STILL_MATCHED = [
     ("たら", "雨が降ったら帰る"), ("みたいだ", "まるで先生みたい"), ("たい", "旅行を楽しみたい。"), ("らしい", "明日は雨らしい"),
     ("そうだ", "空が暗くなりそうだ"), ("かな", "明日は晴れるかな"), ("ほど", "これほど難しいとは"), ("まで", "今さら言うまでもなかろう"),
     ("がち", "彼は休みがちだ"), ("とく", "もう俺がやっとくから"), ("から", "彼が来るというから待った"), ("次第で", "あなた次第で決まる"),
+    ("として", "我々としても困る"),
 ]
 
 with tempfile.TemporaryDirectory(prefix="kukkiri_grammar_test_") as tmp:
@@ -209,6 +217,19 @@ with tempfile.TemporaryDirectory(prefix="kukkiri_grammar_test_") as tmp:
         # A repeated point still takes up its place, so だろう doesn't match inside the second んだろう
         pts = m.analyze_sentence("食べるんだろう、飲むんだろう")
         assert [p["expression"] for p in pts] == ["んだろう"], pts
+
+        # Nor in the part of the card's word that doesn't change, though after it is fine
+        pts = m.analyze_sentence("いない <b>気のせい</b>かな？", target_expr="気のせい")
+        assert "せいで" not in [p["expression"] for p in pts], pts
+        pts = m.analyze_sentence("<b>食べて</b>みる", target_expr="食べる")
+        assert "てみる" in [p["expression"] for p in pts], pts
+
+    if with_mecab.tagger is not None:
+        # MeCab tells where an adverb ends, and when と quotes
+        for expr, sentence in [("てみる", "初めて見た"), ("たりする", "ゆったりした"), ("として", "きちんとしてない"), ("として", "必要としている")]:
+            assert expr not in [p["expression"] for p in with_mecab.analyze_sentence(sentence)], (expr, sentence)
+        for expr, sentence in [("てみる", "食べてみる"), ("たりする", "行ったりする")]:
+            assert expr in [p["expression"] for p in with_mecab.analyze_sentence(sentence)], (expr, sentence)
     print(f"Word checks run {'with and without' if len(modes) == 2 else 'only without'} MeCab")
 
 # 10. Optional smoke test against real downloaded Bee's grammar index if present

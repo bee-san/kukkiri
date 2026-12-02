@@ -386,7 +386,7 @@ def build_apkg(
             if item["kind"] != "vocab":
                 continue
             if "word_grammar" not in item:
-                wg = matcher.match_vocab_grammar(item["expr"])
+                wg = matcher.match_vocab_grammar(item["expr"], item["primary_reading"])
                 if wg:
                     item["word_grammar"] = wg
             if item.get("sentence") and "sentence_grammar" not in item:

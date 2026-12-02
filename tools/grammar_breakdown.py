@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import os
 import re
 from collections import defaultdict
 from dataclasses import dataclass
@@ -34,6 +35,7 @@ KANJI_CHAR_RE = re.compile(r"[\u4e00-\u9fff\u3400-\u4dbf々〆ヶヵ]")
 KATA_CHAR_RE = re.compile(r"[\u30a1-\u30faー]")
 HIRA_RE = re.compile(r"[\u3041-\u3096]+")
 JP_WORD_CHAR_RE = re.compile(r"[\u3041-\u3096\u30a1-\u30fa\u4e00-\u9fff\u3400-\u4dbf々〆ヶヵ]")
+KANJI_WORD_RE = re.compile(r"[一-鿿㐀-䶿々]+")
 SENT_END_LOOKAHEAD = r"(?=$|[。、！？!?…‥・\s」』）\)\"'])"
 
 # These match `kana`, then look behind it. Looking behind first would stop `re` searching for the
@@ -269,7 +271,7 @@ CORE_GRAMMAR_RULES: list[tuple[str, str, str, dict]] = [
     ("にとって", r"にとって(?:は|も|の)?", "for / to (from someone's perspective)", {"after_pred": True}),
     ("に対して", r"に(?:対して|たいして)(?:は|も|の)?", "toward / against / in contrast to ~", {"after_pred": True}),
     ("によって", r"によって(?:は|も)?|による", "by / depending on / due to ~", {"after_pred": True}),
-    ("として", r"と(?<!っと)して(?:は|も|の)?", "as / in the capacity of ~", {"after_pred": True}),
+    ("として", r"と(?<!っと)して(?:は|も|の)?", "as / in the capacity of ~", {"after_pred": True, "not_quote": True}),
     ("にしては", r"にしては", "for ~ / considering that it's ~", {"after_pred": True}),
     ("にしても", r"に(?<!死に)しても", "even if / even considering ~", {"after_pred": True}),
     ("において", r"において(?:は|も)?|における", "in / at / regarding ~ (formal)", {"after_pred": True}),
@@ -408,6 +410,8 @@ TIER2_BLOCKLIST = {
     "のは〜だ", "なら〜で", "ものだ", "ことだ", "という", "といった", "てから",
     "ながらにして", "についての", "としたら", "とすれば", "としても", "にとっての",
     "としての", "における", "による", "にわたる", "を通して",
+    # Mostly “on top of”, not “in terms of”: 畳の上で
+    "の上で",
 }
 
 # I-adjectives ending in らしい that are ordinary adjectives, not grammar suffix らしい
@@ -459,10 +463,11 @@ def _try_load_fugashi():
         return None
 
 
-def _morpheme_spans(tagger, text: str) -> list[tuple[int, int]] | None:
+def _morpheme_spans(tagger, text: str) -> list[tuple[int, int, str]] | None:
+    """Where each word MeCab knows starts and ends, and its part of speech, such as 助詞,格助詞,引用."""
     if tagger is None:
         return None
-    spans: list[tuple[int, int]] = []
+    spans: list[tuple[int, int, str]] = []
     pos = 0
     for tok in tagger(text):
         surf = tok.surface
@@ -472,7 +477,7 @@ def _morpheme_spans(tagger, text: str) -> list[tuple[int, int]] | None:
         pos = idx + len(surf)
         # An unknown word is often a whole run of casual speech, so its edges mean nothing
         if not tok.is_unk:
-            spans.append((idx, pos))
+            spans.append((idx, pos, ",".join(tok.feature[:3])))
     return spans
 
 
@@ -602,7 +607,8 @@ class GrammarMatcher:
         rule: _CompiledRule,
         t_spans: list[tuple[int, int]],
         word_spans: list[tuple[int, int]],
-        mecab_spans: list[tuple[int, int]] | None,
+        mecab_spans: list[tuple[int, int, str]] | None,
+        stems: list[tuple[int, int]] = (),
     ) -> bool:
         surf = text[start:end]
         prev_ch = text[start - 1] if start > 0 else ""
@@ -632,6 +638,9 @@ class GrammarMatcher:
             if start >= ts and end <= te:
                 if start == ts or end < te:
                     return False
+        # Nor start partway through the part of the card's word that doesn't change: せい in 気のせいかな
+        if any(ss < start < se for ss, se in stems):
+            return False
 
         if rule.flags.get("after_pred"):
             if not prev_ch or not JP_WORD_CHAR_RE.match(prev_ch):
@@ -680,6 +689,9 @@ class GrammarMatcher:
             return False
         if rule.expression == "だけ" and text[max(0, start - 2) : end].endswith("いただけ"):
             return False
+        if rule.expression == "として" and prev_ch == "然":
+            # 平然として is how 平然 is said as an adverb, not “as 平然”
+            return False
         if rule.expression == "ことなく" and next_ch == "て":
             # 大したことなくて -> ない te-form, not N2 ことなく ("without ~ing")
             return False
@@ -687,7 +699,15 @@ class GrammarMatcher:
         # Optional MeCab check for short (<=2 char) kana patterns inside one word. Matches that cross
         # words are left alone, because MeCab splits casual speech wrongly (やっと|くから for やっとくから)
         if mecab_spans is not None and len(surf) <= 2 and HIRA_RE.fullmatch(surf):
-            if not rule.flags.get("in_set_phrases") and any(ms < start and end < me for ms, me in mecab_spans):
+            if not rule.flags.get("in_set_phrases") and any(ms < start and end < me for ms, me, _ in mecab_spans):
+                return False
+        if mecab_spans is not None:
+            # A て-, で- or た- form never starts partway through an adverb (初めて見た, ゆったりした), nor does
+            # として (きちんとして). とく can: MeCab reads やっとくから as やっと and くから.
+            if (surf[0] in "てでた" or rule.expression == "として") and any(ms < start < me and part.startswith("副詞") for ms, me, part in mecab_spans):
+                return False
+            # A quoting と isn't として: 必要としている, 行おうとしてる
+            if rule.flags.get("not_quote") and any(ms == start and part.endswith("引用") for ms, _, part in mecab_spans):
                 return False
 
         return True
@@ -703,6 +723,7 @@ class GrammarMatcher:
         if not plain.strip():
             return []
         t_spans = target_spans(sentence_html)
+        stems = [(ts, ts + len(os.path.commonprefix([plain[ts:te], target_expr]))) for ts, te in t_spans] if target_expr else []
         word_spans = [m.span() for m in WORD_RE.finditer(plain)]
         mecab_spans = _morpheme_spans(self.tagger, plain)
 
@@ -712,7 +733,7 @@ class GrammarMatcher:
         for rule in self._regex_rules:
             for m in rule.regex.finditer(plain):
                 s, e = m.start(), m.end()
-                if e > s and self._valid_boundaries(plain, s, e, rule, t_spans, word_spans, mecab_spans):
+                if e > s and self._valid_boundaries(plain, s, e, rule, t_spans, word_spans, mecab_spans, stems):
                     raw_hits.append((s, e, rule))
 
         # 2. Fast first-char-indexed literal Tier 2 scan
@@ -730,7 +751,7 @@ class GrammarMatcher:
                 while start >= 0:
                     end = start + len(lit)
                     if rule.regex.match(plain, start) and self._valid_boundaries(
-                        plain, start, end, rule, t_spans, word_spans, mecab_spans
+                        plain, start, end, rule, t_spans, word_spans, mecab_spans, stems
                     ):
                         raw_hits.append((start, end, rule))
                     start = plain.find(lit, start + 1)
@@ -779,12 +800,16 @@ class GrammarMatcher:
             for s, e, r in chosen
         ]
 
-    def match_vocab_grammar(self, expr: str) -> dict | None:
+    def match_vocab_grammar(self, expr: str, reading: str = "") -> dict | None:
         """If a vocab word itself is a clear grammar expression in Bee's dictionary, return its metadata."""
         if not expr or expr in VOCAB_GRAMMAR_EXCLUDE:
             return None
         rec = self.by_expr.get(expr)
         if rec is None or rec.get("alias"):
+            return None
+        # A word in kanji alone needs the entry's reading: 風 (かぜ) isn't 〜風 (ふう)
+        readings = {r.strip("～〜~ ") for r in re.split(r"[·・]", rec.get("reading") or "")}
+        if reading and rec.get("reading") and KANJI_WORD_RE.fullmatch(expr) and reading not in readings:
             return None
         if len(rec.get("sources", [])) < 3:
             return None
@@ -914,7 +939,7 @@ def annotate_curriculum(curriculum: dict, matcher: GrammarMatcher, max_points: i
             continue
         stats["total_vocab"] += 1
         v = dict(item)
-        wg = matcher.match_vocab_grammar(v["expr"])
+        wg = matcher.match_vocab_grammar(v["expr"], v["primary_reading"])
         if wg:
             v["word_grammar"] = wg
             stats["with_word_grammar"] += 1

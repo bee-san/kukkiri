@@ -250,7 +250,7 @@ def apply_i1_sentences(
             v2["level"] = lvl
             stats["deferred"] += 1
         if grammar_matcher is not None:
-            wg = grammar_matcher.match_vocab_grammar(v["expr"])
+            wg = grammar_matcher.match_vocab_grammar(v["expr"], v["primary_reading"])
             if wg:
                 v2["word_grammar"] = wg
                 stats["with_word_grammar"] += 1
