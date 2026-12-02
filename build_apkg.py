@@ -740,7 +740,7 @@ def verify_import_addon_and_i1(apkg_path: Path, legacy_kiku: bool = False) -> No
             assert "kwk-goal-calc" in col.get_card(intro1_cid).answer()
             lvl1_cid = col.find_cards(f'deck:"{DECK_NAME}" tag:kukkiri::milestone tag:kukkiri::level::01')[0]
             lvl1_a = col.get_card(lvl1_cid).answer()
-            assert "kwk-lvl-tracker" in lvl1_a and "Naruto" in lvl1_a
+            assert "kwk-lvl-tracker" in lvl1_a and "core words like 人, 見る" in lvl1_a
             print("   Verified Intro 1/4 Goal Calculator + all 60 Per-Level Completion cards (L01–L60)!")
 
             # Verify ZERO Kanji-before-Vocab due violations
