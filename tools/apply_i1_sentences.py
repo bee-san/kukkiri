@@ -9,7 +9,11 @@ Why i+1 sentences affect order — and how this tool solves it cleanly:
   1. For each vocab card, picks the candidate sentence with the FEWEST unknowns relative
      to what you have ALREADY learned by that point in the deck. A sentence is strict
      i+1 when every kanji in it has been taught and every other word it writes with
-     kanji is a word the deck has already taught. Words written in kana count as known.
+     kanji is a word the deck has already taught. Words written in kana count as known,
+     unless `--count-kana` is given: then they must be taught too, as Manabi has it
+     (see `KanaCounter` in `tools/kana_words.py` for what counts as one), and so must
+     every word IPADIC finds written with kanji, which a candidate's `Words` can miss
+     (受け入れ in 受け入れ 悩み).
   2. Unless `--no-reorder` is given, holds a vocab card back (by at most
      `--max-defer-levels` levels) while a sentence of its own is still waiting on a
      later kanji or word, WITHOUT EVER VIOLATING:
@@ -50,7 +54,7 @@ for _p in (_REPO_ROOT, _TOOLS_DIR):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from grammar_breakdown import DEFAULT_GRAMMAR_INDEX, GrammarMatcher, grammar_difficulty
+from grammar_breakdown import DEFAULT_GRAMMAR_INDEX, GrammarMatcher, grammar_difficulty, target_spans
 from kukkiri.jp import KANJI_RE, POTENTIAL, SOUND_RE, strip_html
 
 # A candidate's key → the curriculum key build_apkg.py reads.
@@ -108,7 +112,7 @@ def _grammar_target_for_level(level: int) -> int:
 class Candidate:
     """A candidate sentence, read once: its kanji, the deck words it needs, and its text."""
 
-    def __init__(self, raw: dict, target: str, deck: set[str]):
+    def __init__(self, raw: dict, target: str, deck: set[str], kana: list[str] | None = None):
         self.raw = raw
         self.target = target
         sentence = raw.get("Sentence") or raw.get("sentence") or ""
@@ -120,6 +124,8 @@ class Candidate:
         self.words: list[str | None] | None = None
         if isinstance(words, list) and words:
             self.words = [deck_lemma(w, deck) for w in words if w != target and KANJI_RE.search(w)]
+        # The words it writes in kana, when they count.
+        self.kana = [deck_lemma(w, deck) for w in kana or [] if w != target]
         # Prefer crisp natural dialogue lines (8-32 chars)
         self.length_penalty = 0 if 8 <= len(self.text) <= 32 else abs(len(self.text) - 20)
         self._grammar_cache: tuple[int, list[dict]] | None = None
@@ -145,6 +151,7 @@ class Candidate:
             unknown_w = unknown_k
         else:
             unknown_w = sum(1 for w in self.words if w not in known_vocab)
+        unknown_w += sum(1 for w in self.kana if w not in known_vocab)
         g_pen = 0
         if grammar_matcher is not None and level > 0:
             diff, _ = self.grammar_info(grammar_matcher)
@@ -153,9 +160,10 @@ class Candidate:
 
     def ready_by(self, kanji_level: dict[str, int], vocab_level: dict[str, int]) -> float:
         """The first level at which everything this sentence needs has been unlocked."""
-        if None in (self.words or []) or not self.kanji <= kanji_level.keys():
+        needs = (self.words or []) + self.kana
+        if None in needs or not self.kanji <= kanji_level.keys():
             return float("inf")
-        levels = [kanji_level[k] for k in self.kanji] + [vocab_level[w] for w in self.words or []]
+        levels = [kanji_level[k] for k in self.kanji] + [vocab_level[w] for w in needs]
         return max(levels, default=0)
 
 
@@ -180,6 +188,7 @@ def apply_i1_sentences(
     reorder_vocab: bool = True,
     max_defer_levels: int = 2,
     grammar_matcher: GrammarMatcher | None = None,
+    kana_words_of=None,
 ) -> tuple[dict, dict]:
     """
     Attach best i+1 sentences to curriculum items.
@@ -189,6 +198,8 @@ def apply_i1_sentences(
     Kanji-before-Vocab lock and the kanji order!
     If `grammar_matcher` is provided, also breaks ties toward simpler JLPT grammar in
     early levels and attaches `sentence_grammar` / `word_grammar` breakdowns.
+    If `kana_words_of` is given, it gives the other words of a sentence's HTML that count: its kana
+    words, and the words IPADIC finds written with kanji.
     """
     items = curriculum["items"]
     vocab_all = [x for x in items if x["kind"] == "vocab"]
@@ -196,7 +207,10 @@ def apply_i1_sentences(
     kanji_level = {x["kanji"]: x["level"] for x in items if x["kind"] == "kanji"}
     vocab_level = {v["expr"]: v["level"] for v in vocab_all}
     cands = {
-        v["expr"]: [Candidate(c, v["expr"], deck) for c in candidates_by_expr.get(v["expr"], [])]
+        v["expr"]: [
+            Candidate(c, v["expr"], deck, kana_words_of(c.get("Sentence") or "") if kana_words_of else None)
+            for c in candidates_by_expr.get(v["expr"], [])
+        ]
         for v in vocab_all
     }
 
@@ -350,6 +364,7 @@ def main() -> None:
     parser.add_argument("--reject", type=Path, default=None, help="A list of audio files to keep off cards, as tools/check_audio.py writes")
     parser.add_argument("--grammar-dict", type=Path, default=None, help="Path to Bee's grammar_search_en.json (auto-used if data/grammar_search_en.json exists)")
     parser.add_argument("--no-grammar", action="store_true", help="Skip grammar breakdown matching and JLPT tie-breaking")
+    parser.add_argument("--count-kana", action="store_true", help="Count the words a sentence writes in kana too (needs fugashi and ipadic)")
     args = parser.parse_args()
 
     curr = json.loads(args.curriculum.read_text(encoding="utf-8"))
@@ -365,12 +380,26 @@ def main() -> None:
         gpath = args.grammar_dict or (DEFAULT_GRAMMAR_INDEX if DEFAULT_GRAMMAR_INDEX.is_file() else None)
         if gpath is not None:
             grammar_matcher = GrammarMatcher(gpath)
+    kana_words_of = None
+    if args.count_kana:
+        from kana_words import KanaCounter, load_kana_meanings
+        from telly_candidates import Reader, find_in_tokens, left_out_words
+
+        readings = {x["expr"]: x["primary_reading"] for x in curr["items"] if x["kind"] == "vocab"}
+        counter, reader, longest = KanaCounter(load_kana_meanings(), readings), Reader(), max(map(len, readings))
+
+        def kana_words_of(sentence: str) -> list[str]:
+            tokens, spans = reader.tokens(strip_html(sentence)), target_spans(sentence)
+            kanji_words = left_out_words(tokens, [], find_in_tokens(tokens, readings.keys(), longest))
+            outside = [w for w, s, e in kanji_words if not any(s < b and a < e for a, b in spans)]
+            return counter.words(tokens, spans) + outside
     out_curr, stats = apply_i1_sentences(
         curr,
         cands,
         reorder_vocab=not args.no_reorder,
         max_defer_levels=args.max_defer_levels,
         grammar_matcher=grammar_matcher,
+        kana_words_of=kana_words_of,
     )
     args.out.write_text(json.dumps(out_curr, ensure_ascii=False), encoding="utf-8")
     print(f"Wrote {args.out}")

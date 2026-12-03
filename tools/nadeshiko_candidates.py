@@ -91,8 +91,15 @@ def search(expr: str, key: str) -> dict:
 def searches_left(key: str) -> int:
     """How many searches the key has left this month, as Nadeshiko counts them."""
     request = urllib.request.Request(f"{API}/user/me", headers={"Authorization": f"Bearer {key}", "User-Agent": "kukkiri-tools"})
-    with urllib.request.urlopen(request, timeout=60) as response:
-        quota = json.loads(response.read().decode("utf-8"))["quota"]
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            quota = json.loads(response.read().decode("utf-8"))["quota"]
+    except urllib.error.HTTPError as e:
+        # A key made without the READ_PROFILE permission can search but can't see its quota.
+        if e.code != 403:
+            raise
+        print("Nadeshiko: this key can't see its quota (it lacks READ_PROFILE), so it isn't checked")
+        return sys.maxsize
     print(f"Nadeshiko: {quota['used']} of {quota['limit']} searches used this month")
     return quota["remaining"]
 
@@ -167,6 +174,7 @@ def main() -> None:
     parser.add_argument("--cache", type=Path, default=Path("data/nadeshiko"), help="Where Nadeshiko's answers are kept")
     parser.add_argument("--max-defer-levels", type=int, default=2, help="As given to apply_i1_sentences.py")
     parser.add_argument("--limit", type=int, default=None, help="Ask about this many words at most")
+    parser.add_argument("--count-kana", action="store_true", help="Count the words a sentence writes in kana too, as apply_i1_sentences.py --count-kana does")
     args = parser.parse_args()
 
     curriculum = json.loads(args.curriculum.read_text(encoding="utf-8"))
@@ -174,10 +182,24 @@ def main() -> None:
     kanji_level = deck.kanji_level
     vocab_level = {expr: item["level"] for expr, item in deck.vocab.items()}
     have = load_candidates([p for p in args.have if p.exists()])
+    kana_words_of = lambda sentence: None  # noqa: E731
+    if args.count_kana:
+        from grammar_breakdown import target_spans
+        from kana_words import KanaCounter, load_kana_meanings
+        from kukkiri.jp import strip_html
+        from telly_candidates import Reader
+
+        counter, reader = KanaCounter(load_kana_meanings(), {e: v["primary_reading"] for e, v in deck.vocab.items()}), Reader()
+
+        def kana_words_of(sentence: str) -> list[str]:
+            return counter.words(reader.tokens(strip_html(sentence)), target_spans(sentence))
 
     def lacks_i1(expr: str) -> bool:
         limit = vocab_level[expr] + args.max_defer_levels
-        return not any(Candidate(c, expr, deck.exprs).ready_by(kanji_level, vocab_level) <= limit for c in have.get(expr, []))
+        return not any(
+            Candidate(c, expr, deck.exprs, kana_words_of(c.get("Sentence") or "")).ready_by(kanji_level, vocab_level) <= limit
+            for c in have.get(expr, [])
+        )
 
     wanted = [expr for expr in deck.vocab if lacks_i1(expr)]
     args.cache.mkdir(parents=True, exist_ok=True)

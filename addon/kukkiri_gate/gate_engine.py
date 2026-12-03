@@ -374,7 +374,8 @@ def sync_gate(col, raw_config: dict[str, Any] | None = None) -> GateReport:
             continue
 
         expr_kanji = extract_kanji(expr)
-        all_ready = bool(expr_kanji) and expr_kanji.issubset(guru_kanji)
+        # A kana word (する, それ) waits on no kanji.
+        all_ready = expr_kanji.issubset(guru_kanji)
         if all_ready:
             if is_locked_tag and c_queue == -1:
                 to_unsuspend.append((cid, int(nid)))

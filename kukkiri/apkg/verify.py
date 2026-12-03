@@ -158,7 +158,10 @@ def verify_import_addon_and_i1(apkg_path: Path, legacy_kiku: bool = False) -> No
             intro_susp = col.find_cards(f'deck:"{DECK_NAME}" (tag:kukkiri::intro OR tag:kukkiri::milestone) is:suspended')
             assert len(intro_susp) == 0, "Intro/milestone cards should NEVER be suspended by Kukkiri Gate!"
             assert rep1.vision_rank == "ぼんやり (L01–10)" and not rep1.level60_complete
-            assert rep1.vocab_locked_now == post_vocab_notes - pre_vocab_notes
+            # Every word card waits on its kanji, but a kana word's (する, それ) has none to wait on.
+            vocab_nids = col.find_notes(f'deck:"{DECK_NAME}" tag:kukkiri::vocab')
+            exprs = col.db.list(f"select sfld from notes where id in ({','.join(map(str, vocab_nids))})")
+            assert rep1.vocab_locked_now == sum(1 for e in exprs if KANJI_RE.search(e))
 
             # Simulate Guru on 人, 一, 目, 見 + 2 lapses on 見
             for target_k in ("人", "一", "目", "見"):

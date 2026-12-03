@@ -16,12 +16,15 @@ line's time is past the end of the video. When every clip heard from an episode
 fails, so do all of that episode's other candidates.
 
 Needs whisper.cpp (`whisper-cli`) with a multilingual model, ffmpeg, and `fugashi` and
-`ipadic` as `tools/telly_candidates.py` does.
+`ipadic` as `tools/telly_candidates.py` does. Or, with `--openrouter MODEL`, a transcription
+model on OpenRouter (microsoft/mai-transcribe-2) hears each clip instead of whisper.cpp,
+with the key in OPENROUTER_API_KEY. It costs about $0.10 an hour of audio.
 """
 
 from __future__ import annotations
 
 import argparse
+import base64
 import difflib
 import json
 import os
@@ -30,8 +33,10 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.request
 import wave
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 _TOOLS_DIR = str(Path(__file__).resolve().parent)
@@ -55,14 +60,17 @@ def main() -> None:
     parser.add_argument("--curriculum", type=Path, default=Path("build/curriculum_i1.json"))
     parser.add_argument("--sentences", type=Path, nargs="+", required=True, help="The candidate files the curriculum was made from")
     parser.add_argument("--media-dir", type=Path, default=Path("data/media"))
-    parser.add_argument("--whisper", required=True, help="whisper.cpp's whisper-cli")
-    parser.add_argument("--model", required=True, help="A multilingual whisper.cpp model (ggml-small or better)")
+    parser.add_argument("--whisper", help="whisper.cpp's whisper-cli")
+    parser.add_argument("--model", help="A multilingual whisper.cpp model (ggml-small or better)")
+    parser.add_argument("--openrouter", metavar="MODEL", help="Instead of whisper.cpp, a transcription model on OpenRouter")
     parser.add_argument("--ffmpeg", default=shutil.which("ffmpeg"), help="ffmpeg, when it isn't on PATH")
     parser.add_argument("--heard", type=Path, default=Path("data/i1_heard.json"), help="Where what was heard is kept")
     parser.add_argument("--out", type=Path, default=Path("data/i1_rejected.json"))
     parser.add_argument("--all", action="store_true", help="Listen to the clips of episodes Telly timed itself too")
     parser.add_argument("--threshold", type=float, default=0.4, help="A clip less like its sentence than this (0 to 1) fails")
     args = parser.parse_args()
+    if not args.openrouter and not (args.whisper and args.model):
+        parser.error("give --whisper and --model, or --openrouter")
     if not args.ffmpeg:
         raise SystemExit("ffmpeg isn't on PATH. Say where it is with --ffmpeg.")
 
@@ -98,6 +106,35 @@ def main() -> None:
         read = "".join(t["reading"] or t["surface"] for t in reader.tokens(text))
         return re.sub(r"[^ぁ-ゖー]", "", kata_to_hira(read))
 
+    def keep(names: list[str], said: dict[str, str]) -> None:
+        for name in names:
+            likeness = difflib.SequenceMatcher(None, kana(sentences[name]), kana(said[name])).ratio()
+            heard[name] = {"likeness": round(likeness, 2), "heard": said[name], "sentence": sentences[name]}
+        args.heard.write_text(json.dumps(heard, ensure_ascii=False, indent=0), encoding="utf-8")
+
+    if args.openrouter:
+        key = os.environ["OPENROUTER_API_KEY"]
+
+        def transcribe(name: str) -> str:
+            wav = subprocess.run(
+                [args.ffmpeg, "-nostdin", "-v", "error", "-i", str(args.media_dir / name), "-ar", str(RATE), "-ac", "1", "-f", "wav", "-"],
+                capture_output=True, check=True,
+            ).stdout
+            body = json.dumps({"model": args.openrouter, "language": "ja", "input_audio": {"data": base64.b64encode(wav).decode(), "format": "wav"}})
+            request = urllib.request.Request(
+                "https://openrouter.ai/api/v1/audio/transcriptions", data=body.encode(),
+                headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+            )
+            with urllib.request.urlopen(request, timeout=120) as response:
+                return json.load(response).get("text") or ""
+
+        with ThreadPoolExecutor(8) as pool:
+            for at in range(0, len(todo), BATCH):
+                batch = todo[at : at + BATCH]
+                keep(batch, dict(zip(batch, pool.map(transcribe, batch))))
+                print(f"  {min(at + BATCH, len(todo))} of {len(todo)}")
+        todo = []
+
     with tempfile.TemporaryDirectory(prefix="kukkiri_listen_") as tmp:
         for at in range(0, len(todo), BATCH):
             batch = todo[at : at + BATCH]
@@ -129,10 +166,7 @@ def main() -> None:
                 for name, (start, end) in zip(batch, spans):
                     if start - GAP / 2 <= middle < end + GAP / 2:
                         said[name] += segment["text"].strip()
-            for name in batch:
-                likeness = difflib.SequenceMatcher(None, kana(sentences[name]), kana(said[name])).ratio()
-                heard[name] = {"likeness": round(likeness, 2), "heard": said[name], "sentence": sentences[name]}
-            args.heard.write_text(json.dumps(heard, ensure_ascii=False, indent=0), encoding="utf-8")
+            keep(batch, said)
             print(f"  {min(at + BATCH, len(todo))} of {len(todo)}")
 
     # An episode whose clips all fail is out of time throughout; one with a clip that passes has only that clip against it.

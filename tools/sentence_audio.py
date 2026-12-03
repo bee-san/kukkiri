@@ -69,7 +69,8 @@ def main() -> None:
             for name in SOUND_RE.findall(row.get("SentenceAudio", "")):
                 if name in used and "Clip" in row:
                     clips[name] = row["Clip"]
-    unknown = sorted(used - clips.keys())
+    # A clip already made (a hand-chosen sentence's, a recorded one) needn't be in a candidate file.
+    unknown = sorted(name for name in used - clips.keys() if not (args.media_dir / name).exists())
     if unknown:
         raise SystemExit(f"{len(unknown)} audio files the curriculum uses are in none of the candidate files: {', '.join(unknown[:5])}")
 

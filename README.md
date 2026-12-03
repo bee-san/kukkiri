@@ -366,6 +366,35 @@ python3 tools/even_volume.py
 python3 build_apkg.py --curriculum build/curriculum_i1.json --media-dir data/media --out build/Kukkiri-i1.apkg
 ```
 
+#### A strict i+1 deck that counts kana words
+
+Here a sentence is i+1 only when every kana word in it is taught too (それ, もう, する), as in
+Manabi. Loanwords and names in katakana aren't counted. Import it into its own Anki profile:
+it shares its note types with the deck above.
+
+```bash
+# 1. Add cards for the kana words said in at least 10 lines and in Jiten's top 10,000,
+#    each after the deck words Jiten has as commoner
+python3 tools/kana_cards.py --out build/curriculum_kana.json
+
+# 2. Candidates and choice as in steps 1–3 above, with --count-kana. Hand-chosen sentences go in
+#    as candidates first; --max-defer-levels holds a word back until its sentence is i+1
+python3 tools/telly_candidates.py --count-kana --curriculum build/curriculum_kana.json --out data/i1_candidates_kana.jsonl
+python3 tools/sentence_overrides.py --write-candidates data/i1_candidates_hand.jsonl \
+  --sentences data/i1_candidates.jsonl data/i1_candidates_nadeshiko.jsonl data/i1_candidates_kana.jsonl
+python3 tools/apply_i1_sentences.py --curriculum build/curriculum_kana.json --count-kana --max-defer-levels 10 \
+  --sentences data/i1_candidates_hand.jsonl data/i1_candidates_kana.jsonl --out build/curriculum_i1_kana.json
+
+# 3. Cut and check the audio as in steps 4–5. --openrouter hears the clips with a model on
+#    OpenRouter (OPENROUTER_API_KEY) in place of whisper.cpp
+python3 tools/check_audio.py --curriculum build/curriculum_i1_kana.json --sentences data/i1_candidates_kana.jsonl \
+  --openrouter microsoft/mai-transcribe-2 --out data/i1_rejected_kana.json
+
+# 4. Put back hand-chosen sentences only on cards that kept them, then steps 7–10 with
+#    --curriculum build/curriculum_i1_kana.json
+python3 tools/sentence_overrides.py --curriculum build/curriculum_i1_kana.json --if-kept
+```
+
 > [!CAUTION]
 > **Don't publish a deck built this way.** Its sentences and audio are lines from copyrighted shows, and Nadeshiko's terms forbid sharing what its API returns. The word recordings are copyrighted too. `data/` and `build/` are ignored by git, and `dist/Kukkiri.apkg` stays the deck without sentences or audio. See [LICENSE](LICENSE).
 

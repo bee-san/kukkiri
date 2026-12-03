@@ -67,7 +67,26 @@ KANA_MEANING = {
     "わし": "I; me (said by older men)",
     "とこ": "place (ところ)",
     "つく": "to stick; to arrive; to come on (a light)",
+    "まあ": "well; I guess; come now",
+    "ちゃんと": "properly; perfectly",
+    "いける": "can go; to be good (行ける)",
+    "いかが": "how; how about",
+    "どんどん": "rapidly; steadily; more and more",
+    "やっぱ": "as expected (やっぱり)",
+    "おかげ": "thanks to",
+    "なかなか": "very; quite; (not) easily",
+    "せっかく": "specially; long-awaited; kindly",
+    "ついてる": "to be lucky",
+    "おいで": "come here",
+    "もっとも": "though; reasonable",
+    "めちゃくちゃ": "a mess; extremely",
 }
+# What IPADIC reads as a kana word where there is none, or a piece of grammar: がん in 頑張る,
+# すか in っすか, ちゃう for てしまう, かも for かもしれない. Neither a card nor a word to count.
+NOT_KANA_WORDS = {"すか", "がん", "たる", "あん", "どん", "あんま", "わっ", "ちゃう", "ええ", "おいおい", "かも", "おい"}
+# A word in katakana, which i+1 lets through as Manabi does (ゲーム, ポケモン), unless it's a deck
+# word written so: ウソ is 嘘.
+KATAKANA_RE = re.compile(r"[゠-ヿー]+")
 
 
 def load_kana_meanings(path: Path = JMDICT_GZ_PATH, jiten_path: Path = JITEN_CSV) -> dict[str, list[dict]]:
@@ -102,11 +121,11 @@ def load_kana_meanings(path: Path = JMDICT_GZ_PATH, jiten_path: Path = JITEN_CSV
     return by_kana
 
 
-def meaning(word: str, token: dict, by_kana: dict[str, list[dict]]) -> tuple[str, list[str]]:
-    """The sense that best fits a kana word, and its entry's kanji spellings: one of the kind IPADIC
-    found, then of a basic word, then of a common one, then one written in kana, then the one
-    Jiten has most often, then the first. So あと is 後, not the prefix アト (atto-), する is 為る,
-    not 刷る, and とる is 取る, not 撮る."""
+def best_entry(word: str, token: dict, by_kana: dict[str, list[dict]]) -> tuple[dict, dict] | None:
+    """The JMdict entry and sense that best fit a kana word: one of the kind IPADIC found, then of
+    a basic word, then of a common one, then one written in kana, then the one Jiten has most
+    often, then the first. So あと is 後, not the prefix アト (atto-), する is 為る, not 刷る,
+    and とる is 取る, not 撮る."""
     kinds = JMDICT_NOUN.get(token["pos2"], JMDICT_POS["名詞"]) if token["pos"] == "名詞" else JMDICT_POS.get(token["pos"], ())
     best = None
     for n, entry in enumerate(by_kana.get(kata_to_hira(word), [])):
@@ -114,10 +133,50 @@ def meaning(word: str, token: dict, by_kana: dict[str, list[dict]]) -> tuple[str
             fits = any(k in p for p in sense["pos"] for k in kinds)
             rank = (not fits, entry["common"], not sense["kana"], entry["jiten"], n)
             if best is None or rank < best[0]:
-                best = (rank, sense["gloss"], entry["kanji"])
+                best = (rank, entry, sense)
+    return best and best[1:]
+
+
+def meaning(word: str, token: dict, by_kana: dict[str, list[dict]]) -> tuple[str, list[str]]:
+    """The meaning of a kana word, from the sense that best fits it, and its entry's kanji spellings."""
+    best = best_entry(word, token, by_kana)
     if not best:
         return "", []
-    return KANA_MEANING.get(word) or shorten_main_def(best[1]), best[2]
+    entry, sense = best
+    return KANA_MEANING.get(word) or shorten_main_def(sense["gloss"]), entry["kanji"]
+
+
+class KanaCounter:
+    """The kana words of a line, as i+1 counts them when kana words count: a deck word, or the kana
+    word itself, which the deck never teaches. A kana spelling of a deck word is that word when the
+    deck teaches it with that reading (わかる is 分かる), and not otherwise: これ isn't 之, which the
+    deck reads の, and やめる isn't 止める, which it reads とめる. `deck` maps each deck word to its
+    reading. Easy loanwords, names, misreadings and words JMdict doesn't have aren't counted."""
+
+    def __init__(self, by_kana: dict[str, list[dict]], deck: dict[str, str]):
+        self.by_kana = by_kana
+        self.deck = deck
+
+    def words(self, tokens: list[dict], skip: list[tuple[int, int]]) -> list[str]:
+        out = []
+        for word, token in kana_words(tokens, skip):
+            if word in NOT_KANA_WORDS:
+                continue
+            if KATAKANA_RE.fullmatch(word):
+                reading = kata_to_hira(word)
+                if reading in self.deck:
+                    out.append(reading)
+                    continue
+                taught = [k for k in meaning(word, token, self.by_kana)[1] if self.deck.get(k) == reading]
+                out += taught[:1]
+                continue
+            if word in self.deck:
+                out.append(word)
+                continue
+            gloss, kanji = meaning(word, token, self.by_kana)
+            if gloss:
+                out.append(next((k for k in kanji if self.deck.get(k) == word), word))
+        return out
 
 
 def kana_words(tokens: list[dict], skip: list[tuple[int, int]]) -> list[tuple[str, dict]]:
@@ -163,10 +222,10 @@ def add_kana_words(curriculum: dict, tokenize, by_kana: dict[str, list[dict]]) -
             skip += [(m.start(), m.end()) for r in rows if r[0] for m in re.finditer(re.escape(r[0]), text)]
             added = 0
             for word, token in kana_words(tokenize(text), skip):
-                if kata_to_hira(word) in have:
+                if kata_to_hira(word) in have or word in NOT_KANA_WORDS:
                     continue
                 gloss, kanji = meaning(word, token, by_kana)
-                if taught.intersection(kanji):
+                if word in taught or taught.intersection(kanji):
                     continue
                 if not gloss:
                     counts["no meaning"] += 1

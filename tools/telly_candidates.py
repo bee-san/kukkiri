@@ -480,6 +480,7 @@ def main() -> None:
     parser.add_argument("--per-word", type=int, default=20, help="Candidates to keep for each word")
     parser.add_argument("--per-show", type=int, default=6, help="How many of a word's candidates one show may give")
     parser.add_argument("--max-defer-levels", type=int, default=2, help="As given to apply_i1_sentences.py: sentences a word can wait that long for come before those it can't")
+    parser.add_argument("--count-kana", action="store_true", help="Count the words a line writes in kana as words it needs, as apply_i1_sentences.py --count-kana does")
     args = parser.parse_args()
 
     deck = Deck(json.loads(args.curriculum.read_text(encoding="utf-8")))
@@ -487,6 +488,11 @@ def main() -> None:
     lines_db = read_only(args.telly / "telly-lines.sqlite")
     reader = Reader()
     longest = max(len(e) for e in deck.exprs)
+    kana = None
+    if args.count_kana:
+        from kana_words import KanaCounter, load_kana_meanings
+
+        kana = KanaCounter(load_kana_meanings(), {e: v["primary_reading"] for e, v in deck.vocab.items()})
 
     # Each show's refrains: its opening, ending and narration come round again, episode after episode.
     heard: dict[tuple[int, str], list[int]] = {}
@@ -559,6 +565,8 @@ def main() -> None:
                 # The words the line writes with kanji, besides the one it's a candidate for.
                 others = [head for head, s, e in words + left_out if KANJI_RE.search(text[s:e]) and (e <= a or s >= b)]
                 needs = [deck_lemma(w, deck.exprs) for w in others]
+                if kana:
+                    needs += [deck_lemma(w, deck.exprs) for w in kana.words(tokens, [(a, b)]) if w != expr]
                 never = sum(1 for w in needs if w is None) + sum(1 for k in kanji if k not in deck.kanji_pos)
                 levels = [deck.vocab[w]["level"] for w in needs if w] + [deck.kanji_level[k] for k in kanji if k in deck.kanji_level]
                 late = sum(1 for lvl in levels if lvl > item["level"] + args.max_defer_levels)

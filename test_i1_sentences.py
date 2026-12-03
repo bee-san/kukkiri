@@ -104,4 +104,16 @@ for said, rest in (("なん", "の"), ("なん", "です"), ("なん", "なの")
     tokens = [read("何", 0, "なに")] + ([read(rest, 1)] if rest else [])
     assert furigana_segments("何" + rest, tokens, [], None)[0] == (0, "何", said), rest
 
+# 10. With kana words counting, a kana word the deck hasn't taught yet holds a sentence back:
+#     そう waits for its card, and a word never taught (ぴったり) keeps it from being strict
+KANA = {"items": CURRICULUM["items"][:6] + [vocab("そう", 2)] + CURRICULUM["items"][6:]}
+said = {"<b>見る</b>のはそう": ["そう"], "人を<b>見る</b>": [], "ぴったり<b>人</b>": ["ぴったり"]}
+out, stats = apply_i1_sentences(
+    KANA, {"見る": [cand("見る", "<b>見る</b>のはそう")], "人": [cand("人", "ぴったり<b>人</b>")]},
+    kana_words_of=said.get,
+)
+words = [x for x in out["items"] if x["kind"] == "vocab"]
+assert order(words) == ["人", "そう", "言う", "前", "見る", "話す"], order(words)
+assert words[4]["level"] == 2 and stats["deferred"] == 1 and stats["strict_i1_full"] == 1
+
 print("ALL i+1 SENTENCE MATCHER TESTS PASSED!")

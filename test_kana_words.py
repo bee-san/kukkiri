@@ -5,7 +5,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
-from kana_words import add_kana_words, meaning
+from kana_cards import add_kana_cards
+from kana_words import KanaCounter, add_kana_words, meaning
 
 
 def tok(surface: str, start: int, pos: str, pos2: str = "*", base: str = "", form: str = "*") -> dict:
@@ -27,6 +28,8 @@ BY_KANA = {
     "いる": [entry(["要る"], "Godan verb", "to be needed", common=1), entry(["居る"], "Ichidan verb", "to be")],
     "そこ": [entry(["底"], "noun (common)", "bottom", kana=False), entry(["其処"], "pronoun", "there", common=1)],
     "とる": [entry(["撮る"], "Godan verb", "to take (a photo)", jiten=900), entry(["取る"], "Godan verb", "to take", jiten=90)],
+    "げーむ": [entry([], "noun (common)", "game")],
+    "うそ": [entry(["嘘"], "noun (common)", "lie")],
 }
 
 
@@ -87,5 +90,30 @@ assert counts == {"cards": 4, "rows": 4, "no meaning": 0}, counts
 assert meaning("いる", tok("いる", 0, "動詞", "自立"), BY_KANA) == ("to be", ["居る"])
 assert meaning("そこ", tok("そこ", 0, "名詞", "代名詞"), BY_KANA) == ("there", ["其処"])
 assert meaning("とる", tok("とる", 0, "動詞", "自立"), BY_KANA) == ("to take", ["取る"])
+
+# 5. Counting a line's kana words for i+1: a kana spelling is its deck word (わかる is 分かる) when the
+#    deck reads it so, a word never taught is itself, and loanwords, misreadings and words JMdict lacks
+#    don't count. そこ isn't 其処 when the deck reads 其処 another way
+counter = KanaCounter(BY_KANA, {"分かる": "わかる", "それ": "それ", "其処": "そっこ"})
+line = [tok("それ", 0, "名詞", "代名詞"), tok("わかる", 2, "動詞", "自立"), tok("きっと", 5, "副詞", "一般"),
+        tok("ゲーム", 8, "名詞", "一般"), tok("がん", 11, "名詞", "一般"), tok("ほげ", 13, "名詞", "一般"),
+        tok("そこ", 15, "名詞", "代名詞"), tok("ウソ", 17, "名詞", "一般")]
+assert counter.words(line, []) == ["それ", "分かる", "きっと", "そこ"], counter.words(line, [])
+assert counter.words(line, [(0, 2)]) == ["分かる", "きっと", "そこ"]
+#    A word in katakana counts only as a deck word written so
+assert KanaCounter(BY_KANA, {"嘘": "うそ"}).words([tok("ウソ", 0, "名詞", "一般")], []) == ["嘘"]
+
+# 6. A kana word with a card of its own gets no row once taught
+taught = {"items": [card("それ", ""), card("口", "あの人とはそれっきりなんだ")]}
+TOKENS_KANA = {"あの人とはそれっきりなんだ": TOKENS["あの人とはそれっきりなんだ"]}
+add_kana_words(taught, lambda text: TOKENS_KANA[text], BY_KANA)
+assert "sentence_words" not in taught["items"][1]
+
+# 7. A kana card goes after as many deck words, in deck order, as Jiten has commoner than it
+deck = {"items": [{"kind": "kanji", "kanji": "人", "level": 1}, {**card("人", ""), "level": 1, "jiten_rank": 50},
+                  {"kind": "kanji", "kanji": "見", "level": 2}, {**card("見る", ""), "level": 2, "jiten_rank": 30}]}
+add_kana_cards(deck, [{"expr": "する", "jiten_rank": 10}, {"expr": "それ", "jiten_rank": 40}, {"expr": "もう", "jiten_rank": 90}])
+assert [(x.get("expr") or x["kanji"], x["level"]) for x in deck["items"]] == [
+    ("人", 1), ("する", 1), ("人", 1), ("それ", 1), ("見", 2), ("見る", 2), ("もう", 2)], deck["items"]
 
 print("ALL KANA WORD TESTS PASSED!")
