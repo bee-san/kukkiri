@@ -396,6 +396,11 @@ python3 tools/check_audio.py --curriculum build/curriculum_i1_kana.json --senten
 # 4. Put back hand-chosen sentences only on cards that kept them, then steps 7–10 with
 #    --curriculum build/curriculum_i1_kana.json
 python3 tools/sentence_overrides.py --curriculum build/curriculum_i1_kana.json --if-kept
+
+# 5. Give every piece of grammar the word count leaves out (particles, endings, helper verbs,
+#    prefixes and suffixes) a short note on the card, asked of a model on OpenRouter once and
+#    kept in data/grammar_notes.json
+python3 tools/grammar_notes.py --curriculum build/curriculum_i1_kana.json
 ```
 
 > [!CAUTION]
