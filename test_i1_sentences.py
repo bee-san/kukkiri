@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
-from apply_i1_sentences import KANJI_RE, apply_i1_sentences, deck_lemma
+from apply_i1_sentences import KANJI_RE, apply_i1_sentences, deck_lemma, lost_in_grammar
 from telly_candidates import furigana_segments, left_out_words
 
 
@@ -115,5 +115,39 @@ out, stats = apply_i1_sentences(
 words = [x for x in out["items"] if x["kind"] == "vocab"]
 assert order(words) == ["人", "そう", "言う", "前", "見る", "話す"], order(words)
 assert words[4]["level"] == 2 and stats["deferred"] == 1 and stats["strict_i1_full"] == 1
+
+# 11. A sentence where the word is only part of a set pattern loses to one that shows what it means:
+#     ならない in しなきゃならない is "must", not "become". Endings after the word, a pattern made from
+#     the word, and a pattern with a gap in it don't count
+def point(expression: str, start: int, end: int) -> dict:
+    return {"expression": expression, "start": start, "end": end, "surface": "", "level": "N5", "gloss": "", "url": ""}
+
+
+class Grammar:
+    points = {"しなきゃ<b>ならない</b>": [point("なければならない", 1, 8)]}
+
+    def analyze_sentence(self, sentence_html: str, target_expr: str = "") -> list[dict]:
+        return self.points.get(sentence_html, [])
+
+    def match_vocab_grammar(self, expr: str, reading: str = "") -> None:
+        return None
+
+
+assert lost_in_grammar("しなきゃ<b>ならない</b>", "なる", "なる", [point("なければならない", 1, 8)])
+assert not lost_in_grammar("<b>話して</b>る", "話す", "はなす", [point("てる", 2, 4)])
+assert not lost_in_grammar("<b>ついで</b>に", "ついで", "ついで", [point("ついでに", 0, 4)])
+assert not lost_in_grammar("川に<b>沿って</b>", "沿う", "そう", [point("に沿って", 1, 5)])
+assert not lost_in_grammar("なかなか<b>外れ</b>ない", "外れる", "はずれる", [point("なかなか〜ない", 0, 8)])
+BECOME = {
+    "items": [
+        x | {"primary_reading": x["expr"]} if x["kind"] == "vocab" else x
+        for x in CURRICULUM["items"][:4] + [vocab("なる", 1)] + CURRICULUM["items"][4:]
+    ]
+}
+must, become = cand("なる", "しなきゃ<b>ならない</b>"), cand("なる", "人に<b>なる</b>", "人")
+out, _ = apply_i1_sentences(BECOME, {"なる": [must, become]}, grammar_matcher=Grammar())
+assert [x["sentence"] for x in out["items"] if x.get("expr") == "なる"] == ["人に<b>なる</b>"]
+out, _ = apply_i1_sentences(BECOME, {"なる": [must, become]})
+assert [x["sentence"] for x in out["items"] if x.get("expr") == "なる"] == ["しなきゃ<b>ならない</b>"]
 
 print("ALL i+1 SENTENCE MATCHER TESTS PASSED!")

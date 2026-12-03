@@ -99,6 +99,22 @@ def load_candidates(paths: Path | list[Path]) -> dict[str, list[dict]]:
     return by_expr
 
 
+def lost_in_grammar(sentence_html: str, target: str, reading: str, points: list[dict]) -> bool:
+    """The card's word starts inside a set pattern that isn't the word itself, so the sentence
+    doesn't show what it means: ならない in しなきゃならない ("must"). Endings that follow the word
+    (話して + てる) don't count, nor a pattern made from it (ついでに for ついで, に沿って for 沿う),
+    nor one with a gap."""
+    starts = [s for s, _ in target_spans(sentence_html)]
+    return any(
+        p["start"] <= s < p["end"]
+        and "〜" not in p["expression"]
+        and not p["expression"].startswith(tuple(w for w in (target, reading) if w))
+        and not set(KANJI_RE.findall(target)) & set(p["expression"])
+        for p in points
+        for s in starts
+    )
+
+
 def _grammar_target_for_level(level: int) -> int:
     """Soft JLPT ceiling (1=N5 .. 5=N1) used only as a tie-breaker between equally-i+1 sentences."""
     if level <= 10:
@@ -113,9 +129,10 @@ def _grammar_target_for_level(level: int) -> int:
 class Candidate:
     """A candidate sentence, read once: its kanji, the deck words it needs, and its text."""
 
-    def __init__(self, raw: dict, target: str, deck: set[str], kana: list[str] | None = None):
+    def __init__(self, raw: dict, target: str, deck: set[str], kana: list[str] | None = None, reading: str = ""):
         self.raw = raw
         self.target = target
+        self.reading = reading
         sentence = raw.get("Sentence") or raw.get("sentence") or ""
         self.sentence_html = sentence
         self.text = strip_html(sentence)
@@ -145,7 +162,7 @@ class Candidate:
         level: int = 0,
         grammar_matcher: GrammarMatcher | None = None,
     ) -> tuple:
-        """Lower is better: (unknown_kanji, unknown_words, already_used, grammar_penalty, length_penalty)."""
+        """Lower is better: (unknown_kanji, unknown_words, word_lost_in_grammar, already_used, grammar_penalty, length_penalty)."""
         unknown_k = len(self.kanji - known_kanji)
         if self.words is None:
             # Without a Words list, the kanji stand in for the words.
@@ -153,11 +170,13 @@ class Candidate:
         else:
             unknown_w = sum(1 for w in self.words if w not in known_vocab)
         unknown_w += sum(1 for w in self.kana if w not in known_vocab)
-        g_pen = 0
-        if grammar_matcher is not None and level > 0:
-            diff, _ = self.grammar_info(grammar_matcher)
-            g_pen = max(0, diff - _grammar_target_for_level(level))
-        return (unknown_k, unknown_w, int(self.text in used), g_pen, self.length_penalty)
+        g_pen = lost = 0
+        if grammar_matcher is not None:
+            diff, pts = self.grammar_info(grammar_matcher)
+            lost = int(lost_in_grammar(self.sentence_html, self.target, self.reading, pts))
+            if level > 0:
+                g_pen = max(0, diff - _grammar_target_for_level(level))
+        return (unknown_k, unknown_w, lost, int(self.text in used), g_pen, self.length_penalty)
 
     def ready_by(self, kanji_level: dict[str, int], vocab_level: dict[str, int]) -> float:
         """The first level at which everything this sentence needs has been unlocked."""
@@ -209,7 +228,9 @@ def apply_i1_sentences(
     vocab_level = {v["expr"]: v["level"] for v in vocab_all}
     cands = {
         v["expr"]: [
-            Candidate(c, v["expr"], deck, kana_words_of(c.get("Sentence") or "") if kana_words_of else None)
+            Candidate(
+                c, v["expr"], deck, kana_words_of(c.get("Sentence") or "") if kana_words_of else None, v.get("primary_reading", "")
+            )
             for c in candidates_by_expr.get(v["expr"], [])
         ]
         for v in vocab_all
@@ -240,7 +261,7 @@ def apply_i1_sentences(
     def best_for(v: dict, cur_lvl: int) -> tuple[Candidate | None, tuple]:
         options = cands[v["expr"]]
         if not options:
-            return None, (99, 99, 0, 99, 999)
+            return None, (99, 99, 0, 0, 99, 999)
         best = min(
             options,
             key=lambda c: c.score(known_kanji, known_vocab, used, level=cur_lvl, grammar_matcher=grammar_matcher),

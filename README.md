@@ -371,8 +371,9 @@ python3 build_apkg.py --curriculum build/curriculum_i1.json --media-dir data/med
 Here a sentence is i+1 only when every kana word in it is taught too (それ, もう, する), as in
 Manabi. Loanwords and names in katakana aren't counted. Each sentence is read by Sudachi as well
 as IPADIC, which misreads some kana words (すっげえ as する), so this needs `sudachipy` and
-`sudachidict_core` too. Import it into its own Anki profile: it shares its note types with the
-deck above.
+`sudachidict_core` too. A sentence where the card's word is only part of a set pattern
+(ならない in しなきゃならない, "must") loses to one that shows what the word means. Import it into
+its own Anki profile: it shares its note types with the deck above.
 
 ```bash
 # 1. Add cards for the kana words said in at least 10 lines and in Jiten's top 10,000,
