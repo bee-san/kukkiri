@@ -164,7 +164,7 @@ def main() -> None:
     parser.add_argument("--curriculum", type=Path, default=Path("build/curriculum_i1.json"), help="Updated in place")
     parser.add_argument("--cache", type=Path, default=Path("data/grammar_notes.json"))
     parser.add_argument("--grammar-dict", type=Path, default=DEFAULT_GRAMMAR_INDEX)
-    parser.add_argument("--model", default="anthropic/claude-sonnet-5.5")
+    parser.add_argument("--model", default="deepseek/deepseek-v4.1-flash-1017")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--only", type=int, default=None, help="Ask about at most this many cards")
     parser.add_argument("--dry-run", action="store_true", help="Only count the pieces still without a note")
