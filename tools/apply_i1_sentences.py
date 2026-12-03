@@ -395,6 +395,15 @@ def main() -> None:
         readings = {x["expr"]: x["primary_reading"] for x in curr["items"] if x["kind"] == "vocab"}
         counter, reader, longest = KanaCounter(load_kana_meanings(), readings), Reader(), max(map(len, readings))
         second = SudachiWords(counter)
+        # Telly finds a kana word inside another one (まず in マズい): that line isn't an example of it.
+        cands = {
+            expr: [
+                c for c in rows
+                if KANJI_RE.search(expr)
+                or all(second.whole(strip_html(c.get("Sentence") or ""), a, b) for a, b in target_spans(c.get("Sentence") or ""))
+            ]
+            for expr, rows in cands.items()
+        }
 
         def kana_words_of(sentence: str) -> list[str]:
             text, spans = strip_html(sentence), target_spans(sentence)

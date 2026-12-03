@@ -127,4 +127,8 @@ assert second.words("遅くなってごめんな", []) == ["御免"], second.wor
 assert second.words("ありがとう 良さそうだ", []) == []
 assert second.words("すっげえ", [(0, 4)]) == []
 
+# 9. A kana word inside another isn't one: まず in マズい, する in かまして (かます). 泣きやむ's やむ is
+assert not second.whole("うっ… マズい！", 4, 6) and not second.whole("さあ かましてやれ！", 5, 7)
+assert second.whole("まず こうして", 0, 2) and second.whole("泣きやまない", 2, 4)
+
 print("ALL KANA WORD TESTS PASSED!")

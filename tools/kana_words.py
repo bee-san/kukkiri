@@ -205,6 +205,16 @@ class SudachiWords:
         self.counter = counter
         self.tokenizer = Dictionary(dict="core").tokenizer()
 
+    def whole(self, text: str, start: int, end: int) -> bool:
+        """Whether text[start:end] begins and ends where Sudachi's shortest words do: まず isn't a
+        word in マズい, nor する in かまして (かます), nor どっか in どっから."""
+        from sudachipy import SplitMode
+
+        cuts = {0, len(text)}
+        for m in self.tokenizer.tokenize(text, SplitMode.A):
+            cuts |= {m.begin(), m.end()}
+        return {start, end} <= cuts
+
     def words(self, text: str, skip: list[tuple[int, int]]) -> list[str]:
         out = []
         skip = skip + [p.span() for p in SUDACHI_PHRASES.finditer(text)]
