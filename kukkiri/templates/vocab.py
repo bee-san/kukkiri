@@ -79,13 +79,6 @@ VOCAB_FRONT = (
   if (window.__kwkFont) {
     window.__kwkFont.applyFront([".kv-front-word", ".kv-front-sent"]);
   }
-  // A word with no kanji is its own reading: nothing to type, just recall it and flip
-  var wordEl = document.querySelector(".kv-front-word");
-  var typeWrap = document.querySelector(".kv-type-wrap");
-  if (wordEl && typeWrap && !/[㐀-鿿豈-﫿々〆ヶ]/.test(wordEl.textContent || "")) {
-    typeWrap.style.display = "none";
-    return;
-  }
   if (window.__kwkBindKanaInput) window.__kwkBindKanaInput("__kwkVocabFrontBound");
 })();
 </script>"""

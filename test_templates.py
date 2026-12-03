@@ -351,8 +351,6 @@ assert "window.__kwkTwinPick" in tp["afmt"] and 'id="kwk-verdict"' in tp["afmt"]
 # Each choice is numbered, and number keys pick it
 assert 'class=\\"kwk-picker-num\\">" + (n + 1)' in tp["qfmt"], "the choices aren't numbered"
 assert "window.__kwkPickNumber = function (n)" in tp["qfmt"] and "/^[1-9]$/" in tp["qfmt"], "number keys don't pick"
-# A word with no kanji is its own reading, so its front asks for nothing to be typed
-assert 'typeWrap.style.display = "none"' in front, "kana-only words still ask for their reading"
 print("TWIN PICKER: BIG CHOICES, AND A PICK FLIPS TO A VERDICT")
 
 # Anki's ".isWin button" (font size), "button:hover" (background), ".fancy button" (shadow) and reviewer "button"
