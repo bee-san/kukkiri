@@ -192,6 +192,7 @@ MEANING_BACK = (
       vBox.innerHTML = "<div class=\"tmw-verdict bad\"><span class=\"tmw-mark\">✗</span>Wrong · <s>" + K.esc(res.typed) + "</s></div>";
     }
   }
+  if (trapSlot && !trappedK) trapSlot.innerHTML = K.renderNuanceBox(kw, twins);
 
   // Accepted synonyms
   var altsBox = document.getElementById("kwk-meaning-alts");

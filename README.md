@@ -72,6 +72,9 @@ flowchart LR
 
 When you miss a kanji, Kukkiri doesn't just mark you wrong. Before checking for typos, it checks whether you typed the meaning or reading of one of that kanji's **visual lookalikes**. If you see `待` (*wait*) and type `have` (the meaning of `持`), it catches the exact mix-up and shows the single radical that separates them (`彳` vs `扌`).
 
+Some kanji share an English keyword: `思` and `考` both mean *think*. The back of their Meaning
+cards has a **Nuance** box that says how they differ.
+
 <table>
   <tr>
     <td align="center" width="50%">

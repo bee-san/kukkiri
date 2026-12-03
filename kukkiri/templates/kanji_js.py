@@ -547,6 +547,20 @@ SHARED_KWK_CORE_JS = (
     );
   }
 
+  // The kanji that share this one's keyword, and how they differ
+  function renderNuanceBox(selfKw, confusables) {
+    var others = (confusables || []).filter(function (tw) { return tw.nuance; });
+    if (!others.length) return "";
+    var ks = others.map(function (tw) { return "<span class=\"kwk-trap-kanji\">" + esc(tw.k) + "</span>"; }).join(" ");
+    return (
+      "<div class=\"kwk-trap-banner is-meaning\">" +
+        "<div class=\"kwk-trap-head\">Nuance</div>" +
+        "<div class=\"kwk-trap-sub\">" + ks + " also " + (others.length > 1 ? "mean" : "means") + " “" + esc(selfKw) + "”</div>" +
+        "<div class=\"kwk-trap-note\">" + esc(others[0].nuance) + "</div>" +
+      "</div>"
+    );
+  }
+
   function renderConfusablesSection(container, selfKanji, selfKw, selfReading, selfComps, confusables, trappedKanji) {
     if (!container || !confusables || !confusables.length) return;
     // Float trapped twin to the front if present
@@ -820,6 +834,7 @@ SHARED_KWK_CORE_JS = (
     renderPhoneticBox: renderPhoneticBox,
     setupKanjiPersonalNote: setupKanjiPersonalNote,
     renderTrapBanner: renderTrapBanner,
+    renderNuanceBox: renderNuanceBox,
     renderConfusablesSection: renderConfusablesSection,
     renderAnchorWords: renderAnchorWords,
     renderReadingsRow: renderReadingsRow,

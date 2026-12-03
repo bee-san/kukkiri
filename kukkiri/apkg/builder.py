@@ -12,6 +12,7 @@ from anki.collection import Collection, ExportAnkiPackageOptions
 
 from kukkiri import templates
 from kukkiri.apkg.enrichment import (
+    add_keyword_nuance,
     build_keisei_phonetics,
     build_verb_pair_index,
     build_vocab_confusables,
@@ -240,6 +241,7 @@ def build_apkg(
                     item["sentence_grammar"] = pts
 
     kanji_items = [x for x in items if x["kind"] == "kanji"]
+    add_keyword_nuance(kanji_items)
     kanji_map = {x["kanji"]: x for x in kanji_items}
     vocab_items = [x for x in items if x["kind"] == "vocab"]
     vocab_map = {x["expr"]: x for x in vocab_items}

@@ -7,6 +7,7 @@ import re
 import sys
 from pathlib import Path
 
+from kukkiri.curriculum.data import NUANCE_NOTES
 from kukkiri.jp import KANJI_RE, hira_to_kata, kata_to_hira
 from kukkiri.paths import KANJIUM_ACCENTS_TXT, TOOLS_DIR
 
@@ -343,6 +344,40 @@ def enrich_kanji_components_with_keisei(k_item: dict, keisei_series: dict[str, d
                 }
             )
     return comps
+
+
+def add_keyword_nuance(kanji_items: list[dict]) -> None:
+    """Give kanji that share an English keyword a `nuance` note on each other, for the Nuance box
+    on their Meaning cards. One that isn't among a kanji's twins yet joins them as a meaning contrast."""
+    notes = {frozenset(group): note for group, note in NUANCE_NOTES.items()}
+    by_keyword: dict[str, list[dict]] = {}
+    for it in kanji_items:
+        by_keyword.setdefault(it["keyword"].lower(), []).append(it)
+    for group in by_keyword.values():
+        if len(group) < 2:
+            continue
+        note = notes[frozenset(it["kanji"] for it in group)]  # every group needs one in NUANCE_NOTES
+        for it in group:
+            for other in group:
+                if other is it:
+                    continue
+                entry = next((c for c in it["confusables"] if c["k"] == other["kanji"]), None)
+                if entry is None:
+                    entry = {
+                        "k": other["kanji"],
+                        "kind": "meaning",
+                        "kw": other["keyword"],
+                        "ms": list(dict.fromkeys(m.lower() for m in [other["keyword"], *other["accepted_meanings"]])),
+                        "r": other["primary_reading"],
+                        "rs": list(dict.fromkeys(r for r in [other["primary_reading"], *other["accepted_readings"]] if r)),
+                        "shared": [],
+                        "selfDiff": [],
+                        "twinDiff": [],
+                        "note": note,
+                        "strokes": other["strokes"],
+                    }
+                    it["confusables"].append(entry)
+                entry["nuance"] = note
 
 
 def build_vocab_confusables(

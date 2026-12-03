@@ -105,6 +105,12 @@ assert.strictEqual(r.status, "trap", "'objectr' on 事 must trigger Meaning Cont
 assert.strictEqual(r.twin.k, "物");
 assert.strictEqual(r.twin.kind, "meaning");
 assert.ok(K.renderTrapBanner("事", "occurrence", [], r.twin, "meaning", "objectr").includes("Meaning Contrast!"));
+// Nuance box: the kanji sharing this one's keyword, and how they differ; none without a nuance
+const thinkTwins = [{ k: "思", kind: "meaning", kw: "think", ms: ["think"], r: "し", rs: ["し"], nuance: "思 is feeling; 考 is reasoning" }];
+assert.strictEqual(K.gradeMeaning("think", ["think", "consider"], ["こう"], thinkTwins).status, "good", "A shared keyword is no trap");
+const nuance = K.renderNuanceBox("think", thinkTwins);
+assert.ok(nuance.includes("Nuance") && nuance.includes("思") && nuance.includes("also means “think”") && nuance.includes("思 is feeling"));
+assert.strictEqual(K.renderNuanceBox("occurrence", kotoTwins), "");
 // Multi-word inflection on twin & self ("coming together" <-> "come together", "stood up" <-> "standing up")
 const auTwins = [{ k: "合", kw: "come together", ms: ["come together", "fit"], r: "ごう", rs: ["ごう", "あ"] }];
 assert.strictEqual(K.gradeMeaning("coming together", ["meeting"], ["かい"], auTwins).twin.k, "合");
