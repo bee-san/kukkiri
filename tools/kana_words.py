@@ -81,6 +81,10 @@ KANA_MEANING = {
     "もっとも": "though; reasonable",
     "めちゃくちゃ": "a mess; extremely",
 }
+# The JMdict entry a KANA_MEANING belongs to, by its first kanji spelling ("" for one written only
+# in kana), where best_entry would pick another word's: よし is "all right", not 縦し "even if";
+# とこ is 所, not 床 "bed"; いける is 行ける, not 生ける "arrange flowers".
+KANA_ENTRY = {"よし": "", "とこ": "所", "いける": "行ける"}
 # What IPADIC reads as a kana word where there is none, or a piece of grammar: がん in 頑張る,
 # すか in っすか, ちゃう for てしまう, かも for かもしれない. Neither a card nor a word to count.
 NOT_KANA_WORDS = {"すか", "がん", "たる", "あん", "どん", "あんま", "わっ", "ちゃう", "ええ", "おいおい", "かも", "おい", "さわ", "ねえ"}
@@ -125,13 +129,14 @@ def best_entry(word: str, token: dict, by_kana: dict[str, list[dict]]) -> tuple[
     """The JMdict entry and sense that best fit a kana word: one of the kind IPADIC found, then of
     a basic word, then of a common one, then one written in kana, then the one Jiten has most
     often, then the first. So あと is 後, not the prefix アト (atto-), する is 為る, not 刷る,
-    and とる is 取る, not 撮る."""
+    and とる is 取る, not 撮る. A word in KANA_ENTRY takes that entry first."""
     kinds = JMDICT_NOUN.get(token["pos2"], JMDICT_POS["名詞"]) if token["pos"] == "名詞" else JMDICT_POS.get(token["pos"], ())
+    wanted = KANA_ENTRY.get(word)
     best = None
     for n, entry in enumerate(by_kana.get(kata_to_hira(word), [])):
         for sense in entry["senses"]:
             fits = any(k in p for p in sense["pos"] for k in kinds)
-            rank = (not fits, entry["common"], not sense["kana"], entry["jiten"], n)
+            rank = (wanted is not None and wanted != (entry["kanji"] or [""])[0], not fits, entry["common"], not sense["kana"], entry["jiten"], n)
             if best is None or rank < best[0]:
                 best = (rank, entry, sense)
     return best and best[1:]

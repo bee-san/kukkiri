@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
 from kana_cards import add_kana_cards
-from kana_words import KanaCounter, add_kana_words, meaning
+from kana_words import KanaCounter, add_kana_words, best_entry, meaning
 
 
 def tok(surface: str, start: int, pos: str, pos2: str = "*", base: str = "", form: str = "*") -> dict:
@@ -90,6 +90,13 @@ assert counts == {"cards": 4, "rows": 4, "no meaning": 0}, counts
 assert meaning("いる", tok("いる", 0, "動詞", "自立"), BY_KANA) == ("to be", ["居る"])
 assert meaning("そこ", tok("そこ", 0, "名詞", "代名詞"), BY_KANA) == ("there", ["其処"])
 assert meaning("とる", tok("とる", 0, "動詞", "自立"), BY_KANA) == ("to take", ["取る"])
+# A word with a hand-set meaning takes that meaning's entry, for its card's glossary and kanji: とこ
+# is 所, not 床 "bed", and よし "all right" is the entry written only in kana, not 縦し "even if"
+by_sound = {"とこ": [entry(["床"], "noun (common)", "bed", common=0), entry(["所"], "noun (common)", "place", common=2)],
+            "よし": [entry(["縦し"], "adverb (fukushi)", "even if"), entry([], "interjection (kandoushi)", "all right", common=2)]}
+assert best_entry("とこ", tok("とこ", 0, "名詞", "一般"), by_sound)[0]["kanji"] == ["所"]
+assert meaning("とこ", tok("とこ", 0, "名詞", "一般"), by_sound) == ("place (ところ)", ["所"])
+assert best_entry("よし", tok("よし", 0, "副詞", "一般"), by_sound)[1]["gloss"] == "all right"
 
 # 5. Counting a line's kana words for i+1: a kana spelling is its deck word (わかる is 分かる) when the
 #    deck reads it so, a word never taught is itself, and loanwords, misreadings and words JMdict lacks
