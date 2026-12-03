@@ -116,4 +116,15 @@ add_kana_cards(deck, [{"expr": "する", "jiten_rank": 10}, {"expr": "それ", "
 assert [(x.get("expr") or x["kanji"], x["level"]) for x in deck["items"]] == [
     ("人", 1), ("する", 1), ("人", 1), ("それ", 1), ("見", 2), ("見る", 2), ("もう", 2)], deck["items"]
 
+# 8. Sudachi's second reading finds what IPADIC misreads: すっげえ is 凄い, not する; ごめん is 御免.
+#    The card's own word, interjections (ありがとう) and the そう of 良さそう don't count
+from kana_words import SudachiWords  # noqa: E402
+
+BY_KANA["ごめん"] = [entry(["御免"], "noun (common)", "pardon")]
+second = SudachiWords(KanaCounter(BY_KANA, {"凄い": "すごい", "御免": "ごめん", "分かる": "わかる"}))
+assert second.words("よく分かんねえけど すっげえ！", []) == ["凄い"], second.words("よく分かんねえけど すっげえ！", [])
+assert second.words("遅くなってごめんな", []) == ["御免"], second.words("遅くなってごめんな", [])
+assert second.words("ありがとう 良さそうだ", []) == []
+assert second.words("すっげえ", [(0, 4)]) == []
+
 print("ALL KANA WORD TESTS PASSED!")

@@ -83,7 +83,7 @@ KANA_MEANING = {
 }
 # What IPADIC reads as a kana word where there is none, or a piece of grammar: がん in 頑張る,
 # すか in っすか, ちゃう for てしまう, かも for かもしれない. Neither a card nor a word to count.
-NOT_KANA_WORDS = {"すか", "がん", "たる", "あん", "どん", "あんま", "わっ", "ちゃう", "ええ", "おいおい", "かも", "おい"}
+NOT_KANA_WORDS = {"すか", "がん", "たる", "あん", "どん", "あんま", "わっ", "ちゃう", "ええ", "おいおい", "かも", "おい", "さわ", "ねえ"}
 # A word in katakana, which i+1 lets through as Manabi does (ゲーム, ポケモン), unless it's a deck
 # word written so: ウソ is 嘘.
 KATAKANA_RE = re.compile(r"[゠-ヿー]+")
@@ -158,24 +158,82 @@ class KanaCounter:
         self.deck = deck
 
     def words(self, tokens: list[dict], skip: list[tuple[int, int]]) -> list[str]:
+        return [w for word, token in kana_words(tokens, skip) if (w := self.word(word, token))]
+
+    def word(self, word: str, token: dict) -> str | None:
+        """The word a kana word counts as, if it counts."""
+        if word in NOT_KANA_WORDS:
+            return None
+        if KATAKANA_RE.fullmatch(word):
+            reading = kata_to_hira(word)
+            if reading in self.deck:
+                return reading
+            return next((k for k in meaning(word, token, self.by_kana)[1] if self.deck.get(k) == reading), None)
+        if word in self.deck:
+            return word
+        gloss, kanji = meaning(word, token, self.by_kana)
+        if gloss:
+            return next((k for k in kanji if self.deck.get(k) == word), word)
+        return None
+
+
+# Sudachi's parts of speech, and the words it gives that are grammar, not words to teach
+SUDACHI_SKIP_POS = {"助詞", "助動詞", "補助記号", "空白", "記号", "接頭辞", "接尾辞"}
+SUDACHI_GRAMMAR = {
+    "みたい", "筈", "はず", "侭", "まま", "積もり", "つもり", "為", "ため", "事", "こと", "物", "もの", "もん",
+    "様", "よう", "訳", "わけ", "所", "ところ", "時", "とき", "方", "ほう", "程", "ほど", "位", "くらい",
+    "ぐらい", "内", "うち", "序で", "ついで", "因る", "よる", "通り", "とおり", "どおり", "言う",
+}
+# Sudachi's parts of speech as IPADIC's, for choosing a kana word's JMdict sense
+SUDACHI_AS_IPADIC = {"形状詞": ("名詞", "形容動詞語幹"), "代名詞": ("名詞", "代名詞")}
+# Set phrases Sudachi splits into words: について, 〜たまえ
+SUDACHI_PHRASES = re.compile("について|にとって|によって|において|につき|たまえ")
+KANA_WORD_RE = re.compile(r"[ぁ-ゖァ-ヺー]+")
+
+
+class SudachiWords:
+    """A second reading of a sentence's words, by Sudachi, for what IPADIC misreads: すっげえ is
+    凄い, not する; ごめんなさい is 御免; つかめる is 掴む; マジメ is 真面目, not a name. A kana word
+    counts as `KanaCounter` counts it; a colloquial one JMdict doesn't have (すっげえ, でけえ) as
+    the deck word it stands for. Kanji words are left to IPADIC and Telly. Grammar, helper verbs
+    (〜ている, 〜てしまう), interjections (ありがとう, ごめんなさい, すみません, as IPADIC has them),
+    names and single kana, mostly stammers, aren't counted. Needs `sudachipy` and `sudachidict_core`."""
+
+    def __init__(self, counter: KanaCounter):
+        from sudachipy import Dictionary
+
+        self.counter = counter
+        self.tokenizer = Dictionary(dict="core").tokenizer()
+
+    def words(self, text: str, skip: list[tuple[int, int]]) -> list[str]:
         out = []
-        for word, token in kana_words(tokens, skip):
-            if word in NOT_KANA_WORDS:
+        skip = skip + [p.span() for p in SUDACHI_PHRASES.finditer(text)]
+        for m in self.tokenizer.tokenize(text):
+            a, b, pos = m.begin(), m.end(), m.part_of_speech()
+            surface, normal, base = m.surface(), m.normalized_form(), m.dictionary_form()
+            word = kata_to_hira(base) if not KATAKANA_RE.fullmatch(surface) else base
+            if (
+                any(a < e and s < b for s, e in skip)
+                or pos[0] in SUDACHI_SKIP_POS
+                or pos[1] in ("固有名詞", "非自立可能", "助動詞語幹")
+                or {normal, word} & SUDACHI_GRAMMAR
+                or word in NOT_KANA_WORDS
+                or len(surface) == 1
+                or pos[0] == "感動詞"
+                or surface in ("すみ", "すい")  # すみません, as IPADIC has it
+                or len(surface) <= 3 and surface[-1] in "っッ"  # おっ, くっ
+                or not KANA_WORD_RE.fullmatch(surface)
+            ):
                 continue
-            if KATAKANA_RE.fullmatch(word):
-                reading = kata_to_hira(word)
-                if reading in self.deck:
-                    out.append(reading)
-                    continue
-                taught = [k for k in meaning(word, token, self.by_kana)[1] if self.deck.get(k) == reading]
-                out += taught[:1]
-                continue
-            if word in self.deck:
-                out.append(word)
-                continue
-            gloss, kanji = meaning(word, token, self.by_kana)
-            if gloss:
-                out.append(next((k for k in kanji if self.deck.get(k) == word), word))
+            if self.counter.by_kana.get(kata_to_hira(word)):
+                ipadic, pos2 = SUDACHI_AS_IPADIC.get(pos[0], (pos[0], pos[1]))
+                counted = self.counter.word(word, {"pos": ipadic, "pos2": pos2})
+            else:
+                counted = None
+            if normal in self.counter.deck and counted not in self.counter.deck:
+                counted = normal  # おめえ is お前
+            if counted:
+                out.append(counted)
         return out
 
 

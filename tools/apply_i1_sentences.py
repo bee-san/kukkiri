@@ -13,7 +13,8 @@ Why i+1 sentences affect order — and how this tool solves it cleanly:
      unless `--count-kana` is given: then they must be taught too, as Manabi has it
      (see `KanaCounter` in `tools/kana_words.py` for what counts as one), and so must
      every word IPADIC finds written with kanji, which a candidate's `Words` can miss
-     (受け入れ in 受け入れ 悩み).
+     (受け入れ in 受け入れ 悩み). Sudachi reads each sentence a second time, for the kana
+     words IPADIC misreads (すっげえ as する; see `SudachiWords`).
   2. Unless `--no-reorder` is given, holds a vocab card back (by at most
      `--max-defer-levels` levels) while a sentence of its own is still waiting on a
      later kanji or word, WITHOUT EVER VIOLATING:
@@ -364,7 +365,7 @@ def main() -> None:
     parser.add_argument("--reject", type=Path, default=None, help="A list of audio files to keep off cards, as tools/check_audio.py writes")
     parser.add_argument("--grammar-dict", type=Path, default=None, help="Path to Bee's grammar_search_en.json (auto-used if data/grammar_search_en.json exists)")
     parser.add_argument("--no-grammar", action="store_true", help="Skip grammar breakdown matching and JLPT tie-breaking")
-    parser.add_argument("--count-kana", action="store_true", help="Count the words a sentence writes in kana too (needs fugashi and ipadic)")
+    parser.add_argument("--count-kana", action="store_true", help="Count the words a sentence writes in kana too, read by both IPADIC and Sudachi (needs fugashi, ipadic, sudachipy and sudachidict_core)")
     args = parser.parse_args()
 
     curr = json.loads(args.curriculum.read_text(encoding="utf-8"))
@@ -382,17 +383,19 @@ def main() -> None:
             grammar_matcher = GrammarMatcher(gpath)
     kana_words_of = None
     if args.count_kana:
-        from kana_words import KanaCounter, load_kana_meanings
+        from kana_words import KanaCounter, SudachiWords, load_kana_meanings
         from telly_candidates import Reader, find_in_tokens, left_out_words
 
         readings = {x["expr"]: x["primary_reading"] for x in curr["items"] if x["kind"] == "vocab"}
         counter, reader, longest = KanaCounter(load_kana_meanings(), readings), Reader(), max(map(len, readings))
+        second = SudachiWords(counter)
 
         def kana_words_of(sentence: str) -> list[str]:
-            tokens, spans = reader.tokens(strip_html(sentence)), target_spans(sentence)
+            text, spans = strip_html(sentence), target_spans(sentence)
+            tokens = reader.tokens(text)
             kanji_words = left_out_words(tokens, [], find_in_tokens(tokens, readings.keys(), longest))
             outside = [w for w, s, e in kanji_words if not any(s < b and a < e for a, b in spans)]
-            return counter.words(tokens, spans) + outside
+            return counter.words(tokens, spans) + outside + second.words(text, spans)
     out_curr, stats = apply_i1_sentences(
         curr,
         cands,
