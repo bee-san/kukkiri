@@ -31,6 +31,7 @@ if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
 
 from kukkiri.jp import strip_html
+from kukkiri.stats import count_fields
 
 # What belongs to a card's sentence, and goes when its sentence does.
 SENTENCE_FIELDS = (
@@ -108,6 +109,7 @@ def main() -> None:
         return
     curriculum = json.loads(args.curriculum.read_text(encoding="utf-8"))
     counts = apply_overrides(curriculum, overrides, if_kept=args.if_kept)
+    count_fields(curriculum)
     args.curriculum.write_text(json.dumps(curriculum, ensure_ascii=False), encoding="utf-8")
     print(f"{counts['replaced']} sentences replaced, {counts['added to']} added to")
     print(f"{counts['skipped']} skipped, because their card has another sentence now")

@@ -57,6 +57,7 @@ for _p in (_REPO_ROOT, _TOOLS_DIR):
 
 from grammar_breakdown import DEFAULT_GRAMMAR_INDEX, GrammarMatcher, grammar_difficulty, target_spans
 from kukkiri.jp import KANJI_RE, POTENTIAL, SOUND_RE, strip_html
+from kukkiri.stats import count_fields
 
 # A candidate's key → the curriculum key build_apkg.py reads.
 FIELDS = {
@@ -242,21 +243,13 @@ def apply_i1_sentences(
     used: set[str] = set()
 
     stats = {
-        "total_vocab": len(vocab_all),
         "with_candidates": 0,
-        "with_sentence": 0,
-        "with_sentence_audio": 0,
-        "with_expression_audio": 0,
-        "with_picture": 0,
-        "with_sentence_grammar": 0,
         "with_word_grammar": 0,
         "strict_i1_full": 0,
         "strict_i1_kanji": 0,
         "near_i1": 0,
-        "avg_sentence_length": 0.0,
         "deferred": 0,
     }
-    total_length = 0
 
     def best_for(v: dict, cur_lvl: int) -> tuple[Candidate | None, tuple]:
         options = cands[v["expr"]]
@@ -274,7 +267,6 @@ def apply_i1_sentences(
         return lvl < limit and any(c.ready_by(kanji_level, vocab_level) <= limit for c in cands[v["expr"]])
 
     def emit_vocab(v: dict, lvl: int, best: Candidate | None, sc: tuple) -> None:
-        nonlocal total_length
         v2 = dict(v)
         if lvl != v["level"]:
             v2["level"] = lvl
@@ -291,16 +283,10 @@ def apply_i1_sentences(
                 _, pts = best.grammar_info(grammar_matcher)
                 if pts:
                     v2["sentence_grammar"] = pts
-                    stats["with_sentence_grammar"] += 1
                 else:
                     v2.pop("sentence_grammar", None)
             used.add(best.text)
-            total_length += len(best.text)
             stats["with_candidates"] += 1
-            stats["with_sentence"] += bool(v2["sentence"])
-            stats["with_sentence_audio"] += bool(v2["sentence_audio"])
-            stats["with_expression_audio"] += bool(v2["expression_audio"])
-            stats["with_picture"] += bool(v2["picture"])
             stats["strict_i1_full"] += sc[0] == 0 and sc[1] == 0
             stats["strict_i1_kanji"] += sc[0] == 0
             stats["near_i1"] += sc[0] == 0 and sc[1] <= 1
@@ -347,12 +333,11 @@ def apply_i1_sentences(
         else:
             assert seen.issuperset(item["kanji"]), f"{item['expr']} comes before one of its kanji"
 
-    if stats["with_sentence"]:
-        stats["avg_sentence_length"] = round(total_length / stats["with_sentence"], 1)
     out_curr = dict(curriculum)
     out_curr["items"] = new_stream
     out_curr["sentence_stats"] = stats
-    return out_curr, stats
+    count_fields(out_curr)
+    return out_curr, out_curr["sentence_stats"]
 
 
 def print_summary(stats: dict) -> None:

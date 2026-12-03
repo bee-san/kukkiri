@@ -35,6 +35,7 @@ if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
 
 from kukkiri.jp import kata_to_hira
+from kukkiri.stats import count_fields
 
 # The add-on's own order (its default_config.json), without Forvo: the dictionaries, then the rest.
 SOURCES = ["nhk16", "shinmeikai8", "daijisen", "taas", "jpod", "ozk5"]
@@ -119,6 +120,7 @@ def main() -> None:
         item["expression_audio"] = f"[sound:{name}]"
         used[source] += 1
     db.close()
+    count_fields(curriculum)
     args.curriculum.write_text(json.dumps(curriculum, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print(f"{sum(used.values())} of {sum(used.values()) + len(without)} words have a recording")

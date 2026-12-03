@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -24,6 +25,12 @@ from dotenv import load_dotenv
 # The key has to be in the environment before the SDK is imported.
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 from elevenlabs import ElevenLabs
+
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+
+from kukkiri.stats import count_fields  # noqa: E402
 
 MODEL = "eleven_v4"
 # Saori, a Japanese woman who narrates in standard Japanese. She's in ElevenLabs' Voice
@@ -63,6 +70,7 @@ def main() -> None:
             characters += len(reading)
             print(f"  {item['expr']} ({reading})")
         item["expression_audio"] = f"[sound:{name}]"
+    count_fields(curriculum)
     args.curriculum.write_text(json.dumps(curriculum, ensure_ascii=False), encoding="utf-8")
     print(f"{len(words)} words had no recording: made {made} ({characters} characters), {len(words) - made} already made")
 

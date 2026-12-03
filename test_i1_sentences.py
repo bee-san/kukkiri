@@ -150,4 +150,15 @@ assert [x["sentence"] for x in out["items"] if x.get("expr") == "なる"] == ["�
 out, _ = apply_i1_sentences(BECOME, {"なる": [must, become]})
 assert [x["sentence"] for x in out["items"] if x.get("expr") == "なる"] == ["しなきゃ<b>ならない</b>"]
 
+# The coverage stats are counted from the cards, so a tool that adds audio later can recount them
+from kukkiri.stats import count_fields  # noqa: E402
+
+curr = {"items": [kanji("日", 1), vocab("日", 1) | {"sentence": "<b>日</b>だ", "expression_audio": "[sound:a.opus]"},
+                  vocab("日本", 1) | {"sentence": "", "expression_audio": ""}],
+        "sentence_stats": {"with_expression_audio": 0, "deferred": 3}}
+count_fields(curr)
+assert curr["sentence_stats"] == {"with_expression_audio": 1, "deferred": 3, "total_vocab": 2, "with_sentence": 1,
+                                      "with_sentence_audio": 0, "with_picture": 0, "with_sentence_grammar": 0,
+                                      "avg_sentence_length": 2.0}
+
 print("ALL i+1 SENTENCE MATCHER TESTS PASSED!")
