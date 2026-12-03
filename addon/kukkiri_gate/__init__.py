@@ -483,6 +483,44 @@ def _on_auto_hook(*_args, **_kwargs) -> None:
         run_sync(silent=True, sync_pnotes=True)
 
 
+_PICKER_KEYS = "123456"  # the Twin Picker shows the kanji and up to 5 twins
+
+
+def _on_twin_picker_question() -> bool:
+    rev = getattr(mw, "reviewer", None)
+    card = getattr(rev, "card", None)
+    if not card or getattr(rev, "state", None) != "question":
+        return False
+    try:
+        return card.note_type()["name"] == "kukkiri_kanji" and card.template()["name"] == "Twin Picker"
+    except Exception:
+        return False
+
+
+def _on_state_shortcuts_will_change(state: str, shortcuts: list) -> None:
+    """On a Twin Picker front, number keys pick a kanji; anywhere else they do what Anki does."""
+    if state != "review":
+        return
+
+    def picker_key(n: int, original):
+        def run() -> None:
+            if _on_twin_picker_question():
+                mw.reviewer.web.eval(f"window.__kwkPickNumber && window.__kwkPickNumber({n})")
+            elif original:
+                original()
+
+        return run
+
+    taken = {}
+    for i, (key, fn) in enumerate(shortcuts):
+        if isinstance(key, str) and key in _PICKER_KEYS:
+            taken[key] = i
+            shortcuts[i] = (key, picker_key(int(key), fn))
+    for key in _PICKER_KEYS:
+        if key not in taken:
+            shortcuts.append((key, picker_key(int(key), None)))
+
+
 def _on_reviewer_will_end(*_args, **_kwargs) -> None:
     _reset_hoist_cache()
     cfg = _get_cfg()
@@ -597,4 +635,5 @@ gui_hooks.webview_did_receive_js_message.append(_on_js_message)
 gui_hooks.profile_did_open.append(_on_auto_hook)
 gui_hooks.sync_did_finish.append(_on_auto_hook)
 gui_hooks.reviewer_will_end.append(_on_reviewer_will_end)
+gui_hooks.state_shortcuts_will_change.append(_on_state_shortcuts_will_change)
 anki_hooks.note_will_flush.append(_on_note_will_flush)

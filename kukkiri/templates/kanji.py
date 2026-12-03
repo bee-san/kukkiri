@@ -421,8 +421,9 @@ TWIN_PICKER_FRONT = (
   }
   var choices = K.shuffle(pool);
 
-  grid.innerHTML = choices.map(function (c) {
-    return "<button type=\"button\" class=\"kwk-picker-btn\" data-k=\"" + K.esc(c.k) + "\">" + K.esc(c.k) + "</button>";
+  grid.innerHTML = choices.map(function (c, n) {
+    return "<button type=\"button\" class=\"kwk-picker-btn\" data-k=\"" + K.esc(c.k) + "\">" +
+      "<span class=\"kwk-picker-num\">" + (n + 1) + "</span>" + K.esc(c.k) + "</button>";
   }).join("");
 
   if (window.__kwkFont) window.__kwkFont.bindToggleButton("kwk-font-btn", [".kwk-picker-btn"]);
@@ -457,6 +458,22 @@ TWIN_PICKER_FRONT = (
         fb.innerHTML = "<div class=\"tmw-verdict bad\"><span class=\"tmw-mark\">✗</span>That's " +
           K.esc(pk) + " (" + K.esc(item ? item.kw : "") + " · " + K.esc(item ? item.r : "") + ")</div>" + hint;
       }
+    });
+  }
+
+  // Number keys pick too: the add-on sends them here on desktop, the key listener elsewhere
+  window.__kwkPickNumber = function (n) {
+    var g = document.getElementById("kwk-picker-grid");
+    var b = g && g.querySelectorAll(".kwk-picker-btn")[n - 1];
+    if (b) b.click();
+  };
+  if (!window.__kwkPickKeysBound) {
+    window.__kwkPickKeysBound = true;
+    document.addEventListener("keydown", function (ev) {
+      if (ev.ctrlKey || ev.altKey || ev.metaKey || !/^[1-9]$/.test(ev.key)) return;
+      if (!document.getElementById("kwk-picker-grid")) return;
+      ev.preventDefault();
+      window.__kwkPickNumber(Number(ev.key));
     });
   }
 })();

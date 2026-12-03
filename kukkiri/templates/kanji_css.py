@@ -511,6 +511,16 @@ body, .card {
   background: var(--kwk-surface);
   color: var(--kwk-text);
   cursor: pointer;
+  position: relative;
+}
+.kwk-picker-grid .kwk-picker-num {
+  position: absolute;
+  top: 6px;
+  left: 10px;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--kwk-muted);
 }
 .kwk-picker-btn:hover { border-color: var(--kwk-teal); }
 .kwk-picker-btn.is-correct {

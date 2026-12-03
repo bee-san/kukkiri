@@ -193,6 +193,7 @@ class TestKukkiriGateAddonRealAnki(unittest.TestCase):
             gui_hooks.profile_did_open,
             gui_hooks.sync_did_finish,
             gui_hooks.reviewer_will_end,
+            gui_hooks.state_shortcuts_will_change,
             anki_hooks.note_will_flush,
         ]
         self._saved_hooks = [list(h._hooks) for h in self._hook_objs]
@@ -483,6 +484,37 @@ class TestKukkiriGateAddonRealAnki(unittest.TestCase):
                 (True, None),
             )
             self.mw.col = self.col
+
+    def test_number_keys_pick_on_twin_picker_front(self) -> None:
+        """On a Twin Picker front, 1–6 pick a kanji; elsewhere they keep Anki's own action."""
+        self.mw.addonManager.loadAddons()
+        answered, sent = [], []
+        shortcuts = [("1", lambda: answered.append(1)), ("5", lambda: answered.append("pause")), ("e", lambda: None)]
+        gui_hooks.state_shortcuts_will_change("review", shortcuts)
+        keys = dict(shortcuts)
+        self.assertEqual(sorted(k for k in keys if k.isdigit()), list("123456"))
+
+        def card(template):
+            return SimpleNamespace(note_type=lambda: {"name": "kukkiri_kanji"}, template=lambda: {"name": template})
+
+        self.mw.reviewer.web = SimpleNamespace(eval=sent.append)
+        self.mw.reviewer.state = "question"
+        self.mw.reviewer.card = card("Twin Picker")
+        keys["1"]()
+        keys["5"]()
+        keys["6"]()
+        self.assertEqual(answered, [])
+        self.assertEqual([js[-2] for js in sent], ["1", "5", "6"])
+
+        sent.clear()
+        self.mw.reviewer.card = card("Kanji Meaning")
+        keys["5"]()
+        self.mw.reviewer.state = "answer"
+        self.mw.reviewer.card = card("Twin Picker")
+        keys["1"]()
+        keys["6"]()
+        self.assertEqual(answered, ["pause", 1])
+        self.assertEqual(sent, [])
 
     def test_packaged_ankiaddon_zip_and_no_fonts_fallback(self) -> None:
         # Remove stubbed fonts and install directly from freshly built dist/kukkiri_gate.ankiaddon!

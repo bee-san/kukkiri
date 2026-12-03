@@ -348,6 +348,11 @@ tp = templates.KIKU_TYPED_KANJI_TEMPLATES[2]
 assert re.search(r"\.kwk-picker-grid \.kwk-picker-btn \{[^}]*font-size: \d+px", templates.KIKU_TYPED_KANJI_CSS), "picker size loses to .isWin button"
 assert "window.__kwkTwinPick" in tp["qfmt"] and 'window.pycmd("ans")' in tp["qfmt"], "a pick doesn't flip the card"
 assert "window.__kwkTwinPick" in tp["afmt"] and 'id="kwk-verdict"' in tp["afmt"], "the back doesn't show the pick's verdict"
+# Each choice is numbered, and number keys pick it
+assert 'class=\\"kwk-picker-num\\">" + (n + 1)' in tp["qfmt"], "the choices aren't numbered"
+assert "window.__kwkPickNumber = function (n)" in tp["qfmt"] and "/^[1-9]$/" in tp["qfmt"], "number keys don't pick"
+# A word with no kanji is its own reading, so its front asks for nothing to be typed
+assert 'typeWrap.style.display = "none"' in front, "kana-only words still ask for their reading"
 print("TWIN PICKER: BIG CHOICES, AND A PICK FLIPS TO A VERDICT")
 
 # Anki's ".isWin button" (font size), "button:hover" (background), ".fancy button" (shadow) and reviewer "button"
