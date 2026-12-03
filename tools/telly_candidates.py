@@ -244,7 +244,17 @@ def stands_alone(token: dict, before: dict | None) -> bool:
     return token["pos"] in ("副詞", "連体詞", "接続詞")
 
 
-I_AND_E_ROWS = "いきぎしじちぢにひびぴみりえけげせぜてでねへべぺめれ"
+# Said after a whole clause, not endings of the word before it: 終わりだ, 可愛いです, 嫌がってたじゃん.
+CLAUSE_ENDINGS = {"だ", "です", "じゃん", "らしい"}
+
+
+def ends_clause(token: dict, before: dict) -> bool:
+    """Whether a token is said after the clause, not as an ending of the word before it. IPADIC gives
+    the past だ of 込んだ the copula's base, but it follows a verb's 連用タ接続 form; でし in ませんでした follows ん."""
+    return token["base"] in CLAUSE_ENDINGS and not before["form"].startswith("連用タ接続") and before["base"] not in ("ん", "ぬ")
+
+
+I_AND_E_ROWS ="いきぎしじちぢにひびぴみりえけげせぜてでねへべぺめれ"
 
 
 def sokuon_verbs(expr: str, surface: str, deck: Deck) -> list[str]:
@@ -288,7 +298,12 @@ def find_in_tokens(tokens: list[dict], exprs: set[str], longest: int) -> list[tu
                 found.append((text, first["start"], tokens[j]["end"]))
             elif as_base in exprs:
                 end = j
-                while end + 1 < len(tokens) and tokens[end + 1]["start"] == tokens[end]["end"] and is_ending(tokens[end + 1]):
+                while (
+                    end + 1 < len(tokens)
+                    and tokens[end + 1]["start"] == tokens[end]["end"]
+                    and is_ending(tokens[end + 1])
+                    and not ends_clause(tokens[end + 1], tokens[end])
+                ):
                     end += 1
                 found.append((as_base, first["start"], tokens[end]["end"]))
     return found

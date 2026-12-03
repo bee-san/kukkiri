@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
 from apply_i1_sentences import KANJI_RE, apply_i1_sentences, deck_lemma, lost_in_grammar
-from telly_candidates import furigana_segments, left_out_words
+from telly_candidates import find_in_tokens, furigana_segments, left_out_words
 
 
 def kanji(char: str, level: int) -> dict:
@@ -160,5 +160,32 @@ count_fields(curr)
 assert curr["sentence_stats"] == {"with_expression_audio": 1, "deferred": 3, "total_vocab": 2, "with_sentence": 1,
                                       "with_sentence_audio": 0, "with_picture": 0, "with_sentence_grammar": 0,
                                       "avg_sentence_length": 2.0}
+
+# 12. A word's highlight takes its endings, not what's said after the clause: 込んだ and
+#     見ませんでした, but not the だ of 終わりだ, the です of 可愛いです or the じゃん of 嫌がってたじゃん
+def ipadic(*parts: tuple[str, str, str, str]) -> list[dict]:
+    out, at = [], 0
+    for surface, pos, base, form in parts:
+        out.append({"surface": surface, "start": at, "end": at + len(surface), "pos": pos, "pos2": "自立" if pos != "助動詞" else "*",
+                    "pos3": "*", "base": base, "form": form})
+        at += len(surface)
+    return out
+
+
+AUX = "助動詞"
+for parts, expr, end in (
+    ([("込ん", "動詞", "込む", "連用タ接続"), ("だ", AUX, "だ", "基本形"), ("です", AUX, "です", "基本形")], "込む", 3),
+    ([("見", "動詞", "見る", "連用形"), ("ませ", AUX, "ます", "未然形"), ("ん", AUX, "ん", "基本形"), ("でし", AUX, "です", "連用形"), ("た", AUX, "た", "基本形")], "見る", 7),
+    ([("終わり", "動詞", "終わる", "連用形"), ("だ", AUX, "だ", "基本形")], "終わる", 3),
+    ([("可愛い", "形容詞", "可愛い", "基本形"), ("です", AUX, "です", "基本形")], "可愛い", 3),
+    ([("嫌がっ", "動詞", "嫌がる", "連用タ接続"), ("た", AUX, "た", "基本形"), ("じゃん", AUX, "じゃん", "基本形")], "嫌がる", 4),
+):
+    assert (expr, 0, end) in find_in_tokens(ipadic(*parts), {expr}, 9), (expr, find_in_tokens(ipadic(*parts), {expr}, 9))
+
+# Nadeshiko keeps the な of 天才的な in the word's token; the past だ of 込んだ is the verb's
+from nadeshiko_candidates import find_word  # noqa: E402
+
+assert find_word([{"s": "天才的な", "d": "天才的", "b": 0, "e": 4}], "天才的") == (0, 3)
+assert find_word([{"s": "込んだ", "d": "込む", "b": 0, "e": 3}], "込む") == (0, 3)
 
 print("ALL i+1 SENTENCE MATCHER TESTS PASSED!")

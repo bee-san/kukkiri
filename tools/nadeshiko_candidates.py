@@ -52,6 +52,8 @@ PACE = 2.0
 # and those of them it doesn't (`posLabel`).
 CONTENT = {"noun", "verb", "adj", "adv", "conj", "exp"}
 NOT_WORDS = {"Proper noun", "Numeric", "Pronoun", "Suffix"}
+# Forms of だ Nadeshiko keeps in the token of the word they follow, though they're said after it: 天才的な
+COPULA = {"な", "だ", "です", "なら", "で"}
 
 
 def search(expr: str, key: str) -> dict:
@@ -121,7 +123,9 @@ def find_word(tokens: list[dict], expr: str) -> tuple[int, int] | None:
             if i == j and (label in ("Numeric", "Suffix") or (label == "Proper noun" and len(expr) == 1)):
                 continue
             if expr in (text, as_base):
-                return first["b"], tokens[j]["e"]
+                last = tokens[j]
+                tail = last["s"][len(last["d"]):] if last["s"].startswith(last["d"]) else ""
+                return first["b"], last["e"] - len(tail) if tail in COPULA else last["e"]
     return None
 
 
