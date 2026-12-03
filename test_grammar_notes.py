@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
-from grammar_notes import grammar_pieces, uncovered
+from grammar_notes import grammar_pieces, inside, uncovered
 
 
 def line(*parts: tuple) -> list[dict]:
@@ -48,5 +48,15 @@ assert names(grammar_pieces(tokens, [], "", {"はず"})) == [("だ", "だ")]
 piece = {"start": 2, "end": 6, "surface": "てしまう", "expression": "てしまう"}
 assert uncovered([piece], [{"start": 0, "end": 3}]) == [piece | {"start": 3, "end": 6, "surface": "しまう"}]
 assert uncovered([piece], [{"start": 2, "end": 6}]) == []
+
+# 6. A piece is told the taught kana words it is part of, where they start and end on word
+#    boundaries: the から of これから, once これから is taught
+tokens = line(("朝ご飯", "朝ご飯", ("名詞", "普通名詞"), "*"), ("は", "は", ("助詞", "係助詞"), "*"),
+              ("これ", "これ", ("代名詞", "*"), "*"), ("から", "から", ("助詞", "格助詞"), "*"))
+kara = {"start": 6, "end": 8}
+assert inside(kara, "朝ご飯はこれから", tokens, {"これから"}) == ["これから"]
+assert inside(kara, "朝ご飯はこれから", tokens, set()) == []
+# …but not a word that only shows up across a word's middle: the はこ of はこれ
+assert inside({"start": 3, "end": 4}, "朝ご飯はこれから", tokens, {"はこ"}) == []
 
 print("ALL GRAMMAR NOTE TESTS PASSED!")

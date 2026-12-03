@@ -399,7 +399,8 @@ python3 tools/sentence_overrides.py --curriculum build/curriculum_i1_kana.json -
 
 # 5. Give every piece of grammar the word count leaves out (particles, endings, helper verbs,
 #    prefixes and suffixes) a short note on the card, asked of a model on OpenRouter once and
-#    kept in data/grammar_notes.json
+#    kept in data/grammar_notes.json. It first rewrites the dictionary's notes for their sentence,
+#    and drops a note on part of a word already taught (the から of これから)
 python3 tools/grammar_notes.py --curriculum build/curriculum_i1_kana.json
 ```
 
