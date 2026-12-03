@@ -388,6 +388,7 @@ python3 tools/kana_cards.py --out build/curriculum_kana.json
 #    as candidates first; --max-defer-levels holds a word back until its sentence is i+1
 python3 tools/telly_candidates.py --count-kana --curriculum build/curriculum_kana.json --out data/i1_candidates_kana.jsonl
 python3 tools/sentence_overrides.py --write-candidates data/i1_candidates_hand.jsonl \
+  --overrides data/i1_overrides.json data/i1_overrides_kana.json \
   --sentences data/i1_candidates.jsonl data/i1_candidates_nadeshiko.jsonl data/i1_candidates_kana.jsonl
 python3 tools/apply_i1_sentences.py --curriculum build/curriculum_kana.json --count-kana --max-defer-levels 10 \
   --sentences data/i1_candidates_hand.jsonl data/i1_candidates_kana.jsonl --out build/curriculum_i1_kana.json
@@ -397,9 +398,16 @@ python3 tools/apply_i1_sentences.py --curriculum build/curriculum_kana.json --co
 python3 tools/check_audio.py --curriculum build/curriculum_i1_kana.json --sentences data/i1_candidates_kana.jsonl \
   --openrouter microsoft/mai-transcribe-2 --out data/i1_rejected_kana.json
 
-# 4. Put back hand-chosen sentences only on cards that kept them, then steps 7–10 with
-#    --curriculum build/curriculum_i1_kana.json
-python3 tools/sentence_overrides.py --curriculum build/curriculum_i1_kana.json --if-kept
+#    Neither IPADIC nor Sudachi can tell which of the kana words that sound alike a line says
+#    (ひく "run over", or the ひく of 風邪ひく), so a model on OpenRouter checks each kana card's line.
+#    Run step 2 again with --reject-lines data/i1_rejected_lines.json, until none fail
+python3 tools/check_sense.py --curriculum build/curriculum_i1_kana.json
+
+# 4. Put back hand-chosen sentences and translations only on cards that kept them, then steps
+#    7–10 with --curriculum build/curriculum_i1_kana.json. data/i1_overrides_kana.json holds this
+#    deck's own, which take the place of the main deck's
+python3 tools/sentence_overrides.py --curriculum build/curriculum_i1_kana.json --if-kept \
+  --overrides data/i1_overrides.json data/i1_overrides_kana.json
 
 # 5. Give every piece of grammar the word count leaves out (particles, endings, helper verbs,
 #    prefixes and suffixes) a short note on the card, asked of a model on OpenRouter once and

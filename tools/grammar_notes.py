@@ -149,8 +149,8 @@ Reply with only a JSON object mapping each card's "id" to an object mapping each
 {"name": ..., "note": ...} or {"skip": true}, and nothing else."""
 
 
-def ask(model: str, key: str, batch: list[dict]) -> dict:
-    body = json.dumps({"model": model, "messages": [{"role": "system", "content": SYSTEM},
+def ask(model: str, key: str, batch: list[dict], system: str = SYSTEM) -> dict:
+    body = json.dumps({"model": model, "messages": [{"role": "system", "content": system},
                                                      {"role": "user", "content": json.dumps(batch, ensure_ascii=False)}]})
     request = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", data=body.encode(),
                                      headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})

@@ -94,21 +94,25 @@ def override_candidates(overrides: dict[str, dict], candidates: list[dict]) -> l
 def main() -> None:
     parser = argparse.ArgumentParser(description="Put hand-chosen sentences and word explanations over the matcher's.")
     parser.add_argument("--curriculum", type=Path, default=Path("build/curriculum_i1.json"), help="Updated in place")
-    parser.add_argument("--overrides", type=Path, default=Path("data/i1_overrides.json"))
+    parser.add_argument("--overrides", type=Path, nargs="+", default=[Path("data/i1_overrides.json")], help="One or more, put on in turn. As candidates, a later file's sentences come first")
     parser.add_argument("--if-kept", action="store_true", help="Put a whole sentence back only where the card kept it; elsewhere only its picture")
     parser.add_argument("--write-candidates", type=Path, default=None, help="Instead, write the hand-chosen sentences here as candidates")
     parser.add_argument("--sentences", type=Path, nargs="*", default=[], help="With --write-candidates: the candidate files whose words they take")
     args = parser.parse_args()
 
-    overrides = json.loads(args.overrides.read_text(encoding="utf-8"))
+    files = [json.loads(path.read_text(encoding="utf-8")) for path in args.overrides]
     if args.write_candidates:
         candidates = [json.loads(line) for path in args.sentences for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-        rows = override_candidates(overrides, candidates)
+        # A later file's sentences come first, so they win where the matcher finds two as good.
+        rows = [row for overrides in reversed(files) for row in override_candidates(overrides, candidates)]
         args.write_candidates.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
         print(f"Wrote {len(rows)} hand-chosen sentences, {sum('Words' in r for r in rows)} with their words, to {args.write_candidates}")
         return
     curriculum = json.loads(args.curriculum.read_text(encoding="utf-8"))
-    counts = apply_overrides(curriculum, overrides, if_kept=args.if_kept)
+    counts = {"replaced": 0, "added to": 0, "skipped": 0}
+    for overrides in files:
+        for what, n in apply_overrides(curriculum, overrides, if_kept=args.if_kept).items():
+            counts[what] += n
     count_fields(curriculum)
     args.curriculum.write_text(json.dumps(curriculum, ensure_ascii=False), encoding="utf-8")
     print(f"{counts['replaced']} sentences replaced, {counts['added to']} added to")

@@ -369,6 +369,7 @@ def main() -> None:
     parser.add_argument("--no-reorder", action="store_true", help="Keep exact vocab order; only pick best i+1 sentence per slot")
     parser.add_argument("--max-defer-levels", type=int, default=2, help="How many levels a word may be held back for a strict i+1 sentence")
     parser.add_argument("--reject", type=Path, default=None, help="A list of audio files to keep off cards, as tools/check_audio.py writes")
+    parser.add_argument("--reject-lines", type=Path, default=None, help="Lines that say another word than their card's, as [word, sentence] pairs, as tools/check_sense.py writes")
     parser.add_argument("--grammar-dict", type=Path, default=None, help="Path to Bee's grammar_search_en.json (auto-used if data/grammar_search_en.json exists)")
     parser.add_argument("--no-grammar", action="store_true", help="Skip grammar breakdown matching and JLPT tie-breaking")
     parser.add_argument("--count-kana", action="store_true", help="Count the words a sentence writes in kana too, read by both IPADIC and Sudachi (needs fugashi, ipadic, sudachipy and sudachidict_core)")
@@ -382,6 +383,9 @@ def main() -> None:
             expr: [c for c in rows if not rejected.intersection(SOUND_RE.findall(c.get("SentenceAudio") or ""))]
             for expr, rows in cands.items()
         }
+    if args.reject_lines:
+        wrong = {tuple(pair) for pair in json.loads(args.reject_lines.read_text(encoding="utf-8"))}
+        cands = {expr: [c for c in rows if (expr, c.get("Sentence") or "") not in wrong] for expr, rows in cands.items()}
     grammar_matcher = None
     if not args.no_grammar:
         gpath = args.grammar_dict or (DEFAULT_GRAMMAR_INDEX if DEFAULT_GRAMMAR_INDEX.is_file() else None)
