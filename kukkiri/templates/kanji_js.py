@@ -452,8 +452,14 @@ SHARED_KWK_CORE_JS = (
     var canEdit = Boolean(window.__kukkiriGateActive && typeof window.pycmd === "function");
     var curText = (body.innerText || body.textContent || "").replace(/\r\n/g, "\n").trim();
 
+    function notifyPnoteFocus(on) {
+      if (!canEdit) return;
+      try { window.pycmd("kukkiri_pnote_focus:" + (on ? "1" : "0")); } catch (e) {}
+    }
+
     function syncView() {
       var hasVal = Boolean(curText);
+      notifyPnoteFocus(false);
       sec.style.display = hasVal ? "block" : "none";
       body.style.display = "block";
       body.textContent = curText;
@@ -471,6 +477,8 @@ SHARED_KWK_CORE_JS = (
       editor.style.display = "block";
       ta.value = curText;
       if (statusEl) statusEl.textContent = "";
+      notifyPnoteFocus(true);
+      try { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {}
       setTimeout(function () { try { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {} }, 20);
     }
 
@@ -486,6 +494,8 @@ SHARED_KWK_CORE_JS = (
 
     if (ta && !ta.__kwkBound) {
       ta.__kwkBound = true;
+      ta.addEventListener("focus", function () { notifyPnoteFocus(true); });
+      ta.addEventListener("blur", function () { notifyPnoteFocus(false); });
       ["keydown", "keyup", "keypress"].forEach(function (evName) {
         ta.addEventListener(evName, function (ev) {
           ev.stopPropagation();

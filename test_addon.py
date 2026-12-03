@@ -194,6 +194,7 @@ class TestKukkiriGateAddonRealAnki(unittest.TestCase):
             gui_hooks.sync_did_finish,
             gui_hooks.reviewer_will_end,
             gui_hooks.state_shortcuts_will_change,
+            gui_hooks.reviewer_did_show_question,
             anki_hooks.note_will_flush,
         ]
         self._saved_hooks = [list(h._hooks) for h in self._hook_objs]
@@ -484,6 +485,72 @@ class TestKukkiriGateAddonRealAnki(unittest.TestCase):
                 (True, None),
             )
             self.mw.col = self.col
+
+    def test_typing_shortcut_guard_blocks_anki_single_key_shortcuts(self) -> None:
+        """Qt6 WA_InputMethodEnabled lag must never let typed letters (e.g. 'o') trigger Anki QShortcuts."""
+        from aqt.qt import QEvent, QKeyEvent, QKeySequence, QShortcut, Qt, QWidget
+
+        load_failures: list[str] = []
+        with patch.object(aqt_addons, "showText", side_effect=lambda txt, **kw: load_failures.append(str(txt))):
+            self.mw.addonManager.loadAddons()
+        self.assertEqual(load_failures, [])
+        mod = sys.modules["kukkiri_gate"]
+
+        web = QWidget(self.mw)
+        self.mw.web = web
+        self.mw.app = SimpleNamespace(focusWidget=lambda: web)
+        self.mw.reviewer.state = "question"
+        self.mw.reviewer.typeCorrect = "day"
+        self.mw.state = "review"
+
+        def override(key, text, mods=Qt.KeyboardModifier.NoModifier) -> bool:
+            ev = QKeyEvent(QEvent.Type.ShortcutOverride, key, mods, text)
+            ev.ignore()
+            QApplication.sendEvent(web, ev)
+            return ev.isAccepted()
+
+        k1_card = self.col.get_card(self.col.find_cards('tag:kukkiri::kanji "Kanji:日"')[0])
+        basic_card = self.col.get_card(self.col.find_cards('deck:"Default"')[0])
+
+        # Kukkiri typed Question: plain letters/space/digits are swallowed for the input box
+        gui_hooks.card_will_show('<input type=text id=typeans>', k1_card, "reviewQuestion")
+        self.assertTrue(override(Qt.Key.Key_O, "o"))
+        self.assertTrue(override(Qt.Key.Key_O, "O", Qt.KeyboardModifier.ShiftModifier))
+        self.assertTrue(override(Qt.Key.Key_E, "e"))
+        self.assertTrue(override(Qt.Key.Key_Space, " "))
+        self.assertTrue(override(Qt.Key.Key_1, "1"))
+        # Enter (submit), Esc, Ctrl+ combos and F-keys still reach Anki
+        self.assertFalse(override(Qt.Key.Key_Return, "\r"))
+        self.assertFalse(override(Qt.Key.Key_Escape, "\x1b"))
+        self.assertFalse(override(Qt.Key.Key_D, "\x04", Qt.KeyboardModifier.ControlModifier))
+        self.assertFalse(override(Qt.Key.Key_F5, ""))
+
+        # Answer side: shortcuts work normally unless PersonalNotes editor is focused
+        self.mw.reviewer.state = "answer"
+        gui_hooks.card_will_show("<div>A</div>", k1_card, "reviewAnswer")
+        self.assertFalse(override(Qt.Key.Key_O, "o"))
+        gui_hooks.webview_did_receive_js_message((False, None), "kukkiri_pnote_focus:1", self.mw.reviewer)
+        self.assertTrue(override(Qt.Key.Key_O, "o"))
+        gui_hooks.webview_did_receive_js_message((False, None), "kukkiri_pnote_focus:0", self.mw.reviewer)
+        self.assertFalse(override(Qt.Key.Key_O, "o"))
+
+        # Focus moved off the webview (e.g. Esc) -> shortcuts work
+        self.mw.reviewer.state = "question"
+        gui_hooks.card_will_show('<input type=text id=typeans>', k1_card, "reviewQuestion")
+        self.mw.app = SimpleNamespace(focusWidget=lambda: self.mw)
+        self.assertFalse(override(Qt.Key.Key_O, "o"))
+        self.mw.app = SimpleNamespace(focusWidget=lambda: web)
+
+        # Non-Kukkiri notetype (e.g. other decks) is never touched
+        gui_hooks.card_will_show("<div>B</div>", basic_card, "reviewQuestion")
+        self.mw.reviewer.typeCorrect = None
+        self.assertFalse(override(Qt.Key.Key_O, "o"))
+
+        # Leaving the reviewer clears state
+        gui_hooks.card_will_show('<input type=text id=typeans>', k1_card, "reviewQuestion")
+        self.mw.state = "deckBrowser"
+        self.assertFalse(override(Qt.Key.Key_O, "o"))
+        self.assertIsNotNone(mod._SHORTCUT_GUARD)
 
     def test_number_keys_pick_on_twin_picker_front(self) -> None:
         """On a Twin Picker front, 1–6 pick a kanji; elsewhere they keep Anki's own action."""

@@ -10,7 +10,17 @@ from pathlib import Path
 
 from aqt import gui_hooks, mw
 from anki import hooks as anki_hooks
-from aqt.qt import QAction, QInputDialog, QMenu, QTimer, qconnect
+from aqt.qt import (
+    QAction,
+    QEvent,
+    QInputDialog,
+    QKeyEvent,
+    QMenu,
+    QObject,
+    Qt,
+    QTimer,
+    qconnect,
+)
 from aqt.utils import showInfo, tooltip
 
 from .gate_engine import (
@@ -36,12 +46,109 @@ _CFG_CACHE: dict | None = None
 _FONT_BUNDLE_CACHE: tuple[str, str, str] | None = None  # (css_rules, pool_json, pkg)
 _HOISTED_CSS: dict[str, int] = {}  # nt_name -> hash(css_body) hoisted into reviewer <head>
 _HOISTED_LIBS: set[str] = set()  # shared JS library blocks already evaluated in reviewer window
+_ACTIVE_KUKKIRI_CARD: bool = False
+_ACTIVE_TYPED_QUESTION: bool = False
+_PNOTE_EDITING: bool = False
+_SHORTCUT_GUARD: QObject | None = None
 
 _STYLE_TAG_RE = re.compile(r"<style\b[^>]*>(.*?)</style>", re.S | re.I)
 _LIB_BLOCK_RE = re.compile(
     r"/\*__KWK_LIB_START:([a-z0-9_]+)__\*/.*?/\*__KWK_LIB_END:\1__\*/", re.S
 )
 _KUKKIRI_HOIST_NTS = ("kukkiri_kanji", "kukkiri_vocab")
+
+
+def _is_typing_shortcut_override(ev: QKeyEvent) -> bool:
+    """Return True when a ShortcutOverride key event is a plain typing key meant for an input box."""
+    mods = ev.modifiers()
+    if mods & (
+        Qt.KeyboardModifier.ControlModifier
+        | Qt.KeyboardModifier.AltModifier
+        | Qt.KeyboardModifier.MetaModifier
+    ):
+        return False
+    key = ev.key()
+    if key in (
+        Qt.Key.Key_Escape,
+        Qt.Key.Key_Return,
+        Qt.Key.Key_Enter,
+        Qt.Key.Key_Tab,
+        Qt.Key.Key_Backtab,
+    ):
+        return False
+    if Qt.Key.Key_F1 <= key <= Qt.Key.Key_F35:
+        return False
+    txt = ev.text()
+    if txt and txt.isprintable():
+        return True
+    return key in (Qt.Key.Key_Space, Qt.Key.Key_Backspace, Qt.Key.Key_Delete)
+
+
+def _should_guard_typing_shortcut() -> bool:
+    """Return True while the live reviewer webview is focused on an active Kukkiri typing box."""
+    if not mw or getattr(mw, "state", None) != "review":
+        return False
+    if not _ACTIVE_KUKKIRI_CARD:
+        return False
+    rev = getattr(mw, "reviewer", None)
+    web = getattr(mw, "web", None)
+    if not rev or not web:
+        return False
+    rev_state = getattr(rev, "state", None)
+    if rev_state == "question":
+        if not _ACTIVE_TYPED_QUESTION:
+            return False
+    elif rev_state == "answer":
+        if not _PNOTE_EDITING:
+            return False
+    else:
+        return False
+    app = getattr(mw, "app", None)
+    fw = app.focusWidget() if app else None
+    if fw is None:
+        return False
+    fp = web.focusProxy()
+    return fw is web or (fp is not None and fw is fp)
+
+
+class _KukkiriTypingShortcutGuard(QObject):
+    """Prevent Qt6 QWebEngineView WA_InputMethodEnabled IPC lag from leaking typing keys to Anki QShortcuts."""
+
+    def eventFilter(self, obj, ev) -> bool:
+        if ev is None or ev.type() != QEvent.Type.ShortcutOverride:
+            return False
+        if not isinstance(ev, QKeyEvent):
+            return False
+        if not _should_guard_typing_shortcut():
+            return False
+        if _is_typing_shortcut_override(ev):
+            ev.accept()
+            return True
+        return False
+
+
+def _ensure_shortcut_guard() -> None:
+    """Ensure the typing ShortcutOverride guard is attached to mw.web and its current focusProxy."""
+    global _SHORTCUT_GUARD
+    web = getattr(mw, "web", None) if mw else None
+    if web is None:
+        return
+    if _SHORTCUT_GUARD is None:
+        # Parentless on purpose: kept alive by this module global.
+        _SHORTCUT_GUARD = _KukkiriTypingShortcutGuard()
+    web.removeEventFilter(_SHORTCUT_GUARD)
+    web.installEventFilter(_SHORTCUT_GUARD)
+    fp = web.focusProxy()
+    if fp is not None:
+        fp.removeEventFilter(_SHORTCUT_GUARD)
+        fp.installEventFilter(_SHORTCUT_GUARD)
+
+
+def _clear_typing_state() -> None:
+    global _ACTIVE_KUKKIRI_CARD, _ACTIVE_TYPED_QUESTION, _PNOTE_EDITING
+    _ACTIVE_KUKKIRI_CARD = False
+    _ACTIVE_TYPED_QUESTION = False
+    _PNOTE_EDITING = False
 
 
 def _reset_hoist_cache() -> None:
@@ -142,6 +249,7 @@ def _on_webview_will_set_content(web_content, context) -> None:
     reviewer = getattr(mw, "reviewer", None) if mw else None
     if reviewer is not None and context is reviewer:
         _reset_hoist_cache()
+        _ensure_shortcut_guard()
 
 
 def _disable_hoisted_kukkiri_css_script() -> str:
@@ -195,6 +303,7 @@ def _hoist_kukkiri_assets(text: str, nt_name: str) -> tuple[str, str]:
 
 def _inject_kukkiri_fonts(text: str, card, kind: str) -> str:
     """Inject lazy font config, PersonalNotes bridge flag, and Desktop reviewer CSS/JS hoisting."""
+    global _ACTIVE_KUKKIRI_CARD, _ACTIVE_TYPED_QUESTION, _PNOTE_EDITING
     try:
         nt = card.note_type()
         nt_name = nt["name"] if nt else ""
@@ -202,9 +311,18 @@ def _inject_kukkiri_fonts(text: str, card, kind: str) -> str:
         return text
     is_live_review = kind in ("reviewQuestion", "reviewAnswer")
     if nt_name not in _KUKKIRI_HOIST_NTS:
-        if is_live_review and _HOISTED_CSS:
-            return _disable_hoisted_kukkiri_css_script() + text
+        if is_live_review:
+            _clear_typing_state()
+            if _HOISTED_CSS:
+                return _disable_hoisted_kukkiri_css_script() + text
         return text
+
+    if is_live_review:
+        _PNOTE_EDITING = False
+        _ACTIVE_KUKKIRI_CARD = True
+        rev = getattr(mw, "reviewer", None) if mw else None
+        _ACTIVE_TYPED_QUESTION = kind == "reviewQuestion" and bool(getattr(rev, "typeCorrect", None))
+        _ensure_shortcut_guard()
 
     cfg = _get_cfg()
     css_str, pool_json = _get_font_bundle()
@@ -241,8 +359,17 @@ def _inject_kukkiri_fonts(text: str, card, kind: str) -> str:
 
 
 def _on_js_message(handled: tuple[bool, object], message: str, context) -> tuple[bool, object]:
-    """Handle inline 1-click PersonalNotes saves from the live reviewer webview only."""
-    if not isinstance(message, str) or not message.startswith("kukkiri_save_pnote:"):
+    """Handle inline PersonalNotes saves & typing-guard focus state from the live reviewer webview."""
+    global _PNOTE_EDITING
+    if not isinstance(message, str):
+        return handled
+    if message in ("kukkiri_pnote_focus:1", "kukkiri_pnote_focus:0"):
+        if context is getattr(mw, "reviewer", None):
+            _PNOTE_EDITING = message.endswith(":1") and _ACTIVE_KUKKIRI_CARD
+            if _PNOTE_EDITING:
+                _ensure_shortcut_guard()
+        return (True, None)
+    if not message.startswith("kukkiri_save_pnote:"):
         return handled
     if context is not mw.reviewer or not mw.col or not mw.reviewer or not mw.reviewer.card:
         return (True, None)
@@ -483,6 +610,11 @@ def _on_auto_hook(*_args, **_kwargs) -> None:
         run_sync(silent=True, sync_pnotes=True)
 
 
+def _on_reviewer_did_show_question(*_args, **_kwargs) -> None:
+    if _ACTIVE_KUKKIRI_CARD:
+        _ensure_shortcut_guard()
+
+
 _PICKER_KEYS = "123456"  # the Twin Picker shows the kanji and up to 5 twins
 
 
@@ -522,6 +654,7 @@ def _on_state_shortcuts_will_change(state: str, shortcuts: list) -> None:
 
 
 def _on_reviewer_will_end(*_args, **_kwargs) -> None:
+    _clear_typing_state()
     _reset_hoist_cache()
     cfg = _get_cfg()
     if cfg.get("auto_sync_on_review_end", True):
@@ -590,6 +723,7 @@ def _register_web_exports() -> None:
 
 def _setup_menu() -> None:
     _register_web_exports()
+    _ensure_shortcut_guard()
     menu = QMenu("Kukkiri Gate", mw)
 
     act_sync = QAction("Sync Kanji Unlocks Now", mw)
@@ -632,6 +766,7 @@ gui_hooks.main_window_did_init.append(_setup_menu)
 gui_hooks.webview_will_set_content.append(_on_webview_will_set_content)
 gui_hooks.card_will_show.append(_inject_kukkiri_fonts)
 gui_hooks.webview_did_receive_js_message.append(_on_js_message)
+gui_hooks.reviewer_did_show_question.append(_on_reviewer_did_show_question)
 gui_hooks.profile_did_open.append(_on_auto_hook)
 gui_hooks.sync_did_finish.append(_on_auto_hook)
 gui_hooks.reviewer_will_end.append(_on_reviewer_will_end)

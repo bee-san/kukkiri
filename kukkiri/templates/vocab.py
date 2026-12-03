@@ -641,9 +641,15 @@ VOCAB_BACK = (
   var canEditPnote = Boolean(window.__kukkiriGateActive && typeof window.pycmd === "function");
   var curPnote = pnoteBody ? (pnoteBody.innerText || pnoteBody.textContent || "").replace(/\r\n/g, "\n").trim() : "";
 
+  function notifyPnoteFocus(on) {
+    if (!canEditPnote) return;
+    try { window.pycmd("kukkiri_pnote_focus:" + (on ? "1" : "0")); } catch (e) {}
+  }
+
   function syncPnoteView() {
     if (!pnoteSec || !pnoteBody) return;
     var hasVal = Boolean(curPnote);
+    notifyPnoteFocus(false);
     pnoteSec.style.display = hasVal ? "block" : "none";
     pnoteBody.style.display = "block";
     pnoteBody.textContent = curPnote;
@@ -658,6 +664,8 @@ VOCAB_BACK = (
     if (pnoteEditBtn) pnoteEditBtn.style.display = "none";
     pnoteEditor.style.display = "block";
     pnoteTa.value = curPnote;
+    notifyPnoteFocus(true);
+    try { pnoteTa.focus(); pnoteTa.setSelectionRange(pnoteTa.value.length, pnoteTa.value.length); } catch (e) {}
     setTimeout(function () { try { pnoteTa.focus(); pnoteTa.setSelectionRange(pnoteTa.value.length, pnoteTa.value.length); } catch (e) {} }, 20);
   }
 
@@ -673,6 +681,8 @@ VOCAB_BACK = (
 
   if (pnoteTa && !pnoteTa.__kvBound) {
     pnoteTa.__kvBound = true;
+    pnoteTa.addEventListener("focus", function () { notifyPnoteFocus(true); });
+    pnoteTa.addEventListener("blur", function () { notifyPnoteFocus(false); });
     ["keydown", "keyup", "keypress"].forEach(function (evName) {
       pnoteTa.addEventListener(evName, function (ev) {
         ev.stopPropagation();

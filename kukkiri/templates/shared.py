@@ -215,6 +215,9 @@ SHARED_FONT_JS = r"""/*__KWK_LIB_START:font__*/
       fBtn.title = on ? "Font shuffle: ON (click to disable)" : "Font shuffle: OFF (click to enable)";
     }
     sync();
+    fBtn.addEventListener("mousedown", function (ev) {
+      ev.preventDefault();
+    });
     fBtn.addEventListener("click", function () {
       setEnabled(!isEnabled());
       applyFront(selectors);
@@ -245,6 +248,25 @@ SHARED_FONT_JS = r"""/*__KWK_LIB_START:font__*/
 SHARED_TYPEANS_JS = r"""/*__KWK_LIB_START:typeans__*/
 (function () {
   if (window.__kwkBindTypeInput) return;
+
+  if (!window.__kwkTypeKeyGuard && typeof document !== "undefined") {
+    window.__kwkTypeKeyGuard = true;
+    document.addEventListener("keydown", function (ev) {
+      if (ev.ctrlKey || ev.altKey || ev.metaKey || ev.isComposing) return;
+      if (!ev.key || ev.key.length !== 1) return;
+      var inp = document.getElementById("typeans");
+      if (!inp || inp.tagName !== "INPUT" || inp.disabled || inp.readOnly) return;
+      var q = document.getElementById("qa");
+      if (q && q.hasAttribute("inert")) return;
+      var act = document.activeElement;
+      if (act === inp) return;
+      if (act && (act.tagName === "INPUT" || act.tagName === "TEXTAREA" || act.isContentEditable)) return;
+      try { inp.focus(); } catch (e) {}
+      if (inp.__tmw && /^[a-zA-Z\s'-]$/.test(ev.key)) {
+        window.__kwkLastRaw = (window.__kwkLastRaw || "") + ev.key;
+      }
+    }, true);
+  }
 
   window.__kwkBindTypeInput = function (opts) {
     if (typeof document === "undefined") return null;
@@ -312,9 +334,16 @@ SHARED_TYPEANS_JS = r"""/*__KWK_LIB_START:typeans__*/
       });
     }
 
-    var qa = document.getElementById("qa");
-    if (!qa || !qa.hasAttribute("inert")) {
+    function focusInput() {
+      if (!input.isConnected) return;
+      var qa = document.getElementById("qa");
+      if (qa && qa.hasAttribute("inert")) return;
       try { input.focus(); } catch (e) {}
+    }
+    if (Array.isArray(window.onShownHook)) {
+      window.onShownHook.push(focusInput);
+    } else {
+      focusInput();
     }
     return input;
   };
