@@ -3,8 +3,9 @@
 A deck built again must update the notes of an earlier import, not add them again.
 
 Builds a small deck twice, the second time with a sentence and a word more, imports
-both into an empty collection, and checks every note is there once. Needs `anki`, as
-`build_apkg.py` does.
+both into an empty collection, and checks every note is there once. Then checks that
+`tools/install_deck.py` imports a third build without losing what a plain import takes off
+each note. Needs `anki`, as `build_apkg.py` does.
 """
 
 import copy
@@ -44,6 +45,9 @@ FIRST = {
 SECOND = copy.deepcopy(FIRST)
 SECOND["items"][3]["sentence"] = "人を<b>見る</b>"
 SECOND["items"].append(vocab("見える", 2, "みえる", "to be visible", "見"))
+# The deck built after that: 見える has a sentence too.
+THIRD = copy.deepcopy(SECOND)
+THIRD["items"][4]["sentence"] = "人が<b>見える</b>"
 
 
 def build(folder: Path, name: str, curriculum: dict) -> Path:
@@ -61,7 +65,9 @@ def notes(col: Collection) -> dict[str, int]:
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent / "addon" / "kukkiri_gate"))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
 import gate_engine
+import install_deck
 
 # 1. An ID is the same in every build, on every machine. These two must never change:
 #    every note of every deck already imported would be added again.
@@ -150,6 +156,27 @@ with tempfile.TemporaryDirectory(prefix="kukkiri_reimport_") as tmp:
         col.update_card(tp_card)
         rep_ret = gate_engine.sync_gate(col)
         assert rep_ret.twin_pickers_retired == 1
+        assert col.get_card(tp_card.id).queue == -1
+
+        # 9. tools/install_deck.py puts back what importing a newer deck takes off each note:
+        #    Kukkiri Gate's tags, the user's own, and the fields a build leaves empty.
+        seen = col.get_note(second[note_guid("vocab", "見える")])
+        seen.tags += [gate_engine.LOCK_TAG, "mine"]
+        col.update_note(seen)
+        own_tags = lambda: {nid: install_deck.own_tags(tags.split()) for nid, tags in col.db.all("SELECT id, tags FROM notes")}
+        tags_before = own_tags()
+        time.sleep(1.2)
+        report = install_deck.install(col, build(Path(tmp), "third", THIRD))
+        assert col.get_note(seen.id)["Sentence"] == "人が<b>見える</b>"
+        # The import did take them off: Gate's tag on 見える and on the retired Twin Picker, and "mine"...
+        assert report["tags put back"].keys() >= {gate_engine.LOCK_TAG, gate_engine.TWIN_RETIRED_TAG, "mine"}, report
+        # ...and every note has its own tags again, and the fields set on 見 and 人.
+        assert own_tags() == tags_before
+        assert report["fields put back"] == {"EnableTwinPicker": 1, "PersonalNotes": 1}, report
+        assert col.get_note(kn2.id)["EnableTwinPicker"] == "1"
+        assert col.get_note(second[note_guid("kanji", "人")])["PersonalNotes"] == "Two legs walking — person!"
+        # No note was added, and no card lost its place: the retired Twin Picker is still suspended.
+        assert report["new notes"] == 0 and report["cards rescheduled"] == 0, report
         assert col.get_card(tp_card.id).queue == -1
     finally:
         col.close()

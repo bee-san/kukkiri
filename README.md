@@ -367,6 +367,10 @@ python3 tools/even_volume.py
 
 # 10. Build your own deck into build/, which git ignores
 python3 build_apkg.py --curriculum build/curriculum_i1.json --media-dir data/media --out build/Kukkiri-i1.apkg
+
+# 11. Put a newer build into Anki, with Anki closed. Importing it in Anki itself takes off the
+#     tags Kukkiri Gate set, and the words it had locked would stay locked
+python3 tools/install_deck.py build/Kukkiri-i1.apkg
 ```
 
 #### A strict i+1 deck that counts kana words
