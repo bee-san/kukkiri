@@ -757,17 +757,19 @@ tr.kukkiri-info.kukkiri-info:hover td { background: none; }
 
 
 def _deck_info(col, cfg: dict) -> str:
-    """The deck's progress for the deck list: cards started, kanji known, levels cleared,
-    new cards left and the finish date."""
+    """The deck's progress for the deck list: cards started, kanji known, the level being
+    learned, new cards left and the finish date."""
     info = compute_level_pace(col, cfg)
     if not info["total_kanji"]:
         return ""
     finish = compute_finish(col, cfg)
     started, left, days = finish["cards_started"], finish["cards_left"], finish["days_left"]
-    percent = 100 * started / (started + left)
+    percent = f"{100 * started / (started + left):.1f}"  # the bar is as wide as the line above it says
+    # The level being learned: the furthest one with a kanji started, or the first
+    level = next((lv for lv in reversed(info["levels"]) if lv["started"]), info["levels"][0])
     stats = [
         (f"{info['total_guru']:,}", f"of {info['total_kanji']:,} kanji known"),
-        (f"{info['last_completed_level']}", "of 60 levels cleared"),
+        (f"Level {level['level']}", f"{level['guru']} of {level['total']} kanji known"),
         (f"{left:,}", f"new {'card' if left == 1 else 'cards'} left"),
     ]
     if left and days is not None:
@@ -777,8 +779,8 @@ def _deck_info(col, cfg: dict) -> str:
     return (
         f'<tr class="kukkiri-info"><td colspan="{_DECK_TABLE_COLUMNS}">{_DECK_INFO_CSS}'
         f'<div class="kk-top"><span class="kk-name">{html.escape(cfg["deck_name"])}</span>'
-        f'<span class="kk-small">{percent:.0f}% of cards started</span></div>'
-        f'<div class="kk-bar" aria-hidden="true"><div style="width: {percent:.1f}%"></div></div>'
+        f'<span class="kk-small">{percent}% of cards started</span></div>'
+        f'<div class="kk-bar" aria-hidden="true"><div style="width: {percent}%"></div></div>'
         f'<div class="kk-stats">{cells}</div></td></tr>'
     )
 
