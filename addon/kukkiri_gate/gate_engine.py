@@ -791,6 +791,7 @@ def compute_finish(col, raw_config: dict[str, Any] | None = None) -> dict[str, A
         days_left = -(-cards_left // per_day)
     return {
         "cards_left": cards_left,
+        "cards_started": len(seen_cids),
         "per_day": per_day,
         "days_left": None if days_left is None else int(days_left),
         # Anki's day, which starts at the rollover hour, so not always the calendar's

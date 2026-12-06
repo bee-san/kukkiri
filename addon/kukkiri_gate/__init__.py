@@ -53,7 +53,8 @@ _HOISTED_LIBS: set[str] = set()  # shared JS library blocks already evaluated in
 _ACTIVE_KUKKIRI_CARD: bool = False
 _ACTIVE_TYPED_QUESTION: bool = False
 _PNOTE_EDITING: bool = False
-_DECK_INFO: str = ""  # the lines under the deck list, as last worked out
+_DECK_INFO: str = ""  # the deck's progress for the deck list, as last worked out
+_DECK_TABLE_COLUMNS = 9  # of Anki's deck table: the name over five, three counts, the gear
 _SHORTCUT_GUARD: QObject | None = None
 
 _STYLE_TAG_RE = re.compile(r"<style\b[^>]*>(.*?)</style>", re.S | re.I)
@@ -719,7 +720,7 @@ def show_level_pace() -> None:
 
 
 def _finish_line(finish: dict) -> str:
-    """What is left of the deck and when it runs out, for the deck list and the pace dialog."""
+    """What is left of the deck and when it runs out, for the pace dialog."""
     left, days = finish["cards_left"], finish["days_left"]
     if left == 0:
         return "No new cards left"
@@ -730,20 +731,60 @@ def _finish_line(finish: dict) -> str:
     return f"{cards} · finish on {day.day} {day:%B %Y}, {days:,} {'day' if days == 1 else 'days'} away"
 
 
+# The deck's progress, as a row at the foot of the deck table, so it sits in the table's own
+# panel in any theme. Colours are Anki's own variables.
+_DECK_INFO_CSS = """
+<style>
+.kukkiri-info td { padding: 14px 6px 4px; text-align: start; }
+/* Anki lights up the row under the pointer, as it does a deck. */
+tr.kukkiri-info.kukkiri-info:hover td { background: none; }
+.kukkiri-info .kk-top { display: flex; justify-content: space-between; align-items: baseline;
+  padding-top: 14px; border-top: 1px solid var(--border); }
+.kukkiri-info .kk-name { font-weight: bold; }
+.kukkiri-info .kk-bar { height: 6px; margin: 8px 0 14px; border-radius: 3px; overflow: hidden;
+  background: var(--border); }
+.kukkiri-info .kk-bar div { height: 100%; min-width: 3px; border-radius: 3px; background: var(--state-review); }
+.kukkiri-info .kk-stats { display: flex; gap: 20px; }
+.kukkiri-info .kk-stats div { flex: 1 1 0; }
+.kukkiri-info .kk-stats b { display: block; font-size: 1.35em; font-weight: 600; white-space: nowrap; }
+.kukkiri-info .kk-small { font-size: .85em; }
+@media (forced-colors: active) {
+  .kukkiri-info .kk-bar { border: 1px solid CanvasText; background: Canvas; }
+  .kukkiri-info .kk-bar div { background: Highlight; }
+}
+</style>
+"""
+
+
 def _deck_info(col, cfg: dict) -> str:
-    """The lines under the deck list: the kanji known, the levels cleared, and when the deck runs out."""
+    """The deck's progress for the deck list: cards started, kanji known, levels cleared,
+    new cards left and the finish date."""
     info = compute_level_pace(col, cfg)
     if not info["total_kanji"]:
         return ""
+    finish = compute_finish(col, cfg)
+    started, left, days = finish["cards_started"], finish["cards_left"], finish["days_left"]
+    percent = 100 * started / (started + left)
+    stats = [
+        (f"{info['total_guru']:,}", f"of {info['total_kanji']:,} kanji known"),
+        (f"{info['last_completed_level']}", "of 60 levels cleared"),
+        (f"{left:,}", f"new {'card' if left == 1 else 'cards'} left"),
+    ]
+    if left and days is not None:
+        day = date.fromtimestamp(finish["finish_on"])
+        stats.append((f"{day.day} {day:%B %Y}", f"finish, {days:,} {'day' if days == 1 else 'days'} away"))
+    cells = "".join(f'<div><b>{value}</b><span class="kk-small">{label}</span></div>' for value, label in stats)
     return (
-        f"<div>{html.escape(cfg['deck_name'])}: {info['total_guru']:,} of {info['total_kanji']:,} kanji known"
-        f" · {info['last_completed_level']} of 60 levels cleared</div>"
-        f"<div>{_finish_line(compute_finish(col, cfg))}</div>"
+        f'<tr class="kukkiri-info"><td colspan="{_DECK_TABLE_COLUMNS}">{_DECK_INFO_CSS}'
+        f'<div class="kk-top"><span class="kk-name">{html.escape(cfg["deck_name"])}</span>'
+        f'<span class="kk-small">{percent:.0f}% of cards started</span></div>'
+        f'<div class="kk-bar" aria-hidden="true"><div style="width: {percent:.1f}%"></div></div>'
+        f'<div class="kk-stats">{cells}</div></td></tr>'
     )
 
 
 def _on_state_did_change(new_state: str, _old_state: str) -> None:
-    """Work the deck list's lines out in the background, since they read the whole review history."""
+    """Work the deck's progress out in the background, since they read the whole review history."""
     if new_state != "deckBrowser" or not mw.col:
         return
     cfg = _get_cfg()
@@ -759,7 +800,7 @@ def _on_state_did_change(new_state: str, _old_state: str) -> None:
 
 
 def _on_deck_browser_will_render_content(deck_browser, content) -> None:
-    content.stats += _DECK_INFO
+    content.tree += _DECK_INFO  # the last rows of the deck table
 
 
 def _register_web_exports() -> None:
