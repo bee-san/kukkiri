@@ -14,6 +14,7 @@ LOCK_TAG = "kukkiri::locked"
 TWIN_REM_TAG = "kukkiri::twin_remediation"
 TWIN_RETIRED_TAG = "kukkiri::twin_retired"
 KNOWN_SKIP_TAG = "kukkiri::known_skip"
+PACE_DAYS = 14  # the finish date goes by the new cards started over this many days
 
 CURATED_GAME_FONTS: list[dict[str, str]] = [
     {
@@ -745,4 +746,53 @@ def compute_level_pace(col, raw_config: dict[str, Any] | None = None) -> dict[st
         "last_completed_level": last_completed_lvl,
         "first_review_ms": first_overall_ms,
         "levels": level_stats,
+    }
+
+
+def compute_finish(col, raw_config: dict[str, Any] | None = None) -> dict[str, Any]:
+    """
+    How many cards of the deck are still new, and how many days they will take at the pace
+    new cards have been started lately.
+
+    A card is left when it is new and either not suspended or locked by the gate: cards
+    suspended by hand or skipped as known are never coming. The pace is the number of cards
+    first answered over the last `PACE_DAYS` whole days (fewer when the deck is younger than
+    that, and today alone on the deck's first day), so days off count against it.
+    """
+    cfg = merge_config(raw_config)
+    deck_name = cfg["deck_name"]
+    cards_left = len(col.find_cards(f'deck:"{deck_name}" is:new (-is:suspended OR tag:{LOCK_TAG})'))
+
+    seen_cids = list(col.find_cards(f'deck:"{deck_name}" -is:new'))
+    firsts: list[int] = []  # when each card was first answered, in seconds
+    for i in range(0, len(seen_cids), 900):
+        chunk = seen_cids[i : i + 900]
+        ph = ",".join("?" for _ in chunk)
+        firsts.extend(
+            int(row[0]) // 1000
+            for row in col.db.all(
+                f"SELECT MIN(id) FROM revlog WHERE ease > 0 AND cid IN ({ph}) GROUP BY cid", *chunk
+            )
+        )
+    per_day = 0.0
+    today_start = col.sched.day_cutoff - 86400
+    if firsts:
+        days = min(PACE_DAYS, -(-(today_start - min(firsts)) // 86400))
+        if days > 0:
+            since, until = today_start - days * 86400, today_start
+        else:
+            days, since, until = 1, today_start, col.sched.day_cutoff
+        per_day = sum(1 for ts in firsts if since <= ts < until) / days
+
+    days_left = None
+    if cards_left == 0:
+        days_left = 0
+    elif per_day > 0:
+        days_left = -(-cards_left // per_day)
+    return {
+        "cards_left": cards_left,
+        "per_day": per_day,
+        "days_left": None if days_left is None else int(days_left),
+        # Anki's day, which starts at the rollover hour, so not always the calendar's
+        "finish_on": None if days_left is None else today_start + int(days_left) * 86400,
     }

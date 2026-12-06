@@ -16,6 +16,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from datetime import date
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -195,6 +196,8 @@ class TestKukkiriGateAddonRealAnki(unittest.TestCase):
             gui_hooks.reviewer_will_end,
             gui_hooks.state_shortcuts_will_change,
             gui_hooks.reviewer_did_show_question,
+            gui_hooks.state_did_change,
+            gui_hooks.deck_browser_will_render_content,
             anki_hooks.note_will_flush,
         ]
         self._saved_hooks = [list(h._hooks) for h in self._hook_objs]
@@ -620,6 +623,60 @@ class TestKukkiriGateAddonRealAnki(unittest.TestCase):
         with patch.object(mod, "showInfo", side_effect=lambda msg, **kw: infos.append(msg)):
             mod.sync_fonts_to_mobile_media()
         self.assertTrue(any("No local game/VN font files found" in m for m in infos), infos)
+
+    def test_deck_list_shows_kanji_known_and_finish_date(self) -> None:
+        self.mw.addonManager.loadAddons()
+        mod = sys.modules["kukkiri_gate"]
+        from kukkiri_gate.gate_engine import compute_finish
+
+        # Nothing answered yet: the cards left, and no date to give
+        total = len(self.col.find_cards('deck:"Kukkiri"'))
+        finish = compute_finish(self.col)
+        self.assertEqual((finish["cards_left"], finish["days_left"]), (total, None))
+        self.assertIn(f"{total} new cards left</div>", mod._deck_info(self.col, mod._get_cfg()))
+
+        # Both of 日's cards were first answered three days ago and 日々 the day before yesterday
+        today_start = self.col.sched.day_cutoff - 86400
+        k1_cards = self.col.get_note(self.col.find_notes('tag:kukkiri::kanji "Kanji:日"')[0]).cards()[:2]
+        v1_card = self.col.get_card(self.col.find_cards('tag:kukkiri::vocab "Expression:日々"')[0])
+        for card, days_ago in ((k1_cards[0], 3), (k1_cards[1], 3), (v1_card, 2)):
+            card.type = card.queue = 2
+            card.ivl = 7
+            self.col.update_card(card)
+            self.col.db.execute(
+                "INSERT INTO revlog VALUES (?, ?, 0, 3, 7, 0, 2500, 3000, 0)",
+                (today_start - days_ago * 86400 + 60) * 1000 + card.ord,
+                card.id,
+            )
+        # A card answered today is no longer left, but today isn't over, so the pace leaves it out
+        k2_cards = self.col.get_note(self.col.find_notes('tag:kukkiri::kanji "Kanji:晴"')[0]).cards()[:2]
+        k2_cards[0].type = k2_cards[0].queue = 1
+        self.col.update_card(k2_cards[0])
+        self.col.db.execute(
+            "INSERT INTO revlog VALUES (?, ?, 0, 3, 0, 0, 2500, 3000, 0)", (today_start + 60) * 1000, k2_cards[0].id
+        )
+        # A card suspended by hand is never coming; one the gate locked is
+        self.col.sched.suspend_cards([k2_cards[1].id])
+        v2_card = self.col.get_card(self.col.find_cards('tag:kukkiri::vocab "Expression:晴れ"')[0])
+        self.col.sched.suspend_cards([v2_card.id])
+        self.col.tags.bulk_add([v2_card.nid], "kukkiri::locked")
+
+        left = total - 5
+        finish = compute_finish(self.col)
+        self.assertEqual(finish["cards_left"], left)
+        self.assertEqual(finish["per_day"], 1)  # three cards over the three whole days
+        self.assertEqual(finish["days_left"], left)
+        self.assertEqual(finish["finish_on"], today_start + left * 86400)
+
+        day = date.fromtimestamp(finish["finish_on"])
+        mod._DECK_INFO = mod._deck_info(self.col, mod._get_cfg())
+        content = SimpleNamespace(stats="")
+        gui_hooks.deck_browser_will_render_content(None, content)
+        self.assertEqual(
+            content.stats,
+            "<div>Kukkiri: 1 of 2 kanji known · 2 of 60 levels cleared</div>"
+            f"<div>{left} new cards left · finish on {day.day} {day:%B %Y}, {left} days away</div>",
+        )
 
 
 if __name__ == "__main__":

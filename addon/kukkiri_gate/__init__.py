@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
+import html
 import json
 import re
 import shutil
 import time
+from datetime import date
 from pathlib import Path
 
 from aqt import gui_hooks, mw
+from aqt.operations import QueryOp
 from anki import hooks as anki_hooks
 from aqt.qt import (
     QAction,
@@ -26,6 +29,7 @@ from aqt.utils import showInfo, tooltip
 from .gate_engine import (
     CURATED_GAME_FONTS,
     CURATED_SYSTEM_FONTS,
+    compute_finish,
     compute_level_pace,
     mark_levels_known,
     merge_config,
@@ -49,6 +53,7 @@ _HOISTED_LIBS: set[str] = set()  # shared JS library blocks already evaluated in
 _ACTIVE_KUKKIRI_CARD: bool = False
 _ACTIVE_TYPED_QUESTION: bool = False
 _PNOTE_EDITING: bool = False
+_DECK_INFO: str = ""  # the lines under the deck list, as last worked out
 _SHORTCUT_GUARD: QObject | None = None
 
 _STYLE_TAG_RE = re.compile(r"<style\b[^>]*>(.*?)</style>", re.S | re.I)
@@ -696,11 +701,8 @@ def show_level_pace() -> None:
         now_ms = int(time.time() * 1000)
         elapsed_days = max(0.1, (now_ms - info["first_review_ms"]) / 86_400_000)
         avg_days = elapsed_days / info["last_completed_level"]
-        rem_days = avg_days * (60 - info["last_completed_level"])
-        eta_str = time.strftime("%b %d, %Y", time.localtime(time.time() + rem_days * 86400))
         lines.append(f"Average pace: {avg_days:.1f} days / level")
-        if info["last_completed_level"] < 60:
-            lines.append(f"Projected Level 60 finish: {eta_str}")
+    lines.append(_finish_line(compute_finish(mw.col, cfg)))
 
     recent = [lv for lv in info["levels"] if lv["started"] > 0][-5:]
     if recent:
@@ -714,6 +716,50 @@ def show_level_pace() -> None:
                 f"  L{lv['level']:02d}: {lv['started']}/{lv['total']} started · {lv['guru']}/{lv['total']} Guru{dur}"
             )
     showInfo("\n".join(lines), title="Kukkiri Gate — Level Pace & ETA")
+
+
+def _finish_line(finish: dict) -> str:
+    """What is left of the deck and when it runs out, for the deck list and the pace dialog."""
+    left, days = finish["cards_left"], finish["days_left"]
+    if left == 0:
+        return "No new cards left"
+    cards = f"{left:,} new {'card' if left == 1 else 'cards'} left"
+    if days is None:
+        return cards
+    day = date.fromtimestamp(finish["finish_on"])
+    return f"{cards} · finish on {day.day} {day:%B %Y}, {days:,} {'day' if days == 1 else 'days'} away"
+
+
+def _deck_info(col, cfg: dict) -> str:
+    """The lines under the deck list: the kanji known, the levels cleared, and when the deck runs out."""
+    info = compute_level_pace(col, cfg)
+    if not info["total_kanji"]:
+        return ""
+    return (
+        f"<div>{html.escape(cfg['deck_name'])}: {info['total_guru']:,} of {info['total_kanji']:,} kanji known"
+        f" · {info['last_completed_level']} of 60 levels cleared</div>"
+        f"<div>{_finish_line(compute_finish(col, cfg))}</div>"
+    )
+
+
+def _on_state_did_change(new_state: str, _old_state: str) -> None:
+    """Work the deck list's lines out in the background, since they read the whole review history."""
+    if new_state != "deckBrowser" or not mw.col:
+        return
+    cfg = _get_cfg()
+
+    def done(text: str) -> None:
+        global _DECK_INFO
+        if text != _DECK_INFO:
+            _DECK_INFO = text
+            if mw.state == "deckBrowser":
+                mw.deckBrowser.refresh()
+
+    QueryOp(parent=mw, op=lambda col: _deck_info(col, cfg), success=done).run_in_background()
+
+
+def _on_deck_browser_will_render_content(deck_browser, content) -> None:
+    content.stats += _DECK_INFO
 
 
 def _register_web_exports() -> None:
@@ -771,4 +817,6 @@ gui_hooks.profile_did_open.append(_on_auto_hook)
 gui_hooks.sync_did_finish.append(_on_auto_hook)
 gui_hooks.reviewer_will_end.append(_on_reviewer_will_end)
 gui_hooks.state_shortcuts_will_change.append(_on_state_shortcuts_will_change)
+gui_hooks.state_did_change.append(_on_state_did_change)
+gui_hooks.deck_browser_will_render_content.append(_on_deck_browser_will_render_content)
 anki_hooks.note_will_flush.append(_on_note_will_flush)
