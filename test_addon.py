@@ -635,7 +635,8 @@ class TestKukkiriGateAddonRealAnki(unittest.TestCase):
         self.assertEqual((finish["cards_left"], finish["days_left"]), (total, None))
         shown = mod._deck_info(self.col, mod._get_cfg())
         self.assertIn(f'<b>{total}</b><span class="kk-small">new cards left</span>', shown)
-        self.assertIn("0% of cards started", shown)
+        self.assertIn("0.0% of cards started", shown)
+        self.assertIn('<b>Level 1</b><span class="kk-small">0 of 1 kanji known</span>', shown)
         self.assertNotIn("finish", shown)
 
         # Both of 日's cards were first answered three days ago and 日々 the day before yesterday
@@ -683,14 +684,14 @@ class TestKukkiriGateAddonRealAnki(unittest.TestCase):
         self.assertEqual(content.stats, "")
         for value, label in (
             ("1", "of 2 kanji known"),
-            ("2", "of 60 levels cleared"),
+            ("Level 2", "0 of 1 kanji known"),  # the furthest level with a kanji started
             (str(left), "new cards left"),
             (f"{day.day} {day:%B %Y}", f"finish, {left} days away"),
         ):
             self.assertIn(f'<b>{value}</b><span class="kk-small">{label}</span>', content.tree)
-        percent = 100 * 4 / (4 + left)
-        self.assertIn(f"{percent:.0f}% of cards started", content.tree)
-        self.assertIn(f'style="width: {percent:.1f}%"', content.tree)
+        percent = f"{100 * 4 / (4 + left):.1f}"
+        self.assertIn(f"{percent}% of cards started", content.tree)
+        self.assertIn(f'style="width: {percent}%"', content.tree)
 
 
 if __name__ == "__main__":
