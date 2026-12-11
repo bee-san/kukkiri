@@ -1048,7 +1048,7 @@ points:
       - cue: This cake is good. Try some! (casual)
         before: このケーキ、おいしいよ。
         answers: [食べてみて]
-        also: [食べてみてよ, 食べてみな, 食べてみなよ, 食べてみたら, 食べてみたら？, 食べてみる]
+        also: [食べてみてよ, 食べてみな, 食べてみなよ, 食べてみたら, 食べてみたら？]
         close:
           - 食べて | Just "eat it"; てみて is "give it a try".
           - 食べてみてください | Right grammar, but the cue asks for casual.
