@@ -159,6 +159,7 @@ def _build_item(item: BuildItem, sents: Sentences) -> dict:
         "also": item.also,
         **({"y": item.why} if item.why else {}),
         **({"n": item.note} if item.note else {}),
+        **({"an": item.also_notes} if item.also_notes else {}),
         **({"cl": [{"t": x.text, "n": x.note} for x in item.close]} if item.close else {}),
         **sents.sound(item.sentence),
         **sents.look(item.sentence),

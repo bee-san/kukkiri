@@ -628,7 +628,7 @@ points:
       - cue: I was supposed to go to Kyoto today, but the trip was cancelled.
         before: 今日は京都に
         answers: [行くはずだった]
-        also: [行く予定だった, 行くことになっていた]
+        also: ['行く予定だった | 予定だった says the same.', '行くことになっていた | ことになっていた says the same: it had been arranged.']
         close:
           - '行くつもりだった | Meant to: your intention.'
           - 行くはずでした | Polite before のに clashes with the plain ending なった.
@@ -636,7 +636,6 @@ points:
           - 行くことになっていました | Polite before のに clashes with the plain ending なった.
         after: のに、旅行が中止になった。
         why: 'はずだった: expected but didn''t happen.'
-        note: 予定だった says the same.
       - cue: Sato is a nurse, so they should know about this.
         before: 佐藤さんは看護師だから、このことは
         answers: [知っているはずだ]
@@ -650,10 +649,9 @@ points:
       - cue: Oh, it's a public holiday today. No wonder the bank's closed.
         before: 今日は祝日か。道理で銀行が
         answers: [閉まっているはずだ]
-        also: [閉まっているはずです, 閉まっているはず, 閉まってるはずだ, 閉まってるはず, 閉まってるはずです, 閉まっているわけだ, 閉まってるわけだ, 閉まっているわけです, 休みのはずだ, 休みのはず, 休みのはずです, 休みなわけだ]
+        also: [閉まっているはずです, 閉まっているはず, 閉まってるはずだ, 閉まってるはず, 閉まってるはずです, '閉まっているわけだ | わけだ also fits: "no wonder".', '閉まってるわけだ | わけだ also fits: "no wonder".', '閉まっているわけです | わけだ also fits: "no wonder".', 休みのはずだ, 休みのはず, 休みのはずです, '休みなわけだ | わけだ also fits: "no wonder".']
         after: 。
         why: 'Once you know the reason (a holiday), the result makes sense: はずだ = no wonder.'
-        note: わけだ says the same.
       - cue: Tanaka's birthday should be tomorrow. I wrote it in my diary.
         before: 田中さんの誕生日は
         answers: [明日のはずだ]
@@ -871,7 +869,7 @@ points:
       - cue: It doesn't look as if this work will be finished by tomorrow.
         before: この仕事は明日までに
         answers: [終わりそうにない]
-        also: [終わりそうもない, 終わりそうにありません, 終わりそうもありません, 終わりそうにないです, 終わりそうもないです, 終わらなさそう, 終わらなそう, 終わらなさそうだ, 終わらなさそうです, 終わりそうにないね, 終わりそうもないね, 終わりそうにないな]
+        also: [終わりそうもない, 終わりそうにありません, 終わりそうもありません, 終わりそうにないです, 終わりそうもないです, 終わらなさそう, 終わらなそう, 終わらなさそうだ, 終わらなさそうです, 終わりそうにないね, 終わりそうもないね, 終わりそうにないな, 終わらなそうだ, 終わらなそうです]
         close:
           - '終わらないそうだ | I hear: a report.'
           - '終わらないかもしれない | Might not: a possibility.'
@@ -1256,20 +1254,19 @@ points:
       - cue: Apparently Mr Kato is leaving the company. (Everyone in the office is saying so.)
         before: 加藤さんは会社を
         answers: [辞めるらしい]
-        also: [辞めるらしいです, 辞めるらしいよ, 辞めるらしいですよ, やめるらしい, 辞めるそうだ, 辞めるそうです, 辞めるそうだよ, 辞めるんだって, 辞めるって]
+        also: [辞めるらしいです, 辞めるらしいよ, 辞めるらしいですよ, やめるらしい, 辞めるそうだ, 辞めるそうです, 辞めるそうだよ, 辞めるんだって, 辞めるって, 辞めるみたい, 辞めるみたいだ, 辞めるみたいです]
         after: 。
         why: 'Plain form ＋ らしい: talk, not vouched for.'
       - cue: There's nobody here. It seems the shop is closed today.
         before: 誰もいないね。この店、今日は
         answers: [休みらしい]
-        also: [休みらしいです, 休みらしいね, 休みみたいだ, 休みみたい, 休みみたいだね, 休みみたいですね, 休みのようだ, 休みのようです, 休みみたいです]
+        also: [休みらしいです, 休みらしいね, '休みみたいだ | みたい is the casual way to say it.', '休みみたい | みたい is the casual way to say it.', '休みみたいだね | みたい is the casual way to say it.', '休みみたいですね | みたい is the casual way to say it.', '休みのようだ | ようだ is the more formal way to say it.', '休みのようです | ようだ is the more formal way to say it.', '休みみたいです | みたい is the casual way to say it.', 閉まっているらしい, 閉まってるらしい]
         close:
           - '休みに違いない | Must be: a conviction.'
           - '休みかもしれない | Might be: only possible.'
           - '休みだそうだ | I hear: a report.'
         after: 。
         why: 'Noun ＋ らしい: inferred from what you see.'
-        note: みたい is casual, ようだ more formal.
       - cue: (It's April.) What a lovely, typically spring-like day.
         before: 今日はとても
         answers: [春らしい]
@@ -1479,7 +1476,7 @@ points:
       - cue: You must be tired, right? Have a little rest.
         before: 疲れた
         answers: [でしょう]
-        also: [でしょ, だろう, だろ, よね, んじゃない, んでしょう, んでしょ, んじゃないですか]
+        also: [でしょ, だろう, だろ, よね, んじゃない, んでしょう, んでしょ, んじゃないですか, んだろう, んだろ]
         after: ？ 少し休んで。
         why: Rising でしょう checks agreement.
       - cue: (talking to yourself) He probably won't come today.
@@ -1510,7 +1507,7 @@ points:
       - cue: That's probably not his umbrella. His is black.
         before: それは彼の傘
         answers: [じゃないでしょう]
-        also: [ではないでしょう, じゃないだろう, ではないだろう, じゃないでしょうね, ではないでしょうね, じゃないだろうね, じゃないと思う, じゃないと思います, ではないと思います]
+        also: [ではないでしょう, じゃないだろう, ではないだろう, じゃないでしょうね, ではないでしょうね, じゃないだろうね, じゃないと思う, じゃないと思います, ではないと思います, ではないと思う]
         close:
           - 'じゃないかもしれない | Might not be: less sure.'
           - 'じゃないはずだ | Shouldn''t be: reckoned, surer.'

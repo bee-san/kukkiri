@@ -178,7 +178,7 @@ points:
       - cue: (Politely) Sorry, what was your name again?
         before: すみません、お名前、何
         answers: [でしたっけ]
-        also: [とおっしゃいましたっけ, と言いましたっけ]
+        also: [とおっしゃいましたっけ, と言いましたっけ, といいましたっけ, とおっしゃるんでしたっけ]
         close:
           - ですか | Asks as new information.
           - でしたか | Possible, but っけ shows more clearly you've forgotten.
@@ -189,7 +189,7 @@ points:
       - cue: (Talking to yourself) Did I lock the front door?
         before: あれ、玄関の鍵、
         answers: [かけたっけ]
-        also: [掛けたっけ, 閉めたっけ, かけてきたっけ, 閉めてきたっけ]
+        also: [掛けたっけ, 閉めたっけ, かけてきたっけ, 閉めてきたっけ, 掛けてきたっけ]
         close:
           - 'かけたかな | "I wonder if I did": doesn''t show you''re trying to remember.'
         after: 。
@@ -197,7 +197,7 @@ points:
       - cue: (Casually, to a friend) The drinks are on Saturday, aren't they? I've forgotten.
         before: 飲み会って土曜日
         answers: [だっけ]
-        also: [だったっけ, じゃなかったっけ]
+        also: [だったっけ, じゃなかったっけ, なんだっけ]
         close:
           - 'だよね | "Right?": fairly sure.'
           - でしたっけ | Right grammar, but the cue asks for casual.
@@ -206,12 +206,14 @@ points:
       - cue: (Politely, to a colleague, half remembering) Yamada, you have a dog, don't you?
         before: 山田さんって、犬を
         answers: [飼ってましたっけ]
-        also: [飼っていましたっけ, 飼ってるんでしたっけ, 飼っているんでしたっけ, 飼ってらっしゃいましたっけ]
+        also: [飼っていましたっけ, 飼ってるんでしたっけ, 飼っているんでしたっけ, 飼ってらっしゃいましたっけ, 飼っていらっしゃいましたっけ]
         close:
           - 飼ってますか | Asks as new information.
           - '飼ってますよね | "Don''t you?": fairly sure.'
           - 飼ってたっけ | Right grammar, but the cue asks for polite.
           - 飼っていたっけ | Right grammar, but the cue asks for polite.
+          - 飼ってるんだっけ | Right grammar, but the cue asks for polite.
+          - 飼っているんだっけ | Right grammar, but the cue asks for polite.
         after: ？
         why: ていました ＋ っけ politely checks a half-memory.
       - cue: (Looking back fondly, as the memories come back) When I was a child, I used to play in this river a lot.
@@ -416,7 +418,7 @@ points:
       - cue: (Explaining why you're late, politely) Sorry, the train was delayed.
         before: すみません、電車が
         answers: [遅れたんです]
-        also: [遅れたのです, 遅れてしまったんです, 遅れちゃったんです, 遅れたので, 遅れまして, 遅れて, 遅れてしまって, 遅れてしまいまして, 遅れちゃって]
+        also: [遅れたのです, 遅れてしまったんです, 遅れちゃったんです, 遅れたので, 遅れまして, 遅れて, 遅れてしまって, 遅れてしまいまして, 遅れちゃって, 遅れていたんです, 遅れてたんです]
         close:
           - 遅れました | True, but doesn't offer it as the reason.
           - 遅れたんだ | Right grammar, but the cue asks for polite.
@@ -428,15 +430,18 @@ points:
         answers: [どうしたの]
         also: [どうしたんだ, どうしたんだよ, どうした, どうかしたの]
         close:
-          - どうしたんですか | Polite; the cue is casual, to a friend.
+          - どうしたんですか | Right grammar, but the cue asks for casual.
+          - どうかしたんですか | Right grammar, but the cue asks for casual.
         after: ？
         why: の asks for the story behind what you see.
       - cue: (On the phone to a restaurant, leading up to a request) I'd like to change my booking...
         before: すみません、予約を
         answers: [変更したいんですが]
-        also: [変更したいのですが, 変えたいんですが, 変えたいのですが, 変更したいんですけど, 変えたいんですけど, 変更したいのですけど, 変えたいのですけど]
+        also: [変更したいのですが, 変えたいんですが, 変えたいのですが, 変更したいんですけど, 変えたいんですけど, 変更したいのですけど, 変えたいのですけど, 変更したいんですけれど, 変更したいんですけれども, 変えたいんですけれど, 変えたいんですけれども]
         close:
           - 変更したいです | Fine, but んですが sets up the request more softly.
+          - 変更したいんだけど | Right grammar, but the cue asks for polite.
+          - 変えたいんだけど | Right grammar, but the cue asks for polite.
         after: ……。
         why: んですが sets out your situation before asking.
       - cue: (Politely, noticing a colleague's tan) Oh, you're tanned. Did you go somewhere?
@@ -452,7 +457,7 @@ points:
       - cue: (Firmly, to yourself) This year I'm going to pass that exam, no matter what.
         before: 今年こそ、絶対に試験に
         answers: [受かるんだ]
-        also: [受かるのだ, 合格するんだ, 合格するのだ, 受かってみせる, 合格してみせる, 受かってやる, 合格してやる]
+        also: [受かるのだ, 合格するんだ, 合格するのだ, 受かってみせる, 合格してみせる, 受かってやる, 合格してやる, 受かるぞ, 合格するぞ]
         close:
           - 受かりたい | A wish, not a resolve.
           - 受かる | A plain statement; んだ adds the resolve.

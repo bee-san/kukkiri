@@ -207,14 +207,13 @@ points:
       - cue: Do you know Mr Tanaka's email address? (polite)
         before: 田中さんのメールアドレスを
         answers: [知っていますか]
-        also: [知ってますか, 知っていますか？, ご存じですか, ご存知ですか]
+        also: [知ってますか, 知っていますか？, 'ご存じですか | Very polite: ご存じ is the respectful 知っている.', 'ご存知ですか | Very polite: ご存じ is the respectful 知っている.']
         close:
           - 知ってる | Right grammar, but the cue asks for polite.
           - 知っている | Right grammar, but the cue asks for polite.
           - 知ってる？ | Right grammar, but the cue asks for polite.
         after: 。
         why: Knowing is 知っている; plain 知る is coming to know. (The negative is 知らない.)
-        note: ご存じですか is very polite.
       - cue: It's been raining since this morning. (polite)
         before: 朝から雨が
         answers: [降っています]
@@ -399,6 +398,7 @@ points:
           - 開いてる | Only says they are open, not that someone opened them.
           - '開けられています | Passive: opened by someone. てある adds on purpose, ready.'
           - '開けられている | Passive: opened by someone. てある adds on purpose, ready.'
+          - 開いてます | Only says they are open, not that someone opened them.
         after: 。
         why: 'Transitive 開ける ＋ ある: someone''s action, left in place.'
       - cue: Your name is written on the back of the card. (casual)
@@ -438,6 +438,7 @@ points:
           - 並んでる | Only says the plates are in a row, not that someone set them out.
           - 出してありますよ | Right grammar, but the cue asks for casual.
           - 置いてありますよ | Right grammar, but the cue asks for casual.
+          - 用意してあります | Right grammar, but the cue asks for casual.
         after: 。
         why: 'Set out on purpose and ready: 並べる ＋ ある.'
       - cue: The car's been parked in front of the house. (polite)
@@ -450,6 +451,8 @@ points:
           - 停めてある | Right grammar, but the cue asks for polite.
           - 置いてある | Right grammar, but the cue asks for polite.
           - 止まってます | Only says the car is stopped there, not that someone parked it.
+          - とめてある | Right grammar, but the cue asks for polite.
+          - 駐車してある | Right grammar, but the cue asks for polite.
         after: 。
         why: 'Parked and left there: 止める ＋ ある.'
 
@@ -619,6 +622,7 @@ points:
         close:
           - 洗っておこう | ておく is preparing for later, not getting it out of the way.
           - 洗おう | Just "let's wash"; not getting it out of the way.
+          - 洗っとこう | ておく is preparing for later, not getting it out of the way.
         after: 。
         why: 'てしまう: getting a job completely done.'
       - cue: Sorry, I drank your juice. (casual, admitting it)
@@ -819,7 +823,7 @@ points:
       - cue: 'I''ll check the train times before we go. (casual)'
         before: 出かける前に電車の時間を
         answers: [調べておく]
-        also: [調べとく, 調べておくね, 調べとくね, 確認しておく, 確認しとく]
+        also: [調べとく, 調べておくね, 調べとくね, 確認しておく, 確認しとく, 調べておこう, 調べとこう, 確認しておくね, 確認しとくね]
         close:
           - 調べる | Fine, but ておく adds 'in advance, to be ready'.
           - 調べておきます | Right grammar, but the cue asks for casual.
@@ -831,7 +835,7 @@ points:
       - cue: It's hot, so please leave the window open.
         before: 暑いから、窓は
         answers: [開けておいてください]
-        also: [開けといてください, 開けておいて, 開けといて, 開けたままにしておいてください, 開けたままにしてください, 開けたままにしといて, 開けたままにして, 開けておいてくれる？, 開けといてくれる？, 開けたままにしておいて, 開けておいてもらえますか, 開けておいてくれますか]
+        also: [開けといてください, 開けておいて, 開けといて, 開けたままにしておいてください, 開けたままにしてください, 開けたままにしといて, 開けたままにして, 開けておいてくれる？, 開けといてくれる？, 開けたままにしておいて, 開けておいてもらえますか, 開けておいてくれますか, 開けといてね, 開けておいてね, 開けたままにしといてください]
         close:
           - 開けてください | Asks to open it; ておく is leave it open.
           - 開けて | Asks to open it; ておく is leave it open.

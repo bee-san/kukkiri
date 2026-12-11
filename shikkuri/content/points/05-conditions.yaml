@@ -758,13 +758,13 @@ points:
       - cue: Even if you ring them now, they won't answer. They're asleep.
         before: 今電話
         answers: [しても]
-        also: [したって, したとしても, かけても, かけたって, をかけても, をしても, をかけたって]
+        also: [したって, したとしても, かけても, かけたって, をかけても, をしても, をかけたって, をしたって]
         after: 、出ないよ。寝てるから。
         why: 'Ringing won''t help: ても.'
       - cue: My father goes to the office even on Sundays. (polite)
         before: 父は日曜日
         answers: [でも]
-        also: [でさえ]
+        also: [でさえ, まで]
         close:
           - も | Just "on Sundays too".
         after: 、会社に行きます。
@@ -969,7 +969,7 @@ points:
       - cue: If you'd rung me, I'd have come to pick you up. (You didn't ring.)
         before: 電話してくれたら、
         answers: [迎えに行ったのに]
-        also: [迎えに行ってあげたのに, 迎えに行けたのに, 迎えに行ってたのに]
+        also: [迎えに行ってあげたのに, 迎えに行けたのに, 迎えに行ってたのに, 迎えに行っていたのに]
         after: 。
         why: Final のに regrets what didn't happen.
       - cue: It's Sunday, and yet my husband has gone to work. (polite, a bit fed up)
@@ -999,9 +999,12 @@ points:
       - cue: (To a friend who missed the party) It was great fun. You should have come!
         before: すごく楽しかったよ。君も
         answers: [来ればよかったのに]
-        also: [来たらよかったのに, 来れば良かったのに, 来たら良かったのに]
+        also: [来たらよかったのに, 来れば良かったのに, 来たら良かったのに, 来てくれたらよかったのに, 来てくれればよかったのに]
         close:
           - '来ればいいのに | "I wish you''d come": about now, not the party.'
           - 来ればよかった | Fine, but のに adds the "shame you didn't".
+          - 来たらよかった | Fine, but のに adds the "shame you didn't".
+          - 来れば良かった | Fine, but のに adds the "shame you didn't".
+          - 来たら良かった | Fine, but のに adds the "shame you didn't".
         after: 。
         why: Final のに regrets what didn't happen.

@@ -194,6 +194,13 @@ var SK = (function () {
     return "";
   };
 
+  // The note for an `also` form: its own note if it has one, else the card's general note.
+  SK.altNote = function (typed, notes, general) {
+    var t = SK.normalize(typed);
+    for (var f in notes || {}) if (Object.prototype.hasOwnProperty.call(notes, f) && SK.normalize(f) === t) return notes[f];
+    return general || "";
+  };
+
   // A play button for a sentence's recording, if the deck was built with audio.
   SK.audio = function (au) {
     if (!au) return "";
@@ -376,7 +383,7 @@ var SK = (function () {
     if (g === null) html += '<div class="sk-verdict none">Not answered.</div>' + alsoRight;
     else if (g === "ok") html += '<div class="sk-verdict ok">Right.</div>';
     else if (g === "alt") html += '<div class="sk-verdict ok">Right.</div>' +
-      '<div class="sk-hint">Target: 「' + SK.esc(item.ans[0]) + "」" + (item.n ? " " + SK.esc(item.n) : "") + "</div>";
+      '<div class="sk-hint">Target: 「' + SK.esc(item.ans[0]) + "」" + (SK.altNote(typed, item.an, item.n) ? " " + SK.esc(SK.altNote(typed, item.an, item.n)) : "") + "</div>";
     else if (g === "close") html += '<div class="sk-verdict close">Close: press Hard.</div><div>' + SK.esc(SK.closeNote(typed, item.cl)) + "</div>" + alsoRight;
     else html += '<div class="sk-verdict no">Wrong.</div><div class="sk-hint">You wrote 「' + SK.esc(typed) + "」</div>" + alsoRight;
     if (item.y) html += '<div class="sk-rule">' + SK.esc(item.y) + "</div>";

@@ -160,12 +160,11 @@ points:
       - cue: 'My little brother couldn''t work out his new phone, so I showed him how to use it.'
         before: 弟が新しいスマホの使い方がわからなかったので、
         answers: [教えてあげた]
-        also: [教えてあげました, 教えてやった]
+        also: [教えてあげました, '教えてやった | やった is a blunt あげた, for family and juniors.']
         close:
           - 教えた | Natural, but drops the favour.
         after: 。
         why: 'The favour goes from the speaker to the brother: あげる.'
-        note: やった is a blunt あげた, for family and juniors.
       - cue: '(To a friend, when it starts raining) I''ll lend you my umbrella.'
         before: 傘、
         answers: [貸してあげる]
@@ -372,7 +371,7 @@ points:
       - cue: (Casually, to a friend) Could you wait a moment?
         before: ちょっと
         answers: [待ってくれる]
-        also: [待ってくれない, 待ってもらえる, 待ってもらえない, 待っててくれる, 待っててくれない]
+        also: ['待ってくれない | The ない form is a little softer.', '待ってもらえる | もらえる is a little more polite.', '待ってもらえない | Softer and a little more polite.', 待っててくれる, '待っててくれない | The ない form is a little softer.']
         close:
           - 待って | Fine, but blunter; くれる？ asks it as a favour.
           - 待ってくれますか | Right grammar, but the cue asks for casual.
@@ -380,7 +379,6 @@ points:
           - 待ってもらえますか | Right grammar, but the cue asks for casual.
         after: ？
         why: 'Asking a favour: くれる.'
-        note: ない forms are softer; もらえる is a bit more polite.
       - cue: Nobody helped me. (polite)
         before: 誰も
         answers: [手伝ってくれませんでした]
@@ -577,14 +575,13 @@ points:
       - cue: (Politely) Could you write your name here, please?
         before: こちらにお名前を
         answers: [書いてもらえますか]
-        also: [書いてもらえませんか, 書いていただけますか, 書いていただけませんか, 書いていただいてもいいですか, 書いていただいてもよろしいですか, 書いてくれますか, 書いてくれませんか, 書いてくださいますか, 書いてください, お書きください, 書いてもらってもいいですか]
+        also: [書いてもらえませんか, '書いていただけますか | いただく makes it more polite.', '書いていただけませんか | いただく makes it more polite.', '書いていただいてもいいですか | いただく makes it more polite.', '書いていただいてもよろしいですか | いただく makes it more polite.', 書いてくれますか, 書いてくれませんか, 書いてくださいますか, 書いてください, お書きください, 書いてもらってもいいですか]
         close:
           - 書いてもらえる | Right grammar, but the cue asks for polite.
           - 書いてくれる | Right grammar, but the cue asks for polite.
           - 書いて | Right grammar, but the cue asks for polite.
         after: 。
         why: 'もらえますか: a polite request.'
-        note: いただけますか is more polite.
       - cue: Yesterday I got my dad to fix my bike.
         before: 昨日、父に自転車を
         answers: [直してもらった]
@@ -594,7 +591,7 @@ points:
       - cue: (Politely) My section manager treated me to lunch.
         before: 課長に昼ご飯を
         answers: [ごちそうしていただきました]
-        also: [ごちそうになりました, おごっていただきました, ご馳走していただきました, ご馳走になりました]
+        also: ['ごちそうになりました | ごちそうになる is a set phrase for this.', おごっていただきました, ご馳走していただきました, 'ご馳走になりました | ごちそうになる is a set phrase for this.']
         close:
           - ごちそうしてもらった | Right grammar, but the cue asks for polite.
           - おごってもらった | Right grammar, but the cue asks for polite.
@@ -608,15 +605,13 @@ points:
           - ご馳走になった | Right phrase, but the cue asks for ます.
         after: 。
         why: 'The manager did it for the speaker: humble いただく.'
-        note: ごちそうになる is a set phrase for this.
       - cue: I want my parents to come and watch my match.
         before: 両親に試合を
         answers: [見に来てもらいたい]
-        also: [見に来てもらいたいです, 見に来てほしい, 見に来てほしいです, 観に来てほしい, 観に来てもらいたい]
+        also: [見に来てもらいたいです, '見に来てほしい | てほしい is commoner in speech.', '見に来てほしいです | てほしい is commoner in speech.', '観に来てほしい | てほしい is commoner in speech.', 観に来てもらいたい]
         close:
           - 見に来たい | "I want to come and watch".
           - '見てもらいたい | Natural, but drops "come and": 見に来てもらいたい.'
           - '見てほしい | Natural, but drops "come and": 見に来てもらいたい.'
         after: 。
         why: 'Wanting someone to do it: てもらいたい.'
-        note: てほしい is commoner in speech.

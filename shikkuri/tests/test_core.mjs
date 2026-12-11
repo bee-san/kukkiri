@@ -77,3 +77,11 @@ test("segs makes dictionary words tappable, but not the ones that give the answe
   assert.ok(!SK.segs([["猫が寝", ""]], null, [[2, 4, "寝る", "ねる", "to sleep"]]).includes("sk-w"));
   assert.equal(SK.segs(segs, [2, 4]), SK.segs(segs, [2, 4], []).replace(/<\/?span[^>]*>/g, ""));
 });
+
+test("altNote prefers the typed form's own note, else the card's", () => {
+  const notes = { "ご存じですか": "Very polite." };
+  assert.equal(SK.altNote("ご存じですか？", notes, "General."), "Very polite.");
+  assert.equal(SK.altNote("知ってますか", notes, "General."), "General.");
+  assert.equal(SK.altNote("知ってますか", notes, ""), "");
+  assert.equal(SK.altNote("x", undefined, undefined), "");
+});

@@ -79,7 +79,8 @@ class BuildItem:
     answers: list[str]
     also: list[str]          # other natural answers: they count as right, never as a miss
     why: str = ""
-    note: str = ""           # shown when someone answers with an `also` form
+    note: str = ""           # shown when someone answers with an `also` form that has no note of its own
+    also_notes: dict[str, str] = field(default_factory=dict)  # "form | note" in `also`: shown for that form
     # natural, but it says something else than the cue: never a miss, shown with its note
     close: list[Close] = field(default_factory=list)
 
@@ -213,6 +214,19 @@ def _forms(raw, where: str, key: str) -> list[str]:
     return out
 
 
+def _also(raw, where: str) -> tuple[list[str], dict[str, str]]:
+    """`also` forms, each optionally written "form | note" to say something about that form alone."""
+    forms, notes = [], {}
+    for a in _forms(raw, where, "also"):
+        form, _, note = (x.strip() for x in a.partition("|"))
+        if not form or ("|" in a and not note):
+            raise ContentError(f"{where}: an `also` form with a note is written \"form | note\"")
+        forms.append(form)
+        if note:
+            notes[form] = note
+    return forms, notes
+
+
 def _wrong(d: dict) -> list:
     return d.get("no") or []
 
@@ -259,13 +273,15 @@ def _parse_point(d: dict, where: str) -> Point:
         answers = _forms(b.get("answers"), w, "answers")
         if not answers:
             raise ContentError(f"{w}: `answers` needs at least one form")
+        also, also_notes = _also(b.get("also"), w)
         build.append(
             BuildItem(
                 cue=_need(b, "cue", w),
                 before=str(b.get("before") or ""),
                 after=str(b.get("after") or ""),
                 answers=answers,
-                also=_forms(b.get("also"), w, "also"),
+                also=also,
+                also_notes=also_notes,
                 why=str(b.get("why") or "").strip(),
                 note=str(b.get("note") or "").strip(),
                 close=[_close(x, w) for x in (b.get("close") or [])],

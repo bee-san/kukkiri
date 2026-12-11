@@ -201,10 +201,10 @@ points:
       - cue: (to a friend) I wanted to see that film too.
         before: 私もあの映画、
         answers: [見たかった]
-        also: [見たかったな, 見たかったなあ, 見たかったよ, 観たかった, 観たかったな, 見てみたかった, 見たかったのに]
+        also: [見たかったな, 見たかったなあ, 見たかったよ, 観たかった, 観たかったな, 見てみたかった, 見たかったのに, 見たかったんだ, 観たかったんだ, 見たかったんだよ]
         close:
-          - 見たかったです | Polite; the cue is casual, to a friend.
-          - 観たかったです | Polite; the cue is casual, to a friend.
+          - 見たかったです | Right grammar, but the cue asks for casual.
+          - 観たかったです | Right grammar, but the cue asks for casual.
         after: 。
         why: 'たい works like an い-adjective: past たかった.'
 
@@ -414,7 +414,7 @@ points:
       - cue: (exam instructions) Answers must be in English.
         before: 解答は英語
         answers: [でなければなりません]
-        also: [でなければならない, でなければいけません, でなければいけない, でないといけません, でないといけない, でなくてはなりません, でなくてはならない, でなくてはいけません, でなくてはいけない, で書かなければなりません, で書かなければならない, で書かないといけません, で書かなくてはなりません]
+        also: [でなければならない, でなければいけません, でなければいけない, でないといけません, でないといけない, でなくてはなりません, でなくてはならない, でなくてはいけません, でなくてはいけない, で書かなければなりません, で書かなければならない, で書かないといけません, で書かなくてはなりません, で書かなければいけません, で書かなくてはいけません]
         close:
           - でなきゃ | Too casual for written instructions.
           - じゃなきゃ | Too casual for written instructions.
@@ -596,7 +596,7 @@ points:
       - cue: May I open the window?
         before: 窓を
         answers: [開けてもいいですか]
-        also: [開けてもいい, 開けてもいい？, 開けてもよろしいですか, 開けていいですか, 開けてもかまいませんか, 開けても構いませんか, 開けていい？, 開けてもよろしいでしょうか, 開けてもいいでしょうか]
+        also: [開けてもいい, 開けてもいい？, 開けてもよろしいですか, 開けていいですか, 開けてもかまいませんか, 開けても構いませんか, 開けていい？, 開けてもよろしいでしょうか, 開けてもいいでしょうか, 開けても大丈夫ですか, 開けても大丈夫]
         close:
           - 開けましょうか | Offers to open it; doesn't ask permission.
         after: 。
@@ -989,9 +989,10 @@ points:
       - cue: You'd better go to the doctor.
         before: 病院に
         answers: [行ったほうがいい]
-        also: [行ったほうがいいよ, 行ったほうがいいですよ, 行った方がいい, 行った方がいいよ, 行った方がいいですよ, 行ったほうがいいと思う, 行った方がいいと思う, 行ったほうがいいと思います, 行ったら？, 行ったほうがいいです]
+        also: [行ったほうがいいよ, 行ったほうがいいですよ, 行った方がいい, 行った方がいいよ, 行った方がいいですよ, 行ったほうがいいと思う, 行った方がいいと思う, 行ったほうがいいと思います, 行ったほうがいいです, 行った方がいいです, 行った方がいいと思います]
         close:
           - '行くほうがいい | Heard, but advice usually takes the た-form: 行ったほうがいい.'
+          - 行ったら | A suggestion ("why not go?"), softer than ほうがいい.
         after: 。
         why: 'た-form ＋ ほうがいい: advice.'
       - cue: You'd better not drink coffee at night.
@@ -1013,7 +1014,7 @@ points:
       - cue: (to a friend) You'd better not tell your mum yet.
         before: まだお母さんには
         answers: [言わないほうがいい]
-        also: [言わない方がいい, 話さないほうがいい, 話さない方がいい, 言わないほうがいいと思う, 言わない方がいいと思う, 話さないほうがいいと思う, 言わないでおいたほうがいい, 言わないでおいた方がいい, 黙っておいたほうがいい, 黙っておいた方がいい, 黙ってたほうがいい, 黙ってた方がいい]
+        also: [言わない方がいい, 話さないほうがいい, 話さない方がいい, 言わないほうがいいと思う, 言わない方がいいと思う, 話さないほうがいいと思う, 言わないでおいたほうがいい, 言わないでおいた方がいい, 黙っておいたほうがいい, 黙っておいた方がいい, 黙ってたほうがいい, 黙ってた方がいい, 黙っといたほうがいい, 黙っといた方がいい, 話さない方がいいと思う]
         close:
           - 言わないで | A request, not advice.
           - 言っちゃいけない | Forbids it.
@@ -1204,10 +1205,9 @@ points:
       - cue: Last night I went to bed without brushing my teeth.
         before: 昨日の夜は歯を
         answers: [磨かないで]
-        also: [磨かずに, みがかないで, みがかずに]
+        also: ['磨かずに | ずに means the same, a little more formal.', みがかないで, 'みがかずに | ずに means the same, a little more formal.']
         after: 寝てしまった。
         why: 'ないで ＋ verb: "without doing".'
-        note: ずに is the written equivalent.
       - cue: (hotel notice) Please don't smoke in your room.
         before: お部屋ではタバコを
         answers: [吸わないでください]

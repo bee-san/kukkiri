@@ -160,7 +160,7 @@ points:
       - cue: I've decided to quit my job at the end of next month. (my own choice)
         before: 来月末で会社を
         answers: [辞めることにした]
-        also: [辞めることにしました, やめることにした, やめることにしました, 辞めることに決めた]
+        also: [辞めることにしました, やめることにした, やめることにしました, 辞めることに決めた, 辞めることに決めました, やめることに決めた, やめることに決めました]
         close:
           - 辞めることになった | Sounds decided for you.
         after: 。
@@ -397,14 +397,13 @@ points:
       - cue: Because of the rain, the event has been called off. (a polite announcement)
         before: 雨のため、イベントは
         answers: [中止することになりました]
-        also: [中止になりました, 中止となりました]
+        also: ['中止になりました | 中止になる is the usual short form.', '中止となりました | となる is a little more formal than になる.', 中止されることになりました]
         close:
           - 中止することにしました | Stresses the organisers' choice.
           - 中止することになった | Right grammar, but the cue asks for polite.
           - 中止になった | Right grammar, but the cue asks for polite.
         after: 。
         why: 'ことになりました: a settled outcome.'
-        note: 中止になる is the usual short form.
 
   - id: you-ni-suru
     title: ようにする
@@ -591,7 +590,7 @@ points:
       - cue: I've set it up so the kids can't open this drawer.
         before: 子どもがこの引き出しを
         answers: [開けられないようにした]
-        also: [開けられないようにしました, 開けられないようにしておいた, 開けられないようにしといた, 開けないようにした, 開けないようにしました, 開けられないようにしておきました, 開けられないようにしときました]
+        also: [開けられないようにしました, 開けられないようにしておいた, 開けられないようにしといた, 開けないようにした, 開けないようにしました, 開けられないようにしておきました, 開けられないようにしときました, 開けられないようにしてある, 開けられないようにしてあります]
         after: 。
         why: 'ようにした: arranging things so a state comes about.'
       - cue: From now on, let's make sure we turn the lights off when we leave a room.
@@ -765,7 +764,7 @@ points:
       - cue: I can now swim a hundred metres.
         before: 百メートル
         answers: [泳げるようになった]
-        also: [泳げるようになりました]
+        also: [泳げるようになりました, 泳ぐことができるようになった, 泳ぐことができるようになりました]
         after: 。
         why: 'Potential ＋ ようになった: have become able to.'
       - cue: Since retiring, my father has started cooking.
@@ -779,13 +778,12 @@ points:
       - cue: Lately I can't sleep well at night any more.
         before: 最近、夜よく
         answers: [眠れなくなった]
-        also: [眠れなくなりました, 寝られなくなった, 寝られなくなりました, 寝れなくなった, 寝れなくなりました]
+        also: [眠れなくなりました, 寝られなくなった, 寝られなくなりました, '寝れなくなった | 寝れる is the casual potential of 寝る.', '寝れなくなりました | 寝れる is the casual potential of 寝る.', 眠れなくなってきた, 眠れなくなってきました]
         close:
           - 眠れないようになった | Grammatical, but with a negative, なくなる is the natural form.
           - 寝られないようになった | Grammatical, but with a negative, なくなる is the natural form.
         after: 。
         why: 'なくなった: no longer.'
-        note: 寝れる is the casual potential of 寝る.
       - cue: My daughter has started reading books by herself lately.
         before: 娘は最近、一人で本を
         answers: [読むようになった]
@@ -798,7 +796,7 @@ points:
       - cue: You can now buy tickets online. (a polite notice)
         before: チケットはインターネットで
         answers: [買えるようになりました]
-        also: [購入できるようになりました]
+        also: [購入できるようになりました, 買うことができるようになりました, 購入することができるようになりました]
         close:
           - 買えるようになった | Right grammar, but the cue asks for polite.
           - 購入できるようになった | Right grammar, but the cue asks for polite.
@@ -980,19 +978,18 @@ points:
       - cue: Please speak slowly so the children can understand too.
         before: 子どもにも
         answers: [わかるように]
-        also: [分かるように, 理解できるように, わかるよう, 分かるよう]
+        also: [分かるように, 理解できるように, わかるよう, 分かるよう, 理解できるよう]
         after: 、ゆっくり話してください。
         why: 'わかる isn''t done on purpose: ように.'
       - cue: I'm saving money so that I can travel abroad next year.
         before: 来年、海外旅行に
         answers: [行けるように]
-        also: [行くために, 行けるよう]
+        also: ['行くために | ために also works, since 行く is something you do on purpose.', 行けるよう]
         after: 、お金を貯めている。
         why: A can-form (行ける) takes ように.
-        note: 行くために also works, since 行く is something you do on purpose.
       - cue: I put the plant by the window so it gets plenty of sun.
         before: 日がよく
         answers: [当たるように]
-        also: [あたるように]
+        also: [あたるように, 当たるよう, あたるよう]
         after: 、植木を窓のそばに置いた。
         why: 'You can''t control whether the sun shines on it (日が当たる), so ように.'

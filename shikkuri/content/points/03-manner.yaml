@@ -370,10 +370,9 @@ points:
       - cue: Glass breaks easily, so be careful.
         before: ガラスは
         answers: [割れやすい]
-        also: [割れ易い, 割れやすいです, 壊れやすい, 壊れやすいです]
+        also: [割れ易い, 割れやすいです, '壊れやすい | Fine; 割れる is the usual word for glass breaking.', '壊れやすいです | Fine; 割れる is the usual word for glass breaking.']
         after: から、気をつけて。
         why: 'A tendency: glass is likely to break.'
-        note: 割れる is the usual word for glass breaking.
       - cue: Was the station easy to find? (polite)
         before: 駅は
         answers: [見つけやすかったですか]
@@ -1150,10 +1149,9 @@ points:
       - cue: I went to school without eating breakfast.
         before: 朝ご飯を
         answers: [食べずに]
-        also: [食べないで, 食べず]
+        also: ['食べないで | ないで means the same, more spoken.', '食べず | The short ず form, more written.']
         after: 学校へ行った。
         why: ない-form minus ない ＋ ずに.
-        note: ないで means the same, more spoken.
       - cue: He left without saying anything. (polite)
         before: 彼は何も
         answers: [言わずに]
