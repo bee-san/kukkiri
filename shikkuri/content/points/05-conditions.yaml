@@ -526,7 +526,7 @@ points:
         q: What does the reply do?
         ok: Picks up the keys just mentioned
         no:
-          - Says even the keys were on the table | temo | That would be 鍵でも, "even the keys".
+          - Says even the keys were on the table | trap | That would be 鍵まで, "even the keys".
           - Says keys always end up on that table | to-cond | あった is one sighting, not a rule.
       - ja: 「さっき２人で見たの、幽霊じゃないよね」「幽霊じゃないなら、何だったの？」
         hl: 幽霊じゃないなら

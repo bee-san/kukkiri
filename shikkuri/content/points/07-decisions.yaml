@@ -929,11 +929,11 @@ points:
         no:
           - As if wheelchairs were no trouble at all | trap | ように here is "so that", not "as if".
           - Because wheelchair users have started coming | you-ni-naru | That would be 来るようになったので, a change.
-      - ja: 「後ろの人にも見えるように、少し下がってもらえますか」
+      - ja: 「後ろの人にも見えるように、少し横にずれてもらえますか」
         hl: 見えるように
-        en: '"Could you step back a little so the people behind can see too?"'
+        en: '"Could you move aside a little so the people behind can see too?"'
         src: deck
-        q: Why is the speaker asking them to step back?
+        q: Why is the speaker asking them to move aside?
         ok: So those behind can see
         no:
           - Because those behind can see now | you-ni-naru | That would be 見えるようになったので, a change.

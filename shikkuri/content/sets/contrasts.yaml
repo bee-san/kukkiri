@@ -321,7 +321,7 @@ sets:
   - id: tara-to-nara
     title: たら, と or なら
     members: [tara, to-cond, nara]
-    rule: 'たら: once A happens, B. と: A always brings B; no request or wish after it. なら: if A is the plan or the case, B (B can come first).'
+    rule: 'たら: once A happens, B. と: A always brings B; no request or wish after it. なら: if A is the plan or the case, B (B can happen before A).'
     items:
       - before: 駅に
         ok: 着いたら | tara | Arrive, then call.
