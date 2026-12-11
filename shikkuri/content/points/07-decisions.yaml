@@ -491,7 +491,7 @@ points:
         q: What did the speaker do?
         ok: Set things up for the guests
         no:
-          - Noticed that guests could now use it | you-ni-naru | That would be 使えるようになった, without anyone doing it.
+          - Noticed that guests could now use it | you-ni-naru | That would be 使えるようになった, which only reports the change; ようにした says the speaker set it up.
           - Told the guests they were allowed to use it | te-mo-ii | That would be 使ってもいいと言った.
       - ja: 疲れてるなら、今日は早く寝るようにしなよ。
         hl: 寝るようにしな
@@ -527,7 +527,7 @@ points:
         q: What did the speaker do?
         ok: Set things up so air would flow
         no:
-          - Nothing; a breeze just started on its own | you-ni-naru | That would be 通るようになった, without anyone doing it.
+          - Opened them, and air just happened to flow | you-ni-naru | That would be 通るようになった, which only reports the result; ようにした means they opened them so air would flow.
           - Opened them to see if a breeze would come | te-miru | That would be 開けてみた.
       - ja: 会議の資料は、前の日までに全員に配るようにしてください。
         hl: 配るようにしてください
@@ -846,7 +846,7 @@ points:
         q: Why tear it small?
         ok: To make it easy to eat
         no:
-          - Because whole leaves are hard to eat | nikui | That would be 食べにくいから; ように gives the aim.
+          - Because lettuce tears easily | yasui | That would be ちぎりやすいから; ように gives the aim.
           - In the way it is usually eaten | trap | ように here is "so that", not "like".
       - ja: 発表会の曲はとても難しかったので、間違えずに弾けるように、何度も練習した。
         hl: 弾けるように
@@ -900,7 +900,7 @@ points:
         q: Why do the schools hold drills?
         ok: To be ready for any disaster
         no:
-          - To react once a disaster has struck | tara | That would be 起こったら.
+          - To train only after a disaster has struck | tara | That would be 災害が起こったら訓練をする; いつ…ても means whenever one strikes.
           - Because the schools are already perfectly safe | trap | 大丈夫なように is a goal, not a present fact.
       - ja: 下に厚手のセーターを着てもきつくないように、ゆとりのあるサイズのコートを選びました。
         hl: きつくないように

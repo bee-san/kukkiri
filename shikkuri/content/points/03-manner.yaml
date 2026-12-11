@@ -130,7 +130,7 @@ points:
         ok: When a parent is too great a figure
         no:
           - When a parent isn't great enough | trap | 偉大すぎる is too great, not too little.
-          - When a parent only looks impressive | sou-da-look | That would be 偉大に見えるだけだと; すぎる is too great.
+          - When a parent only looks impressive | trap | That would be 偉大に見えるだけだと; すぎる says the parent really is too great.
       - ja: 山本君はまじめ過ぎて、付き合いにくい。
         hl: まじめ過ぎて
         en: Yamamoto is too serious, so he's hard to get on with.
@@ -688,7 +688,7 @@ points:
         q: What is the parent telling the child to stop?
         ok: Watching TV during homework
         no:
-          - Watching TV before homework is done | trap | That would be 宿題をする前に; ながら is both at once.
+          - Watching TV before starting homework | trap | That would be 宿題をする前にテレビを見る; ながら is both at once.
           - Doing homework at all | trap | やめなさい targets doing both at once.
       - ja: 母は歌を歌いながら、洗濯物を干していた。
         hl: 歌いながら

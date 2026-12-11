@@ -530,7 +530,7 @@ points:
         q: What is the second speaker's point?
         ok: Of course it's cold; here's why
         no:
-          - It might get colder; the window's open | kamoshirenai | That would be 寒いかもしれません.
+          - It might get colder; the window's open | kamoshirenai | That would be もっと寒くなるかもしれません.
           - It's been forecast to be cold | sou-da-hear | That would be 寒いそうですよ.
           - The room looks cold; the window's open | sou-da-look | That would be 寒そうですよ.
       - ja: 課長はお酒は嫌いではないはずだ。お世話になったお礼にお酒を贈ろう。
@@ -1351,7 +1351,7 @@ points:
         q: What is the speaker doing?
         ok: Showing sympathy for the guest
         no:
-          - Wondering if it may get cold | kamoshirenai | That would be 寒いかもしれません.
+          - Unsure whether it was cold out | kamoshirenai | That would be 寒かったかもしれません; here でしょう shows sympathy, not doubt.
           - Passing on a weather report | sou-da-hear | That would be 寒かったそうです.
       - ja: 秋になっても、今年の10月はまだ暑いでしょう。
         hl: 暑いでしょう
@@ -1390,7 +1390,7 @@ points:
         ok: Guessing what the phone is like to use
         no:
           - Saying the phone looks nice to use | sou-da-look | That would be 快適そうですね.
-          - Repeating what the owner has said | sou-da-hear | That would be 快適だそうですね.
+          - Passing on what reviews say | sou-da-hear | That would be 快適だそうですね.
       - ja: これだけ本があれば、待ち時間も退屈ではないでしょう。
         hl: 退屈ではないでしょう
         en: With this many books, the wait probably won't be boring.
@@ -1427,7 +1427,7 @@ points:
         ok: A fair bet
         no:
           - Only a possibility | kamoshirenai | That would be 届いたかもしれません.
-          - A dead cert | ni-chigainai | That would be 届いたに違いありません.
+          - Completely certain | ni-chigainai | That would be 届いたに違いありません.
       - ja: 昨日、徹夜しなかったら、授業で居眠りすることはなかったでしょう。
         hl: なかったでしょう
         en: If I hadn't stayed up all night yesterday, I probably wouldn't have nodded off in class.

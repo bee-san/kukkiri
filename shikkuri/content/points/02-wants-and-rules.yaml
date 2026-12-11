@@ -712,7 +712,7 @@ points:
         ok: This many is not acceptable
         no:
           - A few more wouldn't matter | te-mo-ii | That would be 多くてもいい.
-          - There are just too many to fix | sugiru | He doesn't say they can't be fixed; 多くちゃいけない says this many is not acceptable.
+          - There are just too many to fix | sugiru | That would be 多すぎて直せない; 多くちゃいけない says this many is not acceptable.
       - ja: 上司「仕事はあまり遅くてはいけませんが、速くても雑では困りますよ」
         hl: 遅くてはいけません
         en: 'Boss: "Your work mustn''t be too slow, but fast and sloppy is no good either."'
@@ -860,7 +860,7 @@ points:
         q: What is the speaker doing?
         ok: Recommending a route check
         no:
-          - Saying the route was checked | trap | The た in ほうがいい is not past.
+          - Saying the route was checked | trap | The た before ほうがいい is not past; this is advice.
           - Saying a route check is compulsory | nakereba-naranai | That would be 確認しなければなりません.
       - ja: 疲れているときはあまり無理をしないほうがいい。
         hl: しないほうがいい
@@ -878,7 +878,7 @@ points:
         q: What does the speaker suggest?
         ok: Taking an umbrella would be wise
         no:
-          - The listener already took one | trap | The た in ほうがいい is not past.
+          - The listener already took one | trap | The た before ほうがいい is not past; this is advice.
           - Taking one is a must | nakereba-naranai | That would be 持っていかなきゃ; ほうがよさそう is soft advice.
       - ja: 光の刺激で眠れなくなるので、寝る前はパソコンやスマートフォンの画面をあまり見ないほうがいいそうです。
         hl: 見ないほうがいい
@@ -896,7 +896,7 @@ points:
         q: What is the speaker proposing?
         ok: Holding off on the launch
         no:
-          - Noting the launch was put off | trap | The た in ほうがいい is not past.
+          - Noting the launch was put off | trap | The た before ほうがいい is not past; this is advice.
           - Saying the launch is banned | te-wa-ikenai | That would be 発売してはいけない; this is a suggestion.
       - ja: 「このヨーグルト、賞味期限が１週間前なんだけど、食べても大丈夫かな」「悪くなっているかもしれないから食べない方がいいんじゃない？」
         hl: 食べない方がいい
@@ -914,7 +914,7 @@ points:
         q: What does the teacher suggest?
         ok: Rewording this part
         no:
-          - The wording has been changed | trap | The た in ほうがいい is not past.
+          - The wording has been changed | trap | The た before ほうがいい is not past; this is advice.
           - Rewording is compulsory | nakereba-naranai | That would be 変えなければなりません.
       - ja: 顔色が悪いよ。今日は早く帰ったほうがいいんじゃない？
         hl: 帰ったほうがいい
@@ -923,7 +923,7 @@ points:
         q: What is the speaker doing?
         ok: Advising the listener to go home early
         no:
-          - Noting the listener went home early | trap | The た in ほうがいい is not past.
+          - Noting the listener went home early | trap | The た before ほうがいい is not past; this is advice.
           - Letting the listener go home early | te-mo-ii | That would be 帰ってもいい, permission, not advice.
       - ja: 「せきが出るなら、マスクをして行ったほうがいいよ」
         hl: して行ったほうがいい
@@ -941,7 +941,7 @@ points:
         q: What is the speaker saying about the TV?
         ok: It might be wise to turn it down
         no:
-          - It might have been turned down | trap | The た in ほうがいい is not past.
+          - It might have been turned down | trap | The た before ほうがいい is not past; this is advice.
           - It has to be turned down | nakereba-naranai | That would be 小さくしなきゃ; ほうがいいかも is a soft suggestion.
       - ja: 「いちおうこのレストランに予約を入れといたほうがいいかな」「いや、そんなに混んでいる店じゃないから、予約しなくてもかまわないと思うよ」
         hl: 入れといたほうがいい
@@ -960,7 +960,7 @@ points:
         ok: If finishing today would be best
         no:
           - If finishing today is all right | te-mo-ii | That would be 完成させてもいいですか.
-          - If it was finished today | trap | The た in ほうがいい is not past.
+          - If it was finished today | trap | The た before ほうがいい is not past; this is advice.
       - ja: 「入院している部長のお見舞い、花やなんかはやめたほうがいいよ。最近は持ち込み禁止のところもあるみたいだし」
         hl: やめたほうがいい
         en: '"When you visit the manager in hospital, better not take flowers or anything like that. Apparently some places don''t allow them now."'
@@ -969,7 +969,7 @@ points:
         ok: Better not to
         no:
           - The manager's hospital bans them | te-wa-ikenai | The speaker only says some places do.
-          - The plan to take them was dropped | trap | The た in ほうがいい is not past.
+          - The plan to take them was dropped | trap | The た before ほうがいい is not past; this is advice.
       - ja: 「旅行カバン、ある？ あまり大型じゃない方がいいんだけど」
         hl: 大型じゃない方がいい
         en: '"Have you got a travel bag I could use? Preferably not too big."'
@@ -986,7 +986,7 @@ points:
         q: What does the speaker think of playing in the river?
         ok: Best to give it a miss
         no:
-          - It's been called off | trap | The た in ほうがいい is not past.
+          - It's been called off | trap | The た before ほうがいい is not past; this is advice.
           - It isn't allowed today | te-wa-ikenai | That would be しちゃいけない; ほうがいい is a suggestion.
     build:
       - cue: You'd better go to the doctor.

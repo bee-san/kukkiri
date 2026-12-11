@@ -266,7 +266,7 @@ points:
         ok: Leading up to asking for help
         no:
           - Just stating a fact about the order | trap | のですが sets up a request.
-          - Guessing the pizza might be lost | kamoshirenai | That would be 届かないかもしれない; they're explaining a problem.
+          - Guessing the pizza might never come | kamoshirenai | That would be 届かないかもしれない; they're explaining a problem.
       - ja: 「11月に20人ぐらいの団体旅行を計画しているのですが、見積もりをお願いできますか」
         hl: 計画しているのですが
         en: '"We''re planning a group trip for about twenty people in November. Could you give us a quote?"'
@@ -365,7 +365,7 @@ points:
         q: Did the speaker know about the snow?
         ok: No, they've only just found out
         no:
-          - Yes, they'd been expecting it | hazu | That would be 降っていたはずだ; のだ is a fresh discovery.
+          - Yes, they'd reasoned it must be snowing | hazu | That would be 降っているはずだ; のだ is a fresh discovery.
           - Yes, they'd heard it on the news | sou-da-hear | のだ is what they see themselves.
       - ja: そうか、このやり方では効率がよくないのだ。どうして今まで気がつかなかったかな。
         hl: よくないのだ

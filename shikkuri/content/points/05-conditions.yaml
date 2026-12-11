@@ -636,7 +636,7 @@ points:
         ok: A good score without studying
         no:
           - Being told studying is optional | te-mo-ii | いい belongs to いい点, a good score.
-          - Needing to study to score well | nakereba-naranai | That would be しないと; なくても says even without it.
+          - Needing to study to score well | nakereba-naranai | That would be 勉強しなければならない; しなくても says even without studying.
       - ja: 実家が近くても、時間がないのでなかなか帰れません。
         hl: 近くても
         en: Even though my parents' home is close, I don't have time, so I hardly ever go back.
@@ -752,7 +752,7 @@ points:
         q: When does body temperature stay in that range?
         ok: Whatever the weather
         no:
-          - Only when it's very hot or cold | nara | That would be 暑いなら, singling those days out.
+          - Only when it's very hot or cold | trap | That would need だけ, as in 暑い時や寒い時だけ; ても…ても means hot and cold alike.
           - It rises in heat and drops in cold | to-cond | That would be 暑いと上がる; ても says it stays the same.
     build:
       - cue: Even if you ring them now, they won't answer. They're asleep.
@@ -931,7 +931,7 @@ points:
         q: What is the speaker reacting to?
         ok: Thin clothes on a really cold day
         no:
-          - Thin clothes in case it turns cold | tara | That would be 寒くなったら; のに means it's cold now.
+          - Thin clothes in case it turns cold later | tara | That would be 寒くなったら; のに means it's already cold now.
           - Thin clothes even if it gets cold | temo | That would be 寒くても.
       - ja: この料理は簡単なのに、とても豪華に見えます。
         hl: 簡単なのに
