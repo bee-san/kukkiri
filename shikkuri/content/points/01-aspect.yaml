@@ -254,10 +254,14 @@ points:
       - cue: I've already bought the tickets, so they're ready. (polite)
         before: チケットはもう
         answers: [買ってあります]
-        also: [買ってある, 買っておきました, 買っておいた, 買っときました, 買っといた]
+        also: [買ってある, 買ってあるよ]
+        close:
+          - 買っておきました | ておく tells what you did ahead of time; てある, which the cue asks for, says the tickets are there and ready.
+          - 買っておいた | ておく tells what you did ahead of time; てある says the tickets are there and ready.
+          - 買っといた | とく (ておく) tells what you did ahead of time; てある says the tickets are there and ready.
         after: 。
         why: てある reports the result in place, ready to use.
-        note: 買っておきました (or 買っといた) says the same from the side of doing it ahead.
+        note: The plain form is for friends.
 
   - id: te-shimau
     title: てしまう ・ ちゃう

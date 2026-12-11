@@ -116,10 +116,12 @@ points:
       - cue: If it rains tomorrow, the picnic will be cancelled.
         before: 明日雨が
         answers: [降ったら]
-        also: [降れば, 降ると]
+        also: [降れば]
+        close:
+          - 降ると | と is for what always follows; for one day's what-if, たら or ば sound more natural.
         after: 、ピクニックは中止です。
         why: A what-if about tomorrow. The た in たら isn't past.
-        note: ば and と also fit a fixed consequence like 中止です; と sounds a little more like a rule.
+        note: ば fits a fixed consequence like 中止です too.
       - cue: (To a friend who looks worn out) Why don't you go home early today?
         before: 今日は早く
         answers: [帰ったら]
