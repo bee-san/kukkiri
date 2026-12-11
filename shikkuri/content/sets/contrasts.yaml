@@ -112,7 +112,7 @@ sets:
         ok: 持ってあげた | te-ageru | I'm doing the old lady a favour.
         no:
           - 持ってくれた | te-kureru | くれる can't have 私 as the doer.
-          - 持ってもらった | te-morau | Someone would have carried something for me.
+          - 持ってもらった | te-morau | The old lady would have carried it for me.
         after: 。
         en: An old lady had a heavy bag, so I carried it for her.
       - before: 田中さんは山田さんに駅までの道を
@@ -152,7 +152,7 @@ sets:
       - before: 健康のために、毎日歩く
         ok: ようにしている | you-ni-suru | An effort, for health.
         no:
-          - ようになっている | you-ni-naru | A change, not an effort.
+          - ようになっている | you-ni-naru | A change, but 健康のために shows you're doing it on purpose.
         after: 。
         en: For my health, I make a point of walking every day.
       - before: 日本に来て一年で、日本語が少し話せる
@@ -172,7 +172,7 @@ sets:
       - before: 眼鏡をかけたら、黒板の字がよく見える
         ok: ようになった | you-ni-naru | The glasses brought a change.
         no:
-          - ようにした | you-ni-suru | You didn't do anything; the glasses brought the change.
+          - ようにした | you-ni-suru | 見える isn't something you do; the glasses brought the change.
           - ようにしている | you-ni-suru | An ongoing effort, but you just see better now.
         after: 。
         en: Since I started wearing glasses, I can see the board clearly.
@@ -222,7 +222,7 @@ sets:
       - before: よし、今日からたばこをやめる
         ok: 'ことにする | koto-ni-suru | よし: your resolve, now.'
         no:
-          - ことになる | koto-ni-naru | Decided by others; can't take よし.
+          - ことになる | koto-ni-naru | Decided by others, but よし shows it's your call.
           - ことになっている | koto-ni-naru | A rule someone else set.
         after: ！
         en: Right, I'm quitting smoking from today!
@@ -236,7 +236,7 @@ sets:
       - before: この寮の規則では、夜十時までに帰る
         ok: ことになっている | koto-ni-naru | The dorm's rule.
         no:
-          - ことにしている | koto-ni-suru | A personal rule.
+          - ことにしている | koto-ni-suru | A personal rule, but 寮の規則 makes it the dorm's.
         after: 。
         en: Under the rules of this dorm, you have to be back by ten at night.
       - before: 健康のために、毎朝ジョギングをする
@@ -248,13 +248,13 @@ sets:
       - before: 親は行けと言うけれど、私は大学院には進まない
         ok: ことにした | koto-ni-suru | Your own choice.
         no:
-          - ことになった | koto-ni-naru | Settled for you, but you chose.
+          - ことになった | koto-ni-naru | Settled for you, but you're going against your parents.
         after: 。
         en: My parents want me to go, but I've decided not to go on to graduate school.
       - before: このたび、四月から大阪支社で働く
-        ok: ことになりました | koto-ni-naru | The company decided your posting.
+        ok: ことになりました | koto-ni-naru | このたび…ことになりました is the set way to announce a posting.
         no:
-          - ことにしました | koto-ni-suru | Claims you picked it.
+          - ことにしました | koto-ni-suru | Claims you picked it; a posting is the company's call.
           - ことにしています | koto-ni-suru | A habit, not a posting.
         after: 。
         en: I'd like to let you know that from April I'll be working at our Osaka branch.
@@ -264,12 +264,6 @@ sets:
           - ことにした | koto-ni-suru | Your choice, but it was a draw.
         after: 。
         en: We drew lots, and I've ended up as class representative.
-      - before: 明日は十時に駅で友達と会う
-        ok: ことになっている | koto-ni-naru | Already arranged.
-        no:
-          - ことにしている | koto-ni-suru | A habit, but this is one meeting.
-        after: 。
-        en: I'm meeting a friend at the station at ten tomorrow.
       - before: 疲れたから、今日はもう寝る
         ok: ことにする | koto-ni-suru | You're choosing now.
         no:
@@ -279,7 +273,7 @@ sets:
       - before: せっかくの休みだから、一人で温泉に行く
         ok: ことにした | koto-ni-suru | Your own plan.
         no:
-          - ことになった | koto-ni-naru | Arranged for you, but going alone on your day off is your own plan.
+          - ことになった | koto-ni-naru | Arranged for you, but せっかくの休みだから is your own reason.
           - ことにしている | koto-ni-suru | A habit, but this is one holiday.
         after: 。
         en: It's a rare day off, so I've decided to go to a hot spring on my own.
@@ -355,7 +349,7 @@ sets:
   - id: tara-to-nara
     title: たら, と or なら
     members: [tara, to-cond, nara]
-    rule: 'たら: once A happens, B. と: A always brings B; no request or wish after it. なら: if A is the plan, B (B can come first).'
+    rule: 'たら: once A happens, B. と: A always brings B; no request or wish after it. なら: if A is the plan or the case, B (B can come first).'
     items:
       - before: 駅に
         ok: 着いたら | tara | Arrive, then call.
@@ -506,11 +500,11 @@ sets:
           - はずだ | hazu | Reasoned from facts, but you don't know.
           - に違いない | ni-chigainai | Firm, but you don't know.
         after: 。
-        en: I wonder if Tanaka's coming to the party tomorrow. Hmm, I don't know. He might not.
+        en: I wonder if Tanaka's coming to the party tomorrow. Hmm, I don't know. Maybe not.
       - before: その話は本当
         ok: かもしれない | kamoshirenai | You allow it, then doubt it.
         no:
-          - に違いない | ni-chigainai | Convinced, then not believing clashes.
+          - に違いない | ni-chigainai | Sure it's true, so 信じない clashes.
         after: けど、私は信じない。
         en: That story may well be true, but I don't believe it.
       - before: 会議に来る人が増える
@@ -529,10 +523,10 @@ sets:
       - before: 田中さんがそんなひどいことを言う
         ok: はずがない | hazu | From what you know of him, it can't be.
         no:
-          - に違いない | ni-chigainai | Sure he'd say it, but he's kind.
+          - に違いない | ni-chigainai | Sure Tanaka would say it, but 優しい rules that out.
           - かもしれない | kamoshirenai | Leaves it open, but you rule it out.
         after: 。とても優しい人だから。
-        en: Tanaka would never say something so cruel. He's a really kind person.
+        en: Tanaka would never say something so cruel. They're a really kind person.
       - before: 三時に着く
         ok: はずだった | hazu | Should have, by the timetable, but didn't.
         no:
@@ -561,7 +555,7 @@ sets:
       - before: 部屋の電気が消えている。田中さんはもう
         ok: 帰ったらしい | rashii | A conclusion from the dark room.
         no:
-          - 帰りそうだ | sou-da-look | "About to leave", but he's gone.
+          - 帰りそうだ | sou-da-look | "About to leave", but もう says it's happened.
           - 帰ったそうだ | sou-da-hear | Nobody told you.
         after: 。
         en: The lights in the room are off. It seems Tanaka has already gone home.
@@ -601,9 +595,9 @@ sets:
         after: ！ 気をつけて。
         en: That glass looks like it's going to fall! Careful.
       - before: 田中さん、顔が青いですよ。気分が
-        ok: 悪そうですね | sou-da-look | You can see his face.
+        ok: 悪そうですね | sou-da-look | You can see Tanaka's face.
         no:
-          - 悪いらしいですね | rashii | A conclusion from signs, but you're looking straight at him.
+          - 悪いらしいですね | rashii | A conclusion from signs, but you're looking straight at Tanaka.
           - 悪いそうですね | sou-da-hear | Nobody told you.
         after: 。
         en: You're pale, Tanaka. You look unwell.
@@ -623,7 +617,7 @@ sets:
       - before: 弟はいつもイヤホンで音楽を
         ok: 聞きながら | nagara | Listening and doing homework at once.
         no:
-          - 聞かないで | naide | He does listen; he has earphones in.
+          - 聞いたまま | mama | 聞く is an action going on, not a state left in place.
         after: 宿題をしている。
         en: My little brother always does his homework listening to music on his earphones.
       - before: 母は好きなドラマを
@@ -635,7 +629,6 @@ sets:
       - before: 兄は大学に
         ok: 通いながら | nagara | Both going on in the same period.
         no:
-          - 通わないで | naide | "Instead of university", but he goes.
           - 通ったまま | mama | Going to university is ongoing, not a state.
         after: 、コンビニでアルバイトをしている。
         en: My older brother works part-time at a convenience store while he's at university.
