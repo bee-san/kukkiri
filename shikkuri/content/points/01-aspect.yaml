@@ -651,17 +651,17 @@ points:
           - した | Just "did it". ちゃった adds that it's done and out of the way.
         after: 。
         why: 'てしまう: completely done, with relief.'
-      - cue: I'm very sorry, I've lost the key you lent me. (polite)
+      - cue: I'm afraid I've lost the key you lent me. (polite)
         before: お借りした鍵を
         answers: [なくしてしまいました]
         also: [無くしてしまいました, 失くしてしまいました, 紛失してしまいました]
         close:
-          - なくしました | Right meaning, but drops the apology of てしまう.
+          - なくしました | Right meaning, but drops the regret of てしまう.
           - なくしてしまった | Right grammar, but the cue asks for polite.
           - なくしちゃった | Right grammar, but the cue asks for polite.
-          - なくしちゃいました | Too casual for this apology; use てしまいました.
-          - 無くしました | Right meaning, but drops the apology of てしまう.
-          - 失くしました | Right meaning, but drops the apology of てしまう.
+          - なくしちゃいました | Too casual next to お借りした; use てしまいました.
+          - 無くしました | Right meaning, but drops the regret of てしまう.
+          - 失くしました | Right meaning, but drops the regret of てしまう.
         after: 。
         why: てしまう carries the regret.
 
@@ -705,7 +705,7 @@ points:
         q: What will happen to the light?
         ok: It stays on, on purpose
         no:
-          - It was left on by mistake | te-shimau | That would be つけちゃった; とく is on purpose.
+          - It was left on by mistake | te-shimau | That would be つけっぱなしにしちゃった; とく is on purpose.
           - It will be switched on just to check it works | te-miru | That would be つけてみる.
       - ja: 夏はいつも何か飲み物を冷やしておきます。
         hl: 冷やしておきます
@@ -941,7 +941,7 @@ points:
         q: What does the second speaker say they'll do?
         ok: Go some time and see what it's like
         no:
-          - Go there regularly from now on | te-iru | That would be 行っています.
+          - Go there regularly from now on | trap | That would be これから通います; てみる is one visit to see.
           - Only wish they could go some time | tai | That would be 行ってみたいです; みます says they will go.
       - ja: 「この漢字、読める？」「うーん、ちょっと読んでみるね」
         hl: 読んでみる

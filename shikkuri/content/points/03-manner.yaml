@@ -268,7 +268,7 @@ points:
         q: Why does the speaker avoid sweet things?
         ok: They gain weight easily
         no:
-          - They are gaining weight right now | te-iru | That would be 太っている; やすい is a tendency.
+          - They are gaining weight right now | te-iru | That would be 太ってきている; やすい is a tendency.
           - Sweets are cheap and tempting | trap | After the stem 太り, やすい means easy, not 安い (cheap).
       - ja: この入門書はとても理解しやすかったので、お薦めです。
         hl: 理解しやすかった

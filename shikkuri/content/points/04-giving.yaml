@@ -321,7 +321,7 @@ points:
         q: What is the speaker asking for?
         ok: For the listener to take a photo
         no:
-          - To take a photo of the listener | te-ageru | That would be an offer, 撮りましょうか or 撮ってあげましょうか.
+          - To take a photo of the listener | te-ageru | That would be an offer, 撮りましょうか.
           - Permission to take a photo | te-mo-ii | That would be 撮ってもいいですか.
       - ja: 誕生日に、彼がケーキを焼いてくれたんだ。
         hl: 焼いてくれた

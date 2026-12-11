@@ -642,7 +642,7 @@ points:
         answers: [行くはずだった]
         also: ['行く予定だった | 予定だった says the same.', '行くことになっていた | ことになっていた says the same: it had been arranged.']
         close:
-          - '行くつもりだった | Meant to: your intention.'
+          - 行くつもりだった | Was planning to; your own plan, while はずだった is what was set to happen.
           - 行くはずでした | Polite before のに clashes with the plain ending なった.
           - 行く予定でした | Polite before のに clashes with the plain ending なった.
           - 行くことになっていました | Polite before のに clashes with the plain ending なった.
@@ -1006,7 +1006,7 @@ points:
         ok: Others have told them
         no:
           - It looked fun in the photos | sou-da-look | That would be 楽しそうだった; 楽しかったそう is past ＋ そう, a report.
-          - They've concluded it must have been | ni-chigainai | That would be 楽しかったに違いなく.
+          - They've concluded it must have been | ni-chigainai | That would be 楽しかったに違いない.
       - ja: 隣のうちのおじいさんが高齢者施設に入った。初めに1000万円必要だったそうだ。
         hl: 必要だったそう
         en: The old man next door has moved into a care home. Apparently he needed ten million yen up front.
@@ -1271,7 +1271,7 @@ points:
         q: What does the writer say about the colours?
         ok: They were typical of him
         no:
-          - They seemed to be his work | trap | A guess can't take とても; とても彼らしかった means very typical of him.
+          - They seemed to be his work | trap | とても can't describe a bare noun like 彼, so this is the "typical of" らしい; very typical of him.
           - He was said to have chosen them | sou-da-hear | That would be 彼が選んだそうだ; 彼らしかった means typical of him.
     build:
       - cue: Apparently Mr Kato is leaving the company. (Everyone in the office is saying so.)

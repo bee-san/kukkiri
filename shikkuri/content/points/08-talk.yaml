@@ -199,7 +199,7 @@ points:
         answers: [だっけ]
         also: [だったっけ, じゃなかったっけ, なんだっけ]
         close:
-          - 'だよね | "Right?": fairly sure.'
+          - だよね | よね means you're fairly sure; the cue says you've forgotten, so っけ.
           - でしたっけ | Right grammar, but the cue asks for casual.
         after: ？
         why: Noun ＋ だっけ checks a date you were told.
@@ -209,7 +209,7 @@ points:
         also: [飼っていましたっけ, 飼ってるんでしたっけ, 飼っているんでしたっけ, 飼ってらっしゃいましたっけ, 飼っていらっしゃいましたっけ]
         close:
           - 飼ってますか | Asks as new information.
-          - '飼ってますよね | "Don''t you?": fairly sure.'
+          - 飼ってますよね | よね means you're fairly sure; the cue says you only half remember, so っけ.
           - 飼ってたっけ | Right grammar, but the cue asks for polite.
           - 飼っていたっけ | Right grammar, but the cue asks for polite.
           - 飼ってるんだっけ | Right grammar, but the cue asks for polite.

@@ -30,7 +30,7 @@ points:
         ok: After they arrive
         no:
           - Before they arrive, to be ready | nara | That order would need 着くなら.
-          - Every time they reach any campsite | to-cond | と can't carry "let's".
+          - Every time they reach any campsite | to-cond | That would be 着くと, but と can't carry "let's"; 着いたら is this one arrival.
       - ja: 夏休みになったら暇になるなあ。何をしようかな。
         hl: なったら
         en: Once the summer holidays start I'll have time on my hands. What shall I do?
