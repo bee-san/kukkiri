@@ -406,6 +406,8 @@ points:
         close:
           - '喜んでいるだろう | Probably: less sure.'
           - '喜んでいるでしょう | Probably: less sure.'
+          - 喜んでいるはずだ | はず is "should be"; the cue's "must be" asks for the firmer に違いない.
+          - 喜んでるはずだ | はず is "should be"; the cue's "must be" asks for the firmer に違いない.
         after: 。
         why: The pass is the clue; に違いない states your firm conclusion about how they feel.
       - cue: Judging by the accent, that person must be from Osaka.
@@ -425,8 +427,8 @@ points:
         close:
           - '空いているだろう | Probably: less sure.'
           - '空いているでしょう | Probably: less sure.'
-          - 空いているはずだ | はず reasons from known facts; に違いない is a conviction.
-          - 空いてるはずだ | はず reasons from known facts; に違いない is a conviction.
+          - 空いているはずだ | はず is "should be"; the cue's "must be" asks for the firmer に違いない.
+          - 空いてるはずだ | はず is "should be"; the cue's "must be" asks for the firmer に違いない.
         after: 。
         why: Not eating all day is the clue; に違いない states a firm conclusion.
       - cue: Her eyes are bright red. She must have been crying.

@@ -419,6 +419,8 @@ points:
         also: [遅れたのです, 遅れてしまったんです, 遅れちゃったんです, 遅れたので, 遅れまして, 遅れて]
         close:
           - 遅れました | True, but doesn't offer it as the reason.
+          - 遅れたんだ | Right grammar, but the cue asks for polite.
+          - 遅れちゃったんだ | Right grammar, but the cue asks for polite.
         after: 。
         why: んです gives the reason for being late.
       - cue: (Seeing a friend's bandaged arm) What happened to your arm?

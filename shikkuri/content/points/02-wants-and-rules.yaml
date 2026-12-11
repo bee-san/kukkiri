@@ -184,7 +184,7 @@ points:
         answers: [飼いたがっている]
         also: [飼いたがっています, 飼いたがってる, 飼いたがってます, 飼いたいと言っている, 飼いたいと言っています, 飼いたいと言ってる, 飼いたいって言ってる, 欲しがっている, 欲しがっています, 欲しがってる]
         close:
-          - 飼いたいそうだ | Reports something you heard.
+          - 飼いたいそうだ | Hearsay ("I hear he wants…"); you know this first-hand, so use たがっている.
           - 飼いたいらしい | A guess or hearsay.
           - 飼いたい | たい is for your own wish. For someone else, use たがっている.
         after: 。
@@ -192,7 +192,7 @@ points:
       - cue: (in a clothes shop, politely) Excuse me, I'd like to try this on.
         before: すみません、これを
         answers: [試着したいんですが]
-        also: [試着したいのですが, 試着したいです, 試着したいんですけど, 着てみたいんですが, 着てみたいのですが, 着てみたいんですけど, 着てみたいです]
+        also: [試着したいのですが, 試着したいです, 試着したいんですけど, 試着してみたいんですが, 試着してみたいのですが, 試着してみたいんですけど, 試着してみたいです, 着てみたいんですが, 着てみたいのですが, 着てみたいんですけど, 着てみたいです]
         close:
           - 試着してもいいですか | Asks permission ("May I?"); natural in a shop, but not a wish.
           - 試着できますか | Asks if it's possible, not a wish.
@@ -782,13 +782,13 @@ points:
         also: [撮ってはいけない, 撮ってはなりません, 撮ってはならない]
         close:
           - 撮らないでください | A request, not a rule.
-          - 撮っちゃいけない | Spoken; a sign uses てはいけません.
-          - 撮っちゃだめ | Spoken; a sign uses てはいけません.
-          - 撮っちゃだめです | Spoken; a sign uses てはいけません.
-          - 撮っちゃいけません | Spoken; a sign uses てはいけません.
-          - 撮ってはだめ | Spoken; a sign uses てはいけません.
-          - 撮ってはだめです | Spoken; a sign uses てはいけません.
-          - 撮るな | Blunt command; signs normally use てはいけません.
+          - 撮っちゃいけない | Spoken; too casual for a sign.
+          - 撮っちゃだめ | Spoken; too casual for a sign.
+          - 撮っちゃだめです | Spoken; too casual for a sign.
+          - 撮っちゃいけません | Spoken; too casual for a sign.
+          - 撮ってはだめ | Spoken; too casual for a sign.
+          - 撮ってはだめです | Spoken; too casual for a sign.
+          - 撮るな | Blunt command; too rough for a sign.
         after: 。
         why: 'てはいけません: not allowed.'
       - cue: (Mum to child) You mustn't eat that, it's dirty!

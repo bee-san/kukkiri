@@ -394,7 +394,7 @@ points:
           - 待たなければならない | An obligation, not where things lead.
         after: 。
         why: 'ことになる: where things lead.'
-      - cue: Because of the rain, the event has been called off. (an announcement)
+      - cue: Because of the rain, the event has been called off. (a polite announcement)
         before: 雨のため、イベントは
         answers: [中止することになりました]
         also: [中止になりました, 中止となりました]
@@ -576,6 +576,8 @@ points:
         also: [遅刻しないようにします, 遅れないようにいたします, 遅刻しないようにいたします]
         close:
           - 遅れません | No sense of effort.
+          - 遅れないようにする | Right grammar, but the cue asks for polite.
+          - 遅刻しないようにする | Right grammar, but the cue asks for polite.
         after: 。
         why: 'ないようにします: promising to try not to.'
       - cue: It's hot, so please make sure you drink plenty of water.

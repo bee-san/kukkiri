@@ -575,7 +575,7 @@ points:
       - cue: This medicine is bitter and hard to swallow.
         before: この薬は苦くて
         answers: [飲みにくい]
-        also: [飲みにくいです, 飲みづらい, 飲みづらいです]
+        also: [飲みにくいです, 飲みづらい, 飲みづらいです, 飲み込みにくい, 飲み込みにくいです, 飲み込みづらい, 飲み込みづらいです]
         after: 。
         why: 'Medicine is "drunk": 飲み ＋ にくい.'
       - cue: This is a bit hard to say, but… (casual)
