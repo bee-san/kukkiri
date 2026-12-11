@@ -37,10 +37,10 @@ points:
         en: The phone rang. It was my mother back home. I'd just been thinking about her, so the coincidence surprised me.
         src: ninjal
         q: What was the coincidence?
-        ok: Mum rang while the speaker was thinking of her
+        ok: Mum rang while they were thinking about her
         no:
-          - Mum rang just as the speaker decided to ring her | trap | 考えていた is thinking going on, not a decision.
-          - Mum rang, and the speaker always thinks of her anyway | trap | ちょうど ties it to that moment, not a habit.
+          - Mum rang just as they decided to ring her | trap | 考えていた is thinking going on, not a decision.
+          - Mum rang, and they think about her all the time anyway | trap | ちょうど ties it to that moment, not a habit.
       - ja: 「おばあさんはどこ？」「あそこです。あの着物を着ているのが祖母です」
         hl: 着ている
         en: '"Where''s your grandmother?" "Over there. The one in the kimono is my grandmother."'
@@ -48,7 +48,7 @@ points:
         q: How can you spot the grandmother?
         ok: She has a kimono on
         no:
-          - She is in the middle of putting a kimono on | trap | 着ている can be either, but you spot someone by what they are wearing.
+          - She is in the middle of putting a kimono on | trap | 着ている can mean that, but you spot someone by what they have on.
           - She is about to change into a kimono | trap | ている is never "about to".
       - ja: あれ、ちゃんと電気を消して出たのに、うちの部屋の電気がついている。
         hl: ついている
@@ -82,7 +82,7 @@ points:
         en: I've been taking vitamin pills lately. I don't know if they do any good, though.
         src: ninjal
         q: What does the speaker say about vitamin pills?
-        ok: They take them as a regular thing
+        ok: They take them regularly
         no:
           - They have taken them at some point before | trap | That would be 飲んだことがある; this is a habit.
           - They tried one once to see | te-miru | That would be 飲んでみた.
@@ -90,7 +90,7 @@ points:
         hl: 見ていない
         en: '"If no one''s watching, shall I turn the TV off?"'
         src: ninjal
-        q: Why does the speaker offer to switch off?
+        q: Why does the speaker offer to switch it off?
         ok: No one is watching it
         no:
           - No one wants to watch it | tai | That would be 見たくない.
@@ -100,10 +100,10 @@ points:
         en: I haven't seen Yamada lately.
         src: ninjal
         q: What does the speaker say about Yamada?
-        ok: They haven't seen him for a while
+        ok: They haven't seen Yamada for a while
         no:
-          - They aren't meeting him today | trap | ていない here is "haven't (lately)", not about one day.
-          - They don't want to see him any more | tai | That would be 会いたくない.
+          - They aren't meeting Yamada today | trap | ていない here is "haven't (lately)", not about one day.
+          - They don't want to see Yamada any more | tai | That would be 会いたくない.
       - ja: 若いころ銀行で働いていたので、銀行のことは少しわかる。
         hl: 働いていた
         en: I worked at a bank when I was young, so I know a bit about banks.
@@ -124,19 +124,19 @@ points:
           - They are ill with it at the moment | trap | 3歳のとき puts it in the past; ている says it still counts now (so immune).
       - ja: 「明日の試合、楽しみだね。原選手は今までこの相手には3回負けているんだけど、明日は勝ってほしいね」
         hl: 負けている
-        en: '"Can''t wait for tomorrow''s match. Hara has lost to this opponent three times so far, but I hope he wins tomorrow."'
+        en: '"Can''t wait for tomorrow''s match. Hara has lost to this opponent three times so far, but I hope Hara wins tomorrow."'
         src: ninjal
         q: What do we learn about Hara?
-        ok: He has lost to them three times
+        ok: Hara has lost to them three times
         no:
-          - He is losing by three points right now | trap | ている counts past results; no game is on.
-          - He is expected to lose to them a third time | trap | ている records past results; it isn't a forecast.
+          - Hara is three points down right now | trap | ている counts past results; no game is on.
+          - Hara is tipped to lose to them again | trap | ている records past results; it isn't a forecast.
       - ja: 私が会場に着いたとき、パーティーはもう始まっていた。
         hl: 始まっていた
         en: When I got to the venue, the party had already started.
         src: ninjal
         q: What did the speaker find on arriving?
-        ok: The party was under way
+        ok: The party was already under way
         no:
           - The party began the moment they walked in | trap | That would be 始まった.
           - The party was just about to begin | trap | 始まっていた is begun and going, not about to.
@@ -145,7 +145,7 @@ points:
         en: Off to study abroad at last! This time tomorrow I'll already be in Japan. Can't wait.
         src: ninjal
         q: Where will the speaker be this time tomorrow?
-        ok: In Japan, having landed
+        ok: Already in Japan
         no:
           - In the air, on the way to Japan | trap | 着く is arriving; 着いている is having arrived.
           - At the airport, just setting off | trap | 着いている is the end of the trip.
@@ -154,19 +154,19 @@ points:
         en: That shop has had its shutters down since last week. I wonder what's happened.
         src: ninjal
         q: What's odd about the shop?
-        ok: Its shutters have stayed down
+        ok: Its shutters have been down all week
         no:
-          - Its shutters keep going up and down | trap | 閉まっている is the shut state.
-          - Its shutters are coming down for good | trap | ている is the result, shut, not the closing.
+          - Its shutters keep going up and down | trap | ずっと閉まっている is shut the whole time.
+          - Its shutters are slowly coming down | trap | 閉まっている is the result, shut, not the closing.
       - ja: 弟は父に声が似ていて、電話だと間違えそうになる。
         hl: 似ていて
         en: My younger brother sounds just like my father, so on the phone I nearly mix them up.
         src: ninjal
         q: What about the brother's voice?
-        ok: It sounds like their father's
+        ok: It sounds like Dad's
         no:
-          - It is slowly turning into their father's | trap | That would be 似てきて; 似ている is being alike.
-          - It used to sound like their father's | trap | That would be 似ていた; 似ていて here is now.
+          - It is slowly turning into Dad's | trap | That would be 似てきて; 似ている is being alike.
+          - It used to sound like Dad's | trap | That would be 似ていた; 似ていて takes the tense of なる, so it is now.
       - ja: では、来週水曜日にお会いしましょう。9時に会議室でお待ちしています。
         hl: お待ちしています
         en: Right, let's meet next Wednesday. I'll be waiting for you in the meeting room at nine.
@@ -175,13 +175,13 @@ points:
         ok: Already in the room, waiting
         no:
           - Only just arriving at the room | trap | ている puts them there already, waiting.
-          - Waiting there now, from early on | trap | Here ている is about next Wednesday, not now.
+          - Waiting there at nine every day | trap | 来週水曜日 makes it one meeting, not a daily habit.
       - ja: 兄は結婚していて、大阪に住んでいます。
         hl: 結婚していて
         en: My older brother is married and lives in Osaka.
         src: deck
         q: What do we learn about the brother?
-        ok: He is married, with a home in Osaka
+        ok: He is married and lives in Osaka
         no:
           - He is getting married and moving to Osaka | trap | 結婚している is the result, being married.
           - He is at a wedding in Osaka right now | trap | ている with 結婚する is not an event going on.
@@ -260,7 +260,7 @@ points:
         en: I've set the timer so the air conditioner switches off in two hours.
         src: ninjal
         q: What is the state of the timer?
-        ok: It was set on purpose and is ready
+        ok: It has already been set
         no:
           - It is being set at this moment | te-iru | てある says the setting is done.
           - It is going to be set later tonight | te-oku | That would be セットしておく, a plan to do it.
@@ -269,10 +269,10 @@ points:
         en: '"Tanaka, the year-end party is in the third week of December, right?" "Yes, I''ve booked the venue for the 23rd."'
         src: ninjal
         q: Does Tanaka still need to book the venue?
-        ok: No, the booking is made
+        ok: No, it's already booked
         no:
-          - Yes, he is in the middle of booking it | te-iru | That would be 予約しています.
-          - Yes, he will book it ahead of time | te-oku | That would be 予約しておきます; てあります says it is done.
+          - Yes, Tanaka is booking it now | te-iru | That would be 予約しています.
+          - Yes, Tanaka will book it ahead of time | te-oku | That would be 予約しておきます; てあります says it is done.
       - ja: あそこに置いてあるかばんは早川さんのだと思うけど、早川さん、どこに行ったのかな。
         hl: 置いてある
         en: I think that bag left over there is Hayakawa's, but where has Hayakawa gone?
@@ -296,7 +296,7 @@ points:
         en: There's beer chilling in the fridge.
         src: deck
         q: What does the speaker say about the beer?
-        ok: It was put in to chill and is ready
+        ok: Someone has chilled it, ready to drink
         no:
           - It just happens to be cold already | te-iru | 冷やしてある means someone chilled it; 冷えている only says it is cold.
           - Someone is putting it in to chill now | te-iru | That would be 冷やしている.
@@ -340,11 +340,11 @@ points:
         hl: 話してある
         en: I've already told my parents, so don't worry.
         src: deck
-        q: Why shouldn't the listener worry?
+        q: Why is there no need to worry?
         ok: The parents already know
         no:
-          - The speaker will tell the parents first | te-oku | That would be 話しておく, still to be done.
-          - The speaker is talking to them as we speak | te-iru | That would be 話している.
+          - The speaker will tell them beforehand | te-oku | That would be 話しておく, still to be done.
+          - The speaker is talking to them right now | te-iru | That would be 話している.
       - ja: 部屋の電気が消してある。もう寝たのかな。
         hl: 消してある
         en: The light in the room's been switched off. Have they gone to bed already?
@@ -365,7 +365,7 @@ points:
           - The key parts will be underlined later | te-oku | That would be 線を引いておく, a plan.
       - ja: 晩ご飯は作ってあるから、温めて食べてね。
         hl: 作ってある
-        en: Dinner's made, so heat it up and eat.
+        en: Dinner's made, so heat it up and have it.
         src: deck
         q: What is the state of dinner?
         ok: It's cooked and waiting
@@ -398,14 +398,14 @@ points:
         also: [書いてあるよ, 書いてあります, 書いてありますよ]
         after: 。
         why: Written and left there, so 書いてある.
-      - cue: I've already bought the tickets, so they're ready. (polite)
+      - cue: '"The tickets?" "They''re already bought, so we''re all set." (polite)'
         before: チケットはもう
         answers: [買ってあります]
         also: [買ってある, 買ってあるよ, 買ってありますよ]
         close:
-          - 買っておきました | ておく reports what you did ahead; the cue is about the tickets being ready now, which is てある.
-          - 買っておいた | ておく reports what you did ahead; the cue is about the tickets being ready now, which is てある.
-          - 買っといた | とく reports what you did ahead; the cue is about the tickets being ready now, which is てある.
+          - 買っておきました | ておく says what you did; the cue is about the tickets' state: てある.
+          - 買っておいた | ておく says what you did; the cue is about the tickets' state: てある.
+          - 買っといた | とく says what you did; the cue is about the tickets' state: てある.
         after: 。
         why: 'てある: the result is in place, ready.'
       - cue: The plates have already been set out on the table for dinner. (casual)
@@ -438,11 +438,11 @@ points:
       shape: Vて ＋ しまう (casual ちゃう / じゃう)
       notes: 'Context tells regret from completion. In the non-past it can warn: 遅れちゃう = we''ll end up late.'
       english: end up doing, go and do, get it done
-      misleads: 'Not every "have done": plain た is usual. てしまう adds over and done with, often with regret.'
+      misleads: 'Not for every "have done": plain た is the norm. てしまう adds "all done", or "and I wish I hadn''t".'
       examples:
         - ja: 新しいシャツにコーヒーをこぼしてしまった。
           hl: こぼしてしまった
-          en: I spilled coffee on my new shirt.
+          en: I've gone and spilled coffee on my new shirt.
           src: ninjal
         - ja: 「早くご飯を食べてしまいなさい。学校に遅れるよ」
           hl: 食べてしまいなさい
@@ -480,7 +480,7 @@ points:
         hl: 忘れてしまった
         en: '"Sorry, I''ve forgotten to bring anything to write with. Could you lend me something?"'
         src: ninjal
-        q: Why does the speaker need to borrow a pen?
+        q: Why does the speaker ask to borrow something?
         ok: They forgot to bring theirs
         no:
           - They want to try out the other person's pen | te-miru | That would be 使ってみたい.
@@ -516,11 +516,11 @@ points:
         hl: 忘れてしまう
         en: I often forget people's names.
         src: ninjal
-        q: How does the speaker feel about forgetting names?
-        ok: Sorry that it keeps happening
+        q: What does the speaker say about people's names?
+        ok: They keep forgetting them, and wish they didn't
         no:
-          - Glad to clear them out of their head | trap | Here てしまう is regret, not getting a job done.
-          - It's something they choose to do | trap | Here てしまう means it happens without meaning to.
+          - They forget them on purpose, to clear their head | trap | Here てしまう is something that happens without meaning to.
+          - They forgot one name, once | trap | よく and non-past てしまう make it something that keeps happening.
       - ja: いつも買っていた豆腐屋が閉店してしまって、とても残念だ。
         hl: 閉店してしまって
         en: The tofu shop I always used to buy from has closed down, which is a real shame.
@@ -538,7 +538,7 @@ points:
         ok: The train left before they caught it
         no:
           - The train is leaving at this moment | trap | ちゃった says it has already gone.
-          - The train is about to go | trap | ちゃった is done; the train has already left.
+          - They caught the train just in time | trap | 行っちゃった means it left without them.
       - ja: この本、面白くて一晩で読んじゃった。
         hl: 読んじゃった
         en: This book was so good I read it all in one night.
@@ -553,9 +553,9 @@ points:
         en: '"Oh, I''ve left my wallet at home."'
         src: deck
         q: How did the wallet end up at home?
-        ok: The speaker left it by mistake
+        ok: They left it behind by mistake
         no:
-          - The speaker left it there on purpose | te-oku | That would be 置いといた; ちゃった is a slip.
+          - They left it there on purpose | te-oku | That would be 置いといた; ちゃった is a slip.
           - Someone has put it out ready for them | te-aru | That would be 置いてある.
       - ja: 「その話、もうみんなに言っちゃったの？」
         hl: 言っちゃった
@@ -595,7 +595,7 @@ points:
         answers: [飲んじゃった]
         also: [飲んでしまった, 飲んじゃいました, 飲んでしまいました]
         after: 。
-        why: てしまう admits something done that you're sorry about. After 飲んで, てしまう shortens to じゃう.
+        why: てしまう admits something done that you're sorry about. 飲んでしまう shortens to 飲んじゃう (でしまう → じゃう).
       - cue: 'I''ve already got all my homework done and out of the way. (casual)'
         before: 宿題はもう全部
         answers: [やっちゃった]
@@ -626,7 +626,7 @@ points:
       examples:
         - ja: 大会のスタッフたちは疲れて戻ってきます。人数分の弁当を買っておきましょう。
           hl: 買っておきましょう
-          en: The staff will come back tired. Let's buy a bento for everyone in advance.
+          en: The event staff will be tired when they get back. Let's buy bentos for all of them in advance.
           src: ninjal
         - ja: 「お皿、洗おうか。ごみは？」「いいよ。あとは私が片付けるから、そのままにしておいて」
           hl: そのままにしておいて
@@ -638,7 +638,7 @@ points:
         en: '"Are the plane tickets and hotel sorted?" "Yes, I booked them properly in advance."'
         src: ninjal
         q: What did the speaker do?
-        ok: Booked ahead so the trip goes smoothly
+        ok: Booked them in advance
         no:
           - Booked them, and now regrets it | te-shimau | That would be 予約してしまいました.
           - Is in the middle of booking them | te-iru | ておきました is done.
@@ -727,7 +727,7 @@ points:
         hl: 笑わせておけば
         en: Some people laugh at my dream of going to the Olympics, but if they want to laugh, I say let them.
         src: ninjal
-        q: How does the speaker see the people who laugh?
+        q: What does the speaker say about the people who laugh?
         ok: Let them laugh; it doesn't matter
         no:
           - Make them laugh along with you | trap | させておく is letting them laugh, not getting them to.
@@ -830,18 +830,18 @@ points:
         en: Let's look into how Japanese eating habits have changed from then to now.
         src: ninjal
         q: What is the speaker proposing?
-        ok: To look into it and see what turns up
+        ok: To look into it and see
         no:
           - To finish the research quickly | te-shimau | That would be 調べてしまおう.
           - To do the research now, ready for later | te-oku | That would be 調べておこう.
       - ja: 「先生、うちの犬、おとといから何も食べないんです」「そうですか。ちょっと診てみましょう」
         hl: 診てみましょう
-        en: '"Doctor, our dog hasn''t eaten anything since the day before yesterday." "I see. Let me have a look at him."'
+        en: '"Doctor, our dog hasn''t eaten anything since the day before yesterday." "I see. Let me have a look."'
         src: ninjal
         q: What will the vet do?
-        ok: Examine the dog to find out what's wrong
+        ok: Take a look and find out what's wrong
         no:
-          - Book the dog in to be examined another day | te-oku | 診てみましょう is a look now, to find out what's wrong.
+          - Check the dog over now, ready for a later visit | te-oku | That would be 診ておきましょう; みましょう is a look to find out.
           - Ask the owner to examine the dog at home | te-morau | 診てみましょう is the vet offering to look; getting someone else to would be 診てもらう.
       - ja: 「部長、企画書を書いてみましたので、ご覧いただけますか」
         hl: 書いてみました
@@ -850,7 +850,7 @@ points:
         q: How does the speaker present the proposal?
         ok: As an attempt, open to comment
         no:
-          - As finished and final, with nothing more to add | te-shimau | てみました keeps it modest.
+          - As finished and final, with nothing more to add | te-shimau | That would be 書いてしまいました; てみました keeps it modest.
           - As something written long ago and left in a file | te-aru | That would be 書いてあります.
       - ja: 「駅前にある『さくら井』っていうラーメン屋、知ってますか。おいしいですよ」「そうですか。今度行ってみます」
         hl: 行ってみます
@@ -875,10 +875,10 @@ points:
         en: I tried natto, and it was surprisingly good.
         src: deck
         q: What happened with the natto?
-        ok: The speaker tried it and liked it
+        ok: They tried it and liked it
         no:
-          - The speaker ate it all by mistake | te-shimau | That would be 食べてしまった.
-          - The speaker had been eating it for years | te-iru | That would be 食べていた.
+          - They ate it all by mistake | te-shimau | That would be 食べてしまった.
+          - They had been eating it for years | te-iru | That would be 食べていた.
       - ja: 「このボタン、押してみて」
         hl: 押してみて
         en: '"Try pressing this button."'
