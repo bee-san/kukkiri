@@ -377,7 +377,7 @@ points:
         answers: [着ることになっている]
         also: [着ることになっています, 着ることになってる, 着ることになってます]
         close:
-          - 着なければならない | "Must wear", not a set rule.
+          - '着なければならない | Must wear: states the obligation; ことになっている presents it as the school''s set arrangement.'
         after: 。
         why: 'ことになっている: a standing rule.'
       - cue: I'm getting married in June. (a polite, modest announcement)

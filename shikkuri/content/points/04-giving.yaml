@@ -484,7 +484,7 @@ points:
         no:
           - To watch the bag for the listener | te-ageru | That would be 見ていてあげましょうか, an offer.
           - Permission to look in the bag | te-mo-ii | That would be 見てもいいですか.
-      - ja: 田中さん、昨日佐藤さんに引っ越しを手伝ってもらったんだって。
+      - ja: 田中さんは昨日、佐藤さんに引っ越しを手伝ってもらったんだって。
         hl: 手伝ってもらった
         en: I hear Sato helped Tanaka move yesterday.
         src: deck
@@ -545,7 +545,7 @@ points:
         q: Who should check the documents?
         ok: The manager
         no:
-          - The listener, for the manager | te-ageru | That would be 部長の書類をチェックしてあげて.
+          - The listener, for the manager | te-ageru | That would be 部長の書類をチェックしてさしあげて.
           - 'The listener, as the manager said | trap | もらう: the manager does the checking.'
       - ja: 何度言っても、大家さんにエアコンを直してもらえない。
         hl: 直してもらえない

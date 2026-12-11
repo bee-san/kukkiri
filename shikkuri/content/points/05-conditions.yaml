@@ -188,7 +188,7 @@ points:
         answers: [帰ったら]
         also: [帰ったらどう, 帰れば, 帰ったらどうかな]
         close:
-          - 帰ったほうがいい | Firmer advice.
+          - '帰ったほうがいい | With ？ this asks "Should I go home?"; to advise, say 帰ったほうがいいよ.'
           - 帰ったらどうですか | Polite; the cue is casual, to a friend.
           - 帰ったらいかがですか | Polite; the cue is casual, to a friend.
         after: ？
@@ -319,7 +319,7 @@ points:
         q: When does the speaker cheer up?
         ok: Whenever it's fine
         no:
-          - If tomorrow turns out fine | tara | That would be よかったら, about one day.
+          - If tomorrow turns out fine | tara | That would be 天気がよかったら, about one day.
           - Maybe, on a fine day | kamoshirenai | と states a sure result, not a maybe.
       - ja: ご飯がおいしいと、つい食べすぎてしまいます。
         hl: おいしいと

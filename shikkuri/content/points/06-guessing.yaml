@@ -394,7 +394,7 @@ points:
       - cue: The lights are off. They must have gone to bed already.
         before: 電気が消えている。もう
         answers: [寝たに違いない]
-        also: [寝たに違いありません, 寝たにちがいない, 寝たにちがいありません, 寝たに決まっている, 寝たに決まってる, 寝てしまったに違いない, 寝ちゃったに違いない, 寝ているに違いない, 寝てるに違いない]
+        also: [寝たにちがいない, 寝たに決まっている, 寝たに決まってる, 寝てしまったに違いない, 寝ちゃったに違いない, 寝ているに違いない, 寝てるに違いない]
         close:
           - '寝たのだろう | Probably: less sure.'
           - '寝ただろう | Probably: less sure.'
@@ -403,10 +403,12 @@ points:
           - 寝たはずだ | はず is "should be"; the cue's "must" asks for the firmer に違いない.
           - 寝たはず | はず is "should be"; the cue's "must" asks for the firmer に違いない.
           - 寝たはずです | はず is "should be"; the cue's "must" asks for the firmer に違いない.
+          - 寝たに違いありません | Polite; clashes with the plain 消えている.
+          - 寝たにちがいありません | Polite; clashes with the plain 消えている.
         after: 。
         why: The lights being off is the clue; に違いない states a firm conclusion from it.
       - cue: Their son has passed, so his parents must be overjoyed.
-        before: 息子が合格したんだから、ご両親は
+        before: 息子さんが合格したんだから、ご両親は
         answers: [喜んでいるに違いない]
         also: [喜んでいるに違いありません, 喜んでるに違いない, うれしいに違いない, うれしいに違いありません, 喜んでいるに決まっている, 喜んでるに決まってる, 大喜びしているに違いない, 大喜びに違いない, 喜んでいるにちがいない, 喜んでるにちがいない, 喜んでるに違いありません, 嬉しいに違いない, 嬉しいに違いありません]
         close:
@@ -444,13 +446,16 @@ points:
       - cue: Her eyes are bright red. She must have been crying.
         before: 目が真っ赤だ。
         answers: [泣いていたに違いない]
-        also: [泣いたに違いない, 泣いてたに違いない, 泣いていたに違いありません, 泣いたに違いありません, 泣いてたに違いありません, 泣いていたにちがいない, 泣いたにちがいない, 泣いていたに決まっている, 泣いてたに決まってる, 泣いたに決まってる]
+        also: [泣いたに違いない, 泣いてたに違いない, 泣いていたにちがいない, 泣いたにちがいない, 泣いていたに決まっている, 泣いてたに決まってる, 泣いたに決まってる]
         close:
           - '泣いていたらしい | Apparently: hedged.'
           - '泣いていたようだ | It seems: hedged.'
           - '泣いていたのだろう | Probably: less sure.'
           - '泣いてたんだろう | Probably: less sure.'
           - '泣いたんだろう | Probably: less sure.'
+          - 泣いていたに違いありません | Polite; clashes with the plain 真っ赤だ.
+          - 泣いたに違いありません | Polite; clashes with the plain 真っ赤だ.
+          - 泣いてたに違いありません | Polite; clashes with the plain 真っ赤だ.
         after: 。
         why: 'The red eyes are the clue; past ＋ に違いない states a firm conclusion about what happened.'
 
@@ -656,17 +661,25 @@ points:
       - cue: Oh, it's a public holiday today. No wonder the bank's closed.
         before: 今日は祝日か。道理で銀行が
         answers: [閉まっているはずだ]
-        also: [閉まっているはずです, 閉まっているはず, 閉まってるはずだ, 閉まってるはず, 閉まってるはずです, '閉まっているわけだ | わけだ also fits: "no wonder".', '閉まってるわけだ | わけだ also fits: "no wonder".', '閉まっているわけです | わけだ also fits: "no wonder".', 休みのはずだ, 休みのはず, 休みのはずです, '休みなわけだ | わけだ also fits: "no wonder".']
+        also: [閉まっているはず, 閉まってるはずだ, 閉まってるはず, '閉まっているわけだ | わけだ also fits: "no wonder".', '閉まってるわけだ | わけだ also fits: "no wonder".', 休みのはずだ, 休みのはず, '休みなわけだ | わけだ also fits: "no wonder".']
+        close:
+          - 閉まっているはずです | Polite; clashes with the plain 祝日か.
+          - 閉まってるはずです | Polite; clashes with the plain 祝日か.
+          - 閉まっているわけです | Polite; clashes with the plain 祝日か.
+          - 休みのはずです | Polite; clashes with the plain 祝日か.
         after: 。
         why: 'Once you know the reason (a holiday), the result makes sense: はずだ = no wonder.'
       - cue: Tanaka's birthday should be tomorrow. I wrote it in my diary.
         before: 田中さんの誕生日は
         answers: [明日のはずだ]
-        also: [明日のはずです, 明日のはず, 明日のはずだよ, 明日のはずですよ, あしたのはずだ, あしたのはずです, あしたのはず]
+        also: [明日のはず, 明日のはずだよ, あしたのはずだ, あしたのはず]
         close:
           - '明日でしょう | Probably: a looser guess.'
           - '明日だそうだ | I hear: a report.'
           - '明日に違いない | Must be: a conviction.'
+          - 明日のはずです | Polite; clashes with the plain ending 書いておいたから.
+          - 明日のはずですよ | Polite; clashes with the plain ending 書いておいたから.
+          - あしたのはずです | Polite; clashes with the plain ending 書いておいたから.
         after: 。手帳に書いておいたから。
         why: The diary is the known fact, so はずだ. A noun takes の before はず.
 
@@ -1241,7 +1254,7 @@ points:
         ok: From the way Ryo ate them
         no:
           - Ryo's mum told them so | sou-da-hear | That would be 大好物だそうで.
-          - They knew it beforehand | hazu | That would be 大好物のはずで.
+          - They'd expected it from what they knew | hazu | That would be 大好物のはずで.
       - ja: 「え、さゆりちゃん、けがしたの？」「うん、でもひどいけがではないらしい」
         hl: ひどいけがではないらしい
         en: '"What, Sayuri''s hurt?" "Yeah, but apparently it''s nothing serious."'
@@ -1460,7 +1473,7 @@ points:
         q: How does the speaker see the error?
         ok: Probably not theirs
         no:
-          - Perhaps not theirs | kamoshirenai | That would be ミスではなかったかもしれません.
+          - Only possibly not theirs; it's a maybe | kamoshirenai | That would be ミスではなかったかもしれません.
           - Certainly not theirs | ni-chigainai | That would be ミスではなかったに違いありません.
           - Not theirs, they've been told | sou-da-hear | That would be ミスではなかったそうです.
       - ja: 「明日、会議があるでしょ？ 資料、もう読んだ？」

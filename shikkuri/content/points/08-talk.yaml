@@ -9,7 +9,7 @@ points:
     meet:
       idea: 'Checking something half-remembered: "Was it...? Did I...?"'
       shape: Plain past, or だ(った), ＋ っけ. Also んだっけ, でしたっけ, ましたっけ. Casually also plain non-past (あるっけ, 辛いっけ).
-      notes: 'It only checks what you once knew or were told. The た isn''t past: 明日だったっけ is about tomorrow. About your own past, たっけ can also be fond remembering.'
+      notes: 'It only checks what you once knew or were told. The た needn''t be past: 明日だったっけ is about tomorrow. About your own past, たっけ can also be fond remembering.'
       english: was it...?, did I...?, again?
       examples:
         - ja: 「あれ？ リビングのエアコン、消したっけ」「うん、消したよ」
@@ -191,7 +191,7 @@ points:
         answers: [かけたっけ]
         also: [掛けたっけ, 閉めたっけ, かけてきたっけ, 閉めてきたっけ, 掛けてきたっけ, しめたっけ, しめてきたっけ]
         close:
-          - 'かけたかな | "I wonder if I did": doesn''t show you''re trying to remember.'
+          - かけたかな | Possible, but っけ shows more clearly you're checking a half-memory.
         after: 。
         why: Plain past ＋ っけ checks a half-memory.
       - cue: (Casually, to a friend) The drinks are on Saturday, aren't they? I've forgotten.
@@ -457,11 +457,9 @@ points:
       - cue: (Firmly, to yourself) This year I'm going to pass that exam, no matter what.
         before: 今年こそ、絶対に試験に
         answers: [受かるんだ]
-        also: [受かるのだ, 合格するんだ, 合格するのだ, 受かってみせる, 合格してみせる, 受かってやる, 合格してやる, 受かるぞ, 合格するぞ]
+        also: [受かるのだ, 合格するんだ, 合格するのだ, 受かってみせる, 合格してみせる, 受かってやる, 合格してやる, 受かるぞ, 合格するぞ, '受かる | Also a resolve; んだ makes it more emphatic.', '合格する | Also a resolve; んだ makes it more emphatic.']
         close:
           - 受かりたい | A wish, not a resolve.
-          - 受かる | A plain statement; んだ adds the resolve.
           - 合格したい | A wish, not a resolve.
-          - 合格する | A plain statement; んだ adds the resolve.
         after: 。
         why: Said firmly, んだ declares a resolve.
