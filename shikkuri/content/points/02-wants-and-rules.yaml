@@ -721,7 +721,7 @@ points:
         ok: Too slow is not acceptable
         no:
           - Slow is fine if it's careful | te-mo-ii | That would be 遅くてもいい.
-          - Slow is better than sloppy | hou-ga-ii | That would be 雑より遅いほうがいい; 遅くてはいけません says too slow is not acceptable.
+          - Slow is better than sloppy | hou-ga-ii | That would be 雑になるより遅いほうがいい; 遅くてはいけません says too slow is not acceptable.
       - ja: 調理師は食品を扱う仕事なので、爪が長くてはならない。
         hl: 長くてはならない
         en: Cooks handle food, so their nails mustn't be long.

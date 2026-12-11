@@ -209,7 +209,7 @@ sets:
         ok: ことになった | koto-ni-naru | The company decided.
         no:
           - ことにした | koto-ni-suru | The speaker didn't choose.
-          - ことにしている | koto-ni-suru | Your own standing decision, but 会社の決定 means the company decided.
+          - ことにしている | koto-ni-suru | Your own rule or plan, but 会社の決定 means the company decided.
         after: 。
         en: The company has decided I'm being transferred to Tokyo next year.
       - before: この寮の規則では、夜十時までに帰る
@@ -233,7 +233,7 @@ sets:
       - before: このたび、四月から大阪支社で働く
         ok: ことになりました | koto-ni-naru | このたび…ことになりました is the set way to announce a posting.
         no:
-          - ことにしています | koto-ni-suru | Your own decision, but a posting is decided by the company.
+          - ことにしています | koto-ni-suru | Your own rule or plan, but a posting is decided by the company.
         after: 。
         en: I'd like to let you know that from April I'll be working at our Osaka branch.
       - before: くじ引きで、私が学級委員をする
