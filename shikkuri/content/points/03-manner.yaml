@@ -902,7 +902,7 @@ points:
         ok: No, he's as timid as ever
         no:
           - Yes, he grew bolder | trap | まま says the timid state never changed.
-          - Yes, he only became timid then | you-ni-naru | That would be 気が弱くなった; he always was.
+          - Yes, he only became timid then | trap | That would be 気が弱くなった; he always was.
       - ja: 林選手は少し前からスランプらしい。調子が良くないまま、次の試合に出ることになりそうだ。
         hl: 良くないまま
         en: Hayashi seems to have been in a slump for a while. It looks like they'll play the next match still off form.
@@ -1045,7 +1045,7 @@ points:
         ok: By email, not on paper
         no:
           - On paper, with an email copy | trap | 紙で出さずに rules paper out.
-          - Not at all for now | naide | 出さずに isn't "don't hand it in"; it leads on to 添付して出してください.
+          - It shouldn't be handed in at all | naide | That would be 出さないでください; 出さずに leads on to 添付して出してください.
       - ja: 「お願いです。何も聞かずに100万円貸してください」
         hl: 聞かずに
         en: '"Please, I''m begging you. Lend me a million yen and don''t ask any questions."'

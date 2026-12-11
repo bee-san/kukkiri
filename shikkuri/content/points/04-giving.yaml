@@ -437,7 +437,7 @@ points:
         q: Who returned the books?
         ok: The younger brother
         no:
-          - The speaker, for the brother | te-ageru | That would be 弟に返してきてあげた.
+          - The speaker, for the brother | te-ageru | That would be 弟の代わりに本を返してきてあげた.
           - The speaker, with the brother | trap | に marks who did it; "with" would be と.
       - ja: 組み立て式の本棚が届いた。さっそく子どもに組み立ててもらおう。
         hl: 組み立ててもらおう
@@ -518,7 +518,7 @@ points:
         q: What does the speaker want?
         ok: The listener to slow down
         no:
-          - To slow down for the listener's sake | te-ageru | That would be an offer, 話しましょうか.
+          - To slow down for the listener's sake | trap | That would be an offer, ゆっくり話しましょうか.
           - Permission to speak more slowly | te-mo-ii | That would be 話してもいいですか.
       - ja: 弟は友達に宿題を見せてもらったらしい。
         hl: 見せてもらった
