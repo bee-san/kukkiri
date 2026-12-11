@@ -180,6 +180,7 @@ points:
         also: [連れて行ってあげました, 連れていってあげた, 連れて行ってあげた, 連れてってあげました, 連れてってあげた]
         close:
           - 連れていきました | True, but drops the kindness.
+          - 連れていってくれました | くれた says he did it for you or your side.
         after: 。
         why: 'Tanaka does it for the child, and neither is the speaker: あげる. くれる would need the speaker''s side to receive it.'
       - cue: (To your sister) Let's buy Mum some flowers for her birthday.
@@ -376,6 +377,8 @@ points:
         before: 誰も
         answers: [手伝ってくれませんでした]
         also: [手伝ってくれなかった, 手伝ってくれなかったです]
+        close:
+          - 手伝いませんでした | True, but drops the "for me".
         after: 。
         why: 'Help that would have been for the speaker: くれる.'
       - cue: (Politely, about your teacher) My teacher lent me a book.

@@ -192,6 +192,7 @@ points:
         also: [結婚している, 結婚してる, 結婚してます]
         close:
           - 結婚します | Will get married, not is married.
+          - 結婚した | Says she got married. Being married now is 結婚している.
         after: 。
         why: 'With 結婚する, ている is the result: being married.'
       - cue: The kids are playing in the park right now. (casual)
@@ -390,12 +391,17 @@ points:
           - 開いています | Only says they are open, not that someone opened them.
           - 開いている | Only says they are open, not that someone opened them.
           - 開いてる | Only says they are open, not that someone opened them.
+          - '開けられています | Plain passive: they are open. てある adds someone opened them on purpose.'
+          - '開けられている | Plain passive: they are open. てある adds someone opened them on purpose.'
         after: 。
         why: 'Transitive 開ける ＋ ある: someone''s action, left in place.'
       - cue: Your name is written on the back of the card. (casual)
         before: カードの裏に名前が
         answers: [書いてある]
         also: [書いてあるよ, 書いてあります, 書いてありますよ]
+        close:
+          - '書かれている | Plain passive: written there. てある adds someone put it there on purpose.'
+          - '書かれています | Plain passive: written there. てある adds someone put it there on purpose.'
         after: 。
         why: Written and left there, so 書いてある.
       - cue: '"The tickets?" "They''re already bought, so we''re all set." (polite)'
@@ -403,9 +409,10 @@ points:
         answers: [買ってあります]
         also: [買ってある, 買ってあるよ, 買ってありますよ]
         close:
-          - 買っておきました | ておく says what you did; the cue is about the tickets' state: てある.
-          - 買っておいた | ておく says what you did; the cue is about the tickets' state: てある.
-          - 買っといた | とく says what you did; the cue is about the tickets' state: てある.
+          - 買っておきました | ておく says what you did; the cue asks about the tickets' state, so use てある.
+          - 買っておいた | ておく says what you did; the cue asks about the tickets' state, so use てある.
+          - 買っといた | とく says what you did; the cue asks about the tickets' state, so use てある.
+          - 買いました | Just says you bought them; てある says they're ready.
         after: 。
         why: 'てある: the result is in place, ready.'
       - cue: The plates have already been set out on the table for dinner. (casual)
@@ -580,6 +587,9 @@ points:
         before: 電車に傘を
         answers: [忘れてしまった]
         also: [忘れちゃった, 忘れてしまいました, 忘れちゃいました, 置き忘れてしまった, 置き忘れちゃった]
+        close:
+          - 忘れた | Right meaning, but drops the regret of てしまう.
+          - 忘れました | Right meaning, but drops the regret of てしまう.
         after: 。
         why: てしまう carries the regret.
       - cue: Let's get the dishes done and out of the way before the film starts.
@@ -588,24 +598,32 @@ points:
         also: [洗っちゃおう, 洗ってしまいましょう, 洗っちゃいましょう]
         close:
           - 洗っておこう | ておく is preparing for later, not getting it out of the way.
+          - 洗おう | Just "let's wash"; not getting it out of the way.
         after: 。
         why: 'てしまう: getting a job completely done.'
       - cue: Sorry, I drank your juice. (casual, admitting it)
         before: ごめん、君のジュース、
         answers: [飲んじゃった]
         also: [飲んでしまった, 飲んじゃいました, 飲んでしまいました]
+        close:
+          - 飲んだ | Admits it, but without the sorry tone of ちゃう.
         after: 。
         why: てしまう admits something done that you're sorry about. 飲んでしまう shortens to 飲んじゃう (でしまう → じゃう).
       - cue: 'I''ve already got all my homework done and out of the way. (casual)'
         before: 宿題はもう全部
         answers: [やっちゃった]
-        also: [やってしまった, やっちゃいました, やってしまいました, 済ませちゃった, 済ませてしまった, 終わらせちゃった, 終わらせてしまった]
+        also: [やってしまった, やっちゃいました, やってしまいました, 済ませちゃった, 済ませてしまった, 終わらせちゃった, 終わらせてしまった, 終わっちゃった, 終わってしまった]
+        close:
+          - やった | Just "did it". ちゃった adds that it's done and out of the way.
+          - 終わった | Just "finished". ちゃった adds that it's done and out of the way.
         after: 。
         why: 'てしまう: completely done, with relief.'
       - cue: I'm very sorry, I've lost the key you lent me. (polite)
         before: お借りした鍵を
         answers: [なくしてしまいました]
         also: [無くしてしまいました, 失くしてしまいました, なくしちゃいました, なくしてしまった, なくしちゃった, 紛失してしまいました]
+        close:
+          - なくしました | Right meaning, but drops the apology of てしまう.
         after: 。
         why: てしまう carries the regret.
 
@@ -773,12 +791,16 @@ points:
         before: 出かける前に電車の時間を
         answers: [調べておく]
         also: [調べとく, 調べておくね, 調べとくね, 調べておきます, 調べときます, 確認しておく, 確認しとく, 確認しておきます, 確認しときます]
+        close:
+          - 調べる | Fine, but ておく adds "before we go".
         after: 。
         why: 'Doing it now so the trip goes smoothly: ておく.'
       - cue: It's hot, so please leave the window open.
         before: 暑いから、窓は
         answers: [開けておいてください]
         also: [開けといてください, 開けておいて, 開けといて, 開けたままにしておいてください, 開けたままにしてください, 開けたままにしといて, 開けたままにして, 開けておいてくれる？, 開けといてくれる？]
+        close:
+          - 開けてください | Asks to open it; ておく is leave it open.
         after: 。
         why: ておく also means leaving something as it is.
       - cue: We booked the restaurant last week, in advance.
@@ -787,18 +809,23 @@ points:
         also: [予約しておいた, 予約しといた, 予約しときました]
         close:
           - 予約してあります | Says the booking is in place, not that you did it ahead.
+          - 予約しました | Just booked; ておく adds "in advance".
         after: 。
         why: 'ておく: done ahead.'
       - cue: Please read these papers before the meeting. (polite)
         before: 会議の前に、この資料を
         answers: [読んでおいてください]
         also: [読んどいてください, 読んでおいて, 読んどいて, 読んでおいてくれる？, 読んどいてくれる？, 読んでおいてくれますか, 読んでおいていただけますか, 目を通しておいてください, 目を通しといてください]
+        close:
+          - 読んでください | Just "read"; ておく adds "ahead of the meeting".
         after: 。
         why: 'Reading now for the meeting later: ておく.'
       - cue: I'll write it in my diary so I don't forget. (casual)
         before: 忘れないように、手帳に
         answers: [書いておく]
         also: [書いとく, 書いておくね, 書いとくね, 書いておきます, 書いときます, メモしておく, メモしとく, メモしておきます, メモしときます]
+        close:
+          - 書く | Fine, but ておく adds "for later".
         after: 。
         why: 'Writing it down now for later: ておく.'
 
@@ -965,18 +992,24 @@ points:
         before: 先生に
         answers: [聞いてみます]
         also: [聞いてみる, 聞いてみよう, 聞いてみようと思います, 聞いてみようと思う, 尋ねてみます, 尋ねてみる, 訊いてみます, 訊いてみる, 質問してみます, 質問してみる]
+        close:
+          - 聞きます | Just "ask"; てみる adds "and see".
         after: 。
         why: 'てみる: trying to see what happens.'
       - cue: This cake is good. Try some! (casual)
         before: このケーキ、おいしいよ。
         answers: [食べてみて]
         also: [食べてみてよ, 食べてみな, 食べてみなよ, 食べてみてください, 食べてみたら, 食べてみたら？]
+        close:
+          - 食べて | Just "eat it"; てみて is "give it a try".
         after: 。
         why: てみて invites someone to try.
       - cue: I tried on a kimono for the first time.
         before: 初めて着物を
         answers: [着てみました]
         also: [着てみた, 着てみましたよ, 着てみたよ]
+        close:
+          - 着ました | Just "wore"; てみた is "tried it on".
         after: 。
         why: 'てみた: did it to see what it was like.'
       - cue: Some day I'd like to try making sushi. (polite)
@@ -991,5 +1024,7 @@ points:
         before: 彼に
         answers: [電話してみた]
         also: [電話をかけてみた, 電話かけてみた, 電話してみました, 電話をかけてみました, かけてみた, かけてみました, 電話してみたんだ, 電話してみたんです, かけてみたんだ]
+        close:
+          - 電話した | Just "rang"; てみた is "tried ringing".
         after: けど、出なかった。
         why: 'てみた: did it to see what would happen (he didn''t answer).'

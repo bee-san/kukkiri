@@ -163,6 +163,7 @@ points:
         also: [辞めることにしました, やめることにした, やめることにしました]
         close:
           - 辞めることになった | Sounds decided for you.
+          - 辞めることに決めた | Natural, but this card is for ことにする.
         after: 。
         why: 'ことにした: your own decision.'
       - cue: It's late, so let's go home by taxi. (proposing we settle on it)
@@ -359,7 +360,7 @@ points:
       - cue: I'm being sent to Fukuoka in April. (the company decided)
         before: 四月から福岡に
         answers: [行くことになった]
-        also: [行くことになりました, 転勤することになった, 転勤することになりました]
+        also: [行くことになりました, 転勤することになった, 転勤することになりました, 転勤になった, 転勤になりました]
         close:
           - 行くことにした | Your own choice.
         after: 。
@@ -387,6 +388,7 @@ points:
         also: [待つことになります, 待つことになるよ, 待つことになっちゃう, 待つことになってしまう]
         close:
           - 待たなきゃいけない | "We'll have to wait", an obligation, not where things lead.
+          - '待たなければならない | "We''ll have to wait": a duty, not where things end up.'
         after: 。
         why: 'ことになる: where things lead.'
       - cue: Because of the rain, the event has been called off. (an announcement)

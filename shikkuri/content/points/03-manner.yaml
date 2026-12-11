@@ -935,12 +935,16 @@ points:
         before: テレビを
         answers: [つけたまま]
         also: [付けたまま, つけっぱなしで, 付けっぱなしで, つけっぱなしにして]
+        close:
+          - つけて | Natural, but まま stresses it was left on.
         after: 寝てしまった。
         why: 'た-form ＋ まま: the TV stayed on.'
       - cue: Please come in with your shoes on. (polite)
         before: 靴を
         answers: [履いたまま]
         also: [はいたまま, 履いたままで, はいたままで]
+        close:
+          - 履いて | Natural, but まま stresses you keep them on.
         after: お入りください。
         why: 'た-form ＋ まま: keep them on.'
       - cue: The window stayed open all night.

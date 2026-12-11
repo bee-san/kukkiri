@@ -386,7 +386,7 @@ points:
       - cue: The lights are off. They must have gone to bed already.
         before: 電気が消えている。もう
         answers: [寝たに違いない]
-        also: [寝たに違いありません, 寝たにちがいない, 寝たにちがいありません, 寝たに決まっている, 寝たに決まってる, 寝てしまったに違いない, 寝ちゃったに違いない]
+        also: [寝たに違いありません, 寝たにちがいない, 寝たにちがいありません, 寝たに決まっている, 寝たに決まってる, 寝てしまったに違いない, 寝ちゃったに違いない, 寝ているに違いない, 寝てるに違いない]
         close:
           - '寝たのだろう | Probably: less sure.'
           - '寝ただろう | Probably: less sure.'
@@ -415,10 +415,12 @@ points:
       - cue: She hasn't eaten anything all day. She must be starving.
         before: 一日中何も食べていないから、彼女はお腹が
         answers: [空いているに違いない]
-        also: [空いているに違いありません, 空いてるに違いない, 空いてるに違いありません, 空いているにちがいない, 空いているにちがいありません, ぺこぺこに違いない, ぺこぺこに違いありません, 空いているに決まっている, 空いてるに決まってる, 空いているはずだ, 空いてるはずだ]
+        also: [空いているに違いありません, 空いてるに違いない, 空いてるに違いありません, 空いているにちがいない, 空いているにちがいありません, ぺこぺこに違いない, ぺこぺこに違いありません, 空いているに決まっている, 空いてるに決まってる]
         close:
           - '空いているだろう | Probably: less sure.'
           - '空いているでしょう | Probably: less sure.'
+          - 空いているはずだ | はず is what should be so, by reasoning. に違いない is a firm hunch.
+          - 空いてるはずだ | はず is what should be so, by reasoning. に違いない is a firm hunch.
         after: 。
         why: Not eating all day is the clue; に違いない states a firm conclusion.
       - cue: Her eyes are bright red. She must have been crying.

@@ -178,6 +178,7 @@ points:
         close:
           - 飼いたいそうだ | Reports something you heard.
           - 飼いたいらしい | A guess or hearsay.
+          - 飼いたい | たい is for your own wish. For someone else, use たがっている.
         after: 。
         why: 'Another person''s wish: たがっている.'
       - cue: (in a clothes shop, politely) Excuse me, I'd like to try this on.
@@ -186,6 +187,7 @@ points:
         also: [試着したいのですが, 試着したいです, 試着したいんですけど, 着てみたいんですが, 着てみたいのですが, 着てみたいんですけど, 着てみたいです]
         close:
           - 試着してもいいですか | Asks permission ("May I?"); natural in a shop, but not a wish.
+          - 試着できますか | Asks if it's possible, not a wish.
         after: 。
         why: 'たいんですが states a wish and leaves it open: a polite request.'
       - cue: (to a friend) I wanted to see that film too.
@@ -561,6 +563,8 @@ points:
         before: 窓を
         answers: [開けてもいいですか]
         also: [開けてもいい, 開けてもいい？, 開けてもよろしいですか, 開けていいですか, 開けてもかまいませんか, 開けても構いませんか, 開けていい？, 開けてもよろしいでしょうか, 開けてもいいでしょうか]
+        close:
+          - 開けましょうか | Offers to open it; doesn't ask permission.
         after: 。
         why: てもいいですか asks permission.
       - cue: (boss to staff) You can go home now.
@@ -949,6 +953,8 @@ points:
         before: 病院に
         answers: [行ったほうがいい]
         also: [行ったほうがいいよ, 行ったほうがいいですよ, 行った方がいい, 行った方がいいよ, 行った方がいいですよ, 行ったほうがいいと思う, 行った方がいいと思う, 行ったほうがいいと思います, 行ったら？, 行ったほうがいいです]
+        close:
+          - '行くほうがいい | Heard, but advice usually takes the た-form: 行ったほうがいい.'
         after: 。
         why: 'た-form ＋ ほうがいい: advice.'
       - cue: You'd better not drink coffee at night.
@@ -963,6 +969,8 @@ points:
         before: 前もって
         answers: [予約したほうがいい]
         also: [予約した方がいい, 予約しておいたほうがいい, 予約しておいた方がいい, 予約しといたほうがいい, 予約しといた方がいい, 予約なさったほうがいい, 予約なさった方がいい]
+        close:
+          - '予約するほうがいい | Heard, but advice usually takes the た-form: 予約したほうがいい.'
         after: ですよ。
         why: た-form ＋ ほうがいい, with ですよ for a customer.
       - cue: (to a friend) You'd better not tell your mum yet.
@@ -1175,5 +1183,7 @@ points:
         before: バスに
         answers: [乗らないで]
         also: [乗らずに, のらないで, のらずに]
+        close:
+          - 乗る代わりに | Natural, but this card is for ないで.
         after: 、駅まで歩いた。
         why: ないで ＋ verb can mean "instead of doing".

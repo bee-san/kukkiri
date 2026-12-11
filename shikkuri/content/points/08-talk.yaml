@@ -413,6 +413,8 @@ points:
         before: すみません、電車が
         answers: [遅れたんです]
         also: [遅れたのです, 遅れてしまったんです, 遅れちゃったんです, 遅れたので, 遅れまして, 遅れて]
+        close:
+          - 遅れました | True, but doesn't offer it as the reason.
         after: 。
         why: んです gives the reason for being late.
       - cue: (Seeing a friend's bandaged arm) What happened to your arm?
@@ -425,6 +427,8 @@ points:
         before: すみません、予約を
         answers: [変更したいんですが]
         also: [変更したいのですが, 変えたいんですが, 変えたいのですが, 変更したいんですけど, 変えたいんですけど, 変更したいのですけど, 変えたいのですけど]
+        close:
+          - 変更したいです | Blunt; んですが sets up the request.
         after: ……。
         why: んですが sets out your situation before asking.
       - cue: (Politely, noticing a colleague's tan) Oh, you're tanned. Did you go somewhere?
@@ -441,5 +445,6 @@ points:
         also: [受かるのだ, 合格するんだ, 合格するのだ, 受かってみせる, 合格してみせる]
         close:
           - 受かりたい | A wish, not a resolve.
+          - 受かる | A plain statement; んだ adds the resolve.
         after: 。
         why: Said firmly, んだ declares a resolve.

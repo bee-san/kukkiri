@@ -179,6 +179,8 @@ points:
         before: 明日雨が
         answers: [降ったら]
         also: [降れば, 降ると]
+        close:
+          - '降るなら | "If it''s going to rain": reacts to a forecast.'
         after: 、ピクニックは中止です。
         why: A what-if about tomorrow; the た isn't past.
       - cue: (To a friend who looks worn out) Why don't you go home early today?
@@ -564,7 +566,7 @@ points:
       - cue: If it's sushi you want, the shop in front of the station is good.
         before: お寿司
         answers: [なら]
-        also: [だったら, ならば]
+        also: [だったら, ならば, でしたら, が食べたいなら]
         after: 、駅前のあの店がいいですよ。
         why: Noun ＋ なら comments on the topic.
       - cue: If you're that tired, you'd better go to bed early.
@@ -769,7 +771,7 @@ points:
       - cue: No matter how tired I am, I always have a bath. (casual)
         before: どんなに
         answers: [疲れていても]
-        also: [疲れてても, 疲れていたって, 疲れてたって]
+        also: [疲れてても, 疲れていたって, 疲れてたって, 疲れても, 疲れたって]
         after: 、お風呂には毎日入るよ。
         why: 'どんなに … ても: no matter how.'
       - cue: However many times I ask, they won't tell me. (polite)
@@ -990,5 +992,6 @@ points:
         also: [来たらよかったのに]
         close:
           - '来ればいいのに | "I wish you''d come": about now, not the party.'
+          - 来ればよかった | Fine, but のに adds the "shame you didn't".
         after: 。
         why: Final のに regrets what didn't happen.

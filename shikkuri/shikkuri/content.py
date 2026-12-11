@@ -186,6 +186,8 @@ _Loader.add_implicit_resolver(
 
 def _option(raw, where: str) -> Option:
     if isinstance(raw, dict):
+        if "text" not in raw:
+            raise ContentError(f"{where}: an option was read as a mapping (an unquoted \": \" in it?); quote it")
         return Option(str(raw.get("text", "")).strip(), str(raw.get("twin", "") or "").strip(), str(raw.get("why", "") or "").strip())
     parts = [p.strip() for p in str(raw).split("|")]
     if not parts[0]:
@@ -194,10 +196,21 @@ def _option(raw, where: str) -> Option:
 
 
 def _close(raw, where: str) -> Close:
+    if not isinstance(raw, str):
+        raise ContentError(f"{where}: a `close` form was not read as text (an unquoted \": \" in it?); quote it")
     parts = [p.strip() for p in str(raw).split("|", 1)]
     if not parts[0] or len(parts) < 2 or not parts[1]:
         raise ContentError(f"{where}: a `close` form is written \"form | how its meaning differs\"")
     return Close(parts[0], parts[1])
+
+
+def _forms(raw, where: str, key: str) -> list[str]:
+    out = []
+    for a in raw or []:
+        if isinstance(a, (dict, list)):
+            raise ContentError(f"{where}: an `{key}` form was not read as text (an unquoted \": \" in it?); quote it")
+        out.append(str(a).strip())
+    return out
 
 
 def _wrong(d: dict) -> list:
@@ -243,7 +256,7 @@ def _parse_point(d: dict, where: str) -> Point:
     build = []
     for i, b in enumerate(d.get("build") or []):
         w = f"{where} build[{i}]"
-        answers = [str(a).strip() for a in (b.get("answers") or [])]
+        answers = _forms(b.get("answers"), w, "answers")
         if not answers:
             raise ContentError(f"{w}: `answers` needs at least one form")
         build.append(
@@ -252,7 +265,7 @@ def _parse_point(d: dict, where: str) -> Point:
                 before=str(b.get("before") or ""),
                 after=str(b.get("after") or ""),
                 answers=answers,
-                also=[str(a).strip() for a in (b.get("also") or [])],
+                also=_forms(b.get("also"), w, "also"),
                 why=str(b.get("why") or "").strip(),
                 note=str(b.get("note") or "").strip(),
                 close=[_close(x, w) for x in (b.get("close") or [])],
