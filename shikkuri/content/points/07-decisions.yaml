@@ -1,0 +1,251 @@
+# Deciding, being decided, making a habit, coming to be, in order that.
+points:
+  - id: koto-ni-suru
+    title: ことにする
+    expression: ことにする
+    jlpt: N4
+    stage: 2
+    register: neutral
+    meet:
+      idea: The speaker decides to do it, by their own choice.
+      shape: Verb plain form ＋ ことにする (decided → ことにした)
+      notes: ことにしている is a rule you have set yourself.
+      english: decide to
+    catch:
+      - ja: 頭が痛いから、薬を飲むことにする。
+        hl: 飲むことにする
+        en: My head hurts, so I'll take some medicine.
+        src: ninjal
+        q: Who decided about the medicine?
+        ok: The speaker, themselves
+        no:
+          - A doctor | koto-ni-naru | That would be 飲むことになった.
+          - Nobody; it's a habit | you-ni-suru | That would be 飲むようにしている.
+      - ja: 子どもが大きくなったので、もう少し広い家に引っ越すことにした。
+        hl: 引っ越すことにした
+        en: The kids have grown, so we've decided to move to a bigger house.
+        src: ninjal
+        q: Why are they moving?
+        ok: They chose to, because the kids grew
+        no:
+          - Their company is sending them | koto-ni-naru | That would be 引っ越すことになった.
+          - They are being made to | | ことにした is their own choice.
+      - ja: 雨も降りそうだし、今日の作業はこの辺で切り上げることにしよう。
+        hl: 切り上げることにしよう
+        en: It looks like rain, so let's call it a day here.
+        src: ninjal
+        q: What is the speaker proposing?
+        ok: That they decide to stop now
+        no:
+          - That work must stop by rule | nakereba-naranai | It's a choice.
+          - That work continue until rain | | 切り上げる is to stop.
+      - ja: A社のあのチョコレートを最近店頭で見かけなくなった。どうやらもう生産しないことにしたらしい。
+        hl: 生産しないことにした
+        en: I haven't seen Company A's chocolate in shops lately. It seems they've decided to stop making it.
+        src: ninjal
+        q: Why has the chocolate gone?
+        ok: The company apparently chose to stop
+        no:
+          - A law banned it | koto-ni-naru | ことにした is the company's choice.
+          - It sold out once | | They stopped making it.
+
+  - id: koto-ni-naru
+    title: ことになる
+    expression: ことになる
+    jlpt: N4
+    stage: 2
+    register: neutral
+    requires: [koto-ni-suru]
+    twins:
+      koto-ni-suru: する is my decision. なる is a decision made by others or by circumstances.
+    meet:
+      idea: It has been decided (by someone else, or by how things turned out) that this will happen.
+      shape: Verb plain form ＋ ことになる (it's been decided → ことになった)
+      notes: People also use ことになりました for their own choices, to sound modest. ことになっている is a standing rule.
+      english: it's been decided that; it turns out that; end up
+    catch:
+      - ja: 来月から大阪の支店で働くことになった。
+        hl: 働くことになった
+        en: It's been decided that I'll work at the Osaka branch from next month.
+        src: deck
+        q: Who most likely decided the move?
+        ok: The company
+        no:
+          - The speaker, alone | koto-ni-suru | That would be 働くことにした.
+          - Nobody yet | | なった says it's settled.
+      - ja: この建物の中ではたばこを吸わないことになっています。
+        hl: 吸わないことになっています
+        en: Smoking isn't allowed in this building.
+        src: deck
+        q: What is this?
+        ok: A standing rule of the building
+        no:
+          - The speaker's personal habit | you-ni-suru | That would be 吸わないようにしています.
+          - A guess | kamoshirenai | ことになっている is a rule.
+      - ja: 雨のため、試合は来週に延期されることになりました。
+        hl: 延期されることになりました
+        en: Because of rain, the match has been postponed until next week.
+        src: deck
+        q: Why was the match moved?
+        ok: The rain made it so
+        no:
+          - The players chose to | koto-ni-suru | なりました is a decision from outside.
+          - It might be moved | kamoshirenai | It is settled.
+      - ja: 父の病気で、私が店を継ぐことになった。
+        hl: 継ぐことになった
+        en: Because of my father's illness, I've ended up taking over the shop.
+        src: deck
+        q: Did the speaker plan to take over?
+        ok: No, circumstances led to it
+        no:
+          - Yes, it was their dream | koto-ni-suru | That would be 継ぐことにした.
+          - They're trying it out | te-miru | That would be 継いでみる.
+
+  - id: you-ni-suru
+    title: ようにする
+    expression: ようにする
+    jlpt: N4
+    stage: 2
+    register: neutral
+    meet:
+      idea: Make a point of doing it; make an effort so that it happens, often as a habit.
+      shape: Verb plain or ない-form ＋ ようにする (ongoing effort → ようにしている)
+      english: try to; make sure to; make a habit of
+    catch:
+      - ja: 最近太ってきたので、甘いものはなるべく食べないようにしている。
+        hl: 食べないようにしている
+        en: I've been putting on weight, so I'm trying not to eat sweet things.
+        src: ninjal
+        q: What is the speaker doing?
+        ok: Making an ongoing effort to avoid sweets
+        no:
+          - Has become unable to eat sweets | you-ni-naru | That would be 食べられなくなった.
+          - Has decided once and for all | koto-ni-suru | ようにしている is a continuing effort.
+      - ja: 「遅刻はしないでね」「わかりました。もっと早く来るようにします」
+        hl: 来るようにします
+        en: '"Don''t be late, OK?" "Understood. I''ll make sure to come earlier."'
+        src: ninjal
+        q: What does the second speaker promise?
+        ok: To make an effort to come earlier
+        no:
+          - That they will come early from now as a change that just happens | you-ni-naru | する is effort; なる is change.
+          - That they have to come early | nakereba-naranai | It's a promise to try.
+      - ja: 資源の節約のために、ごみはできるだけ減らすようにしましょう。
+        hl: 減らすようにしましょう
+        en: To save resources, let's try to cut down on rubbish as much as we can.
+        src: ninjal
+        q: What is being asked?
+        ok: A conscious effort to reduce rubbish
+        no:
+          - A ban on rubbish | te-wa-ikenai | It's about effort.
+          - A report that rubbish has dropped | you-ni-naru | It asks people to try.
+      - ja: 過ぎてしまったことを後悔してもしょうがない。もう思い出さないようにしよう。
+        hl: 思い出さないようにしよう
+        en: There's no point regretting what's past. I'll try not to think about it any more.
+        src: ninjal
+        q: What does the speaker resolve?
+        ok: To make an effort not to dwell on it
+        no:
+          - That they can no longer remember it | you-ni-naru | That would be 思い出せなくなった.
+          - That they will remember it on purpose | | ないようにする is try not to.
+
+  - id: you-ni-naru
+    title: ようになる
+    expression: ようになる
+    jlpt: N4
+    stage: 2
+    register: neutral
+    requires: [you-ni-suru]
+    twins:
+      you-ni-suru: する is effort the speaker puts in. なる is a change that comes about.
+    meet:
+      idea: Come to be able to do, or come to do. A change in ability or habit.
+      shape: Verb plain form (often potential) ＋ ようになる. For not any more, use なくなる.
+      english: come to; become able to; start to
+    catch:
+      - ja: たくさん練習したので、人前でも緊張しないで演奏できるようになりました。
+        hl: できるようになりました
+        en: I practised a lot, so now I can play in front of people without getting nervous.
+        src: ninjal
+        q: What changed?
+        ok: The speaker became able to perform calmly
+        no:
+          - They are trying to be calm | you-ni-suru | That would be ようにしています.
+          - They decided to perform | koto-ni-suru | なる is a change in ability.
+      - ja: 来月からこの店でもクレジットカードが使えるようになる。
+        hl: 使えるようになる
+        en: From next month, credit cards will be accepted at this shop too.
+        src: ninjal
+        q: Can you use a card there now?
+        ok: Not yet; it changes next month
+        no:
+          - Yes, it always could | | ようになる is a change.
+          - No, and never will | | 来月から it will.
+      - ja: 戦争を知らない世代が、日本人の大部分を占めるようになった。
+        hl: 占めるようになった
+        en: The generation that never knew war has come to make up most of Japan's people.
+        src: ninjal
+        q: What does this describe?
+        ok: A change over time
+        no:
+          - A deliberate plan | you-ni-suru | なった is something that came about.
+          - Something always true | | ようになった is change.
+      - ja: 小説を読めば、人の気持ちがもっとよくわかるようになるかもしれない。
+        hl: わかるようになる
+        en: If you read novels, you might come to understand people's feelings better.
+        src: ninjal
+        q: What might novels do?
+        ok: Gradually improve your understanding of people
+        no:
+          - Make you try to understand | you-ni-suru | なる is the change itself.
+          - Force you to understand | nakereba-naranai | It's a possible change.
+
+  - id: you-ni
+    title: ように (so that)
+    expression: ように
+    jlpt: N4
+    stage: 2
+    register: neutral
+    requires: [you-ni-naru]
+    meet:
+      idea: So that something can (or won't) happen. The goal is a state, not an action the speaker controls.
+      shape: Verb plain, potential or ない-form ＋ ように, then the action you take.
+      notes: ために is for deliberate goals with control verbs (勉強するために). ように goes with can-forms, ない-forms and things outside control.
+      english: so that; in order that
+    catch:
+      - ja: スピーチをするときは、遠くの人にも聞こえるように、大きな声で話してください。
+        hl: 聞こえるように
+        en: When you give a speech, speak loudly so that people at the back can hear.
+        src: ninjal
+        q: Why speak loudly?
+        ok: So distant listeners can hear
+        no:
+          - Because you have become loud | you-ni-naru | ように here is a goal.
+          - Because it looks like they can't hear | sou-da-look | It's a purpose.
+      - ja: 買わなければいけないものは、忘れないようにメモしている。
+        hl: 忘れないように
+        en: I write down things I need to buy so I don't forget them.
+        src: ninjal
+        q: Why take notes?
+        ok: To avoid forgetting
+        no:
+          - Because they already forgot | te-shimau | ように is a goal ahead.
+          - Because they are told to | | It's the speaker's own aim.
+      - ja: マッチやライターは、子どもが触らないように、見えないところにしまっておいたほうがいい。
+        hl: 触らないように
+        en: You should keep matches and lighters out of sight so children don't touch them.
+        src: ninjal
+        q: What is the point of hiding them?
+        ok: So the children won't touch them
+        no:
+          - So the children try them | te-miru | ないように is so they won't.
+          - Because children are told to hide them | | The adult hides them.
+      - ja: レタスは、食べやすいように小さくちぎる。
+        hl: 食べやすいように
+        en: Tear lettuce into small pieces so it's easy to eat.
+        src: ninjal
+        q: Why tear it small?
+        ok: To make it easy to eat
+        no:
+          - Because it's hard to eat | nikui | The aim is easy to eat.
+          - Because it's eaten too much | sugiru | It's about size for eating.

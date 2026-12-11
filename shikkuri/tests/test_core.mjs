@@ -1,0 +1,39 @@
+// Node tests for the card-template JavaScript. Run: node --test tests/
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const SK = require("../shikkuri/templates/core.js");
+
+test("pick is deterministic and visits every sentence once per cycle", () => {
+  const n = 5;
+  const seen = new Set();
+  for (let d = 100; d < 100 + n; d++) {
+    assert.equal(SK.pick("noni", n, d), SK.pick("noni", n, d));
+    seen.add(SK.pick("noni", n, d));
+  }
+  assert.equal(seen.size, n);
+});
+
+test("shuffle is a seeded permutation", () => {
+  const a = SK.shuffle([0, 1, 2, 3], "k");
+  assert.deepEqual([...a].sort(), [0, 1, 2, 3]);
+  assert.deepEqual(a, SK.shuffle([0, 1, 2, 3], "k"));
+});
+
+test("grade accepts the pattern and every natural alternative", () => {
+  const ans = ["のに"], also = ["けど", "が", "ものの"];
+  assert.equal(SK.grade("のに", ans, also), "ok");
+  assert.equal(SK.grade(" ノニ。", ans, also), "ok");
+  assert.equal(SK.grade("けど", ans, also), "alt");
+  assert.equal(SK.grade("ものの", ans, also), "alt");
+  assert.equal(SK.grade("から", ans, also), "no");
+  assert.equal(SK.grade("", ans, also), "empty");
+});
+
+test("segs escapes text and marks the highlight", () => {
+  const html = SK.segs([["<b>", ""], ["高", "たか"], ["い", ""]], [3, 4]);
+  assert.ok(html.includes("&lt;b&gt;"));
+  assert.ok(html.includes("<rt>たか</rt>"));
+  assert.ok(html.includes("<mark>"));
+});

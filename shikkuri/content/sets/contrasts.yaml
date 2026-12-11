@@ -1,0 +1,176 @@
+# Tell-apart cards: one sentence, a few look-alike forms, only one fits.
+# Every option is written as "form | member it belongs to | why it does or doesn't fit".
+# All sentences here are written for the deck.
+sets:
+  - id: sou-da-look-vs-hear
+    title: そうだ (looks) or そうだ (I hear)
+    members: [sou-da-look, sou-da-hear]
+    rule: Stem ＋ そう is what you can see. Plain form ＋ そう is what someone told you.
+    items:
+      - before: 空が暗い。雨が
+        ok: 降りそうだ | sou-da-look | You're looking at the dark sky.
+        no:
+          - 降るそうだ | sou-da-hear | Nobody told you; you can see the sky.
+        after: 。
+        en: The sky is dark. It looks like it's going to rain.
+      - before: 天気予報によると、明日は雨が
+        ok: 降るそうだ | sou-da-hear | によると names a source, so you're passing on what you heard.
+        no:
+          - 降りそうだ | sou-da-look | You can't see tomorrow's sky.
+        after: 。
+        en: According to the forecast, it's going to rain tomorrow.
+      - before: このケーキ、
+        ok: おいしそう | sou-da-look | You're looking at the cake.
+        no:
+          - おいしいそう | sou-da-hear | Nobody has told you anything; it's in front of you.
+        after: ！ 一つ食べてもいい？
+        en: This cake looks delicious! Can I have one?
+
+  - id: ageru-kureru-morau
+    title: てあげる, てくれる or てもらう
+    members: [te-ageru, te-kureru, te-morau]
+    rule: あげる sends a favour away from me. くれる brings one to me, and the doer takes が. もらう is from my side, and the doer takes に.
+    items:
+      - before: 友達が駅まで車で
+        ok: 送ってくれた | te-kureru | The friend (が) did me a favour.
+        no:
+          - 送ってあげた | te-ageru | あげる would send the favour away from me.
+          - 送ってもらった | te-morau | With もらう the doer takes に (友達に送ってもらった).
+        after: 。
+        en: My friend drove me to the station.
+      - before: 私は妹に宿題を
+        ok: 教えてあげた | te-ageru | I'm the giver; my sister receives.
+        no:
+          - 教えてくれた | te-kureru | くれる would bring the favour to me.
+          - 教えてもらった | te-morau | That would mean my sister taught me.
+        after: 。
+        en: I helped my little sister with her homework.
+      - before: 私は先生に作文を
+        ok: 直してもらった | te-morau | I received; に marks the teacher who did it.
+        no:
+          - 直してくれた | te-kureru | With くれる the teacher would take が.
+          - 直してあげた | te-ageru | That would mean I corrected the teacher's essay.
+        after: 。
+        en: I had my teacher correct my essay.
+
+  - id: you-ni-suru-vs-naru
+    title: ようにする or ようになる
+    members: [you-ni-suru, you-ni-naru]
+    rule: ようにする is effort you put in. ようになる is a change that comes about, often in what you can do.
+    items:
+      - before: 健康のために、毎日歩く
+        ok: ようにしている | you-ni-suru | 健康のために is a reason for effort.
+        no:
+          - ようになっている | you-ni-naru | なる is a change that happens, not an effort for a reason.
+        after: 。
+        en: For my health, I make a point of walking every day.
+      - before: 日本に来て一年で、日本語が少し話せる
+        ok: ようになった | you-ni-naru | An ability that came about over a year.
+        no:
+          - ようにした | you-ni-suru | You can't just decide to be able to speak.
+        after: 。
+        en: After a year in Japan, I can speak a little Japanese now.
+      - before: 赤ちゃんが歩ける
+        ok: ようになった | you-ni-naru | The baby's new ability came about.
+        no:
+          - ようにした | you-ni-suru | The baby isn't making a policy.
+        after: 。
+        en: The baby has started to walk.
+
+  - id: koto-ni-suru-vs-naru
+    title: ことにする or ことになる
+    members: [koto-ni-suru, koto-ni-naru]
+    rule: ことにする is my own choice. ことになる is decided by others or by circumstances.
+    items:
+      - before: 健康のために、たばこをやめる
+        ok: ことにした | koto-ni-suru | 健康のために is my reason, so it's my choice.
+        no:
+          - ことになった | koto-ni-naru | なった is for decisions made from outside.
+        after: 。
+        en: I've decided to quit smoking for my health.
+      - before: 会社の決定で、来年から東京に転勤する
+        ok: ことになった | koto-ni-naru | 会社の決定で says the company decided.
+        no:
+          - ことにした | koto-ni-suru | The speaker didn't choose this.
+        after: 。
+        en: The company has decided I'm being transferred to Tokyo next year.
+      - before: この寮では、夜十時までに帰る
+        ok: ことになっている | koto-ni-naru | A standing rule of the dormitory.
+        no:
+          - ことにしている | koto-ni-suru | That would be a personal rule, but this one is the dorm's.
+        after: 。
+        en: In this dorm, you have to be back by ten at night.
+
+  - id: te-iru-vs-te-aru
+    title: ている or てある
+    members: [te-iru, te-aru]
+    rule: ている is an action going on (or a state the subject is in). てある is a result someone left on purpose, with the thing as が.
+    items:
+      - before: 田中さんは今、手紙を
+        ok: 書いている | te-iru | A person doing it right now.
+        no:
+          - 書いてある | te-aru | てある describes the thing written (手紙が書いてある), not the writer.
+        after: 。
+        en: Tanaka is writing a letter right now.
+      - before: 壁にカレンダーが
+        ok: かけてある | te-aru | Someone hung it there and left it.
+        no:
+          - かけている | te-iru | The calendar isn't hanging itself up.
+        after: 。
+        en: A calendar has been hung on the wall.
+      - before: 部屋の窓が
+        ok: 開けてある | te-aru | Someone opened it on purpose, to air the room.
+        no:
+          - 開けている | te-iru | The window can't be doing the opening.
+        after: 。空気を入れ替えるためだ。
+        en: The window has been opened. It's to air the room.
+
+  - id: tara-to-nara
+    title: たら, と or なら
+    members: [tara, to-cond, nara]
+    rule: たら is once it happens, then. と is a fixed result every time, never a request. なら takes up a plan and comments on it, even before it happens.
+    items:
+      - before: 駅に
+        ok: 着いたら | tara | First you arrive, then you call.
+        no:
+          - 着くと | to-cond | と can't be followed by a request like 電話してください.
+          - 着くなら | nara | なら would mean call before you arrive.
+        after: 、電話してください。
+        en: Please call me when you get to the station.
+      - before: 京都に
+        ok: 行くなら | nara | Advice for a plan, to act on before you go.
+        no:
+          - 行ったら | tara | That would mean buying the ticket after you're there.
+          - 行くと | to-cond | と can't carry advice.
+        after: 、この切符を先に買ったほうがいい。
+        en: If you're going to Kyoto, you'd better buy this ticket first.
+      - before: このボタンを
+        ok: '押すと | to-cond | How a machine works: every time, the same result.'
+        no:
+          - 押すなら | nara | なら takes up someone's plan; this is how the machine behaves.
+        after: 、お湯が出ます。
+        en: Press this button and hot water comes out.
+
+  - id: noni-vs-temo
+    title: のに or ても
+    members: [noni, temo]
+    rule: のに is about something that really happened, with frustration. ても is even if, often about what hasn't happened, or no matter how.
+    items:
+      - before: 明日雨が
+        ok: 降っても | temo | Tomorrow hasn't happened; it's a what-if.
+        no:
+          - 降るのに | noni | のに is about something already true.
+        after: 、試合はあります。
+        en: Even if it rains tomorrow, the match is on.
+      - before: 彼は
+        ok: 来ると言ったのに | noni | A real broken promise, said with frustration.
+        no:
+          - 来ると言っても | temo | ても would make it a what-if, but this already happened.
+        after: 、来なかった。
+        en: He said he'd come, and then he didn't.
+      - before: どんなに
+        ok: '頑張っても | temo | どんなに goes with ても: no matter how.'
+        no:
+          - 頑張ったのに | noni | どんなに needs ても.
+        after: 、一日では終わらない。
+        en: No matter how hard you try, it won't be done in a day.

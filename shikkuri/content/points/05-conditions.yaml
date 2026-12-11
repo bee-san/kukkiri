@@ -1,0 +1,261 @@
+# If, when, even if, although.
+points:
+  - id: tara
+    title: たら
+    expression: たら
+    jlpt: N4
+    stage: 2
+    register: neutral
+    meet:
+      idea: Once this happens (or if it does), then the next thing. As a question (〜たら？) it suggests something.
+      shape: Verb, adjective or noun in た-form ＋ ら
+      notes: たら is the all-purpose conditional. It is the safe choice when unsure, and the only one that freely allows a request or plan in the second half.
+      english: when; once; if; why not...?
+    catch:
+      - ja: 「あと10分ぐらいでキャンプ場に着くよ。着いたらすぐテントを張ろうね」
+        hl: 着いたら
+        en: '"We''ll reach the campsite in about ten minutes. Let''s pitch the tent as soon as we get there."'
+        src: ninjal
+        q: When will they pitch the tent?
+        ok: After they arrive
+        no:
+          - Before they arrive | nara | That order would need なら.
+          - Even if they don't arrive | temo | たら is not even if.
+      - ja: もし宝くじに当たったら、何に使いますか。
+        hl: 当たったら
+        en: If you won the lottery, what would you spend it on?
+        src: ninjal
+        q: Has the listener won the lottery?
+        ok: No, it's a what-if
+        no:
+          - Yes, and they're asked how to spend it | | もし...たら is hypothetical.
+          - They won but it doesn't matter | temo | That would be 当たっても.
+      - ja: 「頭、まだ痛い？ 薬を飲んだら？」
+        hl: 飲んだら
+        en: '"Does your head still hurt? Why don''t you take some medicine?"'
+        src: ninjal
+        q: What is the speaker doing?
+        ok: Suggesting the listener take medicine
+        no:
+          - Asking if the listener took medicine | | たら？ at the end is a suggestion.
+          - Ordering them not to | te-wa-ikenai | It recommends it.
+      - ja: このパソコンが壊れたら、私は仕事ができなくなってしまう。
+        hl: 壊れたら
+        en: If this computer breaks, I won't be able to work.
+        src: ninjal
+        q: Is the computer broken?
+        ok: Not yet; the speaker fears it might
+        no:
+          - Yes, and they can't work | | たら here is if it happens.
+          - It broke, but work goes on | temo | That would be 壊れても.
+
+  - id: to-cond
+    title: と (whenever)
+    expression: と
+    jlpt: N4
+    stage: 2
+    register: neutral
+    requires: [tara]
+    meet:
+      idea: Whenever A happens, B follows, every time. Natural results, how-to steps, and fixed habits.
+      shape: Verb or adjective plain non-past form ＋ と
+      notes: The second half can't be a request, wish or plan. スイッチを押すとつく is fine; 着くとテントを張ろう is not.
+      english: when(ever); if (then always)
+    catch:
+      - ja: 夜になると、気温が下がる。
+        hl: なると
+        en: When night comes, the temperature drops.
+        src: ninjal
+        q: How often does this happen?
+        ok: Every night, as a rule
+        no:
+          - Only tonight, as a plan | tara | と states what always follows.
+          - Only if someone wants it | | It is a natural result.
+      - ja: 「この部屋の電気は、このスイッチを押すとつきますよ」
+        hl: 押すと
+        en: '"The light in this room comes on when you press this switch."'
+        src: ninjal
+        q: What is the speaker doing?
+        ok: Explaining how the light works
+        no:
+          - Asking the listener to press it | | と can't carry a request.
+          - Warning not to press it | te-wa-ikenai | It states a result.
+      - ja: 次の角を右に曲がって少し行くと、スーパーがあります。
+        hl: 行くと
+        en: Turn right at the next corner and go a little way, and there's a supermarket.
+        src: ninjal
+        q: What kind of sentence is this?
+        ok: Directions; do this and you'll find it
+        no:
+          - A suggestion to go shopping | tara | That would be 行ったら？
+          - A guess about a shop | | と here gives a sure result.
+      - ja: 春にならないと、桜の花は咲きません。
+        hl: ならないと
+        en: Cherry blossoms don't bloom until spring comes.
+        src: ninjal
+        q: What does this say about cherry blossoms?
+        ok: They only bloom once spring arrives
+        no:
+          - They bloom even without spring | temo | ないと means unless.
+          - Someone must make them bloom | nakereba-naranai | ないと here is a natural condition.
+
+  - id: nara
+    title: なら
+    expression: なら
+    jlpt: N4
+    stage: 2
+    register: neutral
+    requires: [tara]
+    meet:
+      idea: Given that, or if that's the case. It picks up a topic or plan and gives advice or a comment about it.
+      shape: Plain form or noun ＋ なら
+      notes: With なら, the second half can come first in time. 留学するなら、今から準備しよう prepares before the study abroad.
+      english: if (that's the case); if you're going to
+    catch:
+      - ja: 卒業後はどうしようかな。もし留学するなら、今から準備を始めないといけないけど。
+        hl: 留学するなら
+        en: What shall I do after graduating? If I'm going to study abroad, I need to start preparing now.
+        src: ninjal
+        q: Which comes first?
+        ok: The preparing, before going abroad
+        no:
+          - Going abroad, then preparing | tara | That order would be 留学したら.
+          - It doesn't matter | | なら lets the advice come first.
+      - ja: 「もし窓側のほうがいいなら、席を代わりますよ」
+        hl: いいなら
+        en: '"If you''d prefer the window side, I''ll swap seats with you."'
+        src: ninjal
+        q: What is the speaker reacting to?
+        ok: A possible wish of the listener
+        no:
+          - A rule that the listener must sit by the window | nakereba-naranai | なら takes up a wish.
+          - Something that always happens | to-cond | That would need と.
+      - ja: このホテルの部屋は１人１泊13,000円で、朝食をつけるなら15,000円です。
+        hl: つけるなら
+        en: This hotel room is 13,000 yen per person per night, or 15,000 yen if you add breakfast.
+        src: ninjal
+        q: When is the price 15,000 yen?
+        ok: In the case where you add breakfast
+        no:
+          - After you eat breakfast | tara | なら is about the choice, not the timing.
+          - Even without breakfast | temo | Breakfast is the condition.
+      - ja: レジ袋は有料なので、もし買った物を入れる袋を持っていないなら、買わなければならない。
+        hl: 持っていないなら
+        en: Plastic bags cost money, so if you don't have a bag for your shopping, you'll have to buy one.
+        src: ninjal
+        q: When do you have to buy a bag?
+        ok: If you turn out not to have one
+        no:
+          - Always | to-cond | なら is just for that case.
+          - Even if you have one | temo | Only without a bag.
+
+  - id: temo
+    title: ても
+    expression: ても
+    jlpt: N4
+    stage: 2
+    register: neutral
+    requires: [tara]
+    twins:
+      tara: たら says the next thing follows. ても says it doesn't follow, or it makes no difference.
+    meet:
+      idea: Even if; even though. What you'd expect to follow doesn't.
+      shape: Verb or adjective て-form ＋ も; noun ＋ でも. Often with たとえ, いくら, どんなに.
+      english: even if; no matter how
+    catch:
+      - ja: いくら待っても、彼はきっと来ないでしょう。
+        hl: 待っても
+        en: However long you wait, he surely won't come.
+        src: ninjal
+        q: Will waiting help?
+        ok: No, he won't come either way
+        no:
+          - Yes, if you wait long enough | tara | That would be 待ったら.
+          - Only if you wait here | nara | ても says it makes no difference.
+      - ja: もし両親が賛成してくれなくても、あの人と結婚するつもりだ。
+        hl: くれなくても
+        en: Even if my parents don't approve, I intend to marry that person.
+        src: ninjal
+        q: Does the parents' approval change the plan?
+        ok: No, the marriage goes ahead regardless
+        no:
+          - Yes, no approval means no marriage | tara | That would be くれなかったら.
+          - The parents already approved | | もし...ても is a what-if.
+      - ja: 泣いても笑っても、これが学生時代最後の試合だ。
+        hl: 泣いても笑っても
+        en: Whatever happens, this is the last match of our student days.
+        src: ninjal
+        q: What does 泣いても笑っても mean here?
+        ok: Whatever happens, it doesn't change
+        no:
+          - Some people will cry and some will laugh | | It is a set phrase for whatever happens.
+          - Cry and laugh at the same time | nagara | That would be 泣きながら笑う.
+      - ja: 今回の試験は簡単そうだから、勉強しなくてもいい点が取れるかもしれない。
+        hl: しなくても
+        en: This exam looks easy, so I might get a good score even without studying.
+        src: ninjal
+        q: Is studying needed for a good score?
+        ok: Maybe not
+        no:
+          - Yes, it's required | nakereba-naranai | なくても says it might not be.
+          - Studying is not allowed | te-wa-ikenai | It's about need, not rules.
+
+  - id: noni
+    title: のに (although)
+    expression: のに
+    jlpt: N4
+    stage: 2
+    register: neutral
+    requires: [temo]
+    twins:
+      temo: ても is even if (often a what-if). のに is although, about something real, with surprise or frustration.
+    meet:
+      idea: Although A is true, B happened, and the speaker finds that surprising, unfair or annoying.
+      shape: Plain form ＋ のに (な-adjective and noun ＋ なのに)
+      notes: のに carries feeling. A neutral although is けど or が; ものの is the written-register way to say it.
+      english: although; even though; and yet
+    catch:
+      - ja: アメリカに留学して３年にもなるのに、まだ英語がうまく話せません。
+        hl: なるのに
+        en: Even though it's been three years since I came to study in America, I still can't speak English well.
+        src: ninjal
+        q: How does the speaker feel?
+        ok: Frustrated it hasn't improved
+        no:
+          - Pleased with their progress | | のに signals a let-down.
+          - Worried it might not improve one day | temo | It's about what has really happened.
+      - ja: ヒロ君は今日うちに遊びに来るって言ったのに、来なかった。
+        hl: 言ったのに
+        en: Hiro said he'd come over to play today, but he didn't.
+        src: ninjal
+        q: What is the speaker's tone?
+        ok: Let down, a bit hurt
+        no:
+          - Neutral reporting | | のに adds disappointment.
+          - Relieved | | He broke a promise.
+      - ja: このパソコンは、まだ新しいのに調子が悪い。
+        hl: 新しいのに
+        en: This computer is still new, and yet it's playing up.
+        src: ninjal
+        q: Why is the speaker unhappy?
+        ok: A new computer shouldn't be playing up
+        no:
+          - The computer is old | | まだ新しい says it's new.
+          - It is broken because it is new | | のに is against expectation.
+      - ja: 先週のテストは難しかったのに、みんな点数がよかった。
+        hl: 難しかったのに
+        en: Last week's test was hard, yet everyone scored well.
+        src: ninjal
+        q: What surprised the speaker?
+        ok: Good scores on a hard test
+        no:
+          - Bad scores on an easy test | | The test was hard and scores good.
+          - That the test might be hard | temo | のに reports a fact.
+    build:
+      - cue: Although I bought a new car, I'm too scared of accidents to drive it.
+        before: 新しい車を買った
+        answers: [のに]
+        also: [けど, けれど, けれども, が, ものの, にもかかわらず]
+        after: 、事故が怖くて運転していない。
+        why: Any although-word fits. のに adds frustration at yourself.
+        note: けど and が are plain although. ものの and にもかかわらず are the written-register ways to say it.

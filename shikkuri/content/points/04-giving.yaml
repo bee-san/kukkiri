@@ -1,0 +1,150 @@
+# Doing things for people: who gives the favour and who gets it.
+points:
+  - id: te-ageru
+    title: てあげる
+    expression: てあげる
+    jlpt: N4
+    stage: 1
+    register: neutral
+    meet:
+      idea: Someone does a favour for someone else, seen from the giver's side. The receiver is not the speaker.
+      shape: Verb て-form ＋ あげる (receiver marked with に, or の for their things)
+      notes: Said to someone's face it can sound condescending. 手伝ってあげる can come across as "I'll do you the favour of helping".
+      english: do for (someone)
+    catch:
+      - ja: 夜遅くなってしまったので、息子は美香さんを家まで送ってあげました。
+        hl: 送ってあげました
+        en: It had got late, so my son walked Mika home.
+        src: ninjal
+        q: Who did whom a favour?
+        ok: The son did Mika a favour
+        no:
+          - Mika did the son a favour | te-kureru | That would be 美香さんが送ってくれました.
+          - The son asked Mika to take him home | te-morau | That would be 送ってもらいました.
+      - ja: 加藤さんは毎晩、寝る前にお子さんに絵本を読んであげているそうです。
+        hl: 読んであげている
+        en: Apparently Mr Kato reads picture books to his children every night before bed.
+        src: ninjal
+        q: Who reads to whom?
+        ok: Kato reads to his children
+        no:
+          - The children read to Kato | te-kureru | あげる goes out from the doer, Kato.
+          - Kato gets his children to read | te-morau | That would be 読んでもらっている.
+      - ja: 夏休みに友達の子どもに英会話を教えてあげたら、とても喜ばれた。
+        hl: 教えてあげた
+        en: When I taught my friend's child English conversation over the summer, they were really pleased.
+        src: ninjal
+        q: Who did the teaching?
+        ok: The speaker
+        no:
+          - The friend's child | te-kureru | The child received the favour.
+          - The friend | | The friend isn't the doer here.
+      - ja: 「もし悩みがあるなら、いつでも聞いてあげるよ」「ほんと？ 頼りにしてるね」
+        hl: 聞いてあげる
+        en: '"If anything''s worrying you, I''ll always listen." "Really? I''m counting on you."'
+        src: ninjal
+        q: What is the first speaker offering?
+        ok: To listen to the other person's worries
+        no:
+          - To ask the other to listen to them | te-morau | That would be 聞いてもらう.
+          - To ask the other a question | | 聞く here is listen, done as a favour.
+
+  - id: te-kureru
+    title: てくれる
+    expression: てくれる
+    jlpt: N4
+    stage: 1
+    register: neutral
+    requires: [te-ageru]
+    meet:
+      idea: Someone does a favour for the speaker (or the speaker's side), seen from the giver's side.
+      shape: Verb て-form ＋ くれる (the giver is marked with が)
+      notes: Leaving くれる out can sound ungrateful. 友達が手伝った is a bare fact; 友達が手伝ってくれた says thanks.
+      english: (someone) does for me
+    catch:
+      - ja: 今日、財布を忘れて困っていたら、友達が1000円貸してくれた。
+        hl: 貸してくれた
+        en: Today I'd forgotten my wallet and was stuck, and a friend lent me 1,000 yen.
+        src: ninjal
+        q: Who lent money to whom?
+        ok: The friend lent it to the speaker
+        no:
+          - The speaker lent it to the friend | te-ageru | That would be 貸してあげた.
+          - The speaker asked to borrow it | te-morau | That would be 貸してもらった, focused on the speaker.
+      - ja: 毎月、両親が生活費を送ってくれるので、アルバイトをしなくてもやっていけます。
+        hl: 送ってくれる
+        en: My parents send me living money every month, so I can get by without a part-time job.
+        src: ninjal
+        q: Where does the money come from?
+        ok: The parents, as a kindness to the speaker
+        no:
+          - The speaker sends it to the parents | te-ageru | くれる comes in toward the speaker.
+          - A part-time job | | The sentence says they don't need one.
+      - ja: 由美ちゃんに好きな人の名前を聞いたけど、教えてくれなかった。
+        hl: 教えてくれなかった
+        en: I asked Yumi the name of the person she likes, but she wouldn't tell me.
+        src: ninjal
+        q: Did the speaker find out the name?
+        ok: No, Yumi didn't tell them
+        no:
+          - Yes, Yumi told them | | くれなかった is a favour not given.
+          - The speaker didn't tell Yumi | te-ageru | Yumi is the one who held back.
+      - ja: 友達が、忙しい中、わざわざ時間を作って引っ越しの手伝いに来てくれました。
+        hl: 来てくれました
+        en: Even though they were busy, my friend made time to come and help with my move.
+        src: ninjal
+        q: How does the speaker feel about the friend?
+        ok: Grateful for the favour
+        no:
+          - Annoyed that they came | | くれる carries thanks.
+          - Glad they helped the friend | te-ageru | The friend helped the speaker.
+
+  - id: te-morau
+    title: てもらう
+    expression: てもらう
+    jlpt: N4
+    stage: 1
+    register: neutral
+    requires: [te-kureru]
+    meet:
+      idea: The speaker (or their side) gets someone to do something for them, seen from the receiver's side.
+      shape: Verb て-form ＋ もらう (the doer is marked with に)
+      notes: The に person is the one who does the action, not the one who receives it.
+      english: have (someone) do; get (someone) to do
+    catch:
+      - ja: 足をけがして歩けないので、弟に図書館の本を返してきてもらった。
+        hl: 返してきてもらった
+        en: I hurt my leg and can't walk, so I had my younger brother return the library books.
+        src: ninjal
+        q: Who returned the books?
+        ok: The younger brother
+        no:
+          - The speaker | | に marks who did it, the brother.
+          - The speaker, for the brother | te-ageru | That would be 返してあげた.
+      - ja: 高校生のとき、父に買ってもらった時計を今でも大切にしている。
+        hl: 買ってもらった
+        en: I still treasure the watch my father bought me in high school.
+        src: ninjal
+        q: Who paid for the watch?
+        ok: The father
+        no:
+          - The speaker, for their father | te-ageru | That would be 父に買ってあげた.
+          - The speaker, for themselves | | もらう says someone did it for them.
+      - ja: 組み立て式の本棚が届いた。さっそく子どもに組み立ててもらおう。
+        hl: 組み立ててもらおう
+        en: The flat-pack bookcase has arrived. I'll get my kid to put it together right away.
+        src: ninjal
+        q: Who will assemble it?
+        ok: The child
+        no:
+          - The speaker, for the child | te-ageru | That would be 組み立ててあげよう.
+          - Both together | | に marks the one who does it.
+      - ja: 昨日は私の誕生日だったのに、誰にも何もしてもらえませんでした。
+        hl: してもらえませんでした
+        en: Yesterday was my birthday, but nobody did anything for me.
+        src: ninjal
+        q: What happened on the birthday?
+        ok: Nobody did anything for the speaker
+        no:
+          - The speaker did nothing for anyone | te-ageru | It's about receiving.
+          - Everyone did something | | 誰にも...ませんでした is nobody.

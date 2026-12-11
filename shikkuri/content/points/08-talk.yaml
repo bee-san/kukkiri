@@ -1,0 +1,99 @@
+# Spoken-language glue: checking a memory, explaining with の.
+points:
+  - id: kke
+    title: っけ
+    expression: っけ
+    jlpt: N3
+    stage: 2
+    register: casual
+    meet:
+      idea: The speaker half-remembers and is checking. "Was it...? Did I...?"
+      shape: Plain past or だ/だった ＋ っけ; polite でしたっけ, ましたっけ
+      notes: Often said to yourself. It never asks for new information, only to confirm something you once knew.
+      english: was it...?; did I...?; again?
+    catch:
+      - ja: 「あれ？ リビングのエアコン、消したっけ」「うん、消したよ」
+        hl: 消したっけ
+        en: '"Hang on, did I turn off the living-room air-con?" "Yes, you did."'
+        src: ninjal
+        q: What is going on in the speaker's head?
+        ok: They can't quite remember turning it off
+        no:
+          - They want it turned off | tai | っけ checks a memory.
+          - They're asking someone to turn it off | | It's not a request.
+      - ja: 冷蔵庫に牛乳、まだあったっけ。買って帰ったほうがいいかな。
+        hl: あったっけ
+        en: Is there still milk in the fridge? Maybe I should buy some on the way home.
+        src: ninjal
+        q: Is the speaker sure about the milk?
+        ok: No, they are trying to remember
+        no:
+          - Yes, there's milk | | っけ shows doubt.
+          - They heard there's none | sou-da-hear | It's their own memory.
+      - ja: 「お久しぶりです」「……。あの、失礼ですが、どこかでお会いしたこと、ありましたっけ」
+        hl: ありましたっけ
+        en: '"Long time no see." "...Um, excuse me, but have we met somewhere before?"'
+        src: ninjal
+        q: What is the second speaker's problem?
+        ok: They can't remember meeting the person
+        no:
+          - They're sure they've never met | | っけ is unsure, not sure.
+          - They want to meet again | tai | It's about remembering.
+      - ja: 「明日、テストあったっけ？」「ううん、ないよ」
+        hl: あったっけ
+        en: '"Do we have a test tomorrow?" "No, we don''t."'
+        src: ninjal
+        q: Why the past tense あった for tomorrow's test?
+        ok: っけ checks something heard before, so it uses past
+        no:
+          - The test is over | | The test was to be tomorrow.
+          - It's a mistake | | It's normal with っけ.
+
+  - id: noda
+    title: のだ ・ んだ
+    expression: のだ
+    jlpt: N4
+    stage: 2
+    register: neutral
+    meet:
+      idea: Explains. It gives the background or reason behind what's happening, or asks for one.
+      shape: Plain form ＋ のだ (な-adjective and noun ＋ な). Speech says んだ, polite んです.
+      notes: Learners overuse it. Without a situation to explain, plain だ or です is enough.
+      english: "the thing is; it's that; you see"
+    catch:
+      - ja: 来月から忙しくなる。会社が新しい企画を立ち上げたのだ。
+        hl: 立ち上げたのだ
+        en: I'm going to be busy from next month. You see, the company has launched a new project.
+        src: ninjal
+        q: What does the second sentence do?
+        ok: Explains why the speaker will be busy
+        no:
+          - Adds an unrelated piece of news | | のだ ties it to the first sentence.
+          - Guesses about the company | kamoshirenai | It states the reason.
+      - ja: 今日は一日中うれしい気分でした。先生がレポートを褒めてくれたのです。
+        hl: 褒めてくれたのです
+        en: I was happy all day today. My teacher praised my report, you see.
+        src: ninjal
+        q: Why the のです?
+        ok: It explains the happy mood
+        no:
+          - It reports something someone said | sou-da-hear | It gives a reason.
+          - It's a polite command | | It explains.
+      - ja: 「あのー、1時間以上前に注文したピザがまだ届いていないのですが……」
+        hl: 届いていないのですが
+        en: '"Um, the pizza I ordered over an hour ago still hasn''t arrived..."'
+        src: ninjal
+        q: What is the caller doing?
+        ok: Setting up the situation so the shop will help
+        no:
+          - Cancelling the order | | のですが sets up a request.
+          - Ordering another pizza | | It explains a problem.
+      - ja: あいつは考え方が甘いのだ。世の中いつも自分の思い通りになると思っている。
+        hl: 甘いのだ
+        en: The thing is, he's naive. He thinks the world always goes his way.
+        src: ninjal
+        q: What is the speaker doing?
+        ok: Giving their explanation of the person's behaviour
+        no:
+          - Saying he likes sweet things | | 考え方が甘い is a naive way of thinking.
+          - Hoping he will change | tai | It's an explanation.

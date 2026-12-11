@@ -345,6 +345,10 @@ See [`addon/kukkiri_gate/config.md`](addon/kukkiri_gate/config.md) for all confi
 
 ---
 
+## Sister Deck: Shikkuri (Grammar)
+
+[`shikkuri/`](shikkuri/) is **Shikkuri** (*しっくり*), a grammar deck built on [Bee's Ultimate Grammar Dictionary](https://github.com/bee-san/bees-ultimate-grammar-dictionary). Each grammar point gets a different real sentence every review, and a question you can only answer by reading the grammar. Look-alikes (ことにする/ことになる, たら/と/なら) get their own tell-apart cards, and the optional typing cards accept any natural answer. It is a pilot (38 points). Releases are tagged `shikkuri-v*`. See [shikkuri/README.md](shikkuri/README.md).
+
 ## Credits
 
 - **KANJIDIC2 & JMdict:** EDRDG (CC BY-SA 4.0)

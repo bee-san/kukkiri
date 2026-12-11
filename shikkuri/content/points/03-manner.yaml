@@ -1,0 +1,294 @@
+# Too much, easy to, hard to, while, as it is, without.
+points:
+  - id: sugiru
+    title: すぎる
+    expression: すぎる
+    jlpt: N4
+    stage: 1
+    register: neutral
+    meet:
+      idea: More than is good; too much, too far.
+      shape: Verb ます-stem, い-adjective minus い, or な-adjective ＋ すぎる
+      english: too; too much
+    catch:
+      - ja: 晩ご飯を食べすぎました。おなかが痛いです。
+        hl: 食べすぎました
+        en: I ate too much at dinner. My stomach hurts.
+        src: ninjal
+        q: Why does the speaker's stomach hurt?
+        ok: They ate more than was good for them
+        no:
+          - They didn't eat enough | | すぎる is too much.
+          - They ate something easy to digest | yasui | That would be 食べやすい.
+      - ja: このスーツケースは1泊2日の旅行には大きすぎる。もう少し小さいのを買おうかな。
+        hl: 大きすぎる
+        en: This suitcase is too big for a one-night trip. Maybe I'll buy a smaller one.
+        src: ninjal
+        q: What is wrong with the suitcase?
+        ok: It is bigger than the trip needs
+        no:
+          - It is too small | | 大きすぎる is too big.
+          - It is hard to carry | nikui | The problem named is size.
+      - ja: ストレスをためないようにするには、小さいことは気にしすぎないほうがいい。
+        hl: 気にしすぎない
+        en: To avoid stress, it's best not to worry too much about little things.
+        src: ninjal
+        q: What is the advice?
+        ok: Don't worry about small things more than they deserve
+        no:
+          - Never think about small things | | すぎない allows some care, just not too much.
+          - Worry more | | It advises less.
+      - ja: バーゲンで服を買いすぎたので、後悔しています。
+        hl: 買いすぎた
+        en: I bought too many clothes in the sale, and I regret it.
+        src: ninjal
+        q: Why the regret?
+        ok: They bought more than they should have
+        no:
+          - They bought nothing | | 買いすぎた means too much.
+          - They tried clothes on | te-miru | That would be 着てみた.
+
+  - id: yasui
+    title: やすい
+    expression: やすい
+    jlpt: N4
+    stage: 1
+    register: neutral
+    meet:
+      idea: Easy to do; or likely to happen.
+      shape: Verb ます-stem ＋ やすい
+      notes: Not the same as 安い (cheap), though it sounds the same.
+      english: easy to; tends to
+    catch:
+      - ja: 新しく買ったスマートフォンは、操作が簡単で使いやすい。
+        hl: 使いやすい
+        en: The new smartphone I bought is simple to operate and easy to use.
+        src: ninjal
+        q: What does the speaker think of the phone?
+        ok: It is easy to use
+        no:
+          - It was cheap | | やすい after a verb stem means easy, not cheap.
+          - It is hard to use | nikui | That would be 使いにくい.
+      - ja: 「君のお父さんに会うのが怖いな」「心配ないよ。父は気さくで話しやすい人だから」
+        hl: 話しやすい
+        en: '"I''m scared of meeting your father." "Don''t worry, he''s friendly and easy to talk to."'
+        src: ninjal
+        q: What is the father like?
+        ok: Easy to talk to
+        no:
+          - He talks a lot | | やすい is about ease, not amount.
+          - He is hard to approach | nikui | The opposite.
+      - ja: ビタミンCは熱で壊れやすい。
+        hl: 壊れやすい
+        en: Vitamin C is easily destroyed by heat.
+        src: ninjal
+        q: What happens to vitamin C when heated?
+        ok: It breaks down easily
+        no:
+          - It survives heat well | nikui | That would be 壊れにくい.
+          - It must be heated | nakereba-naranai | やすい says what tends to happen.
+      - ja: うちの子は緊張しやすい性格なので、試験で実力を発揮できるかどうか心配です。
+        hl: 緊張しやすい
+        en: My child gets nervous easily, so I worry whether they'll show what they can do in the exam.
+        src: ninjal
+        q: What is the child like?
+        ok: Quick to get nervous
+        no:
+          - Hardly ever nervous | nikui | That would be 緊張しにくい.
+          - Nervous only this once | | やすい describes a tendency.
+
+  - id: nikui
+    title: にくい
+    expression: にくい
+    jlpt: N4
+    stage: 1
+    register: neutral
+    requires: [yasui]
+    twins:
+      yasui: Opposites. やすい is easy or likely; にくい is hard or unlikely.
+    meet:
+      idea: Hard to do; or unlikely to happen.
+      shape: Verb ます-stem ＋ にくい
+      english: hard to; doesn't easily
+    catch:
+      - ja: この道は狭くて、トラックでは通りにくいです。
+        hl: 通りにくい
+        en: This road is narrow, so it's hard for trucks to get through.
+        src: ninjal
+        q: Can trucks use this road?
+        ok: With difficulty
+        no:
+          - Easily | yasui | That would be 通りやすい.
+          - They are banned | te-wa-ikenai | にくい is about difficulty, not rules.
+      - ja: この靴は、雨の日でも滑りにくい。
+        hl: 滑りにくい
+        en: These shoes don't slip easily, even on rainy days.
+        src: ninjal
+        q: What is good about the shoes?
+        ok: They rarely slip
+        no:
+          - They slip easily | yasui | That would be 滑りやすい.
+          - They are hard to put on | | にくい attaches to 滑る, slipping.
+      - ja: 新しく買ったパソコンは、はじめは使いにくかったが、今はすっかり慣れた。
+        hl: 使いにくかった
+        en: The new computer was hard to use at first, but I'm completely used to it now.
+        src: ninjal
+        q: How is the computer now?
+        ok: Fine; it was only hard at the start
+        no:
+          - Still hard to use | | 今はすっかり慣れた says otherwise.
+          - It was always easy | yasui | はじめは使いにくかった.
+      - ja: あの事件の真相はメールでは説明しにくいので、今度会ったときにお話しします。
+        hl: 説明しにくい
+        en: The truth about that incident is hard to explain by email, so I'll tell you when we next meet.
+        src: ninjal
+        q: Why wait until they meet?
+        ok: It is hard to explain in writing
+        no:
+          - Email is forbidden | te-wa-ikenai | にくい is difficulty.
+          - The speaker doesn't know the truth | | They know it; it's just hard to put in an email.
+
+  - id: nagara
+    title: ながら
+    expression: ながら
+    jlpt: N4
+    stage: 1
+    register: neutral
+    meet:
+      idea: Two actions by the same person at the same time. The main action comes second.
+      shape: Verb ます-stem ＋ ながら
+      english: while doing
+    catch:
+      - ja: 私はいつもレシピを見ながら料理を作ります。
+        hl: 見ながら
+        en: I always cook while looking at the recipe.
+        src: ninjal
+        q: What is the main thing the speaker does?
+        ok: Cook, with the recipe open
+        no:
+          - Read recipes, then cook later | | ながら is at the same time.
+          - Cook without a recipe | zuni | That would be 見ずに.
+      - ja: 久美は今日、泣きながら学校から帰ってきた。
+        hl: 泣きながら
+        en: Kumi came home from school crying today.
+        src: ninjal
+        q: When was Kumi crying?
+        ok: On the way home
+        no:
+          - After she got home | | ながら means during.
+          - Before she left school | | It was while coming home.
+      - ja: 山本さんは働きながら夜学に通ったそうだ。
+        hl: 働きながら
+        en: Apparently Mr Yamamoto went to night school while working.
+        src: ninjal
+        q: How did Yamamoto study?
+        ok: He had a job at the same time
+        no:
+          - He quit work to study | | ながら means both at once.
+          - He studied, then found work | | Both ran together.
+      - ja: 姉は子どもを育てながら司法試験の勉強をしている。
+        hl: 育てながら
+        en: My sister is studying for the bar exam while raising her children.
+        src: ninjal
+        q: What is the sister doing these days?
+        ok: Both raising children and studying
+        no:
+          - Only studying | | ながら adds a second action.
+          - Raising children instead of studying | | Both happen.
+
+  - id: mama
+    title: まま
+    expression: まま
+    jlpt: N3
+    stage: 2
+    register: neutral
+    meet:
+      idea: The state stays unchanged while something else happens.
+      shape: Verb た-form, ない-form, い-adjective, な-adjective ＋ な, or noun ＋ の ＋ まま
+      english: as it is; still; without changing
+    catch:
+      - ja: 彼と連絡が取れないまま１年が過ぎた。
+        hl: 取れないまま
+        en: A year passed without my being able to reach him.
+        src: ninjal
+        q: Did the speaker reach him during that year?
+        ok: No, it stayed that way all year
+        no:
+          - Yes, eventually | | まま says the state never changed.
+          - They chose not to contact him | | 取れない is can't, not won't.
+      - ja: 熱い料理は熱いまま食べたい。冷めるとおいしくなくなる。
+        hl: 熱いまま
+        en: I want to eat hot food while it's still hot. It's not nice once it cools.
+        src: ninjal
+        q: How does the speaker want hot food?
+        ok: Still hot, before it changes
+        no:
+          - Cooled a little | | まま means unchanged.
+          - Heated again | | It should stay hot.
+      - ja: 雨が降らないまま梅雨が終わり、夏になってしまった。
+        hl: 降らないまま
+        en: The rainy season ended without any rain, and now it's summer.
+        src: ninjal
+        q: How much rain was there?
+        ok: None the whole season
+        no:
+          - Some, at the end | | まま means the no-rain state lasted.
+          - The usual amount | | It stayed dry.
+      - ja: このアップルパイにはりんごが大きいまま入っていて、食べ応えがある。
+        hl: 大きいまま
+        en: The apples in this pie are left in big pieces, so it's satisfying to eat.
+        src: ninjal
+        q: How are the apples in the pie?
+        ok: Left in big pieces
+        no:
+          - Cut very small | | 大きいまま means kept big.
+          - Made into a purée | | They keep their size.
+
+  - id: zuni
+    title: ずに
+    expression: ずに
+    jlpt: N3
+    stage: 2
+    register: formal
+    requires: [naide]
+    meet:
+      idea: Without doing it. A written or more formal form of ないで.
+      shape: Verb ない-form minus ない ＋ ずに (する → せずに)
+      english: without doing
+    catch:
+      - ja: 家を出るとき、窓を閉めずに出掛けてしまいました。
+        hl: 閉めずに
+        en: When I left the house, I went out without closing the window.
+        src: ninjal
+        q: What state is the window in?
+        ok: It was left open
+        no:
+          - Closed | | ずに means without closing.
+          - Opened on purpose for air | te-oku | てしまいました shows it was a slip.
+      - ja: ラクダは、砂漠でもまったく水を飲まずに2週間生きることができます。
+        hl: 飲まずに
+        en: Camels can live for two weeks in the desert without drinking any water.
+        src: ninjal
+        q: How long can a camel go without water?
+        ok: Two weeks
+        no:
+          - It drinks every two weeks, a lot | | The sentence is about going without.
+          - It must drink daily | nakereba-naranai | ずに is without.
+      - ja: 妹は、親や兄弟に一言も相談せずに結婚を決めた。
+        hl: 相談せずに
+        en: My sister decided to marry without saying a word to her parents or siblings.
+        src: ninjal
+        q: Did the family know beforehand?
+        ok: No, she asked nobody
+        no:
+          - Yes, she consulted them | | ずに means without.
+          - She asked them to decide | te-morau | She decided alone.
+      - ja: レポートは紙で出さずに、メールに添付して出してください。
+        hl: 出さずに
+        en: Please don't hand in the report on paper; attach it to an email instead.
+        src: ninjal
+        q: How should the report be submitted?
+        ok: By email, not on paper
+        no:
+          - On paper | | 紙で出さずに rules paper out.
+          - Both ways | | It is instead of paper.
