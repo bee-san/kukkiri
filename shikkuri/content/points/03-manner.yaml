@@ -501,7 +501,7 @@ points:
         q: What was wrong with the computer at first?
         ok: It was awkward to use
         no:
-          - It wouldn't work at all | trap | にくい is hard, not impossible; that would be 使えなかった.
+          - The speaker couldn't use it at all | trap | にくい is hard, not impossible; that would be 使えなかった.
           - The speaker didn't want to use it | tai | That would be 使いたくなかった.
       - ja: このカーテンは光や熱を通しにくくて、夏に最適だ。
         hl: 通しにくくて
