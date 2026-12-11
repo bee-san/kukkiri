@@ -196,7 +196,7 @@ points:
       - cue: (Text to a friend) Give me a ring when you get to the station.
         before: 駅に
         answers: [着いたら]
-        also: [着いてから]
+        also: [着いてから, 着いたとき, 着いた時]
         close:
           - 着くなら | "If you're going"; the call would come first.
         after: 、電話して。
@@ -394,7 +394,7 @@ points:
       - cue: When I opened the box, there was a kitten inside.
         before: 箱を
         answers: [開けると]
-        also: [開けたら, 開けてみると, 開けてみたら]
+        also: [開けたら, 開けてみると, 開けてみたら, 開けたとき, 開けた時]
         after: 、中に子猫がいた。
         why: 'と ＋ past: what you found.'
 
@@ -767,7 +767,8 @@ points:
         also: [でさえ]
         close:
           - も | Just "on Sundays too".
-          - まで | Reads as "until Sunday"; でも is the clear "even".
+          - まで | Also "even", but can read as "until Sunday"; でも is the plain "even".
+          - にも | Just "on Sundays too".
         after: 、会社に行きます。
         why: 'Noun ＋ でも: "even".'
       - cue: No matter how tired I am, I always have a bath. (casual)
@@ -964,7 +965,6 @@ points:
         before: 新しい車を買った
         answers: [のに]
         also: [けど, けれど, けれども, が, ものの, にもかかわらず, んだけど, にも関わらず]
-        close:
         after: 、事故が怖くてまだ一度も運転していない。
         why: Any "although" fits; のに adds frustration.
       - cue: If you'd rung me, I'd have come to pick you up. (You didn't ring.)

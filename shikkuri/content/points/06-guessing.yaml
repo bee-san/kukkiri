@@ -196,7 +196,7 @@ points:
       - cue: That woman might be Yamada's older sister.
         before: あの人は山田さんのお姉さん
         answers: [かもしれません]
-        also: [かもしれない, かもしれないです, かも, かもしれませんね, かもしれないね]
+        also: [かもしれない, かもしれないです, かも, かもしれませんね, かもしれないね, かもね]
         close:
           - 'でしょう | Probably: surer.'
           - 'だろう | Probably: surer.'
@@ -400,6 +400,8 @@ points:
           - '寝たらしい | Apparently: hedged.'
           - '寝たんだろう | Probably: less sure.'
           - 寝たはずだ | はず is "should be"; the cue's "must" asks for the firmer に違いない.
+          - 寝たはず | はず is "should be"; the cue's "must" asks for the firmer に違いない.
+          - 寝たはずです | はず is "should be"; the cue's "must" asks for the firmer に違いない.
         after: 。
         why: The lights being off is the clue; に違いない states a firm conclusion from it.
       - cue: Their son has passed, so his parents must be overjoyed.
@@ -411,6 +413,8 @@ points:
           - '喜んでいるでしょう | Probably: less sure.'
           - 喜んでいるはずだ | はず is "should be"; the cue's "must be" asks for the firmer に違いない.
           - 喜んでるはずだ | はず is "should be"; the cue's "must be" asks for the firmer に違いない.
+          - 喜んでいるはずです | はず is "should be"; the cue's "must be" asks for the firmer に違いない.
+          - 喜んでいるはず | はず is "should be"; the cue's "must be" asks for the firmer に違いない.
         after: 。
         why: The pass is the clue; に違いない states your firm conclusion about how they feel.
       - cue: Judging by the accent, that person must be from Osaka.
@@ -426,12 +430,14 @@ points:
       - cue: She hasn't eaten anything all day. She must be starving.
         before: 一日中何も食べていないから、彼女はお腹が
         answers: [空いているに違いない]
-        also: [空いているに違いありません, 空いてるに違いない, 空いてるに違いありません, 空いているにちがいない, 空いているにちがいありません, ぺこぺこに違いない, ぺこぺこに違いありません, 空いているに決まっている, 空いてるに決まってる, すいているに違いない, すいてるに違いない, すいているに違いありません]
+        also: [空いているに違いありません, 空いてるに違いない, 空いてるに違いありません, 空いているにちがいない, 空いているにちがいありません, ぺこぺこに違いない, ぺこぺこに違いありません, 空いているに決まっている, 空いてるに決まってる, すいているに違いない, すいてるに違いない, すいているに違いありません, 空いたに違いない, すいたに違いない, 空いたに違いありません]
         close:
           - '空いているだろう | Probably: less sure.'
           - '空いているでしょう | Probably: less sure.'
           - 空いているはずだ | はず is "should be"; the cue's "must be" asks for the firmer に違いない.
           - 空いてるはずだ | はず is "should be"; the cue's "must be" asks for the firmer に違いない.
+          - 空いているはずです | はず is "should be"; the cue's "must be" asks for the firmer に違いない.
+          - 空いているはず | はず is "should be"; the cue's "must be" asks for the firmer に違いない.
         after: 。
         why: Not eating all day is the clue; に違いない states a firm conclusion.
       - cue: Her eyes are bright red. She must have been crying.
@@ -1073,7 +1079,7 @@ points:
       - cue: (passing on the forecast to a colleague) According to the forecast, it'll be snowy tomorrow.
         before: 天気予報によると、明日は
         answers: [雪だそうです]
-        also: [雪だそうだ, 雪だそうですよ, 雪だそうだよ, 雪が降るそうです, 雪が降るそうだ, 雪が降るそうですよ, 雪らしいです, 雪らしい, 雪が降るらしいです, 雪が降るらしい, 雪だって, 雪なんだって, 雪が降るって, 雪が降るんだって, 雪ですって]
+        also: [雪だそうだ, 雪だそうですよ, 雪だそうだよ, 雪が降るそうです, 雪が降るそうだ, 雪が降るそうですよ, 雪らしいです, 雪らしい, 雪が降るらしいです, 雪が降るらしい, 雪だって, 雪なんだって, 雪が降るって, 雪が降るんだって, 雪ですって, 雪になるそうです, 雪になるそうだ]
         close:
           - '雪が降りそうです | Looks like snow: your impression.'
           - '雪でしょう | Probably: your guess.'
@@ -1462,7 +1468,7 @@ points:
       - cue: (weather forecast) Tomorrow will probably be cloudy.
         before: 明日は
         answers: [曇るでしょう]
-        also: [曇りでしょう, くもりでしょう, くもるでしょう]
+        also: [曇りでしょう, くもりでしょう, くもるでしょう, 曇りになるでしょう, くもりになるでしょう]
         close:
           - '曇るかもしれません | Might: less sure.'
           - '曇りそうです | Looks like it: an impression from the sky now, not a forecast.'
