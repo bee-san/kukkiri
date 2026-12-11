@@ -184,8 +184,8 @@ points:
         answers: [飼いたがっている]
         also: [飼いたがっています, 飼いたがってる, 飼いたがってます, 飼いたいと言っている, 飼いたいと言っています, 飼いたいと言ってる, 飼いたいって言ってる, 欲しがっている, 欲しがっています, 欲しがってる, 欲しがってます]
         close:
-          - 飼いたいそうだ | Hearsay ("I hear he wants…"); you know this first-hand, so use たがっている.
-          - 飼いたいらしい | A guess or hearsay; you know this first-hand, so use たがっている.
+          - 飼いたいそうだ | Adds "I hear"; the cue states it as plain fact, so use たがっている.
+          - 飼いたいらしい | Adds "apparently"; the cue states it as plain fact, so use たがっている.
           - 飼いたい | たい is for your own wish. For someone else, use たがっている.
         after: 。
         why: 'Another person''s wish: たがっている.'
