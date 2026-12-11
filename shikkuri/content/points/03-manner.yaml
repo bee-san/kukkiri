@@ -130,7 +130,7 @@ points:
         ok: When a parent is too great a figure
         no:
           - When a parent isn't great enough | trap | 偉大すぎる is too great, not too little.
-          - When a parent only looks impressive | sou-da-look | That would be 偉大そうだと; すぎる is too great.
+          - When a parent only looks impressive | sou-da-look | That would be 偉大に見えるだけだと; すぎる is too great.
       - ja: 山本君はまじめ過ぎて、付き合いにくい。
         hl: まじめ過ぎて
         en: Yamamoto is too serious, so he's hard to get on with.
@@ -164,7 +164,7 @@ points:
         answers: [熱すぎて]
         also: [熱過ぎて, 熱すぎるから, 熱すぎるので, 熱過ぎるから, 熱過ぎるので, あつすぎて, あつすぎるから, あつすぎるので]
         close:
-          - 熱くて | Just "hot", not too hot.
+          - 熱くて | Natural, but it doesn't use すぎる; 熱すぎて stresses "too".
         after: 飲めない。
         why: 熱い minus い ＋ すぎる; the て-form gives the reason you can't drink it.
       - cue: I worked too much this week. (polite)
