@@ -376,15 +376,18 @@ points:
       - cue: Nobody helped me. (polite)
         before: 誰も
         answers: [手伝ってくれませんでした]
-        also: [手伝ってくれなかった, 手伝ってくれなかったです]
+        also: [手伝ってくれなかったです]
         close:
           - 手伝いませんでした | True, but drops the "for me".
+          - 手伝ってくれなかった | Right grammar, but the cue asks for polite.
         after: 。
         why: 'Help that would have been for the speaker: くれる.'
       - cue: (Politely, about your teacher) My teacher lent me a book.
         before: 先生が本を
         answers: [貸してくださいました]
-        also: [貸してくださった, 貸してくれました, 貸してくれた]
+        also: [貸してくださった, 貸してくれました]
+        close:
+          - 貸してくれた | Right grammar, but the cue asks for polite.
         after: 。
         why: 'A favour from a superior: くださる.'
         note: くれた is correct but shows no respect.
@@ -576,7 +579,10 @@ points:
       - cue: (Politely) My section manager treated me to lunch.
         before: 課長に昼ご飯を
         answers: [ごちそうしていただきました]
-        also: [ごちそうしていただいた, ごちそうしてもらいました, ごちそうしてもらった, ごちそうになりました, おごっていただきました, おごってもらいました, おごってもらった]
+        also: [ごちそうしていただいた, ごちそうしてもらいました, ごちそうになりました, おごっていただきました, おごってもらいました]
+        close:
+          - ごちそうしてもらった | Right grammar, but the cue asks for polite.
+          - おごってもらった | Right grammar, but the cue asks for polite.
         after: 。
         why: 'The manager did it for the speaker: humble いただく.'
         note: ごちそうになる is a set phrase for this.

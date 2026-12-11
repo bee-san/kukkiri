@@ -369,14 +369,16 @@ var SK = (function () {
     var g = typed === null ? null : SK.grade(typed, item.ans, item.also, item.cl);
     var html = SK.chips(meta, "Build", "output") + '<div class="sk-en">' + SK.esc(item.c) + "</div>" +
       '<div class="sk-sent">' + SK.segs(item.f, item.h, item.w) + SK.audio(item.au) + '</div><div class="sk-back">';
-    var accepted = item.ans.concat(item.also || []);
-    if (g === null) html += '<div class="sk-verdict none">「' + accepted.map(SK.esc).join("」「") + "」</div>";
+    // The sentence above already shows the target; list a few other right answers, not all of them.
+    var others = item.ans.slice(1).concat(item.also || []), more = others.length - 4;
+    var alsoRight = others.length ? '<div class="sk-hint">Also right: 「' + others.slice(0, 4).map(SK.esc).join("」「") + "」" +
+      (more > 0 ? " and " + more + " more" : "") + "</div>" : "";
+    if (g === null) html += '<div class="sk-verdict none">Not answered.</div>' + alsoRight;
     else if (g === "ok") html += '<div class="sk-verdict ok">Right.</div>';
     else if (g === "alt") html += '<div class="sk-verdict ok">Right.</div>' +
       '<div class="sk-hint">Target: 「' + SK.esc(item.ans[0]) + "」" + (item.n ? " " + SK.esc(item.n) : "") + "</div>";
-    else if (g === "close") html += '<div class="sk-verdict close">Close: press Hard.</div><div>' + SK.esc(SK.closeNote(typed, item.cl)) + "</div>" +
-      '<div class="sk-hint">「' + accepted.map(SK.esc).join("」「") + "」</div>";
-    else html += '<div class="sk-verdict no">Wrong.</div><div class="sk-hint">「' + accepted.map(SK.esc).join("」「") + "」</div>";
+    else if (g === "close") html += '<div class="sk-verdict close">Close: press Hard.</div><div>' + SK.esc(SK.closeNote(typed, item.cl)) + "</div>" + alsoRight;
+    else html += '<div class="sk-verdict no">Wrong.</div><div class="sk-hint">You wrote 「' + SK.esc(typed) + "」</div>" + alsoRight;
     if (item.y) html += '<div class="sk-rule">' + SK.esc(item.y) + "</div>";
     html += '<div class="sk-shape">' + SK.esc(meta.shape) + "</div>" + SK.foot(meta) + "</div>";
     root.innerHTML = html;

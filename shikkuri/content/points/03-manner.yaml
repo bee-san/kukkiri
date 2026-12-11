@@ -170,7 +170,10 @@ points:
       - cue: I worked too much this week. (polite)
         before: 今週は
         answers: [働きすぎました]
-        also: [働き過ぎました, 仕事をしすぎました, 仕事をし過ぎました, 働きすぎてしまいました, 働き過ぎてしまいました, 働きすぎちゃいました, 働きすぎた, 働き過ぎた]
+        also: [働き過ぎました, 仕事をしすぎました, 仕事をし過ぎました, 働きすぎてしまいました, 働き過ぎてしまいました, 働きすぎちゃいました]
+        close:
+          - 働きすぎた | Right grammar, but the cue asks for polite.
+          - 働き過ぎた | Right grammar, but the cue asks for polite.
         after: 。
         why: ます-stem 働き ＋ すぎる, polite past.
       - cue: Don't eat too many sweets, OK? (to a child)
@@ -184,9 +187,13 @@ points:
       - cue: The test was too easy. (polite)
         before: テストは
         answers: [簡単すぎました]
-        also: [簡単過ぎました, 易しすぎました, やさしすぎました, 易し過ぎました, 簡単すぎた, 簡単過ぎた, 易しすぎた, やさしすぎた]
+        also: [簡単過ぎました, 易しすぎました, やさしすぎました, 易し過ぎました]
         close:
           - 簡単でした | Just "easy".
+          - 簡単すぎた | Right grammar, but the cue asks for polite.
+          - 簡単過ぎた | Right grammar, but the cue asks for polite.
+          - 易しすぎた | Right grammar, but the cue asks for polite.
+          - やさしすぎた | Right grammar, but the cue asks for polite.
         after: 。
         why: な-adjective ＋ すぎる, with no な.
       - cue: I slept too much yesterday, so I've got a headache. (casual)
@@ -370,7 +377,11 @@ points:
       - cue: Was the station easy to find? (polite)
         before: 駅は
         answers: [見つけやすかったですか]
-        also: [見つけやすかった, わかりやすかったですか, わかりやすかった, 分かりやすかったですか, 分かりやすかった]
+        also: [わかりやすかったですか, 分かりやすかったですか]
+        close:
+          - 見つけやすかった | Right grammar, but the cue asks for polite.
+          - わかりやすかった | Right grammar, but the cue asks for polite.
+          - 分かりやすかった | Right grammar, but the cue asks for polite.
         after: ？
         why: 見つけ ＋ やすい, past やすかった, ですか for a polite question.
       - cue: Is this chair easy to sit in? (casual)
@@ -555,7 +566,10 @@ points:
       - cue: His handwriting is hard to read. (polite)
         before: 彼の字は
         answers: [読みにくいです]
-        also: [読みにくい, 読みづらいです, 読みづらい]
+        also: [読みづらいです]
+        close:
+          - 読みにくい | Right grammar, but the cue asks for polite.
+          - 読みづらい | Right grammar, but the cue asks for polite.
         after: 。
         why: 読み ＋ にくい, with です.
       - cue: This medicine is bitter and hard to swallow.
@@ -573,7 +587,10 @@ points:
       - cue: My new phone was hard to use at first. (polite)
         before: 新しいスマホは、最初は
         answers: [使いにくかったです]
-        also: [使いにくかった, 使いづらかったです, 使いづらかった]
+        also: [使いづらかったです]
+        close:
+          - 使いにくかった | Right grammar, but the cue asks for polite.
+          - 使いづらかった | Right grammar, but the cue asks for polite.
         after: 。
         why: 使い ＋ にくい, past にくかった, with です.
 

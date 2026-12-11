@@ -162,13 +162,21 @@ points:
       - cue: I'd like to go to Kyoto. (polite)
         before: 京都に
         answers: [行きたいです]
-        also: [行きたい, 行きたいな, 行きたいなあ, 行ってみたいです, 行ってみたい, 行きたいと思います, 行きたいと思っています]
+        also: [行ってみたいです, 行きたいと思います, 行きたいと思っています]
+        close:
+          - 行きたい | Right grammar, but the cue asks for polite.
+          - 行きたいな | Right grammar, but the cue asks for polite.
+          - 行きたいなあ | Right grammar, but the cue asks for polite.
+          - 行ってみたい | Right grammar, but the cue asks for polite.
         after: 。
         why: Vます-stem ＋ たい; です makes it polite.
       - cue: I don't want to eat anything today. (casual)
         before: 今日は何も
         answers: [食べたくない]
-        also: [食べたくないです, 食べたくありません, 食べたくないな, 食べたくないなあ]
+        also: [食べたくないな, 食べたくないなあ]
+        close:
+          - 食べたくないです | Right grammar, but the cue asks for casual.
+          - 食べたくありません | Right grammar, but the cue asks for casual.
         after: 。
         why: 'たい works like an い-adjective: negative たくない.'
       - cue: My little brother wants to get a dog.
@@ -375,7 +383,18 @@ points:
       - cue: (at work, politely) I have to hand in this report by Friday.
         before: 金曜日までにこのレポートを
         answers: [出さなければなりません]
-        also: [出さなければいけません, 出さないといけません, 出さなくてはなりません, 出さなくてはいけません, 出さなければならない, 出さなければいけない, 出さないといけない, 出さなくてはならない, 出さなくてはいけない, 出さなきゃ, 出さなくちゃ, 出さなきゃいけない, 出さなきゃいけません, 提出しなければなりません, 提出しなければいけません, 提出しないといけません, 提出しなければならない, 提出しないといけない]
+        also: [出さなければいけません, 出さないといけません, 出さなくてはなりません, 出さなくてはいけません, 出さなきゃいけません, 提出しなければなりません, 提出しなければいけません, 提出しないといけません]
+        close:
+          - 出さなければならない | Right grammar, but the cue asks for polite.
+          - 出さなければいけない | Right grammar, but the cue asks for polite.
+          - 出さないといけない | Right grammar, but the cue asks for polite.
+          - 出さなくてはならない | Right grammar, but the cue asks for polite.
+          - 出さなくてはいけない | Right grammar, but the cue asks for polite.
+          - 出さなきゃ | Right grammar, but the cue asks for polite.
+          - 出さなくちゃ | Right grammar, but the cue asks for polite.
+          - 出さなきゃいけない | Right grammar, but the cue asks for polite.
+          - 提出しなければならない | Right grammar, but the cue asks for polite.
+          - 提出しないといけない | Right grammar, but the cue asks for polite.
         after: 。
         why: 'なければなりません: the polite "must".'
       - cue: (to a friend) Ah, I've got to buy milk on the way home.

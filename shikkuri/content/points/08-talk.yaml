@@ -178,10 +178,12 @@ points:
       - cue: (Politely) Sorry, what was your name again?
         before: すみません、お名前、何
         answers: [でしたっけ]
-        also: [だっけ, だったっけ]
+        also: []
         close:
           - ですか | Asks as new information.
           - でしたか | Possible, but more formal, and doesn't show you've forgotten.
+          - だっけ | Right grammar, but the cue asks for polite.
+          - だったっけ | Right grammar, but the cue asks for polite.
         after: ？
         why: 'でしたっけ: politely checking something you forgot.'
         note: だっけ is the casual form.
@@ -196,18 +198,21 @@ points:
       - cue: (Casually, to a friend) The drinks are on Saturday, aren't they? I've forgotten.
         before: 飲み会って土曜日
         answers: [だっけ]
-        also: [だったっけ, でしたっけ]
+        also: [だったっけ]
         close:
           - 'だよね | "Right?": fairly sure.'
+          - でしたっけ | Right grammar, but the cue asks for casual.
         after: ？
         why: Noun ＋ だっけ checks a date you were told.
       - cue: (Politely, to a colleague, half remembering) Yamada, you have a dog, don't you?
         before: 山田さんって、犬を
         answers: [飼ってましたっけ]
-        also: [飼っていましたっけ, 飼ってたっけ, 飼っていたっけ]
+        also: [飼っていましたっけ]
         close:
           - 飼ってますか | Asks as new information.
           - '飼ってますよね | "Don''t you?": fairly sure.'
+          - 飼ってたっけ | Right grammar, but the cue asks for polite.
+          - 飼っていたっけ | Right grammar, but the cue asks for polite.
         after: ？
         why: ていました ＋ っけ politely checks a half-memory.
       - cue: (Looking back fondly, as the memories come back) When I was a child, I used to play in this river a lot.
@@ -434,9 +439,11 @@ points:
       - cue: (Politely, noticing a colleague's tan) Oh, you're tanned. Did you go somewhere?
         before: 日焼けしてますね。どこか
         answers: [行ったんですか]
-        also: [行ったのですか, 行かれたんですか, 行かれたのですか, 行ってきたんですか, 行ってきたのですか, 行ったの, 行ってきたの]
+        also: [行ったのですか, 行かれたんですか, 行かれたのですか, 行ってきたんですか, 行ってきたのですか]
         close:
           - 行きましたか | A plain question, not tied to the tan.
+          - 行ったの | Right grammar, but the cue asks for polite.
+          - 行ってきたの | Right grammar, but the cue asks for polite.
         after: ？
         why: んですか asks for the story behind what you notice.
       - cue: (Firmly, to yourself) This year I'm going to pass that exam, no matter what.

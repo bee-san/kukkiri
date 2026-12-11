@@ -198,28 +198,41 @@ points:
       - cue: The kids are playing in the park right now. (casual)
         before: 子どもたちは今、公園で
         answers: [遊んでる]
-        also: [遊んでいる, 遊んでいます, 遊んでます, 遊んでるよ]
+        also: [遊んでいる, 遊んでるよ]
+        close:
+          - 遊んでいます | Right grammar, but the cue asks for casual.
+          - 遊んでます | Right grammar, but the cue asks for casual.
         after: 。
         why: 'ている: going on now.'
       - cue: Do you know Mr Tanaka's email address? (polite)
         before: 田中さんのメールアドレスを
         answers: [知っていますか]
-        also: [知ってますか, 知ってる, 知っている, 知ってる？, 知っていますか？, ご存じですか, ご存知ですか]
+        also: [知ってますか, 知っていますか？, ご存じですか, ご存知ですか]
+        close:
+          - 知ってる | Right grammar, but the cue asks for polite.
+          - 知っている | Right grammar, but the cue asks for polite.
+          - 知ってる？ | Right grammar, but the cue asks for polite.
         after: 。
         why: Knowing is 知っている; plain 知る is coming to know. (The negative is 知らない.)
         note: ご存じですか is very polite.
       - cue: It's been raining since this morning. (polite)
         before: 朝から雨が
         answers: [降っています]
-        also: [降っている, 降ってる, 降ってます, 降っていますね, 降ってますね, 降ってるね]
+        also: [降ってます, 降っていますね, 降ってますね]
+        close:
+          - 降っている | Right grammar, but the cue asks for polite.
+          - 降ってる | Right grammar, but the cue asks for polite.
+          - 降ってるね | Right grammar, but the cue asks for polite.
         after: 。
         why: 'Started this morning and still falling: ている.'
       - cue: My father works at a hospital. (polite)
         before: 父は病院で
         answers: [働いています]
-        also: [働いている, 働いてる, 働いてます]
+        also: [働いてます]
         close:
           - 働きます | Sounds like "will work", not his job now.
+          - 働いている | Right grammar, but the cue asks for polite.
+          - 働いてる | Right grammar, but the cue asks for polite.
         after: 。
         why: A job is ongoing, so ている.
 
@@ -398,38 +411,49 @@ points:
       - cue: Your name is written on the back of the card. (casual)
         before: カードの裏に名前が
         answers: [書いてある]
-        also: [書いてあるよ, 書いてあります, 書いてありますよ]
+        also: [書いてあるよ]
         close:
           - '書かれている | Plain passive: written there. てある adds someone put it there on purpose.'
           - '書かれています | Plain passive: written there. てある adds someone put it there on purpose.'
+          - 書いてあります | Right grammar, but the cue asks for casual.
+          - 書いてありますよ | Right grammar, but the cue asks for casual.
         after: 。
         why: Written and left there, so 書いてある.
       - cue: '"The tickets?" "They''re already bought, so we''re all set." (polite)'
         before: チケットはもう
         answers: [買ってあります]
-        also: [買ってある, 買ってあるよ, 買ってありますよ]
+        also: [買ってありますよ]
         close:
           - 買っておきました | ておく says what you did; the cue asks about the tickets' state, so use てある.
           - 買っておいた | ておく says what you did; the cue asks about the tickets' state, so use てある.
           - 買っといた | とく says what you did; the cue asks about the tickets' state, so use てある.
           - 買いました | Just says you bought them; てある says they're ready.
+          - 買ってある | Right grammar, but the cue asks for polite.
+          - 買ってあるよ | Right grammar, but the cue asks for polite.
         after: 。
         why: 'てある: the result is in place, ready.'
       - cue: The plates have already been set out on the table for dinner. (casual)
         before: テーブルにもう晩ご飯のお皿が
         answers: [並べてある]
-        also: [並べてあるよ, 並べてあります, 並べてありますよ, 出してある, 出してあるよ, 出してあります, 置いてある, 置いてあるよ, 置いてあります]
+        also: [並べてあるよ, 出してある, 出してあるよ, 置いてある, 置いてあるよ]
         close:
           - 並んでいる | Only says the plates are in a row, not that someone set them out.
+          - 並べてあります | Right grammar, but the cue asks for casual.
+          - 並べてありますよ | Right grammar, but the cue asks for casual.
+          - 出してあります | Right grammar, but the cue asks for casual.
+          - 置いてあります | Right grammar, but the cue asks for casual.
         after: 。
         why: 'Set out on purpose and ready: 並べる ＋ ある.'
         note: 出してある and 置いてある also work.
       - cue: The car's been parked in front of the house. (polite)
         before: 車は家の前に
         answers: [止めてあります]
-        also: [停めてあります, 止めてある, 停めてある, 止めてありますよ, 停めてありますよ, 置いてあります, 置いてある]
+        also: [停めてあります, 止めてありますよ, 停めてありますよ, 置いてあります]
         close:
           - 止まっています | Only says the car is stopped there, not that someone parked it.
+          - 止めてある | Right grammar, but the cue asks for polite.
+          - 停めてある | Right grammar, but the cue asks for polite.
+          - 置いてある | Right grammar, but the cue asks for polite.
         after: 。
         why: 'Parked and left there: 止める ＋ ある.'
 
@@ -604,26 +628,32 @@ points:
       - cue: Sorry, I drank your juice. (casual, admitting it)
         before: ごめん、君のジュース、
         answers: [飲んじゃった]
-        also: [飲んでしまった, 飲んじゃいました, 飲んでしまいました]
+        also: [飲んでしまった]
         close:
           - 飲んだ | Admits it, but without the sorry tone of ちゃう.
+          - 飲んじゃいました | Right grammar, but the cue asks for casual.
+          - 飲んでしまいました | Right grammar, but the cue asks for casual.
         after: 。
         why: てしまう admits something done that you're sorry about. 飲んでしまう shortens to 飲んじゃう (でしまう → じゃう).
       - cue: 'I''ve already got all my homework done and out of the way. (casual)'
         before: 宿題はもう全部
         answers: [やっちゃった]
-        also: [やってしまった, やっちゃいました, やってしまいました, 済ませちゃった, 済ませてしまった, 終わらせちゃった, 終わらせてしまった, 終わっちゃった, 終わってしまった]
+        also: [やってしまった, 済ませちゃった, 済ませてしまった, 終わらせちゃった, 終わらせてしまった, 終わっちゃった, 終わってしまった]
         close:
           - やった | Just "did it". ちゃった adds that it's done and out of the way.
           - 終わった | Just "finished". ちゃった adds that it's done and out of the way.
+          - やっちゃいました | Right grammar, but the cue asks for casual.
+          - やってしまいました | Right grammar, but the cue asks for casual.
         after: 。
         why: 'てしまう: completely done, with relief.'
       - cue: I'm very sorry, I've lost the key you lent me. (polite)
         before: お借りした鍵を
         answers: [なくしてしまいました]
-        also: [無くしてしまいました, 失くしてしまいました, なくしちゃいました, なくしてしまった, なくしちゃった, 紛失してしまいました]
+        also: [無くしてしまいました, 失くしてしまいました, なくしちゃいました, 紛失してしまいました]
         close:
           - なくしました | Right meaning, but drops the apology of てしまう.
+          - なくしてしまった | Right grammar, but the cue asks for polite.
+          - なくしちゃった | Right grammar, but the cue asks for polite.
         after: 。
         why: てしまう carries the regret.
 
@@ -790,9 +820,13 @@ points:
       - cue: 'I''ll check the train times before we go. (casual)'
         before: 出かける前に電車の時間を
         answers: [調べておく]
-        also: [調べとく, 調べておくね, 調べとくね, 調べておきます, 調べときます, 確認しておく, 確認しとく, 確認しておきます, 確認しときます]
+        also: [調べとく, 調べておくね, 調べとくね, 確認しておく, 確認しとく]
         close:
           - 調べる | Fine, but ておく adds "before we go".
+          - 調べておきます | Right grammar, but the cue asks for casual.
+          - 調べときます | Right grammar, but the cue asks for casual.
+          - 確認しておきます | Right grammar, but the cue asks for casual.
+          - 確認しときます | Right grammar, but the cue asks for casual.
         after: 。
         why: 'Doing it now so the trip goes smoothly: ておく.'
       - cue: It's hot, so please leave the window open.
@@ -815,17 +849,25 @@ points:
       - cue: Please read these papers before the meeting. (polite)
         before: 会議の前に、この資料を
         answers: [読んでおいてください]
-        also: [読んどいてください, 読んでおいて, 読んどいて, 読んでおいてくれる？, 読んどいてくれる？, 読んでおいてくれますか, 読んでおいていただけますか, 目を通しておいてください, 目を通しといてください]
+        also: [読んどいてください, 読んでおいてくれますか, 読んでおいていただけますか, 目を通しておいてください, 目を通しといてください]
         close:
           - 読んでください | Just "read"; ておく adds "ahead of the meeting".
+          - 読んでおいて | Right grammar, but the cue asks for polite.
+          - 読んどいて | Right grammar, but the cue asks for polite.
+          - 読んでおいてくれる？ | Right grammar, but the cue asks for polite.
+          - 読んどいてくれる？ | Right grammar, but the cue asks for polite.
         after: 。
         why: 'Reading now for the meeting later: ておく.'
       - cue: I'll write it in my diary so I don't forget. (casual)
         before: 忘れないように、手帳に
         answers: [書いておく]
-        also: [書いとく, 書いておくね, 書いとくね, 書いておきます, 書いときます, メモしておく, メモしとく, メモしておきます, メモしときます]
+        also: [書いとく, 書いておくね, 書いとくね, メモしておく, メモしとく]
         close:
           - 書く | Fine, but ておく adds "for later".
+          - 書いておきます | Right grammar, but the cue asks for casual.
+          - 書いときます | Right grammar, but the cue asks for casual.
+          - メモしておきます | Right grammar, but the cue asks for casual.
+          - メモしときます | Right grammar, but the cue asks for casual.
         after: 。
         why: 'Writing it down now for later: ておく.'
 
@@ -991,17 +1033,24 @@ points:
       - cue: I'll try asking the teacher. (polite)
         before: 先生に
         answers: [聞いてみます]
-        also: [聞いてみる, 聞いてみよう, 聞いてみようと思います, 聞いてみようと思う, 尋ねてみます, 尋ねてみる, 訊いてみます, 訊いてみる, 質問してみます, 質問してみる]
+        also: [聞いてみようと思います, 尋ねてみます, 訊いてみます, 質問してみます]
         close:
           - 聞きます | Just "ask"; てみる adds "and see".
+          - 聞いてみる | Right grammar, but the cue asks for polite.
+          - 聞いてみよう | Right grammar, but the cue asks for polite.
+          - 聞いてみようと思う | Right grammar, but the cue asks for polite.
+          - 尋ねてみる | Right grammar, but the cue asks for polite.
+          - 訊いてみる | Right grammar, but the cue asks for polite.
+          - 質問してみる | Right grammar, but the cue asks for polite.
         after: 。
         why: 'てみる: trying to see what happens.'
       - cue: This cake is good. Try some! (casual)
         before: このケーキ、おいしいよ。
         answers: [食べてみて]
-        also: [食べてみてよ, 食べてみな, 食べてみなよ, 食べてみてください, 食べてみたら, 食べてみたら？]
+        also: [食べてみてよ, 食べてみな, 食べてみなよ, 食べてみたら, 食べてみたら？]
         close:
           - 食べて | Just "eat it"; てみて is "give it a try".
+          - 食べてみてください | Right grammar, but the cue asks for casual.
         after: 。
         why: てみて invites someone to try.
       - cue: I tried on a kimono for the first time.
@@ -1015,16 +1064,22 @@ points:
       - cue: Some day I'd like to try making sushi. (polite)
         before: いつかお寿司を
         answers: [作ってみたいです]
-        also: [作ってみたい, 作ってみたいと思います, 作ってみたいと思っています, 握ってみたいです, 握ってみたい, 握ってみたいと思います]
+        also: [作ってみたいと思います, 作ってみたいと思っています, 握ってみたいです, 握ってみたいと思います]
         close:
           - 作りたいです | Just "want to make"; みたい adds "try".
+          - 作ってみたい | Right grammar, but the cue asks for polite.
+          - 握ってみたい | Right grammar, but the cue asks for polite.
         after: 。
         why: 'てみる ＋ たい: want to try.'
       - cue: I tried ringing him, but he didn't pick up. (casual)
         before: 彼に
         answers: [電話してみた]
-        also: [電話をかけてみた, 電話かけてみた, 電話してみました, 電話をかけてみました, かけてみた, かけてみました, 電話してみたんだ, 電話してみたんです, かけてみたんだ]
+        also: [電話をかけてみた, 電話かけてみた, かけてみた, 電話してみたんだ, かけてみたんだ]
         close:
           - 電話した | Just "rang"; てみた is "tried ringing".
+          - 電話してみました | Right grammar, but the cue asks for casual.
+          - 電話をかけてみました | Right grammar, but the cue asks for casual.
+          - かけてみました | Right grammar, but the cue asks for casual.
+          - 電話してみたんです | Right grammar, but the cue asks for casual.
         after: けど、出なかった。
         why: 'てみた: did it to see what would happen (he didn''t answer).'
