@@ -775,7 +775,7 @@ points:
         also: [歩くとき, 歩いているとき]
         after: スマホを見ないでください。
         why: 歩き ＋ ながら; the main action comes second.
-      - cue: He was eating a sandwich as he worked.
+      - cue: He was working while eating a sandwich.
         before: 彼はサンドイッチを
         answers: [食べながら]
         close:

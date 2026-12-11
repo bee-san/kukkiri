@@ -157,7 +157,7 @@ points:
           - The customer, for the listener | te-morau | That would be お客様に書いていただく.
           - The customer, for the staff | te-kureru | That would be お客様が書いてくださる.
     build:
-      - cue: 'My little brother couldn''t work out his new phone, so I showed him how to use it.'
+      - cue: 'My little brother couldn''t work out his new phone, so I helped him out and showed him how to use it.'
         before: 弟が新しいスマホの使い方がわからなかったので、
         answers: [教えてあげた]
         also: [教えてあげました, '教えてやった | やった is a blunt あげた, for family and juniors.']
@@ -165,11 +165,11 @@ points:
           - 教えた | Natural, but drops the favour.
         after: 。
         why: 'The favour goes from the speaker to the brother: あげる.'
-      - cue: '(To a friend, when it starts raining) I''ll lend you my umbrella.'
+      - cue: '(To a friend, when it starts raining) I''ll do you a favour and lend you my umbrella.'
         before: 傘、
         answers: [貸してあげる]
         close:
-          - 貸す | Natural, but drops the "for you".
+          - 貸す | Natural, but drops the favour.
           - 貸してあげます | Polite; the cue is casual, to a friend.
         after: よ。
         why: 'A favour from the speaker to the listener: あげる.'
@@ -183,12 +183,12 @@ points:
           - 連れて行きました | True, but drops the kindness.
         after: 。
         why: 'Tanaka does it for the child, and neither is the speaker: あげる. くれる would need the speaker''s side to receive it.'
-      - cue: (To your sister) Let's buy Mum some flowers for her birthday.
+      - cue: (To your sister) Let's treat Mum to some flowers for her birthday.
         before: お母さんの誕生日に花を
         answers: [買ってあげよう]
         also: [買ってあげようよ]
         close:
-          - 買おう | Natural, but drops the "for her".
+          - 買おう | Natural, but drops the treat for her.
           - 買ってあげましょう | Polite; the cue is casual, to your sister.
           - 買ってあげましょうよ | Polite; the cue is casual, to your sister.
         after: 。
