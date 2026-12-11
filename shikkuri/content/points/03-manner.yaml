@@ -1134,7 +1134,7 @@ points:
         q: What is the speaker warning against?
         ok: Going to bed on an empty stomach
         no:
-          - Eating right before bed | trap | That would be 食べてから寝る; ずに means without eating.
+          - Eating right before bed | trap | That would be 食べてすぐ寝る; ずに means without eating.
           - Eating in bed | trap | ずに negates 食べる; nothing is eaten at all.
       - ja: 連絡せずに会社を休むのはやめてください。
         hl: 連絡せずに

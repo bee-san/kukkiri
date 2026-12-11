@@ -456,7 +456,7 @@ points:
         ok: Nobody did a thing for the speaker
         no:
           - The speaker did nothing for anyone | te-ageru | That would be 誰にも何もしてあげませんでした.
-          - The speaker wasn't allowed to do anything | te-mo-ii | That would be 何もしてはいけなかった.
+          - The speaker wasn't allowed to do anything | te-wa-ikenai | That would be 何もしてはいけなかった.
       - ja: ミネラルウォーターやビールは、毎月まとめて配達してもらっています。
         hl: 配達してもらっています
         en: I have mineral water and beer delivered in bulk every month.

@@ -1200,7 +1200,7 @@ points:
         ok: Giving up isn't like you
         no:
           - It seems it wasn't you who gave up | trap | Negative らしくない always means "not like"; Tanaka is the one giving up.
-          - You don't look ready to give up | sou-da-look | Tanaka is already giving up (諦めてしまう); らしくない says it isn't like them.
+          - You don't look ready to give up | sou-da-look | That would be 諦めそうにない; らしくない says giving up isn't like them.
       - ja: どうやら夜中に雨が降ったらしい。道が濡れている。
         hl: 降ったらしい
         en: It looks as if it rained in the night. The road's wet.

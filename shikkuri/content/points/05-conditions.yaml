@@ -328,7 +328,7 @@ points:
         q: How often does the speaker overeat?
         ok: Whenever a meal is good
         no:
-          - 'Once, at one good meal | tara | しまいます is non-past: it''s what keeps happening.'
+          - Once, at one good meal | tara | With と, つい…てしまいます is what keeps happening, not one meal.
           - Only at this meal, as it's so good | nara | Nothing limits it to this meal; this と sentence states what always happens.
       - ja: ここから東京駅まで車だと１時間かかります。
         hl: 車だと
@@ -437,7 +437,7 @@ points:
         ok: Now, if the listener wants
         no:
           - Every time they travel together | to-cond | と can't carry an offer like 代わりますよ.
-          - Even if the listener would rather not | temo | That would be よくなくても; なら makes it depend on their wish.
+          - Even if the listener would rather not | temo | That would be 嫌でも; なら makes it depend on their wish.
       - ja: このホテルの部屋は１人１泊13,000円で、朝食をつけるなら15,000円です。
         hl: つけるなら
         en: This hotel room is 13,000 yen per person per night, or 15,000 yen if you add breakfast.

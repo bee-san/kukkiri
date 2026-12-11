@@ -91,7 +91,7 @@ points:
         q: What does the second speaker say about not drinking?
         ok: It's a fixed rule they keep
         no:
-          - They're only trying to cut down | you-ni-suru | That would be 飲まないようにしている, an effort that can slip.
+          - They just try not to when they can | you-ni-suru | That would be 飲まないようにしている, an effort that can slip.
           - Their workplace doesn't allow it | koto-ni-naru | That would be 飲まないことになっている, a rule set by others.
       - ja: 「今の話は、聞かなかったことにするよ」
         hl: 聞かなかったことにする
