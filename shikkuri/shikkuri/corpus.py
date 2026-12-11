@@ -53,6 +53,14 @@ class Corpus:
         return self.sentences.get(source, {}).get(ja)
 
 
+# A few source sentences write the katakana long-vowel mark as a dash (スカイツリ―); quote them with ー.
+_DASH_AS_CHOONPU = re.compile(r"(?<=[ァ-ヶ])[―‐－]")
+
+
+def _fix_typos(text: str) -> str:
+    return _DASH_AS_CHOONPU.sub("ー", text)
+
+
 def load_corpus(path: Path) -> Corpus:
     raw = json.loads(gzip.open(path).read())
     entries: dict[str, Entry] = {}
@@ -72,9 +80,9 @@ def load_corpus(path: Path) -> Corpus:
                 ent.ninjal_examples += len(exs)
             bucket = sentences.setdefault(src, {})
             for x in exs:
-                ja = (x.get("japanese") or "").strip()
+                ja = _fix_typos((x.get("japanese") or "").strip())
                 if not ja or ja in bucket:
                     continue
-                segs = ruby_html_to_segments(x.get("japanese_html") or ja)
+                segs = [[_fix_typos(t), r] for t, r in ruby_html_to_segments(x.get("japanese_html") or ja)]
                 bucket[ja] = segs if segments_text(segs) == ja else [[ja, ""]]
     return Corpus(entries, sentences)
