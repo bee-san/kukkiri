@@ -9,7 +9,7 @@ points:
     meet:
       idea: 'Checking something half-remembered: "Was it...? Did I...?"'
       shape: Plain past, or だ(った), ＋ っけ. Also んだっけ, でしたっけ, ましたっけ.
-      notes: 'It only checks what you once knew or were told. The た isn''t past: 明日だったっけ is about tomorrow. Telling your own past, たっけ can be fond remembering.'
+      notes: 'It only checks what you once knew or were told. The た isn''t past: 明日だったっけ is about tomorrow. About your own past, たっけ can also be fond remembering.'
       english: was it...?, did I...?, again?
       examples:
         - ja: 「あれ？ リビングのエアコン、消したっけ」「うん、消したよ」
@@ -28,7 +28,7 @@ points:
         q: Is the speaker sure about the milk?
         ok: No, they're trying to remember
         no:
-          - No, they've heard it's run out | sou-da-hear | That would be もうないそうだ; っけ checks their own memory.
+          - No, they've heard it's run out | sou-da-hear | That would be もうないそうだ; っけ is trying to remember.
           - Yes, they know there was some left | trap | っけ makes it a question to yourself.
       - ja: 「お久しぶりです」「……。あの、失礼ですが、どこかでお会いしたこと、ありましたっけ」
         hl: ありましたっけ
@@ -38,16 +38,16 @@ points:
         ok: They can't recall meeting before
         no:
           - They're sure they've never met | trap | っけ is unsure; it checks a fuzzy memory.
-          - They've been told they met before | sou-da-hear | That would be あったそうですね; っけ checks their own memory.
+          - They're passing on what someone told them | sou-da-hear | That would be 会ったことがあるそうですね; っけ checks their own memory.
       - ja: 「明日、テストあったっけ？」「ううん、ないよ」
         hl: あったっけ
         en: '"Do we have a test tomorrow?" "No, we don''t."'
         src: ninjal
-        q: Which test is the first speaker asking about?
-        ok: One they half recall for tomorrow
+        q: What is the first speaker doing?
+        ok: Checking if there's a test tomorrow
         no:
-          - One that was held earlier on | trap | The た isn't past; っけ checks a memory.
-          - One they've heard rumours of | sou-da-hear | っけ checks their own memory.
+          - 'Asking about a test that''s already been | trap | The た isn''t past: the test would be tomorrow.'
+          - Passing on news of a test | sou-da-hear | That would be テストがあるそうだよ; っけ asks.
       - ja: 妻「今日、残業だって言ってたっけ？」夫「うん、今日は残業になると思う」
         hl: 言ってたっけ
         en: 'Wife: "Did you say you''re working late today?" Husband: "Yes, I think I''ll have to."'
@@ -65,13 +65,13 @@ points:
         ok: They knew once but have forgotten
         no:
           - They've never been told what it is | trap | っけ checks something you once knew.
-          - They've heard he plays both of them | sou-da-hear | They're asking which one; っけ checks their own memory.
+          - They've heard Hirai plays both | sou-da-hear | They're asking which one it is.
       - ja: 上司「次の出張は大阪だったっけ」部下「はい、火曜日に大阪出張です」
         hl: 大阪だったっけ
         en: 'Boss: "Your next business trip is Osaka, isn''t it?" Staff: "Yes, I''m going to Osaka on Tuesday."'
         src: ninjal
         q: What is the boss doing?
-        ok: Checking what he half remembers
+        ok: Checking something half remembered
         no:
           - Recalling an old trip to Osaka | trap | The た isn't past; the trip is ahead.
           - Passing on news of the trip | sou-da-hear | That would be 大阪だそうだ.
@@ -80,10 +80,10 @@ points:
         en: '"Aren''t you having dessert? You don''t like sweet things, do you?" "It''s not that. I''m on a diet at the moment."'
         src: ninjal
         q: What does the first speaker think of the listener?
-        ok: They seem to recall a dislike of sweets
+        ok: They half remember the listener dislikes sweets
         no:
-          - They used to dislike sweets but not now | trap | でした isn't past here; っけ checks a memory.
-          - They've been told the listener hates sweets | sou-da-hear | That would be 苦手だそうですね.
+          - 'The listener used to dislike sweets but doesn''t now | trap | でした isn''t past here; っけ checks a memory.'
+          - They're quoting what others say of the listener | sou-da-hear | That would be 苦手だそうですね; っけ checks a memory of their own.
       - ja: 初めて給料をもらったときは、本当にうれしかったっけ。
         hl: うれしかったっけ
         en: I remember how happy I was when I got my first pay packet.
@@ -91,7 +91,7 @@ points:
         q: Is the speaker asking anything?
         ok: No, just looking back fondly
         no:
-          - Yes, whether they were happy then | trap | Telling your own past, たっけ is fond remembering.
+          - Yes, whether they were happy then | trap | About your own past, たっけ can be fond remembering, not a question.
           - Yes, whether the listener was happy | trap | It's the speaker's own memory, said to themselves.
       - ja: あれ、保険証、持って来なかったっけ。
         hl: 持って来なかったっけ
@@ -101,16 +101,16 @@ points:
         ok: That they'd brought the card
         no:
           - 'That they''d left the card at home | trap | なかったっけ is "didn''t I...?": they think they did.'
-          - That they'd been told to bring it | sou-da-hear | That would be 持って来るように言われた; っけ checks their own memory.
+          - 'That they''d heard it was needed | sou-da-hear | That would be 要るそうだ; なかったっけ means they thought they''d brought it.'
       - ja: スイートチリソースって、辛いっけ。辛くないっけ。私、辛いの苦手なんだよね。
         hl: 辛いっけ
         en: Is sweet chilli sauce hot? Or isn't it? I can't handle spicy food.
         src: ninjal
-        q: What is the speaker's problem with the sauce?
-        ok: They can't remember if it's hot
+        q: What is the speaker doing?
+        ok: Trying to remember if it's hot
         no:
-          - They've heard it's hot and want to check | sou-da-hear | っけ is their own fading memory.
-          - They think it might be hot this time | kamoshirenai | っけ checks something they once knew.
+          - Passing on that it's hot | sou-da-hear | That would be 辛いそうだ; they're asking, not telling.
+          - Guessing it might be hot | kamoshirenai | That would be 辛いかもしれない; っけ checks something they once knew.
       - ja: 「来月の忘年会、どのお店にします？ 去年と同じお店にします？」「うーん、あの店、よかったですっけ。値段の割に料理が少なかったですし、料理がくるのも遅かったですし……。今年は違うところにしませんか？」
         hl: よかったですっけ
         en: '"Which restaurant shall we book for next month''s year-end party? The same as last year?" "Hmm, was that place actually any good? There wasn''t much food for the price, and it was slow to come... Shall we try somewhere else this year?"'
@@ -119,13 +119,13 @@ points:
         ok: They doubt it was any good
         no:
           - They're sure it was good | trap | っけ makes it a doubtful "was it, though?".
-          - They've heard it was good | sou-da-hear | That would be よかったそうです; っけ checks their own memory.
+          - They've heard it was good | sou-da-hear | That would be よかったそうです; they went there themselves.
       - ja: 「鈴木先生のレポートってメールで送ってもよかったっけ？」「うん、先生いいって言ってたよ」
         hl: 送ってもよかったっけ
-        en: '"Were we allowed to email the report for Mr Suzuki''s class?" "Yeah, he said that was fine."'
+        en: '"Were we allowed to email Professor Suzuki our report?" "Yeah, the professor said that was fine."'
         src: ninjal
         q: What is the first speaker doing?
-        ok: Checking what they were told
+        ok: Checking a rule they half remember
         no:
           - Asking the friend for permission | te-mo-ii | That would be 送ってもいい？.
           - Asking if emailing it went well | trap | The た isn't past; nothing is sent yet.
@@ -133,11 +133,11 @@ points:
         hl: 得意だっけ
         en: 'Boss: "Ota, you''re good at English, aren''t you? Could I ask you to interpret when people from the overseas branch visit?" Ota: "I did study abroad, but I''m not confident with business English."'
         src: ninjal
-        q: What does the boss know about Ota's English?
-        ok: He has a vague memory she's good
+        q: What is the boss doing?
+        ok: Checking a vague memory that Ota's good
         no:
-          - Nothing; he's asking for the first time | trap | っけ checks something you once knew or heard.
-          - He's been told by others she's good | sou-da-hear | That would be 得意だそうだね; っけ checks his own memory.
+          - Asking for the first time | trap | っけ checks something you once knew or heard.
+          - Passing on what others say of Ota | sou-da-hear | That would be 得意だそうだね; っけ asks.
       - ja: 「早急」の読み方って「さっきゅう」だっけ。「そうきゅう」だっけ。どっちだっけ。
         hl: さっきゅう」だっけ
         en: Is 早急 read "sakkyuu" or "soukyuu"? Which one was it?
@@ -163,8 +163,8 @@ points:
         q: What is the speaker doing?
         ok: Remembering how they used to be
         no:
-          - Asking if they were scared as a child | trap | In a childhood memory, たっけ looks back.
-          - Saying they've been told they were | sou-da-hear | That would be こわかったそうだ; っけ is their own memory.
+          - Asking if they were scared as a child | trap | In a childhood memory, たっけ is fond remembering.
+          - Saying others told them they were scared | sou-da-hear | That would be こわかったそうだ; っけ is their own memory.
       - ja: 「高校生って髪型こんなに自由でしたっけ。私の頃はもっと厳しかったと思うんですけれど」
         hl: 自由でしたっけ
         en: '"Were high-school students always allowed such free hairstyles? I think it was much stricter in my day."'
@@ -220,7 +220,7 @@ points:
           - 遊んだな | An exclamation, not a memory surfacing.
           - '遊んだもんだ | "Used to": a settled habit, not a memory surfacing.'
         after: 。懐かしいなあ。
-        why: Telling your own past, たっけ is fond remembering.
+        why: About your own past, たっけ is fond remembering.
 
   - id: noda
     title: のだ ・ んだ
@@ -231,7 +231,7 @@ points:
     meet:
       idea: Gives, or asks for, the background or reason behind something.
       shape: Plain form ＋ のだ (な-adj / noun ＋ な; spoken んだ, んです)
-      notes: 'Overused by learners: with nothing to explain, plain だ / です is enough. It also asks about what you see (どうしたの？) and leads into a request (〜んですが).'
+      notes: 'Overused by learners: with nothing to explain, plain だ / です is enough. It also asks about what you see (どうしたの？), leads into a request (〜んですが), marks a sudden realisation (そうか、〜のだ) and states a resolve (絶対〜んだ).'
       english: the thing is, you see, so that's why
       examples:
         - ja: 来月から忙しくなる。会社が新しい企画を立ち上げたのだ。
@@ -272,13 +272,13 @@ points:
           - Saying the trip may not happen | kamoshirenai | のです presents the plan as fact.
       - ja: あいつは考え方が甘いのだ。世の中いつも自分の思い通りになると思っている。
         hl: 甘いのだ
-        en: The thing is, he's naive. He thinks the world always goes his way.
+        en: The thing is, they're naive. They think the world always goes their way.
         src: ninjal
         q: What is the speaker doing?
-        ok: Explaining why he is how he is
+        ok: Stating firmly what that person is like
         no:
-          - Guessing he might be naive | kamoshirenai | That would be 甘いのかもしれない; のだ states it.
-          - Reporting what others say of him | sou-da-hear | That would be 甘いそうだ.
+          - Guessing that person might be naive | kamoshirenai | That would be 甘いのかもしれない; のだ states it.
+          - Reporting what others say of that person | sou-da-hear | That would be 甘いそうだ.
       - ja: あの頃は毎晩酒を飲んでいた。一人暮らしが寂しかったのだ。
         hl: 寂しかったのだ
         en: Back then I drank every night. Living alone was lonely, you see.
@@ -314,7 +314,7 @@ points:
         q: What does the first speaker want?
         ok: The story behind the bag
         no:
-          - To know what was done to the bag | trap | の asks for the story behind it.
+          - To know where to put the bag | trap | どうしたの asks how they came to have it.
           - To offer to carry the bag for them | te-ageru | That would be 持ってあげようか.
       - ja: 「どこか行くの？ そんな格好して」
         hl: 行くの
@@ -405,7 +405,7 @@ points:
         q: What is the speaker expressing?
         ok: A firm resolve
         no:
-          - A wish they aren't sure of | tai | That would be 医者になりたい; んだ states a resolve.
+          - Just a wish | tai | That would be 医者になりたい; んだ states a resolve.
           - A guess about how life will go | deshou | That would be なるだろう; んだ is determination.
           - The reason they're studying so hard | trap | Said firmly, んだ declares a resolve.
     build:
