@@ -168,7 +168,7 @@ points:
       - cue: It's late, so let's go home by taxi. (proposing we settle on it)
         before: もう遅いから、タクシーで
         answers: [帰ることにしよう]
-        also: [帰ることにしましょう, 帰ることにしない, 帰ることにしませんか, 帰ることにしようか, 帰ることにしようよ]
+        also: [帰ることにしましょう, 帰ることにしない, 帰ることにしませんか, 帰ることにしようか, 帰ることにしようよ, 帰ることにしましょうか]
         close:
           - 帰ろう | Just "let's go home", not a decision.
         after: 。
@@ -591,7 +591,7 @@ points:
       - cue: I've set it up so the kids can't open this drawer.
         before: 子どもがこの引き出しを
         answers: [開けられないようにした]
-        also: [開けられないようにしました, 開けられないようにしておいた, 開けられないようにしといた, 開けないようにした, 開けないようにしました]
+        also: [開けられないようにしました, 開けられないようにしておいた, 開けられないようにしといた, 開けないようにした, 開けないようにしました, 開けられないようにしておきました, 開けられないようにしときました]
         after: 。
         why: 'ようにした: arranging things so a state comes about.'
       - cue: From now on, let's make sure we turn the lights off when we leave a room.
@@ -780,6 +780,9 @@ points:
         before: 最近、夜よく
         answers: [眠れなくなった]
         also: [眠れなくなりました, 寝られなくなった, 寝られなくなりました, 寝れなくなった, 寝れなくなりました]
+        close:
+          - 眠れないようになった | Grammatical, but with a negative, なくなる is the natural form.
+          - 寝られないようになった | Grammatical, but with a negative, なくなる is the natural form.
         after: 。
         why: 'なくなった: no longer.'
         note: 寝れる is the casual potential of 寝る.
@@ -965,7 +968,7 @@ points:
         answers: [寝坊しないように]
         also: [寝坊しないよう]
         close:
-          - '寝坊しないために | Common in speech, but oversleeping isn''t chosen: ように.'
+          - 寝坊しないために | Natives say it, but ために wants an act you choose; oversleeping isn't one, so ように.
         after: 、目覚ましをかけた。
         why: 'ないように: the aim of the alarm.'
       - cue: I sat at the front so I could see the board well.

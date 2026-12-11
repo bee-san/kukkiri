@@ -182,7 +182,7 @@ points:
       - cue: (to a friend) Sorry, I might be a bit late tonight.
         before: ごめん、今夜はちょっと
         answers: [遅れるかも]
-        also: [遅れるかもしれない, 遅くなるかも, 遅くなるかもしれない, 遅れるかもしれないから, 遅くなるかもしれないから, 遅刻するかも, 遅刻するかもしれない]
+        also: [遅れるかもしれない, 遅くなるかも, 遅くなるかもしれない, 遅れるかもしれないから, 遅くなるかもしれないから, 遅刻するかも, 遅刻するかもしれない, 遅れちゃうかも, 遅くなっちゃうかも, 遅れちゃうかもしれない, 遅くなっちゃうかもしれない]
         close:
           - '遅れそう | Looks like it: judged from how things stand, not a maybe.'
           - '遅くなりそう | Looks like it: judged from how things stand, not a maybe.'
@@ -190,12 +190,13 @@ points:
           - 遅くなるかもしれません | Polite; the cue is to a friend.
           - 遅刻するかもしれません | Polite; the cue is to a friend.
           - 遅れるかもしれないです | Polite; the cue is to a friend.
+          - 遅くなるかもしれないです | Polite; the cue is to a friend.
         after: 。
         why: To a friend, かもしれない shortens to かも.
       - cue: That woman might be Yamada's older sister.
         before: あの人は山田さんのお姉さん
         answers: [かもしれません]
-        also: [かもしれない, かもしれないです, かも]
+        also: [かもしれない, かもしれないです, かも, かもしれませんね, かもしれないね]
         close:
           - 'でしょう | Probably: surer.'
           - 'だろう | Probably: surer.'
@@ -214,7 +215,7 @@ points:
       - cue: (to a customer in a bookshop) This book might be a little difficult for children.
         before: この本は子どもにはちょっと
         answers: [難しいかもしれません]
-        also: [難しいかもしれないです]
+        also: [難しいかもしれないです, 難しいかもしれませんね, 難しいかもしれないですね]
         close:
           - '難しいでしょう | Probably: surer.'
           - '難しそうです | Looks difficult: an impression.'
@@ -397,12 +398,14 @@ points:
           - '寝たのだろう | Probably: less sure.'
           - '寝ただろう | Probably: less sure.'
           - '寝たらしい | Apparently: hedged.'
+          - '寝たんだろう | Probably: less sure.'
+          - 寝たはずだ | はず is "should be"; the cue's "must" asks for the firmer に違いない.
         after: 。
         why: The lights being off is the clue; に違いない states a firm conclusion from it.
       - cue: Their son has passed, so his parents must be overjoyed.
         before: 息子が合格したんだから、ご両親は
         answers: [喜んでいるに違いない]
-        also: [喜んでいるに違いありません, 喜んでるに違いない, うれしいに違いない, うれしいに違いありません, 喜んでいるに決まっている, 喜んでるに決まってる, 大喜びしているに違いない, 大喜びに違いない]
+        also: [喜んでいるに違いありません, 喜んでるに違いない, うれしいに違いない, うれしいに違いありません, 喜んでいるに決まっている, 喜んでるに決まってる, 大喜びしているに違いない, 大喜びに違いない, 喜んでいるにちがいない, 喜んでるにちがいない, 喜んでるに違いありません, 嬉しいに違いない, 嬉しいに違いありません]
         close:
           - '喜んでいるだろう | Probably: less sure.'
           - '喜んでいるでしょう | Probably: less sure.'
@@ -423,7 +426,7 @@ points:
       - cue: She hasn't eaten anything all day. She must be starving.
         before: 一日中何も食べていないから、彼女はお腹が
         answers: [空いているに違いない]
-        also: [空いているに違いありません, 空いてるに違いない, 空いてるに違いありません, 空いているにちがいない, 空いているにちがいありません, ぺこぺこに違いない, ぺこぺこに違いありません, 空いているに決まっている, 空いてるに決まってる]
+        also: [空いているに違いありません, 空いてるに違いない, 空いてるに違いありません, 空いているにちがいない, 空いているにちがいありません, ぺこぺこに違いない, ぺこぺこに違いありません, 空いているに決まっている, 空いてるに決まってる, すいているに違いない, すいてるに違いない, すいているに違いありません]
         close:
           - '空いているだろう | Probably: less sure.'
           - '空いているでしょう | Probably: less sure.'
@@ -439,6 +442,8 @@ points:
           - '泣いていたらしい | Apparently: hedged.'
           - '泣いていたようだ | It seems: hedged.'
           - '泣いていたのだろう | Probably: less sure.'
+          - '泣いてたんだろう | Probably: less sure.'
+          - '泣いたんだろう | Probably: less sure.'
         after: 。
         why: 'The red eyes are the clue; past ＋ に違いない states a firm conclusion about what happened.'
 
@@ -623,9 +628,12 @@ points:
       - cue: I was supposed to go to Kyoto today, but the trip was cancelled.
         before: 今日は京都に
         answers: [行くはずだった]
-        also: [行くはずでした, 行く予定だった, 行く予定でした, 行くことになっていた, 行くことになっていました]
+        also: [行く予定だった, 行くことになっていた]
         close:
           - '行くつもりだった | Meant to: your intention.'
+          - 行くはずでした | Polite before のに clashes with the plain ending なった.
+          - 行く予定でした | Polite before のに clashes with the plain ending なった.
+          - 行くことになっていました | Polite before のに clashes with the plain ending なった.
         after: のに、旅行が中止になった。
         why: 'はずだった: expected but didn''t happen.'
         note: 予定だった says the same.
@@ -1051,7 +1059,7 @@ points:
       - cue: Apparently Ken's dad used to be a cook. (Ken told me.)
         before: ケンのお父さんは昔、コック
         answers: [だったそうだ]
-        also: [だったそうです, だったそうだよ, だったんだって, だったって]
+        also: [だったそうです, だったそうだよ, だったんだって, だったって, だったそうですよ, だったんですって]
         close:
           - 'だったらしい | らしい is vaguer; Ken told you directly, so そうだ.'
         after: 。
@@ -1254,7 +1262,7 @@ points:
       - cue: There's nobody here. It seems the shop is closed today.
         before: 誰もいないね。この店、今日は
         answers: [休みらしい]
-        also: [休みらしいです, 休みらしいね, 休みみたいだ, 休みみたい, 休みみたいだね, 休みみたいですね, 休みのようだ, 休みのようです]
+        also: [休みらしいです, 休みらしいね, 休みみたいだ, 休みみたい, 休みみたいだね, 休みみたいですね, 休みのようだ, 休みのようです, 休みみたいです]
         close:
           - '休みに違いない | Must be: a conviction.'
           - '休みかもしれない | Might be: only possible.'
@@ -1274,7 +1282,7 @@ points:
       - cue: His car isn't there. It seems he's already gone home.
         before: 車がない。もう
         answers: [帰ったらしい]
-        also: [帰ったらしいね, 帰ったらしいです, 帰ったらしいですね, 帰っちゃったらしい, 帰ってしまったらしい, 帰ったみたい, 帰ったみたいだ, 帰ったみたいだね, 帰ったみたいですね, 帰ったようだ, 帰ったようです, 帰ったようですね]
+        also: [帰ったらしいね, 帰ったらしいです, 帰ったらしいですね, 帰っちゃったらしい, 帰ってしまったらしい, 帰ったみたい, 帰ったみたいだ, 帰ったみたいだね, 帰ったみたいですね, 帰ったようだ, 帰ったようです, 帰ったようですね, 帰っちゃったみたい, 帰ったみたいです]
         close:
           - '帰ったに違いない | Must have: a conviction.'
           - '帰ったかもしれない | Might have: only possible.'
@@ -1457,13 +1465,15 @@ points:
       - cue: (weather forecast) Tomorrow will probably be cloudy.
         before: 明日は
         answers: [曇るでしょう]
-        also: [曇りでしょう, 曇るでしょうね, 曇りでしょうね]
+        also: [曇りでしょう, くもりでしょう, くもるでしょう]
         close:
           - '曇るかもしれません | Might: less sure.'
           - '曇りそうです | Looks like it: an impression from the sky now, not a forecast.'
           - '曇るはずです | Should: reckoned, surer.'
           - 曇るだろう | Plain form; forecasts use でしょう.
           - 曇りだろう | Plain form; forecasts use でしょう.
+          - 曇るでしょうね | ね is chatty; a forecast just says でしょう.
+          - 曇りでしょうね | ね is chatty; a forecast just says でしょう.
         after: 。
         why: 'でしょう: a fair bet, as forecasts use.'
       - cue: You must be tired, right? Have a little rest.

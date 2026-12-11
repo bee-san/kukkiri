@@ -170,7 +170,7 @@ points:
       - cue: I worked too much this week. (polite)
         before: 今週は
         answers: [働きすぎました]
-        also: [働き過ぎました, 仕事をしすぎました, 仕事をし過ぎました, 働きすぎてしまいました, 働き過ぎてしまいました, 働きすぎちゃいました]
+        also: [働き過ぎました, 仕事をしすぎました, 仕事をし過ぎました, 働きすぎてしまいました, 働き過ぎてしまいました, 働きすぎちゃいました, 仕事しすぎました]
         close:
           - 働きすぎた | Right grammar, but the cue asks for polite.
           - 働き過ぎた | Right grammar, but the cue asks for polite.
@@ -388,6 +388,8 @@ points:
         before: この椅子、
         answers: [座りやすい]
         also: [すわりやすい]
+        close:
+          - 座りやすいですか | Right grammar, but the cue asks for casual.
         after: ？
         why: 座り ＋ やすい; rising tone makes it a question.
       - cue: Children catch colds easily, don't they?
@@ -951,7 +953,7 @@ points:
       - cue: I fell asleep with the TV on.
         before: テレビを
         answers: [つけたまま]
-        also: [付けたまま, つけっぱなしで, 付けっぱなしで, つけっぱなしにして]
+        also: [付けたまま, つけっぱなしで, 付けっぱなしで, つけっぱなしにして, つけたままで, 付けたままで]
         close:
           - つけて | Natural, but まま stresses it was left on.
         after: 寝てしまった。
@@ -980,6 +982,8 @@ points:
         before: この町は
         answers: [昔のまま]
         also: []
+        close:
+          - '変わらないまま | Natural, but drops "since the old days": 昔のまま.'
         after: です。
         why: 'Noun ＋ の ＋ まま: as it was.'
 
@@ -1153,7 +1157,7 @@ points:
       - cue: He left without saying anything. (polite)
         before: 彼は何も
         answers: [言わずに]
-        also: [言わないで]
+        also: [言わないで, 言わず]
         after: 帰りました。
         why: 言わ ＋ ずに.
       - cue: I passed without studying at all.
@@ -1171,6 +1175,6 @@ points:
       - cue: I came by bike instead of taking the bus. (casual)
         before: バスに
         answers: [乗らずに]
-        also: [乗らないで]
+        also: [乗らないで, 乗る代わりに]
         after: 自転車で来た。
         why: ずに can mean "instead of".

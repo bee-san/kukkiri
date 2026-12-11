@@ -182,10 +182,10 @@ points:
       - cue: My little brother wants to get a dog.
         before: 弟は犬を
         answers: [飼いたがっている]
-        also: [飼いたがっています, 飼いたがってる, 飼いたがってます, 飼いたいと言っている, 飼いたいと言っています, 飼いたいと言ってる, 飼いたいって言ってる, 欲しがっている, 欲しがっています, 欲しがってる]
+        also: [飼いたがっています, 飼いたがってる, 飼いたがってます, 飼いたいと言っている, 飼いたいと言っています, 飼いたいと言ってる, 飼いたいって言ってる, 欲しがっている, 欲しがっています, 欲しがってる, 欲しがってます]
         close:
           - 飼いたいそうだ | Hearsay ("I hear he wants…"); you know this first-hand, so use たがっている.
-          - 飼いたいらしい | A guess or hearsay.
+          - 飼いたいらしい | A guess or hearsay; you know this first-hand, so use たがっている.
           - 飼いたい | たい is for your own wish. For someone else, use たがっている.
         after: 。
         why: 'Another person''s wish: たがっている.'
@@ -380,7 +380,7 @@ points:
       - cue: I have to get up early tomorrow.
         before: 明日は早く
         answers: [起きなければならない]
-        also: [起きなきゃ, 起きなくちゃ, 起きなければいけない, 起きないといけない, 起きなければなりません, 起きなきゃいけない, 起きなくてはいけない, 起きなくてはならない, 起きなければいけません, 起きないといけません, 起きなくてはなりません, 起きなくちゃいけない, 起きなきゃならない, 起きないと]
+        also: [起きなきゃ, 起きなくちゃ, 起きなければいけない, 起きないといけない, 起きなければなりません, 起きなきゃいけない, 起きなくてはいけない, 起きなくてはならない, 起きなければいけません, 起きないといけません, 起きなくてはなりません, 起きなくちゃいけない, 起きなきゃならない, 起きないと, 起きなくてはいけません, 起きなきゃいけません, 起きなくちゃいけません]
         after: 。
         why: Any must-form fits; なきゃ and なくちゃ are spoken.
       - cue: (at work, politely) I have to hand in this report by Friday.
@@ -404,6 +404,11 @@ points:
         before: あ、帰りに牛乳を
         answers: [買わなきゃ]
         also: [買わなくちゃ, 買わないと, 買わなきゃいけない, 買わなくちゃいけない, 買わないといけない, 買わなければならない, 買わなければいけない, 買わなきゃならない, 買わなくてはいけない, 買わなくてはならない]
+        close:
+          - 買わなければなりません | Right grammar, but the cue asks for casual.
+          - 買わないといけません | Right grammar, but the cue asks for casual.
+          - 買わなくてはいけません | Right grammar, but the cue asks for casual.
+          - 買わなきゃいけません | Right grammar, but the cue asks for casual.
         after: 。
         why: 'なきゃ: the casual must, often left on its own.'
       - cue: (exam instructions) Answers must be in English.
@@ -422,7 +427,7 @@ points:
       - cue: Yesterday I had to work until ten.
         before: 昨日は十時まで
         answers: [働かなければならなかった]
-        also: [働かなければいけなかった, 働かないといけなかった, 働かなくてはならなかった, 働かなくてはいけなかった, 働かなきゃいけなかった, 働かなくちゃいけなかった, 働かなきゃならなかった, 働かなければなりませんでした, 働かなければいけませんでした, 働かないといけませんでした, 働かなくてはなりませんでした, 仕事しなければならなかった, 仕事しなきゃいけなかった, 仕事しないといけなかった, 仕事をしなければならなかった, 仕事をしなきゃいけなかった, 仕事をしないといけなかった]
+        also: [働かなければいけなかった, 働かないといけなかった, 働かなくてはならなかった, 働かなくてはいけなかった, 働かなきゃいけなかった, 働かなくちゃいけなかった, 働かなきゃならなかった, 働かなければなりませんでした, 働かなければいけませんでした, 働かないといけませんでした, 働かなくてはなりませんでした, 仕事しなければならなかった, 仕事しなきゃいけなかった, 仕事しないといけなかった, 仕事をしなければならなかった, 仕事をしなきゃいけなかった, 仕事をしないといけなかった, 働かなくてはいけませんでした, 働かなきゃいけませんでした]
         after: 。
         why: 'Past: なければならなかった.'
 
@@ -611,7 +616,9 @@ points:
       - cue: (to a friend) You can use my bike if you like.
         before: よかったら、僕の自転車、
         answers: [使ってもいい]
-        also: [使っていい, 使ってもかまわない, 使っても構わない, 使っても大丈夫, 乗ってもいい, 乗っていい, 乗っても大丈夫, 乗ってもかまわない]
+        also: [使っていい, 使ってもかまわない, 使っても構わない, 使っても大丈夫, 乗ってもいい, 乗っていい, 乗っても大丈夫, 乗ってもかまわない, 乗っても構わない]
+        close:
+          - 使ってもいいです | Right grammar, but the cue asks for casual.
         after: よ。
         why: てもいい, as a friendly offer.
       - cue: (patient to doctor) Is it all right if I have a bath tonight?
@@ -990,7 +997,7 @@ points:
       - cue: You'd better not drink coffee at night.
         before: 夜はコーヒーを
         answers: [飲まないほうがいい]
-        also: [飲まない方がいい, 飲まないほうがいいよ, 飲まない方がいいよ, 飲まないほうがいいですよ, 飲まない方がいいですよ, 飲まないほうがいいです, 飲まないほうがいいと思う, 飲まないほうがいいと思います]
+        also: [飲まない方がいい, 飲まないほうがいいよ, 飲まない方がいいよ, 飲まないほうがいいですよ, 飲まない方がいいですよ, 飲まないほうがいいです, 飲まないほうがいいと思う, 飲まないほうがいいと思います, 飲まない方がいいです, 飲まない方がいいと思う, 飲まない方がいいと思います]
         close:
           - 飲んではいけない | A rule, stronger than advice.
         after: 。
@@ -998,7 +1005,7 @@ points:
       - cue: (to a customer) You should book in advance.
         before: 前もって
         answers: [予約したほうがいい]
-        also: [予約した方がいい, 予約しておいたほうがいい, 予約しておいた方がいい, 予約しといたほうがいい, 予約しといた方がいい, 予約なさったほうがいい, 予約なさった方がいい]
+        also: [予約した方がいい, 予約しておいたほうがいい, 予約しておいた方がいい, 予約しといたほうがいい, 予約しといた方がいい, 予約なさったほうがいい, 予約なさった方がいい, 予約されたほうがいい, 予約された方がいい]
         close:
           - '予約するほうがいい | Heard, but advice usually takes the た-form: 予約したほうがいい.'
         after: ですよ。
@@ -1015,7 +1022,7 @@ points:
       - cue: (doctor to patient) You should rest for a few days.
         before: 二、三日はゆっくり
         answers: [休んだほうがいい]
-        also: [休んだ方がいい, 休まれたほうがいい, 休まれた方がいい, 休んだほうがよい, 休んだ方がよい, 休んでいたほうがいい, 休んでいた方がいい, 休んでたほうがいい]
+        also: [休んだ方がいい, 休まれたほうがいい, 休まれた方がいい, 休んだほうがよい, 休んだ方がよい, 休んでいたほうがいい, 休んでいた方がいい, 休んでたほうがいい, 休んでた方がいい]
         close:
           - 休まないといけない | "Must", stronger than advice.
           - 休まなければいけない | "Must", stronger than advice.

@@ -181,6 +181,7 @@ points:
         close:
           - 連れていきました | True, but drops the kindness.
           - 連れていってくれました | くれた says he did it for you or your side.
+          - 連れて行きました | True, but drops the kindness.
         after: 。
         why: 'Tanaka does it for the child, and neither is the speaker: あげる. くれる would need the speaker''s side to receive it.'
       - cue: (To your sister) Let's buy Mum some flowers for her birthday.
@@ -374,16 +375,20 @@ points:
         also: [待ってくれない, 待ってもらえる, 待ってもらえない]
         close:
           - 待って | Fine, but blunter; くれる？ asks it as a favour.
+          - 待ってくれますか | Right grammar, but the cue asks for casual.
+          - 待ってくれませんか | Right grammar, but the cue asks for casual.
+          - 待ってもらえますか | Right grammar, but the cue asks for casual.
         after: ？
         why: 'Asking a favour: くれる.'
         note: ない forms are softer; もらえる is a bit more polite.
       - cue: Nobody helped me. (polite)
         before: 誰も
         answers: [手伝ってくれませんでした]
-        also: [手伝ってくれなかったです]
+        also: [手伝ってくれなかったです, 助けてくれませんでした]
         close:
           - 手伝いませんでした | True, but drops the "for me".
           - 手伝ってくれなかった | Right grammar, but the cue asks for polite.
+          - 助けてくれなかった | Right grammar, but the cue asks for polite.
         after: 。
         why: 'Help that would have been for the speaker: くれる.'
       - cue: (Politely, about your teacher) My teacher lent me a book.
@@ -573,6 +578,10 @@ points:
         before: こちらにお名前を
         answers: [書いてもらえますか]
         also: [書いてもらえませんか, 書いていただけますか, 書いていただけませんか, 書いていただいてもいいですか, 書いていただいてもよろしいですか, 書いてくれますか, 書いてくれませんか, 書いてくださいますか, 書いてください, お書きください, 書いてもらってもいいですか]
+        close:
+          - 書いてもらえる | Right grammar, but the cue asks for polite.
+          - 書いてくれる | Right grammar, but the cue asks for polite.
+          - 書いて | Right grammar, but the cue asks for polite.
         after: 。
         why: 'もらえますか: a polite request.'
         note: いただけますか is more polite.
@@ -585,7 +594,7 @@ points:
       - cue: (Politely) My section manager treated me to lunch.
         before: 課長に昼ご飯を
         answers: [ごちそうしていただきました]
-        also: [ごちそうになりました, おごっていただきました]
+        also: [ごちそうになりました, おごっていただきました, ご馳走していただきました, ご馳走になりました]
         close:
           - ごちそうしてもらった | Right grammar, but the cue asks for polite.
           - おごってもらった | Right grammar, but the cue asks for polite.
@@ -594,15 +603,20 @@ points:
           - ごちそうしていただいた | いただく is right, but the cue asks for ます.
           - おごっていただいた | いただく is right, but the cue asks for ます.
           - ごちそうになった | Right phrase, but the cue asks for ます.
+          - ご馳走してもらった | Right grammar, but the cue asks for polite.
+          - ご馳走してもらいました | Polite, but いただく shows respect to the manager.
+          - ご馳走になった | Right phrase, but the cue asks for ます.
         after: 。
         why: 'The manager did it for the speaker: humble いただく.'
         note: ごちそうになる is a set phrase for this.
       - cue: I want my parents to come and watch my match.
         before: 両親に試合を
         answers: [見に来てもらいたい]
-        also: [見に来てもらいたいです, 見に来てほしい, 見に来てほしいです]
+        also: [見に来てもらいたいです, 見に来てほしい, 見に来てほしいです, 観に来てほしい, 観に来てもらいたい]
         close:
           - 見に来たい | "I want to come and watch".
+          - '見てもらいたい | Natural, but drops "come and": 見に来てもらいたい.'
+          - '見てほしい | Natural, but drops "come and": 見に来てもらいたい.'
         after: 。
         why: 'Wanting someone to do it: てもらいたい.'
         note: てほしい is commoner in speech.
