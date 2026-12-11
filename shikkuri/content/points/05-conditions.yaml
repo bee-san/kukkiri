@@ -111,7 +111,7 @@ points:
         ok: See a doctor as soon as you feel ill
         no:
           - See a doctor, since you've been ill | trap | The た in 思ったら isn't past.
-          - People always end up seeing a doctor when ill | to-cond | ほうがいい is advice, not a habit, and と can't carry advice.
+          - People always end up seeing a doctor when ill | to-cond | ほうがいい is advice, not a habit.
       - ja: この企画が通らなかったら、私は会社を辞めるつもりだ。
         hl: 通らなかったら
         en: If this proposal doesn't get through, I intend to quit the company.

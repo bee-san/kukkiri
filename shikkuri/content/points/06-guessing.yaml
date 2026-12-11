@@ -81,8 +81,7 @@ points:
         ok: Not sure; it's only a maybe
         no:
           - Quite sure, from the face | ni-chigainai | That would be 知り合いに違いありません.
-          - They've been told they know them | sou-da-hear | That would be 知り合いだそうです.
-          - They gather it from others | rashii | That would be 知り合いらしいです.
+          - Fairly sure; it's probably them | deshou | That would be 知り合いでしょう; かもしれない is only a maybe.
       - ja: 「このマンションはいかがですか」「うーん。ここは駅から遠いですね。通勤には不便かもしれません」
         hl: 不便かもしれません
         en: '"How about this flat?" "Hmm. It''s a long way from the station. It might be awkward for getting to work."'
