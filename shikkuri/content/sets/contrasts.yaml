@@ -82,12 +82,12 @@ sets:
     members: [koto-ni-suru, koto-ni-naru]
     rule: ことにする is my own choice. ことになる is decided by others or by circumstances.
     items:
-      - before: 健康のために、たばこをやめる
-        ok: ことにした | koto-ni-suru | 健康のために is my reason, so it's my choice.
+      - before: よし、今日からたばこをやめる
+        ok: ことにする | koto-ni-suru | よし marks your own resolve, made right now.
         no:
-          - ことになった | koto-ni-naru | なった is for decisions made from outside.
-        after: 。
-        en: I've decided to quit smoking for my health.
+          - ことになる | koto-ni-naru | なる is for decisions made by others or by circumstances; it can't carry よし.
+        after: ！
+        en: Right, I'm quitting smoking from today!
       - before: 会社の決定で、来年から東京に転勤する
         ok: ことになった | koto-ni-naru | 会社の決定で says the company decided.
         no:
@@ -162,12 +162,12 @@ sets:
           - 降るのに | noni | のに is about something already true.
         after: 、試合はあります。
         en: Even if it rains tomorrow, the match is on.
-      - before: 彼は
-        ok: 来ると言ったのに | noni | A real broken promise, said with frustration.
+      - before: せっかく作
+        ok: ったのに | noni | のに can end a sentence as a complaint about what really happened.
         no:
-          - 来ると言っても | temo | ても would make it a what-if, but this already happened.
-        after: 、来なかった。
-        en: He said he'd come, and then he didn't.
+          - っても | temo | ても can't end a sentence on its own; it needs what follows.
+        after: 。
+        en: And after I went to all the trouble of making it...
       - before: どんなに
         ok: '頑張っても | temo | どんなに goes with ても: no matter how.'
         no:

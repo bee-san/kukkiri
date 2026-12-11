@@ -70,7 +70,7 @@ body, .card { margin: 0; padding: 0; background: var(--sk-bg) !important; color:
 .sk-en { color: var(--sk-muted); }
 .sk-trap { background: var(--sk-amber-soft); border-left: 4px solid var(--sk-amber); border-radius: 6px; padding: 9px 12px; }
 .sk-rule { background: var(--sk-indigo-soft); border-radius: 6px; padding: 9px 12px; }
-.sk-shape { font-family: var(--sk-serif); font-weight: 700; font-size: 17px; }
+.sk-shape { font-family: var(--sk-sans); font-weight: 700; font-size: 17px; }
 .sk-idea { font-size: 18px; font-weight: 650; }
 .sk-ox { display: grid; grid-template-columns: 1.4em 1fr; row-gap: 4px; font-family: var(--sk-serif); font-weight: 700; font-size: 18px; }
 .sk-ox .o { color: var(--sk-good); } .sk-ox .x { color: var(--sk-bad); }

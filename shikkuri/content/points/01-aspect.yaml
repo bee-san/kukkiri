@@ -21,7 +21,7 @@ points:
         ok: In the air above Mt Fuji
         no:
           - About to take off for Mt Fuji | | That would be 飛ぶところ.
-          - Already landed near Mt Fuji | te-aru | Nothing here says the flight is over.
+          - Already landed near Mt Fuji | | ている with 飛ぶ is in the air now; nothing says the flight is over.
       - ja: 父は週末はたいていゴルフに行っている。
         hl: 行っている
         en: My father usually goes golfing at weekends.
