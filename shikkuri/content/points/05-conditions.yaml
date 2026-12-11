@@ -238,7 +238,7 @@ points:
         q: What kind of statement is this?
         ok: A general fact
         no:
-          - A forecast for tonight only | tara | That would be 夜になったら, about one night.
+          - A forecast for tonight only | tara | Nothing here says tonight; と states what always happens.
           - A guess about the weather | deshou | That would end in でしょう.
       - ja: 「この部屋の電気は、このスイッチを押すとつきますよ」
         hl: 押すと
@@ -274,7 +274,7 @@ points:
         q: What is being described?
         ok: What the pupils do whenever it's dull
         no:
-          - What they'll do if today's talk is dull | tara | That would be 面白くなかったら, one case.
+          - What they'll do if today's talk is dull | tara | Nothing here says today; と describes what always happens.
           - Advice for a teacher whose talk is dull | nara | The sentence describes the pupils, and と can't carry advice.
       - ja: 独身時代は、夏休みが始まるとすぐ故郷に帰っていた。
         hl: 始まると
@@ -292,7 +292,7 @@ points:
         q: What is the speaker saying?
         ok: Praise always motivates them
         no:
-          - Praise today would spur them on | tara | That would be 褒められたら, one occasion.
+          - Praise today would spur them on | tara | Nothing here says today; と states what always happens.
           - Praise might motivate them | kamoshirenai | と states a sure result.
       - ja: 地球温暖化が進むと、世界の気候が大きく変化する。
         hl: 進むと
@@ -311,7 +311,7 @@ points:
         ok: What happens without exercise
         no:
           - A rule that you must exercise | nakereba-naranai | A result follows ないと, so it's "if you don't", not "must".
-          - A warning about one lazy week | tara | That would be しなかったら; と is general.
+          - A warning about one lazy week | tara | Nothing limits it to one week; と states a general result.
       - ja: 天気がいいと、気持ちが明るくなる。
         hl: いいと
         en: When the weather's good, I feel more cheerful.
@@ -319,7 +319,7 @@ points:
         q: When does the speaker cheer up?
         ok: Whenever it's fine
         no:
-          - If tomorrow turns out fine | tara | That would be 天気がよかったら, about one day.
+          - If tomorrow turns out fine | tara | Nothing here says tomorrow; と states what always happens.
           - Maybe, on a fine day | kamoshirenai | と states a sure result, not a maybe.
       - ja: ご飯がおいしいと、つい食べすぎてしまいます。
         hl: おいしいと
@@ -346,7 +346,7 @@ points:
         q: Is this about one particular night?
         ok: No, it's true in general
         no:
-          - Yes, a worry about tonight | tara | That would be 少なかったら, about one occasion.
+          - Yes, a worry about tonight | tara | Nothing here says tonight; と states a general truth.
           - No, it's advice on how long to sleep | nara | It says what's bad for you, not how long to sleep.
       - ja: ドアを開けると、知らない人が立っていた。
         hl: 開けると
@@ -499,7 +499,7 @@ points:
         q: What is the second speaker's offer?
         ok: To cook tonight, since the other is so busy
         no:
-          - To cook on any day the other is busy | to-cond | That would be 忙しいと, a habit.
+          - To cook on any day the other is busy | trap | That would be 忙しいときはいつも; なら reacts to what was just said.
           - To cook later, if things get busy | tara | That would be 忙しくなったら.
       - ja: 「なんか暇そうだね。暇なら掃除手伝ってよ」
         hl: 暇なら

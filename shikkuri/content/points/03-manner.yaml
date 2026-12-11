@@ -1126,7 +1126,7 @@ points:
         ok: It's good without heating
         no:
           - It must be warmed up first | nakereba-naranai | That would be 温めなければならない; そのままでも says it's fine as it is.
-          - Warm it, then it's good as it is | trap | That would be 温めてから; ずに means without.
+          - It's best warmed up | trap | That would be 温めたほうがおいしい; ずに means without.
       - ja: 何も食べずに寝ると、夜中におなかがすくよ。
         hl: 食べずに
         en: If you go to bed without eating anything, you'll get hungry in the night.
