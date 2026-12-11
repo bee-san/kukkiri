@@ -86,7 +86,7 @@ class Sentences:
 
 
 # Words that are themselves the grammar a card tests, beyond what the point's expression spells.
-GRAMMAR_WORDS = {"過ぎる", "食べすぎ", "昔のまま", "かまう", "構う", "よろしい", "らしくない"}
+GRAMMAR_WORDS = {"過ぎる", "食べすぎ", "食べ過ぎる", "昔のまま", "かまう", "構う", "よろしい", "らしくない"}
 
 
 def _front_hidden(p: Point, words: list, hl: list[int]) -> list[int]:
