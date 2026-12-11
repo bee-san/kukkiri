@@ -182,13 +182,14 @@ points:
       - cue: (to a friend) Sorry, I might be a bit late tonight.
         before: ごめん、今夜はちょっと
         answers: [遅れるかも]
-        also: [遅れるかもしれない, 遅れるかもしれないです, 遅くなるかも, 遅くなるかもしれない, 遅れるかもしれないから, 遅くなるかもしれないから, 遅刻するかも, 遅刻するかもしれない]
+        also: [遅れるかもしれない, 遅くなるかも, 遅くなるかもしれない, 遅れるかもしれないから, 遅くなるかもしれないから, 遅刻するかも, 遅刻するかもしれない]
         close:
           - '遅れそう | Looks like it: judged from how things stand, not a maybe.'
           - '遅くなりそう | Looks like it: judged from how things stand, not a maybe.'
           - 遅れるかもしれません | Polite; the cue is to a friend.
           - 遅くなるかもしれません | Polite; the cue is to a friend.
           - 遅刻するかもしれません | Polite; the cue is to a friend.
+          - 遅れるかもしれないです | Polite; the cue is to a friend.
         after: 。
         why: To a friend, かもしれない shortens to かも.
       - cue: That woman might be Yamada's older sister.

@@ -377,7 +377,7 @@ points:
           - 待って | A command; くれる？ asks it as a favour.
         after: ？
         why: 'Asking a favour: くれる.'
-        note: ない makes it softer.
+        note: ない forms are softer; もらえる is a bit more polite.
       - cue: Nobody helped me. (polite)
         before: 誰も
         answers: [手伝ってくれませんでした]
@@ -396,7 +396,6 @@ points:
           - 貸してくれました | Polite, but くださる shows respect to the teacher.
         after: 。
         why: 'A favour from a superior: くださる.'
-        note: くれた is correct but shows no respect.
       - cue: (To a friend) Thanks for coming all this way.
         before: 遠いところ、わざわざ
         answers: [来てくれて]

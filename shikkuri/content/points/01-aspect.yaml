@@ -413,8 +413,8 @@ points:
         answers: [書いてある]
         also: [書いてあるよ]
         close:
-          - '書かれている | Plain passive: written there. てある adds someone put it there on purpose.'
-          - '書かれています | Plain passive: written there. てある adds someone put it there on purpose.'
+          - 書かれている | Natural, but 書いてある is the everyday way.
+          - 書かれています | Natural, but 書いてある is the everyday way.
           - 書いてあります | Right grammar, but the cue asks for casual.
           - 書いてありますよ | Right grammar, but the cue asks for casual.
         after: 。
@@ -444,7 +444,6 @@ points:
           - 置いてあります | Right grammar, but the cue asks for casual.
         after: 。
         why: 'Set out on purpose and ready: 並べる ＋ ある.'
-        note: 出してある and 置いてある also work.
       - cue: The car's been parked in front of the house. (polite)
         before: 車は家の前に
         answers: [止めてあります]

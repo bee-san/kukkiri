@@ -975,21 +975,25 @@ points:
       - cue: It's Sunday, and yet my husband has gone to work. (polite, a bit fed up)
         before: 日曜日
         answers: [なのに]
-        also: [だというのに, にもかかわらず]
+        also: [だというのに]
         close:
           - 'でも | "Even on a Sunday": states it, without the fed-up tone.'
           - だけど | Plain 'but'; なのに adds the fed-up tone.
           - ですけど | Plain 'but'; なのに adds the fed-up tone.
           - ですが | Plain 'but'; なのに adds the fed-up tone.
+          - にもかかわらず | Formal and neutral; なのに adds the fed-up tone.
         after: 、夫は仕事に行きました。
         why: 'Noun ＋ なのに: a real Sunday, and the speaker is unhappy.'
       - cue: I studied so hard, and I still failed. (casual, upset)
         before: あんなに
         answers: [勉強したのに]
-        also: [勉強したけど, 勉強したけれど, 勉強したけれども, 頑張ったのに]
+        also: [頑張ったのに]
         close:
           - '勉強しても | "Even though": resigned, not upset.'
           - 勉強したにもかかわらず | Too formal for casual speech.
+          - 勉強したけど | Plain 'but'; のに adds the upset tone.
+          - 勉強したけれど | Plain 'but'; のに adds the upset tone.
+          - 勉強したけれども | Plain 'but'; のに adds the upset tone.
         after: 、落ちちゃった。
         why: 'Real effort, unfair result: のに.'
       - cue: (To a friend who missed the party) It was great fun. You should have come!

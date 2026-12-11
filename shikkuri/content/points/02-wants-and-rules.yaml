@@ -788,7 +788,7 @@ points:
       - cue: (a sign) You must not take photos here.
         before: ここで写真を
         answers: [撮ってはいけません]
-        also: [撮ってはいけない, 撮ってはなりません, 撮ってはならない, 撮るな]
+        also: [撮ってはいけない, 撮ってはなりません, 撮ってはならない]
         close:
           - 撮らないでください | A request, not a rule.
           - 撮っちゃいけない | Spoken; a sign uses てはいけません.
@@ -797,6 +797,7 @@ points:
           - 撮っちゃいけません | Spoken; a sign uses てはいけません.
           - 撮ってはだめ | Spoken; a sign uses てはいけません.
           - 撮ってはだめです | Spoken; a sign uses てはいけません.
+          - 撮るな | Blunt command; signs normally use てはいけません.
         after: 。
         why: 'てはいけません: not allowed.'
       - cue: (Mum to child) You mustn't eat that, it's dirty!
@@ -1212,12 +1213,13 @@ points:
       - cue: (hotel notice) Please don't smoke in your room.
         before: お部屋ではタバコを
         answers: [吸わないでください]
-        also: [お吸いにならないでください, 吸わないでくださいね, 吸わないようにお願いします, 吸わないようにしてください]
+        also: [お吸いにならないでください, 吸わないようにお願いします, 吸わないようにしてください]
         close:
           - 吸ってはいけません | A rule, not a request.
           - 吸わないで | Too casual or chatty for a notice.
-          - 吸わないでもらえますか | Too casual or chatty for a notice.
-          - 吸わないでいただけますか | Too casual or chatty for a notice.
+          - 吸わないでもらえますか | A spoken question; notices state the request.
+          - 吸わないでいただけますか | A spoken question; notices state the request.
+          - 吸わないでくださいね | ね is chatty; a notice states it plainly.
         after: 。
         why: 'ないでください: please don''t.'
       - cue: I walked to the station instead of taking the bus.
