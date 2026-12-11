@@ -162,7 +162,7 @@ class Content:
             out += [c.ja for c in [*p.meet_items, *p.catch]]
             out += [b.sentence for b in p.build]
         for s in self.sets:
-            out += [it.sentence(it.ok) for it in s.items]
+            out += [it.sentence(o) for it in s.items for o in [it.ok, *it.no]]  # the back shows the wrong ones too
         return list(dict.fromkeys(out))
 
 

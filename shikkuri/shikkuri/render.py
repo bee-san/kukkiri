@@ -85,7 +85,23 @@ class Sentences:
         return found
 
 
-def _catch_item(item: CatchItem, sents: Sentences) -> dict:
+# Words that are themselves the grammar a card tests, beyond what the point's expression spells.
+GRAMMAR_WORDS = {"過ぎる", "食べすぎ", "昔のまま", "かまう", "構う", "よろしい", "らしくない"}
+
+
+def _front_hidden(p: Point, words: list, hl: list[int]) -> list[int]:
+    """Indexes of the words inside the marked part that would give the answer away on the front:
+    the point's own grammar (はず, まま, ことになる...). Other words there stay tappable."""
+    expr = p.expression + ("よい良い" if "いい" in p.expression else "")
+    out = []
+    for i, w in enumerate(words):
+        if w[0] >= hl[0] and w[1] <= hl[1]:
+            if w[2] in GRAMMAR_WORDS or any(len(x) >= 2 and x in expr for x in (w[2], w[3])):
+                out.append(i)
+    return out
+
+
+def _catch_item(item: CatchItem, sents: Sentences, p: Point) -> dict:
     start = item.ja.index(item.hl)
     options = [{"t": item.ok, "k": 1}] + [
         {"t": o.text, **({"w": o.twin} if o.twin and o.twin != TRAP else {}), **({"y": o.why} if o.why else {})}
@@ -100,6 +116,8 @@ def _catch_item(item: CatchItem, sents: Sentences) -> dict:
         **sents.sound(item.ja),
         **sents.look(item.ja),
     }
+    if "w" in out:
+        out["x"] = _front_hidden(p, out["w"], out["h"])
     if item.why:
         out["y"] = item.why
     if CREDITS.get(item.src):
@@ -118,9 +136,11 @@ def _sound_refs(*items) -> str:
     return "".join(f"[sound:{n}]" for n in names)
 
 
-def _meet_item(item: MeetItem, sents: Sentences) -> dict:
+def _meet_item(item: MeetItem, sents: Sentences, p: Point) -> dict:
     start = item.ja.index(item.hl)
     out = {"s": sents.segs(item.src, item.ja), "h": [start, start + len(item.hl)], "e": item.en, **sents.sound(item.ja), **sents.look(item.ja)}
+    if "w" in out:
+        out["x"] = _front_hidden(p, out["w"], out["h"])
     if CREDITS.get(item.src):
         out["c"] = CREDITS[item.src]
     return out
@@ -175,8 +195,8 @@ def point_fields(p: Point, content: Content, plan: Plan, sents: Sentences, *, pu
     from .corpus import PUBLIC_SOURCES
 
     catch = [c for c in p.catch if not public or c.src in PUBLIC_SOURCES]
-    meet = [_meet_item(m, sents) for m in p.meet_items if not public or m.src in PUBLIC_SOURCES]
-    pool = [_catch_item(c, sents) for c in catch]
+    meet = [_meet_item(m, sents, p) for m in p.meet_items if not public or m.src in PUBLIC_SOURCES]
+    pool = [_catch_item(c, sents, p) for c in catch]
     build = [_build_item(b, sents) for b in p.build]
     twins = {}
     for t in sorted(set(p.twins) | {o.twin for c in catch for o in c.no if o.twin and o.twin != TRAP}):

@@ -68,7 +68,7 @@ test("segs makes dictionary words tappable, but not the ones that give the answe
   const all = SK.segs(segs, null, words);
   assert.equal((all.match(/class="sk-w"/g) || []).length, 2);
   assert.ok(all.includes("to sleep"));
-  const front = SK.segs(segs, [2, 6], words, 0, [2, 6]);
+  const front = SK.segs(segs, [2, 6], words, 0, [1]);
   assert.ok(!front.includes("to sleep") && front.includes("cat"));
   // The part after a gap starts later in the sentence.
   const after = SK.segs([["寝ている", ""]], null, words, 2);

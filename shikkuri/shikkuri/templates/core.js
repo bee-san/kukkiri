@@ -57,15 +57,15 @@ var SK = (function () {
 
   // Segments are [text, reading] pairs. hl = [start, end) in the plain text, or null.
   // words: [[start, end, headword, reading, gloss]] in the whole sentence; off: where segs start
-  // in it; hide: words inside this range are not tappable (they would give the answer away).
+  // in it; hide: indexes of words that are not tappable (the card's own grammar: it would give the answer away).
   SK.segs = function (segs, hl, words, off, hide) {
     off = off || 0;
     var units = [], pos = 0, h0 = hl ? hl[0] : -1, h1 = hl ? hl[1] : -1, cuts = {};
     var ws = [], len = 0;
     for (var j = 0; j < segs.length; j++) len += segs[j][0].length;
-    (words || []).forEach(function (w) {
+    (words || []).forEach(function (w, wi) {
       if (w[0] < off || w[1] > off + len) return;
-      if (hide && w[0] >= hide[0] && w[1] <= hide[1]) return;
+      if (hide && hide.indexOf(wi) >= 0) return;
       ws.push(w);
       cuts[w[0] - off] = 1;
       cuts[w[1] - off] = 1;
@@ -93,7 +93,7 @@ var SK = (function () {
       for (var k = 0; k < ws.length; k++) if (ws[k][0] <= at && at < ws[k][1]) { wi = k; break; }
       if (wi !== open) {
         if (open >= 0) out += "</span>";
-        if (wi >= 0) out += '<span class="sk-w" data-w="' + SK.esc(JSON.stringify(ws[wi].slice(2))) + '">';
+        if (wi >= 0) out += '<span class="sk-w" data-w="' + SK.esc(JSON.stringify(ws[wi].slice(2, 5))) + '">';
         open = wi;
       }
       out += units[u].m ? "<mark>" + units[u].h + "</mark>" : units[u].h;
@@ -264,7 +264,7 @@ var SK = (function () {
     if (!root || !pool || !meta || !pool.length) return;
     var day = SK.day(), st = SK.catchSetup(pool, meta, day), item = st.item;
     root.innerHTML = SK.chips(meta, "Catch", (st.i + 1) + " / " + pool.length) +
-      '<div class="sk-sent sk-furi-hide" id="sk-s">' + SK.segs(item.s, null, item.w, 0, item.h) + "</div>" +
+      '<div class="sk-sent sk-furi-hide" id="sk-s">' + SK.segs(item.s, null, item.w, 0, item.x) + "</div>" +
       '<div class="sk-q">' + SK.esc(item.q) + "</div>";
     furiToggle(document.getElementById("sk-s"));
     var box = optionButtons(st.order.map(function (k) { return SK.esc(item.o[k].t); }), function (pos, b) {
@@ -314,7 +314,7 @@ var SK = (function () {
     if (!root || !pool || !meta) return;
     var html = SK.chips(meta, "Meet", "") + '<div class="sk-ex">';
     (meta.meet || []).forEach(function (m) {
-      html += '<div class="sk-sent small">' + SK.segs(m.s, m.h, m.w, 0, m.h) + "</div>";
+      html += '<div class="sk-sent small">' + SK.segs(m.s, m.h, m.w, 0, m.x) + "</div>";
     });
     html += '</div><div class="sk-q">What does the marked part add?</div>';
     root.innerHTML = html;
