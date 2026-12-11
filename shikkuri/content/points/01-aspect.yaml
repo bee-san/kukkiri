@@ -986,7 +986,7 @@ points:
         q: What does the speaker say about Mt Fuji?
         ok: They'd like to have a go at climbing it
         no:
-          - They have climbed it once before | trap | みたい is a wish for the future; having climbed it would be 登ったことがある.
+          - They have climbed it once before | trap | てみたい is a wish for the future; having climbed it would be 登ったことがある.
           - They'd like to see someone climb it | trap | This is てみたい (try), not 見たい.
       - ja: 朝、窓を開けてみたら、雪が積もっていた。
         hl: 開けてみたら

@@ -30,7 +30,7 @@ points:
         q: What does the speaker say about living alone?
         ok: They would like to do it
         no:
-          - They already do it | te-iru | That would be 始めています.
+          - They already do it | te-iru | That would be もう一人暮らしをしています.
           - They will have to do it | nakereba-naranai | That would be 始めなければなりません.
       - ja: 「あれ、朝、コーヒーだけ？」「うん、今朝はあんまり食べたくないから」
         hl: 食べたくない
@@ -285,7 +285,7 @@ points:
         ok: Whether the form is required
         no:
           - Whether they may hand the form in | te-mo-ii | That would be 出してもいいですか.
-          - Whether handing it in is forbidden | te-wa-ikenai | That would be 出してはいけませんか.
+          - Whether handing it in is forbidden | te-wa-ikenai | That would be 出してはいけないんですか.
       - ja: しまった！ 塩を入れる前に砂糖を入れないといけなかったんだ。
         hl: 入れないといけなかった
         en: Oh no! I was supposed to put the sugar in before the salt.
