@@ -267,7 +267,7 @@ points:
         ok: They need to reply soon
         no:
           - They'd like to reply soon | tai | That would be 出したい, a wish.
-          - If they don't reply soon... (left unsaid) | trap | なきゃ alone means "must"; it isn't an unfinished "if".
+          - If they don't reply soon... (left unsaid) | trap | At the end of a sentence, なきゃ is short for なきゃいけない, "must".
       - ja: 「なぜ勉強しなければならないの」と子どもに聞かれたら、あなたはどう答えますか。
         hl: 勉強しなければならない
         en: If a child asked you, "Why do I have to study?", what would you say?
@@ -348,7 +348,7 @@ points:
         ok: It's a must
         no:
           - It would be nice | hou-ga-ii | That would be 近いほうがいい; なきゃ makes it a must.
-          - It isn't essential | trap | That would be 近くなくてもいい, "doesn't have to be".
+          - It isn't essential | te-mo-ii | That would be 近くなくてもいい, "doesn't have to be".
       - ja: 医者「お薬は、毎回忘れずに飲まないといけませんよ」
         hl: 飲まないといけません
         en: 'Doctor: "You must take your medicine every time, without fail."'

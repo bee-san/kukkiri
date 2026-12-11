@@ -732,7 +732,7 @@ points:
         q: What happened to the things after the move?
         ok: They were left in the entrance for days
         no:
-          - Someone kept moving them about the entrance | te-iru | 置いておいた is leaving them be; nothing is moved.
+          - Someone kept moving them about the entrance | te-iru | That would be 動かしていた; 置いておいた is leaving them be.
           - They got dumped there and forgotten | te-shimau | That would be 置いてしまった; おく here is on purpose.
       - ja: けがをした指に、とりあえずばんそうこうを貼っておいた。
         hl: 貼っておいた
