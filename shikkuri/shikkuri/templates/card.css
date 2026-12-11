@@ -75,6 +75,9 @@ body, .card { margin: 0; padding: 0; background: var(--sk-bg) !important; color:
 .sk-ox { display: grid; grid-template-columns: 1.4em 1fr; row-gap: 4px; font-family: var(--sk-serif); font-weight: 700; font-size: 18px; }
 .sk-ox .o { color: var(--sk-good); } .sk-ox .x { color: var(--sk-bad); }
 .sk-ox .why { grid-column: 2; font-family: var(--sk-sans); font-weight: 500; font-size: 14px; color: var(--sk-muted); margin-bottom: 4px; }
+.sk-pair { display: flex; flex-direction: column; gap: 8px; padding: 10px 0; border-top: 1px solid var(--sk-border); }
+.sk-pair:first-of-type { border-top: 0; }
+.sk-mark { font-weight: 800; font-size: 16px; } .sk-mark.ok { color: var(--sk-good); } .sk-mark.no { color: var(--sk-bad); }
 .sk-foot { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--sk-muted); }
 .sk-foot a { color: var(--sk-plum); }
 .sk-input { display: flex; gap: 8px; }

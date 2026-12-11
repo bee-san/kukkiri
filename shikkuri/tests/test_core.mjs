@@ -50,3 +50,14 @@ test("audio button only appears for a sentence with a recording", () => {
   assert.equal(SK.audio(undefined), "");
   assert.ok(SK.audio("_shikkuri_abc.mp3").includes("SK.play('_shikkuri_abc.mp3')"));
 });
+
+test("Tell apart shows two different items a day", () => {
+  const item = { o: [{}, {}] };
+  const pool = [item, item, item, item, item];
+  for (let d = 0; d < 40; d++) {
+    const st = SK.contrastSetup(pool, { key: "set" }, d);
+    assert.equal(st.length, 2);
+    assert.notEqual(st[0].i, st[1].i);
+  }
+  assert.equal(SK.contrastSetup([item], { key: "set" }, 3).length, 1);
+});

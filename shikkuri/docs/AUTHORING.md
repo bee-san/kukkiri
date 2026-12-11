@@ -86,7 +86,7 @@ sets:
         en: Please call me when you get to the station.
 ```
 
-Every option must make a whole sentence that is clearly wrong or clearly different from the English, not just less likely. If two forms both fit, leave one out. A set needs 5 items or more, and every wrong option needs a `why`. Give three options where a third real look-alike fits (開いている beside 開けてある and 開けている); a two-way choice is a coin flip. Decide items by meaning, never by punctuation. The card appears a few points after its last member; sets that would land past the end follow one a day.
+Every option must make a whole sentence that is clearly wrong or clearly different from the English, not just less likely. If two forms both fit, leave one out. A set needs 5 items or more, and every wrong option needs a `why`. Give three options where a third real look-alike fits (開いている beside 開けてある and 開けている); a two-way choice is a coin flip. Each review shows two items, so a set needs enough of them to keep pairs fresh. Decide items by meaning, never by punctuation. The card appears a few points after its last member; sets that would land past the end follow one a day.
 
 ## Furigana
 

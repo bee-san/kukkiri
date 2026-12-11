@@ -333,49 +333,88 @@ var SK = (function () {
   };
 
   // ---------- Tell apart ----------
+  // Each review shows two items from the set, so a guess on a two-way item
+  // is right a quarter of the time, not half.
   SK.contrastSetup = function (pool, meta, day) {
-    var i = SK.pick(meta.key, pool.length, day);
-    var item = pool[i];
-    return { i: i, item: item, order: SK.shuffle(SK.range(item.o.length), meta.key + ":o:" + day) };
+    var n = pool.length, first = SK.pick(meta.key, n, day);
+    var idx = [first];
+    if (n > 1) {
+      var second = SK.pick(meta.key + ":2", n, day);
+      if (second === first) second = (first + 1) % n;
+      idx.push(second);
+    }
+    return idx.map(function (i, slot) {
+      return { i: i, item: pool[i], order: SK.shuffle(SK.range(pool[i].o.length), meta.key + ":o" + slot + ":" + day) };
+    });
   };
+
+  function contrastLabel(pool, st) {
+    return st.map(function (x) { return x.i + 1; }).join(" and ") + " of " + pool.length;
+  }
 
   SK.contrastFront = function () {
     var root = document.getElementById("sk"), pool = SK.json("sk-pool"), meta = SK.json("sk-meta");
     if (!root || !pool || !meta || !pool.length) return;
-    var day = SK.day(), st = SK.contrastSetup(pool, meta, day), item = st.item;
-    root.innerHTML = SK.chips(meta, "Tell apart", "item " + (st.i + 1) + " of " + pool.length) +
-      '<div class="sk-sent sk-furi-hide" id="sk-s">' + SK.segs(item.b, null) + '<span class="sk-gap">？</span>' + SK.segs(item.a, null) + "</div>" +
-      '<div class="sk-q">Which one fits?</div>';
-    furiToggle(document.getElementById("sk-s"));
-    var box = optionButtons(st.order.map(function (k) { return SK.segs(item.o[k].s, null); }), function (pos, b) {
-      selectButton(box, b);
-      SK.store.set(storeKey(meta, day, "t"), { i: st.i, pick: st.order[pos] });
-      SK.flip();
+    var day = SK.day(), st = SK.contrastSetup(pool, meta, day);
+    var picks = st.map(function () { return null; }), boxes = [];
+    root.innerHTML = SK.chips(meta, "Tell apart", "items " + contrastLabel(pool, st)) +
+      '<div class="sk-q">Which one fits each sentence?</div>';
+    st.forEach(function (x, slot) {
+      var wrap = document.createElement("div");
+      wrap.className = "sk-pair";
+      wrap.innerHTML = '<div class="sk-sent sk-furi-hide" id="sk-s' + slot + '">' + SK.segs(x.item.b, null) +
+        '<span class="sk-gap">？</span>' + SK.segs(x.item.a, null) + "</div>";
+      root.appendChild(wrap);
+      furiToggle(document.getElementById("sk-s" + slot));
+      var box = optionButtons(x.order.map(function (k) { return SK.segs(x.item.o[k].s, null); }), function (pos, b) {
+        selectButton(box, b);
+        picks[slot] = x.order[pos];
+        SK.store.set(storeKey(meta, day, "t"), { i: st.map(function (y) { return y.i; }), pick: picks });
+        if (picks.every(function (p) { return p !== null; })) SK.flip();
+      });
+      box.classList.add("row");
+      wrap.appendChild(box);
+      boxes.push(box);
     });
-    box.classList.add("row");
-    root.appendChild(box);
+    // Number keys answer the first sentence still open.
+    document.onkeydown = function (ev) {
+      var n = parseInt(ev.key, 10), slot = picks.indexOf(null);
+      if (slot < 0 || !(n >= 1)) return;
+      var btn = boxes[slot].children[n - 1];
+      if (btn) btn.click();
+    };
   };
 
   SK.contrastBack = function () {
     var root = document.getElementById("sk"), pool = SK.json("sk-pool"), meta = SK.json("sk-meta");
     if (!root || !pool || !meta || !pool.length) return;
-    var day = SK.day(), st = SK.contrastSetup(pool, meta, day), item = st.item;
+    var day = SK.day(), st = SK.contrastSetup(pool, meta, day);
     var saved = SK.store.get(storeKey(meta, day, "t"));
-    var pick = saved && saved.i === st.i ? saved.pick : null;
-    var right = -1;
-    for (var k = 0; k < item.o.length; k++) if (item.o[k].k) right = k;
-    var html = SK.chips(meta, "Tell apart", "item " + (st.i + 1) + " of " + pool.length) + '<div class="sk-back" style="border-top:0;padding-top:0">';
-    if (pick === null) html += '<div class="sk-verdict none">Grade yourself honestly.</div>';
-    else if (pick === right) html += '<div class="sk-verdict ok">Right. Press Good.</div>';
-    else html += '<div class="sk-verdict no">Not this one. Press Again.</div>';
-    html += '<div class="sk-ox"><span class="o">○</span><span>' + SK.segs(item.o[right].f, item.o[right].h) + "</span>";
-    if (item.o[right].y) html += '<span class="why">' + SK.esc(item.o[right].y) + "</span>";
-    for (var j = 0; j < item.o.length; j++) {
-      if (j === right) continue;
-      html += '<span class="x">×</span><span>' + SK.segs(item.o[j].f, item.o[j].h) + "</span>";
-      if (item.o[j].y) html += '<span class="why">' + SK.esc(item.o[j].y) + "</span>";
-    }
-    html += '</div><div class="sk-en">' + SK.esc(item.e) + SK.audio(item.au) + '</div><div class="sk-rule"><b>Rule.</b> ' + SK.esc(meta.rule) + "</div>";
+    var same = saved && saved.i && saved.i.join() === st.map(function (y) { return y.i; }).join();
+    var picks = same ? saved.pick : st.map(function () { return null; });
+    var rights = st.map(function (x) {
+      for (var k = 0; k < x.item.o.length; k++) if (x.item.o[k].k) return k;
+      return -1;
+    });
+    var answered = picks.every(function (p) { return p !== null && p !== undefined; });
+    var wrong = st.filter(function (x, s) { return picks[s] !== null && picks[s] !== undefined && picks[s] !== rights[s]; }).length;
+    var html = SK.chips(meta, "Tell apart", "items " + contrastLabel(pool, st)) + '<div class="sk-back" style="border-top:0;padding-top:0">';
+    if (!answered) html += '<div class="sk-verdict none">Grade yourself honestly: Good only if you knew both.</div>';
+    else if (!wrong) html += '<div class="sk-verdict ok">Both right. Press Good.</div>';
+    else html += '<div class="sk-verdict no">' + (wrong === st.length && st.length > 1 ? "Neither was right." : "One wasn't right.") + " Press Again.</div>";
+    st.forEach(function (x, s) {
+      var item = x.item, right = rights[s], pick = picks[s];
+      var mark = pick === null || pick === undefined ? "" : pick === right ? '<span class="sk-mark ok">✓</span>' : '<span class="sk-mark no">✗</span>';
+      html += '<div class="sk-pair">' + mark + '<div class="sk-ox"><span class="o">○</span><span>' + SK.segs(item.o[right].f, item.o[right].h) + "</span>";
+      if (item.o[right].y) html += '<span class="why">' + SK.esc(item.o[right].y) + "</span>";
+      for (var j = 0; j < item.o.length; j++) {
+        if (j === right) continue;
+        html += '<span class="x">×</span><span>' + SK.segs(item.o[j].f, item.o[j].h) + "</span>";
+        if (item.o[j].y) html += '<span class="why">' + SK.esc(item.o[j].y) + "</span>";
+      }
+      html += '</div><div class="sk-en">' + SK.esc(item.e) + SK.audio(item.au) + "</div></div>";
+    });
+    html += '<div class="sk-rule"><b>Rule.</b> ' + SK.esc(meta.rule) + "</div>";
     html += '<div class="sk-foot">';
     (meta.links || []).forEach(function (l) { html += '<a href="' + SK.esc(l.u) + '">' + SK.esc(l.t) + "</a>"; });
     if (meta.status === "draft") html += "<span>Draft: not yet checked by a person</span>";
