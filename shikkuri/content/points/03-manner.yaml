@@ -241,7 +241,7 @@ points:
         q: What is the father like?
         ok: Easy to talk to
         no:
-          - Someone who talks a lot | trap | With a verb you do on purpose, やすい means easy, so easy to talk to.
+          - Someone who talks a lot | trap | 話しやすい人 is someone easy to talk to; someone who talks a lot would be よく話す人.
           - Keen to talk to people | tai | That would be 話したい人.
       - ja: ビタミンCは熱で壊れやすい。
         hl: 壊れやすい

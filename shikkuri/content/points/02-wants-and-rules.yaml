@@ -685,7 +685,7 @@ points:
         ok: They laughed, though it wasn't right to
         no:
           - They laughed, since it was allowed | te-mo-ii | That would be 笑ってもいい.
-          - They wanted to laugh but held it in | tai | That would be 笑いたかった; 笑っちゃった says they did.
+          - They wanted to laugh but held it in | tai | That would be 笑いたかったけど我慢した; 笑っちゃった says they did.
       - ja: 客「傘は、ここに置いといちゃいけませんか」店員「かまいませんよ。どうぞ」
         hl: 置いといちゃいけません
         en: 'Customer: "Is it all right if I leave my umbrella here?" Assistant: "That''s fine. Go ahead."'
@@ -711,7 +711,7 @@ points:
         q: What is the manager's view of the typos?
         ok: This many is not acceptable
         no:
-          - A few more wouldn't matter | te-mo-ii | That would be 多くてもいい.
+          - This many is fine | te-mo-ii | That would be 多くてもいい.
           - There are just too many to fix | sugiru | That would be 多すぎて直せない; 多くちゃいけない says this many is not acceptable.
       - ja: 上司「仕事はあまり遅くてはいけませんが、速くても雑では困りますよ」
         hl: 遅くてはいけません
@@ -783,7 +783,7 @@ points:
         q: What is the rule once the lights turn amber?
         ok: Don't start crossing
         no:
-          - Start crossing at once | nakereba-naranai | That would be 渡り始めなければなりません.
+          - They have to start crossing | nakereba-naranai | That would be 渡り始めなければなりません.
           - Starting to cross is fine | te-mo-ii | That would be 渡り始めてもいいです.
     build:
       - cue: (a sign) You must not take photos here.
