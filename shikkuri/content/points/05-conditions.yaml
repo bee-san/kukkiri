@@ -29,7 +29,7 @@ points:
         q: When will they pitch the tent?
         ok: After they arrive
         no:
-          - Before they arrive, to be ready | nara | That order would need 着くなら.
+          - Only if they manage to get there | trap | 着いたら here is "when"; 10分ぐらいで着く says they will get there.
           - Every time they reach any campsite | to-cond | That would be 着くと, but と can't carry "let's"; 着いたら is this one arrival.
       - ja: 夏休みになったら暇になるなあ。何をしようかな。
         hl: なったら
@@ -102,7 +102,7 @@ points:
         ok: When their turn comes
         no:
           - Right now, as their turn has come | trap | The た in たら isn't past.
-          - Just before their turn, to get ready | nara | たら puts the call after the turn comes, not before.
+          - Just before their turn, to get ready | trap | たら puts the call after the turn comes, not before.
       - ja: 体調が悪いと思ったら、すぐに医者に診てもらったほうがいい。
         hl: 思ったら
         en: If you think you're unwell, you should see a doctor straight away.
@@ -717,7 +717,7 @@ points:
         ok: Whatever happens, this is the last match
         no:
           - 'Win or lose, they''ll cry and laugh a lot | trap | 泣いても笑っても is a set phrase: "whatever happens".'
-          - If they cry or laugh, it'll be the last | tara | That would be 泣いたら; ても says nothing changes it.
+          - If they cry or laugh, it'll be the last | tara | That would be 泣いたり笑ったりしたら; ても says nothing changes it.
       - ja: 山田さんの家は、いつ行っても留守だ。
         hl: 行っても
         en: Whenever I go round to Yamada's, nobody's in.
@@ -932,7 +932,7 @@ points:
         ok: Thin clothes on a really cold day
         no:
           - Thin clothes if it turns cold later | tara | That would be 寒くなったら; のに means it's already cold now.
-          - Thin clothes even if it gets cold | temo | That would be 寒くても.
+          - Thin clothes even if it gets cold | temo | That would be 寒くなっても; のに means it's already cold now.
       - ja: この料理は簡単なのに、とても豪華に見えます。
         hl: 簡単なのに
         en: This dish is easy, yet it looks really impressive.

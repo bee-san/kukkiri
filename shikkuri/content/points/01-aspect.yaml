@@ -58,7 +58,7 @@ points:
         ok: The light is on
         no:
           - 'The light is coming on as they watch | trap | ついている is the result: the light is on.'
-          - Someone has put the light on for them on purpose | te-aru | That would be つけてある.
+          - Someone has put the light on on purpose | te-aru | That would be つけてある.
       - ja: 玄関に500円玉が落ちていた。誰のかな？
         hl: 落ちていた
         en: There was a 500-yen coin lying in the entrance. I wonder whose it is.
@@ -506,7 +506,7 @@ points:
         q: What is the speaker asking?
         ok: Whether the wine is all gone
         no:
-          - Whether they only tasted the wine | te-miru | That would be 飲んでみた, a try.
+          - Whether they just tried the wine | te-miru | That would be 飲んでみた, a try.
           - Whether the wine is being drunk right now | te-iru | ちゃった is a finished action.
       - ja: 「すみません。筆記用具を忘れてしまったんですが、貸していただけませんか」
         hl: 忘れてしまった
@@ -977,7 +977,7 @@ points:
         q: What does the cook want?
         ok: A taste, to hear what you think
         no:
-          - Someone to keep tasting as it cooks | te-iru | That would be 味見していて.
+          - Someone to keep tasting as it cooks | nagara | That would be 味見しながら作って.
           - A taste now so it's done for later | te-oku | That would be 味見しておいて.
       - ja: 一度、富士山に登ってみたいです。
         hl: 登ってみたい
