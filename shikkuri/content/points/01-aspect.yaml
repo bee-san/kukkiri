@@ -410,6 +410,7 @@ points:
           - 書かれています | Natural, but 書いてある is the everyday way, and the cue asks for casual.
           - 書いてあります | Right grammar, but the cue asks for casual.
           - 書いてありますよ | Right grammar, but the cue asks for casual.
+          - 書かれてる | Natural, but 書いてある is the everyday way.
         after: 。
         why: Written and left there, so 書いてある.
       - cue: '"The tickets?" "They''re already bought, so we''re all set." (polite)'
@@ -453,6 +454,8 @@ points:
           - 止まってます | Only says the car is stopped there, not that someone parked it.
           - とめてある | Right grammar, but the cue asks for polite.
           - 駐車してある | Right grammar, but the cue asks for polite.
+          - 停まっています | Only says the car is stopped there, not that someone parked it.
+          - 停まってます | Only says the car is stopped there, not that someone parked it.
         after: 。
         why: 'Parked and left there: 止める ＋ ある.'
 
@@ -623,6 +626,8 @@ points:
           - 洗っておこう | ておく is preparing for later, not getting it out of the way.
           - 洗おう | Just "let's wash"; not getting it out of the way.
           - 洗っとこう | ておく is preparing for later, not getting it out of the way.
+          - 洗いましょう | Just "let's wash"; not getting it out of the way.
+          - 洗っておきましょう | ておく is preparing for later, not getting it out of the way.
         after: 。
         why: 'てしまう: getting a job completely done.'
       - cue: Sorry, I drank your juice. (casual, admitting it)
@@ -638,12 +643,13 @@ points:
       - cue: 'I''ve already got all my homework done and out of the way. (casual)'
         before: 宿題はもう全部
         answers: [やっちゃった]
-        also: [やってしまった, 済ませちゃった, 済ませてしまった, 終わらせちゃった, 終わらせてしまった, 終わっちゃった, 終わってしまった]
+        also: [やってしまった, 済ませちゃった, 済ませてしまった, 終わらせちゃった, 終わらせてしまった, 終わっちゃった, 終わってしまった, しちゃった, してしまった]
         close:
           - やった | Just "did it". ちゃった adds that it's done and out of the way.
           - 終わった | Just "finished". ちゃった adds that it's done and out of the way.
           - やっちゃいました | Right grammar, but the cue asks for casual.
           - やってしまいました | Right grammar, but the cue asks for casual.
+          - した | Just "did it". ちゃった adds that it's done and out of the way.
         after: 。
         why: 'てしまう: completely done, with relief.'
       - cue: I'm very sorry, I've lost the key you lent me. (polite)
@@ -849,6 +855,7 @@ points:
           - 予約してあります | Says the booking is in place, not that you did it ahead.
           - 予約しました | Just booked; ておく adds "in advance".
           - 予約した | Just booked; ておく adds "in advance".
+          - 予約してある | Says the booking is in place, not that you did it ahead.
         after: 。
         why: 'ておく: done ahead.'
       - cue: Please read these papers before the meeting. (polite)
@@ -1061,10 +1068,11 @@ points:
       - cue: I tried on a kimono for the first time.
         before: 初めて着物を
         answers: [着てみました]
-        also: [着てみた, 着てみましたよ, 着てみたよ]
+        also: [着てみた, 着てみましたよ, 着てみたよ, 試着してみました, 試着してみた]
         close:
           - 着ました | Just "wore"; てみた is "tried it on".
           - 着た | Just "wore"; てみた is "tried it on".
+          - 試着しました | Fine, but てみた adds trying it to see what it's like.
         after: 。
         why: 'てみた: did it to see what it was like.'
       - cue: Some day I'd like to try making sushi. (polite)

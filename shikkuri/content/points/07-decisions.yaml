@@ -190,12 +190,13 @@ points:
       - cue: We've decided not to hold a party this year. (our own choice, polite)
         before: 今年は、パーティーを
         answers: [しないことにしました]
-        also: [やらないことにしました, 開かないことにしました]
+        also: [やらないことにしました, 開かないことにしました, しないことに決めました]
         close:
           - しないことになりました | Sounds settled for you.
           - しないことにした | Right grammar, but the cue asks for polite.
           - やらないことにした | Right grammar, but the cue asks for polite.
           - 開かないことにした | Right grammar, but the cue asks for polite.
+          - しないことに決めた | Right grammar, but the cue asks for polite.
         after: 。
         why: 'ないことにした: a decision not to.'
 

@@ -993,6 +993,7 @@ points:
         close:
           - '行くほうがいい | Heard, but advice usually takes the た-form: 行ったほうがいい.'
           - 行ったら | A suggestion ("why not go?"), softer than ほうがいい.
+          - '行く方がいい | Heard, but advice usually takes the た-form: 行ったほうがいい.'
         after: 。
         why: 'た-form ＋ ほうがいい: advice.'
       - cue: You'd better not drink coffee at night.
@@ -1009,6 +1010,7 @@ points:
         also: [予約した方がいい, 予約しておいたほうがいい, 予約しておいた方がいい, 予約しといたほうがいい, 予約しといた方がいい, 予約なさったほうがいい, 予約なさった方がいい, 予約されたほうがいい, 予約された方がいい]
         close:
           - '予約するほうがいい | Heard, but advice usually takes the た-form: 予約したほうがいい.'
+          - '予約する方がいい | Heard, but advice usually takes the た-form: 予約したほうがいい.'
         after: ですよ。
         why: た-form ＋ ほうがいい, with ですよ for a customer.
       - cue: (to a friend) You'd better not tell your mum yet.
@@ -1017,7 +1019,7 @@ points:
         also: [言わない方がいい, 話さないほうがいい, 話さない方がいい, 言わないほうがいいと思う, 言わない方がいいと思う, 話さないほうがいいと思う, 言わないでおいたほうがいい, 言わないでおいた方がいい, 黙っておいたほうがいい, 黙っておいた方がいい, 黙ってたほうがいい, 黙ってた方がいい, 黙っといたほうがいい, 黙っといた方がいい, 話さない方がいいと思う]
         close:
           - 言わないで | A request, not advice.
-          - 言っちゃいけない | Forbids it.
+          - 言っちゃいけない | Forbids it; ほうがいい is advice.
         after: よ。
         why: ない-form ＋ ほうがいい advises against.
       - cue: (doctor to patient) You should rest for a few days.

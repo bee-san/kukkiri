@@ -189,7 +189,7 @@ points:
       - cue: (Talking to yourself) Did I lock the front door?
         before: あれ、玄関の鍵、
         answers: [かけたっけ]
-        also: [掛けたっけ, 閉めたっけ, かけてきたっけ, 閉めてきたっけ, 掛けてきたっけ]
+        also: [掛けたっけ, 閉めたっけ, かけてきたっけ, 閉めてきたっけ, 掛けてきたっけ, しめたっけ, しめてきたっけ]
         close:
           - 'かけたかな | "I wonder if I did": doesn''t show you''re trying to remember.'
         after: 。
@@ -418,7 +418,7 @@ points:
       - cue: (Explaining why you're late, politely) Sorry, the train was delayed.
         before: すみません、電車が
         answers: [遅れたんです]
-        also: [遅れたのです, 遅れてしまったんです, 遅れちゃったんです, 遅れたので, 遅れまして, 遅れて, 遅れてしまって, 遅れてしまいまして, 遅れちゃって, 遅れていたんです, 遅れてたんです]
+        also: [遅れたのです, 遅れてしまったんです, 遅れちゃったんです, 遅れたので, 遅れまして, 遅れて, 遅れてしまって, 遅れてしまいまして, 遅れちゃって, 遅れていたんです, 遅れてたんです, 遅れていまして, 遅れてまして]
         close:
           - 遅れました | True, but doesn't offer it as the reason.
           - 遅れたんだ | Right grammar, but the cue asks for polite.
@@ -428,7 +428,7 @@ points:
       - cue: (Seeing a friend's bandaged arm) What happened to your arm?
         before: その腕、
         answers: [どうしたの]
-        also: [どうしたんだ, どうしたんだよ, どうした, どうかしたの]
+        also: [どうしたんだ, どうしたんだよ, どうした, どうかしたの, どうしちゃったの]
         close:
           - どうしたんですか | Right grammar, but the cue asks for casual.
           - どうかしたんですか | Right grammar, but the cue asks for casual.
