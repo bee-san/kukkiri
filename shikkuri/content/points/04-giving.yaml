@@ -575,7 +575,7 @@ points:
       - cue: (Politely) Could you write your name here, please?
         before: こちらにお名前を
         answers: [書いてもらえますか]
-        also: [書いてもらえませんか, '書いていただけますか | いただく makes it more polite.', '書いていただけませんか | いただく makes it more polite.', '書いていただいてもいいですか | いただく makes it more polite.', '書いていただいてもよろしいですか | いただく makes it more polite.', 書いてくれますか, 書いてくれませんか, 書いてくださいますか, 書いてください, お書きください, 書いてもらってもいいですか]
+        also: [書いてもらえませんか, '書いていただけますか | いただく makes it more polite.', '書いていただけませんか | いただく makes it more polite.', '書いていただいてもいいですか | いただく makes it more polite.', '書いていただいてもよろしいですか | いただく makes it more polite.', 書いてくれますか, 書いてくれませんか, 書いてくださいますか, 書いてください, お書きください, 書いてもらってもいいですか, 'お書きいただけますか | いただく makes it more polite.']
         close:
           - 書いてもらえる | Right grammar, but the cue asks for polite.
           - 書いてくれる | Right grammar, but the cue asks for polite.

@@ -952,7 +952,7 @@ points:
       - cue: I fell asleep with the TV on.
         before: テレビを
         answers: [つけたまま]
-        also: [付けたまま, つけっぱなしで, 付けっぱなしで, つけっぱなしにして, つけたままで, 付けたままで]
+        also: [付けたまま, つけっぱなしで, 付けっぱなしで, つけっぱなしにして, つけたままで, 付けたままで, 付けっぱなしにして]
         close:
           - つけて | Natural, but まま stresses it was left on.
         after: 寝てしまった。
