@@ -58,7 +58,7 @@ points:
         no:
           - They left the flowers too long without water | trap | やり過ぎ is too much watering, not too long without.
           - They watered them as usual, but it didn't help | trap | すぎ says they overdid it.
-          - 'They watered them and then forgot all about them | te-shimau | ちゃった goes with やり過ぎ: overdone by mistake.'
+          - They watered them and then forgot all about them | te-shimau | ちゃった adds regret to overwatering; nothing says they forgot.
       - ja: 友達に紹介された問題集をやってみたけど、私には難し過ぎた。
         hl: 難し過ぎた
         en: I tried the workbook a friend recommended, but it was too hard for me.
@@ -67,7 +67,7 @@ points:
         ok: It was beyond their level
         no:
           - It was hard, but just right for them | trap | 難し過ぎた is harder than they could manage.
-          - It only looked too hard at first | sou-da-look | That would be 難しそうだった; they tried it and it was too hard.
+          - It only looked hard at first | sou-da-look | That would be 難しそうだった; they tried it and it was too hard.
       - ja: 晩ご飯を食べすぎました。おなかが痛いです。
         hl: 食べすぎました
         en: I ate too much at dinner. My stomach hurts.
@@ -88,10 +88,10 @@ points:
           - Buying clothes in the sale at all | te-shimau | That would be 買ってしまった; すぎ says too many.
       - ja: 昨日、夜遅くまでゲームをしすぎて、今朝は起きられませんでした。
         hl: しすぎて
-        en: I overdid the gaming till late last night, and couldn't get up this morning.
+        en: I stayed up too late gaming last night, and couldn't get up this morning.
         src: ninjal
         q: What does the speaker blame for oversleeping?
-        ok: Overdoing the games
+        ok: Playing games too much
         no:
           - A game they found hard to put down | nikui | That would be やめにくくて.
           - Games they had to play late for work | nakereba-naranai | That would be しなければならなくて; すぎて is their own excess.
@@ -139,7 +139,7 @@ points:
         ok: As overdone
         no:
           - As an act; he only looks serious | sou-da-look | That would be まじめそう.
-          - As his best point, though it's hard on him | trap | すぎて makes it a fault; others find him hard.
+          - As a strength people admire | trap | すぎて makes it a fault; it puts people off.
       - ja: 今日の午後は仕事が暇すぎて、居眠りしてしまった。
         hl: 暇すぎて
         en: Work was so quiet this afternoon that I nodded off.
@@ -225,7 +225,7 @@ points:
         q: What does the speaker say about the phone?
         ok: It is easy to use
         no:
-          - It's simple, and it was cheap | trap | After a stem, やすい is easy, not 安い.
+          - It's simple, and it was cheap | trap | After the stem 使い, やすい means easy, not 安い (cheap).
           - It's simple, and they use it all the time | te-iru | That would be 使っている; やすい says it's easy.
       - ja: 「君のお父さんに会うのが怖いな」「心配ないよ。父は気さくで話しやすい人だから」
         hl: 話しやすい
@@ -262,7 +262,7 @@ points:
         ok: They gain weight easily
         no:
           - They are gaining weight right now | te-iru | That would be 太っている; やすい is a tendency.
-          - Sweets are cheap and tempting | trap | After a stem, やすい is easy, not 安い.
+          - Sweets are cheap and tempting | trap | After the stem 太り, やすい means easy, not 安い (cheap).
       - ja: この入門書はとても理解しやすかったので、お薦めです。
         hl: 理解しやすかった
         en: This introductory book was really easy to understand, so I recommend it.
@@ -270,7 +270,7 @@ points:
         q: Why does the speaker recommend the book?
         ok: It was easy to follow
         no:
-          - It was very cheap | trap | After a stem, やすい is easy, not 安い.
+          - It was very cheap | trap | After the stem 理解し, やすい means easy, not 安い (cheap).
           - It was hard going, but worth it | nikui | That would be 理解しにくかった.
       - ja: このカーペットは、汚れが落ちやすい素材でできている。
         hl: 落ちやすい
@@ -280,7 +280,7 @@ points:
         ok: Stains come out easily
         no:
           - Stains hardly ever come out | nikui | That would be 落ちにくい.
-          - It's made of cheap material | trap | やすい follows 落ち, so it's easy, not 安い, cheap.
+          - It's made of cheap material | trap | After the stem 落ち, やすい means easy, not 安い (cheap).
       - ja: 子どもの服は着やすければいいんだ。ブランドは問題ではない。
         hl: 着やすければ
         en: Kids' clothes just need to be easy to put on. The brand doesn't matter.
@@ -288,7 +288,7 @@ points:
         q: What does the speaker say matters in children's clothes?
         ok: That they're easy to put on
         no:
-          - That they're cheap | trap | やすければ after 着 is easy, not 安ければ, cheap.
+          - That they're cheap | trap | After the stem 着, やすければ means easy, not 安ければ (cheap).
           - That the child wants to wear them | tai | That would be 着たければ.
       - ja: この眼鏡はとても見やすいので愛用しています。
         hl: 見やすい
@@ -297,8 +297,8 @@ points:
         q: Why does the speaker love these glasses?
         ok: They can see clearly with them
         no:
-          - They were really cheap | trap | 見やすい is easy to see, not 安い.
-          - They look good on the speaker | trap | 見やすい is easy to see with.
+          - They were really cheap | trap | After the stem 見, やすい means easy, not 安い (cheap).
+          - They look good on them | trap | 見やすい is about seeing through them, not how they look.
       - ja: 誕生日にもらったシャツは、風を通しやすくて気持ちがいい。
         hl: 通しやすくて
         en: The shirt I got for my birthday lets the air through easily, so it's nice and comfortable.
@@ -307,7 +307,7 @@ points:
         ok: Air gets through it easily
         no:
           - It keeps the wind out | nikui | That would be 通しにくくて.
-          - It was a cheap present | trap | やすくて follows 通し, so it's easy, not 安い, cheap.
+          - It was a cheap present | trap | After the stem 通し, やすくて means easy, not 安くて (cheap).
       - ja: うどんは消化しやすくて、胃腸の調子が悪いときに最適です。
         hl: 消化しやすくて
         en: Udon is easy to digest, so it's ideal when your stomach is upset.
@@ -315,7 +315,7 @@ points:
         q: Why is udon good for an upset stomach?
         ok: It's easy on the stomach
         no:
-          - It's cheap and quick to make | trap | 消化しやすい is easy to digest, not 安い.
+          - It's cheap and quick to make | trap | After the stem 消化し, やすい means easy, not 安い (cheap).
           - It's filling, though slow to digest | nikui | That would be 消化しにくい.
       - ja: 冬は空気が乾燥するから、風邪をひきやすいよね。
         hl: ひきやすい
@@ -333,7 +333,7 @@ points:
         q: What does the speaker say about the shoes?
         ok: They're easy to walk in
         no:
-          - They're light, and cheap too | trap | やすい after 歩き is easy, not 安い, cheap.
+          - They're light, and cheap too | trap | After the stem 歩き, やすい means easy, not 安い (cheap).
           - They make you want to walk | tai | That would be 歩きたくなる; やすい is easy.
       - ja: 先生の説明、すごくわかりやすかったね。
         hl: わかりやすかった
@@ -343,7 +343,7 @@ points:
         ok: Clear and easy to follow
         no:
           - Hard to follow | nikui | That would be わかりにくかった.
-          - Clear in the end, after a while | you-ni-naru | That would be わかるようになった; やすかった says it was easy.
+          - It took a while, but they got it in the end | you-ni-naru | That would be わかるようになった; やすかった says it was easy.
       - ja: 年を取ると、物を忘れやすくなる。
         hl: 忘れやすく
         en: As you get older, you get more forgetful.
@@ -373,7 +373,7 @@ points:
         also: [見つけやすかった, わかりやすかったですか, わかりやすかった, 分かりやすかったですか, 分かりやすかった]
         after: ？
         why: 見つけ ＋ やすい, past やすかった, ですか for a polite question.
-      - cue: Is this chair comfortable to sit on? (casual)
+      - cue: Is this chair easy to sit in? (casual)
         before: この椅子、
         answers: [座りやすい]
         also: [すわりやすい]
@@ -414,8 +414,8 @@ points:
         hl: 通りにくい
         en: This road is narrow, so it's hard for trucks to get through.
         src: ninjal
-        q: What about trucks on this road?
-        ok: They can get through, but only just
+        q: What does the speaker say about trucks on this road?
+        ok: Getting through is difficult for them
         no:
           - They aren't allowed through | te-wa-ikenai | にくい is about difficulty, not rules.
           - They can't get through at all | trap | にくい is hard, not impossible; that would be 通れない.
@@ -611,13 +611,13 @@ points:
           - Without any recipe at all | zuni | That would be 見ずに.
       - ja: 山本さんは働きながら夜学に通ったそうだ。
         hl: 働きながら
-        en: Apparently Mr Yamamoto went to night school while working.
+        en: Apparently Yamamoto went to night school while working.
         src: ninjal
-        q: How did Mr Yamamoto get through night school?
-        ok: He had a job at the same time
+        q: How did Yamamoto get through night school?
+        ok: By working at the same time
         no:
-          - He worked to save up, then enrolled | trap | That would be 働いてから.
-          - He went once he'd found a job | tara | That would be 仕事が見つかったら; ながら is at the same time.
+          - By working to save up first, then enrolling | trap | That would be 働いてから.
+          - By waiting until they'd found a job | tara | That would be 仕事が見つかったら; ながら is at the same time.
       - ja: 公園で子どもを遊ばせながら、親たちはおしゃべりを楽しんでいた。
         hl: 遊ばせながら
         en: In the park, the parents chatted away while letting their children play.
@@ -668,7 +668,7 @@ points:
         en: Stop doing your homework in front of the TV.
         src: deck
         q: What is the parent telling the child to stop?
-        ok: Having the TV on during homework
+        ok: Watching TV during homework
         no:
           - Watching TV before homework is done | trap | That would be 宿題をする前に; ながら is both at once.
           - Doing homework at all | trap | やめなさい targets doing both at once.
@@ -764,7 +764,7 @@ points:
           - 食べてから | Eat first, then work.
         after: 仕事をしていた。
         why: 食べ ＋ ながら; the main action comes second.
-      - cue: Please read it with a dictionary to hand. (polite)
+      - cue: Please read it, looking things up in a dictionary as you go. (polite)
         before: 辞書を
         answers: [引きながら]
         also: [調べながら, 見ながら, 使いながら]
@@ -784,7 +784,7 @@ points:
       shape: Vた / Vない / い-adj / な-adj な / noun の ＋ まま
       notes: After た, the result of an action stays, often when it should have been undone (つけたまま寝た). After ない, something expected never happens (連絡がないまま).
       english: as it is, still, unchanged
-      misleads: 'Not "while doing" (that is ながら): まま keeps a state unchanged. 熱いまま = while it is still hot.'
+      misleads: 'English may say "while" for both, but ながら is two actions at once; まま is a state left as it is (熱いまま, while still hot).'
       examples:
         - ja: 化粧をしたまま寝ると肌が荒れるから、しっかり洗顔しないといけない。
           hl: したまま
@@ -845,7 +845,7 @@ points:
         en: Wearing shoes on bare feet causes problems such as germs multiplying and blisters.
         src: ninjal
         q: What causes the problems?
-        ok: Shoes with no socks
+        ok: Wearing shoes with no socks
         no:
           - Walking around barefoot | trap | The shoes go on; the feet stay bare.
           - Putting shoes on wet feet | trap | 素足 is bare feet; のまま keeps them bare.
@@ -887,7 +887,7 @@ points:
           - Yes, he only became timid then | you-ni-naru | That would be 気が弱くなった; he always was.
       - ja: 林選手は少し前からスランプらしい。調子が良くないまま、次の試合に出ることになりそうだ。
         hl: 良くないまま
-        en: Hayashi seems to have been in a slump for a while. It looks like he'll play the next match still off form.
+        en: Hayashi seems to have been in a slump for a while. It looks like they'll play the next match still off form.
         src: ninjal
         q: What shape will Hayashi be in next match?
         ok: Still off form
@@ -1042,7 +1042,7 @@ points:
           - If you try to drive off at all | trap | せずに limits it to driving without the belt.
       - ja: 妹が悪いことをしたのに、母は妹を叱らずに姉である私を叱った。
         hl: 叱らずに
-        en: My younger sister was the one who did wrong, but Mum didn't tell her off; she told me off, the older one.
+        en: My younger sister was the one who did wrong, but Mum told me off instead, as the older sister.
         src: ninjal
         q: Who did Mum tell off?
         ok: Only the speaker
@@ -1072,7 +1072,7 @@ points:
         en: For my health, I make a point of taking the stairs instead of the lift.
         src: deck
         q: What is the speaker's habit?
-        ok: Stairs only, never the lift
+        ok: The stairs rather than the lift
         no:
           - The lift up, then the stairs for the last bit | trap | ずに means the lift isn't used at all.
           - The lift when nobody's looking | trap | ずに is instead of; they skip the lift.
@@ -1098,7 +1098,7 @@ points:
         hl: 温めずに
         en: This bread is tasty even as it is, without warming it up.
         src: deck
-        q: What does the label say about the bread?
+        q: What does the speaker say about the bread?
         ok: It's good without heating
         no:
           - It must be warmed up first | nakereba-naranai | That would be 温めなければならない; そのままでも says it's fine as it is.
