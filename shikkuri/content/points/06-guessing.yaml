@@ -378,15 +378,15 @@ points:
         no:
           - It perhaps wasn't healthy | kamoshirenai | That would be 健康的ではなかったかもしれない.
           - It reportedly wasn't healthy | sou-da-hear | That would be 健康的ではなかったそうだ.
-      - ja: 裕のアキへの恋心を僕が勝手にアキに伝えるなどというおせっかいは、裕には迷惑であるに違いない。
-        hl: 迷惑であるに違いない
-        en: If I went and told Aki how Yutaka feels about her, that kind of meddling would surely annoy Yutaka.
+      - ja: 木村さんはお酒が苦手だと言っていたから、今日のパーティでもお酒を飲まないに違いない。
+        hl: 飲まないに違いない
+        en: Kimura told me she's not much of a drinker, so I'm sure she won't drink at today's party either.
         src: ninjal
-        q: Has Yutaka said he'd mind?
-        ok: No, but the speaker is sure
+        q: Has Kimura said she won't drink today?
+        ok: No; the speaker is sure of it
         no:
-          - Yes, he's said he'd mind | sou-da-hear | That would be 迷惑だそうだ.
-          - No; it just might bother him | kamoshirenai | That would be 迷惑かもしれない.
+          - Yes, she's said so about today | sou-da-hear | That would be 飲まないそうだ; she only said she isn't keen on drink.
+          - No; it's just a chance she won't | kamoshirenai | That would be 飲まないかもしれない; に違いない is firm.
     build:
       - cue: The lights are off. They must have gone to bed already.
         before: 電気が消えている。もう
@@ -545,15 +545,16 @@ points:
         no:
           - Miyuki may not have known him | kamoshirenai | That would be 知らなかったかもしれない.
           - Miyuki is said not to have known him | sou-da-hear | That would be 知らなかったそうだ.
-      - ja: 「計算ミスはないはずです。3度も確かめましたから」
-        hl: ないはず
-        en: '"There shouldn''t be any mistakes in the figures. I checked them three times."'
+      - ja: あの人はまだ30歳ではないはずだ。７年前に会ったとき二十歳だったんだから。
+        hl: 30歳ではないはず
+        en: He can't be thirty yet. He was twenty when I met him seven years ago.
         src: ninjal
-        q: How does the speaker feel about mistakes?
-        ok: Confident there are none
+        q: Where does the speaker's view of his age come from?
+        ok: Their own sums
         no:
-          - Hopeful, but unsure | kamoshirenai | That would be ないかもしれません.
-          - Told by others there are none | sou-da-hear | That would be ないそうです.
+          - His young looks | sou-da-look | That would be 30歳ではなさそうだ; はず reckons from facts the speaker knows.
+          - What he told them | sou-da-hear | That would be 30歳ではないそうだ, passing on a report.
+          - A hunch, no more | kamoshirenai | That would be 30歳ではないかもしれない.
       - ja: 「お客様からはご予約を受けておりませんが……」「え！ 1週間前に確かに予約したはずですよ」
         hl: 予約したはず
         en: '"We don''t seem to have a booking from you..." "What? I definitely booked a week ago."'
@@ -1435,16 +1436,16 @@ points:
         no:
           - A report of someone else's forecast | sou-da-hear | That would be 晴れだそうです.
           - An outside chance of sun | kamoshirenai | That would be 晴れかもしれません.
-      - ja: その日は、田中さんは忌引きで仕事は休みだったでしょう。
-        hl: 休みだったでしょう
-        en: Tanaka was probably off work that day for a family funeral.
+      - ja: もっと早くに勉強していれば、そのテストは難しくなかったでしょう。
+        hl: 難しくなかったでしょう
+        en: If I'd started studying earlier, the test probably wouldn't have been hard.
         src: ninjal
-        q: How sure is the speaker that Tanaka was off?
+        q: How sure is the speaker about this?
         ok: Fairly, not certain
         no:
-          - Certain of it | ni-chigainai | That would be 休みだったに違いありません.
-          - Not at all; maybe | kamoshirenai | That would be 休みだったかもしれません.
-          - Told so by others | sou-da-hear | That would be 休みだったそうです.
+          - Certain of it | ni-chigainai | That would be 難しくなかったに違いありません.
+          - Not at all; maybe | kamoshirenai | That would be 難しくなかったかもしれません.
+          - Told so by others | sou-da-hear | That would be 難しくなかったそうです.
       - ja: ちゃんとデータを扱った記録が残っているので、私のミスではなかったでしょう。
         hl: ミスではなかったでしょう
         en: There's a proper record of how I handled the data, so it probably wasn't my mistake.
@@ -1497,14 +1498,15 @@ points:
       - cue: (an economist on TV) Prices will probably go up next year.
         before: 来年は物価が
         answers: [上がるでしょう]
-        also: [上がるだろう, 上がるでしょうね, 上がるだろうね, 上がると思います, 上がると思う, 上がるのではないでしょうか, 上がるんじゃないでしょうか, 上がるのではないかと思います]
+        also: [上がるだろう, 上がるでしょうね, 上がるだろうね, 上がるだろうと思います, 上がると思います, 上がると思う, 上がるのではないでしょうか, 上がるんじゃないでしょうか]
         close:
           - 上がるかもしれません | might; less sure than probably.
           - 上がるはずです | should; reckoned from facts, surer.
           - 上がりそうです | looks set to; judged from how things look now.
+          - 上がるのではないかと思います | "I suspect they may rise"; more hedged, nearer might than probably.
         after: 。
         why: でしょう is a fair bet, the usual way to predict on air.
-        note: だろう is plain; と思います and のではないでしょうか are softer ways to say the same.
+        note: だろう is plain; だろうと思います, と思います and のではないでしょうか are softer ways to say the same.
       - cue: That's probably not his umbrella. His is black.
         before: それは彼の傘
         answers: [じゃないでしょう]

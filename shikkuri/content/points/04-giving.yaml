@@ -95,7 +95,7 @@ points:
           - The speaker, from Mum | te-kureru | That would be 母が教えてくれた; the favour would come in to the speaker.
       - ja: 道に迷っているようだったので、そのおばあさんを駅まで案内してあげました。
         hl: 案内してあげました
-        en: She seemed to be lost, so I showed the old lady the way to the station.
+        en: The old lady seemed to be lost, so I showed her the way to the station.
         src: deck
         q: Who was shown the way?
         ok: The old lady
@@ -111,15 +111,15 @@ points:
         no:
           - Asking the friend to carry half for them | te-kureru | That would be 半分持ってくれる?, a request.
           - Suggesting they get someone to carry half | te-morau | That would be 半分持ってもらおうか; someone else would carry it.
-      - ja: お兄ちゃんの自転車、パンクしてたから直してあげたよ。
+      - ja: 自転車、パンクしてたから直してあげたよ。
         hl: 直してあげた
         en: Your bike had a puncture, so I fixed it for you.
         src: deck
-        q: Who fixed the bike?
-        ok: The speaker
+        q: Whose bike was it, and who fixed it?
+        ok: The listener's; the speaker fixed it
         no:
-          - The older brother, for the speaker | te-kureru | That would be 直してくれた; the favour would come to the speaker.
-          - A bike shop | te-morau | That would be 直してもらった; someone else would have done the fixing.
+          - The speaker's; a friend fixed it | te-kureru | That would be 直してくれた; the favour would come to the speaker.
+          - The speaker's; they had a shop fix it | te-morau | That would be 直してもらった; someone else would do the fixing for the speaker.
       - ja: 兄は弟にお菓子を一つも分けてあげなかった。
         hl: 分けてあげなかった
         en: My older brother didn't share a single sweet with my younger brother.
@@ -154,7 +154,7 @@ points:
         q: Who should draw the map?
         ok: The listener, for the customer
         no:
-          - The customer, for the listener | te-morau | That would be お客様に書いていただいてください; with いただく, に marks who does it.
+          - The customer, for the listener | te-morau | That would be お客様に書いていただく; with いただく, に marks who does it.
           - The customer, for the staff | te-kureru | That would be お客様が書いてくださる; くださる brings the favour to the speaker's side.
     build:
       - cue: "My little brother couldn't work out his new phone, so I showed him how to use it."
@@ -167,19 +167,19 @@ points:
       - cue: "(To a friend, when it starts raining) I'll lend you my umbrella."
         before: 傘、
         answers: [貸してあげる]
-        also: [貸してあげます, 貸してあげよう]
+        also: [貸してあげます]
         close:
           - 貸す | Natural too, but it drops the "for you" that this card is about.
         after: よ。
         why: The speaker gives the favour to the listener, so あげる.
-        note: あげます is polite; あげよう is "let me lend you".
+        note: あげます is polite.
       - cue: Mr Tanaka took the lost child to the police box.
         before: 田中さんは迷子の子を交番まで
         answers: [連れていってあげました]
-        also: [連れて行ってあげました, 連れていってあげた, 連れて行ってあげた]
+        also: [連れて行ってあげました, 連れていってあげた, 連れて行ってあげた, 連れてってあげました, 連れてってあげた]
         after: 。
         why: The favour goes from Tanaka to the child, neither of them the speaker, so あげる.
-        note: 行って can be written in kanji or kana. あげた is the plain form.
+        note: 行って can be written in kanji or kana; 連れてって is the spoken contraction. あげた is the plain form.
       - cue: (To your sister) Let's buy Mum some flowers for her birthday.
         before: お母さんの誕生日に花を
         answers: [買ってあげよう]
@@ -318,24 +318,24 @@ points:
         no:
           - To take a photo of the listener | te-ageru | That would be an offer, 撮りましょうか or 撮ってあげましょうか.
           - Permission to take a photo | te-mo-ii | That would be 撮ってもいいですか.
-      - ja: タクシーの運転手さんが、おばあさんの荷物を玄関まで運んでくれた。
-        hl: 運んでくれた
-        en: The taxi driver carried Gran's bags right up to the front door.
+      - ja: 誕生日に、彼がケーキを焼いてくれたんだ。
+        hl: 焼いてくれた
+        en: My boyfriend baked me a cake for my birthday.
         src: deck
-        q: Who is the old woman to the speaker?
-        ok: Someone close, likely family
+        q: Who baked a cake for whom?
+        ok: The boyfriend, for the speaker
         no:
-          - A stranger the driver helped | te-ageru | For someone outside the speaker's circle it would be 運んであげた; くれる puts her on the speaker's side.
-          - The driver's own grandmother | trap | くれる means the favour came to the speaker's side, not the driver's.
+          - The speaker, for the boyfriend | te-ageru | That would be 彼にケーキを焼いてあげた; the favour would go out from the speaker.
+          - The boyfriend, for his own birthday | trap | くれた means the cake was a favour to the speaker, so it's the speaker's birthday.
       - ja: 店員さんが、プレゼント用にきれいに包んでくれた。
         hl: 包んでくれた
         en: The shop assistant gift-wrapped it nicely for me.
         src: deck
-        q: How does the speaker present the wrapping?
-        ok: As a kindness to them
+        q: Who does the speaker see the wrapping as a favour to?
+        ok: Themselves, the buyer
         no:
-          - As a kindness to the gift's receiver | te-ageru | That would be 包んであげた, a favour going out to someone else.
-          - As a bare fact, no thanks implied | trap | That would be plain 包んだ; くれた adds that it was a favour to the speaker.
+          - Whoever will get the present | te-ageru | That would be 包んであげた; くれた brings the favour to the speaker.
+          - Nobody; it's just part of the job | trap | That would be plain 包んだ; くれた frames it as a kindness to the speaker.
       - ja: お父さん、明日駅まで迎えに来てくれない？
         hl: 来てくれない
         en: Dad, could you come and pick me up from the station tomorrow?
@@ -345,14 +345,14 @@ points:
         no:
           - Offering to pick Dad up | te-ageru | That would be 迎えに行ってあげようか.
           - Saying Dad won't come for them | trap | With a rising tone, くれない? is a soft request, not a complaint.
-      - ja: メールで知らせてくれれば、迎えに行ったのに。
+      - ja: メールで知らせてくれればよかったのに。
         hl: 知らせてくれれば
-        en: If you'd let me know by email, I'd have come to get you.
+        en: You could have let me know by email.
         src: deck
         q: Who should have sent the email?
         ok: The listener
         no:
-          - The speaker | te-ageru | That would be 知らせてあげれば; the speaker would be doing the telling.
+          - The speaker | te-ageru | That would be 知らせてあげればよかった; the speaker would be doing the telling.
           - Someone the listener asked | te-morau | That would be (誰かに)知らせてもらえれば; someone else would do it.
     build:
       - cue: My grandmother knitted me a sweater.
@@ -546,11 +546,11 @@ points:
         hl: 入れてもらった
         en: It suddenly started raining, and a stranger let me share their umbrella to the station.
         src: deck
-        q: Whose umbrella was it?
-        ok: The stranger's
+        q: Who shared an umbrella with whom?
+        ok: The stranger, with the speaker
         no:
-          - The speaker's | te-ageru | That would be 知らない人を傘に入れてあげた.
-          - The speaker's, held by the stranger | trap | に marks who did the favour; 傘に入れる is letting someone under your umbrella.
+          - The speaker, with the stranger | te-ageru | That would be 知らない人を傘に入れてあげた; に marks who did the favour.
+          - Neither; the stranger lent the speaker one | trap | 傘に入れる is letting someone under your own umbrella; lending one would be 貸してもらった.
     build:
       - cue: I had a friend look over my essay.
         before: 友達に作文を
@@ -562,7 +562,7 @@ points:
       - cue: (Politely) Could you write your name here, please?
         before: こちらにお名前を
         answers: [書いてもらえますか]
-        also: [書いてもらえませんか, 書いていただけますか, 書いていただけませんか, 書いてくれますか, 書いてくれませんか, 書いてくださいますか, 書いてください, お書きください, 書いてもらってもいいですか]
+        also: [書いてもらえませんか, 書いていただけますか, 書いていただけませんか, 書いていただいてもいいですか, 書いていただいてもよろしいですか, 書いてくれますか, 書いてくれませんか, 書いてくださいますか, 書いてください, お書きください, 書いてもらってもいいですか]
         after: 。
         why: もらえますか asks the listener to do it for you, politely.
         note: いただけますか is more polite; くれますか is a little more direct; ください is a plain polite request.

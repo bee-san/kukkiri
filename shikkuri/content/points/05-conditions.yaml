@@ -165,7 +165,7 @@ points:
         ok: The cake was gone when they looked
         no:
           - The cake will be gone if they open the fridge | trap | なくなってた is past; it's a real discovery.
-          - Opening the fridge always loses them cake | to-cond | A habit would need と, e.g. 開けると、いつも.
+          - Opening the fridge always loses them cake | to-cond | Nothing here marks a habit; なくなってた reports one discovery.
     build:
       - cue: (Parent to child) Once your homework's done, you can watch TV.
         before: 宿題が
@@ -338,11 +338,11 @@ points:
         hl: 車だと
         en: From here to Tokyo Station it takes an hour by car.
         src: ninjal
-        q: What does the hour refer to?
-        ok: The time it takes by car
+        q: What is the speaker saying?
+        ok: Going by car, it's an hour
         no:
-          - An hour even by car, the fastest way | temo | That would be 車でも, "even by car".
-          - A reason to drive, as it's only an hour | nara | Advice would need なら and a suggestion; と just states the result.
+          - Even by car, it's a whole hour | temo | That would be 車でも, "even by car".
+          - If you're driving, allow an hour | nara | Advice would need なら and a suggestion; だと just states the result.
       - ja: 睡眠時間が少ないと、健康によくない。
         hl: 少ないと
         en: Not getting enough sleep is bad for your health.
@@ -361,15 +361,15 @@ points:
         no:
           - What happens each time the door opens | trap | The past ending 立っていた makes it one real event.
           - What might happen if they open the door | trap | It's a real past event, not a what-if.
-      - ja: 駅に着くと、電車はもう出たあとだった。
+      - ja: 駅に着くと、電車はもう出てしまっていた。
         hl: 着くと
-        en: When I got to the station, the train had already gone.
+        en: When I got to the station, the train had already left.
         src: deck
         q: Is the speaker describing a pattern?
         ok: No, one thing that happened
         no:
-          - Yes, it happens every time they go | trap | The past ending だった makes it one real event.
-          - No, a worry about missing the train | tara | That would be a what-if with たら; this already happened.
+          - Yes, it happens every time they go | trap | Nothing marks a habit (no いつも, no ものだった); と with a past ending here reports one discovery.
+          - No, a fear of what will happen if late | tara | That would be 着いたら…出ているだろう, a what-if; this already happened.
     build:
       - cue: If you turn right here, you'll see the station. (polite directions)
         before: ここを右に
@@ -714,7 +714,7 @@ points:
         ok: No; it's a what-if
         no:
           - Yes, but it never came | noni | That would be 呼んだのに, about a real call; ても here is a guess.
-          - Yes, and it's on its way | tara | That would be 呼んだら来る; ても says calling wouldn't help.
+          - No, but they should call one now | tara | That would be 呼んだら？, a suggestion; ても says calling wouldn't help.
       - ja: 「田中さんは楽天家だから、どこに行ってもうまくやっていけますよ」
         hl: 行っても
         en: '"Tanaka''s an optimist, so he''ll get on fine wherever he goes."'
@@ -937,11 +937,11 @@ points:
         hl: 新しいのに
         en: This computer's still new, but it isn't working properly.
         src: ninjal
-        q: How does the speaker link new and faulty?
-        ok: It's new, so the fault is galling
+        q: What is the speaker's tone?
+        ok: Annoyed; a new one shouldn't play up
         no:
-          - It's faulty because it's so new | trap | のに isn't "because" (that's ので); it sets new against faulty.
-          - It'd be faulty even if it were new | temo | That would be 新しくても, a what-if; のに says it really is new.
+          - Unsurprised; new ones often play up | trap | That would be 新しいので; のに isn't "because", it sets new against faulty.
+          - Shrugging; new or not, it would fail | temo | That would be 新しくても, a what-if; のに says it really is new.
       - ja: 「こんなに寒いのにそんな薄着をしていたら、風邪ひくよ」
         hl: 寒いのに
         en: '"If you dress that lightly when it''s this cold, you''ll catch a cold."'
@@ -979,13 +979,13 @@ points:
           - As the reason he works now | noda | That would be んだ; のに sets then against now.
           - As something that would happen anyway | temo | That would be 真面目じゃなくても; のに looks at what really was.
     build:
-      - cue: Although I bought a new car, I'm too scared of accidents to drive it.
+      - cue: Although I bought a new car, I'm so scared of accidents I haven't driven it once.
         before: 新しい車を買った
         answers: [のに]
         also: [けど, けれど, けれども, が, ものの, にもかかわらず, んだけど]
         close:
           - ても | ても is "even if"; 買っても sounds like a what-if rather than the car you really bought, and loses the frustration.
-        after: 、事故が怖くて運転していない。
+        after: 、事故が怖くてまだ一度も運転していない。
         why: Any although-word fits. のに adds frustration at yourself.
         note: けど and が are plain although; んだけど is chatty. ものの and にもかかわらず are the written-register ways to say it.
       - cue: If you'd rung me, I'd have come to pick you up. (You didn't ring.)

@@ -55,7 +55,7 @@ points:
         en: My daughter wants to learn ballet. What should we do?
         src: ninjal
         q: What is the situation?
-        ok: The daughter keeps saying she wants to learn
+        ok: The daughter is keen to learn
         no:
           - The parent wants the daughter to learn | trap | That would be 習わせたい. たがる is the daughter's own wish.
           - The daughter already goes to ballet classes | te-iru | Here ている is part of たがっている; she wants to, she hasn't started.
@@ -176,13 +176,13 @@ points:
       - cue: My little brother wants to get a dog.
         before: 弟は犬を
         answers: [飼いたがっている]
-        also: [飼いたがっています, 飼いたがってる, 飼いたがってます, 飼いたいと言っている, 飼いたいと言っています, 飼いたいと言ってる, 飼いたいって言ってる]
+        also: [飼いたがっています, 飼いたがってる, 飼いたがってます, 飼いたいと言っている, 飼いたいと言っています, 飼いたいと言ってる, 飼いたいって言ってる, 欲しがっている, 欲しがっています, 欲しがってる]
         close:
           - 飼いたいそうだ | そうだ reports something you heard; the cue just states his wish.
           - 飼いたいらしい | らしい is a guess or hearsay, not a plain statement.
         after: 。
         why: For another person's wish, use たがっている.
-        note: たがってる is casual; 飼いたいと言っている says he has said so.
+        note: たがってる is casual; 飼いたいと言っている says he has said so; 欲しがっている (wants to have) works the same way.
       - cue: (in a clothes shop, politely) Excuse me, I'd like to try this on.
         before: すみません、これを
         answers: [試着したいんですが]
@@ -711,7 +711,7 @@ points:
           - Whether drinking would do them good | hou-ga-ii | That would be 飲んだほうがいいですか.
       - ja: 生徒「先生、この作文は900字ではいけませんか。もうこれ以上書けないんですけど」
         hl: 900字ではいけません
-        en: 'Student: "Sir, would 900 characters not be enough for this essay? I can''t write any more."'
+        en: 'Student: "Would it be a problem if this essay were only 900 characters? I can''t write any more."'
         src: ninjal
         q: What does the student ask the teacher?
         ok: If 900 characters is a problem
@@ -1003,7 +1003,8 @@ points:
         answers: [休んだほうがいい]
         also: [休んだ方がいい, 休まれたほうがいい, 休まれた方がいい, 休んだほうがよい, 休んだ方がよい, 休んでいたほうがいい, 休んでいた方がいい, 休んでたほうがいい]
         close:
-          - 休まなければなりません | Says you must, stronger than advice.
+          - 休まないといけない | Says you must, stronger than advice.
+          - 休まなければいけない | Says you must, stronger than advice.
         after: ですね。
         why: た-form ＋ ほうがいい gives advice; the た is not past.
         note: 休まれた is more respectful; 休んでいた says "stay resting".

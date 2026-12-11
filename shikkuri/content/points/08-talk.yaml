@@ -182,6 +182,7 @@ points:
         also: [だっけ, だったっけ]
         close:
           - ですか | Asks for the name as new information, without the "again".
+          - でしたか | Polite "what was it?", but without the sense of a half-remembered thing.
         after: ？
         why: でしたっけ asks politely about something you were told and forgot.
         note: だっけ and だったっけ are the casual forms; to someone you've just met, でしたっけ is safer.
@@ -213,13 +214,18 @@ points:
         after: ？
         why: ていました ＋ っけ politely checks something you were told and half remember.
         note: ていました is the fuller polite form; 飼ってたっけ and 飼っていたっけ are casual.
-      - cue: (Looking back fondly) When I was a child, I used to play in this river a lot.
+      - cue: (Looking back fondly, as the memories come back) When I was a child, I used to play in this river a lot.
         before: 子どものころ、この川でよく
         answers: [遊んだっけ]
-        also: [遊んでたっけ, 遊んでいたっけ, 遊んだなあ, 遊んだな]
+        also: [遊んでたっけ, 遊んでいたっけ]
+        close:
+          - 遊んだなあ | Fond too, but an exclamation; it lacks the sense of a memory surfacing.
+          - 遊んだものだ | "Used to", a settled habit in the past; fond, but not a memory coming back to you.
+          - 遊んだな | Like 遊んだなあ, fond, but an exclamation, not a memory surfacing.
+          - 遊んだもんだ | Spoken 遊んだものだ, "used to"; not a memory coming back to you.
         after: 。懐かしいなあ。
         why: In a memory of your own past, たっけ is fond remembering, not a question.
-        note: てたっけ stresses that it went on for a while. 遊んだなあ is also fond, without the sense of memories coming back.
+        note: てたっけ stresses that it went on for a while.
 
   - id: noda
     title: のだ ・ んだ

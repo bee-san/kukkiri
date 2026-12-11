@@ -67,7 +67,7 @@ points:
         ok: It was beyond their level
         no:
           - It was hard, but just right for them | trap | 難し過ぎた means harder than they could manage, not just hard.
-          - It was easy to work through | yasui | That would be やりやすかった.
+          - It only looked too hard at first | sou-da-look | That would be 難しそうだった; 過ぎた says it really was too hard.
       - ja: 晩ご飯を食べすぎました。おなかが痛いです。
         hl: 食べすぎました
         en: I ate too much at dinner. My stomach hurts.
@@ -88,7 +88,7 @@ points:
           - Buying clothes in the sale at all | te-shimau | That would be 買ってしまった; すぎ says too many.
       - ja: 昨日、夜遅くまでゲームをしすぎて、今朝は起きられませんでした。
         hl: しすぎて
-        en: I played games too much until late last night, and couldn't get up this morning.
+        en: I overdid the gaming till late last night, and couldn't get up this morning.
         src: ninjal
         q: What does the speaker blame for oversleeping?
         ok: Overdoing the games
@@ -106,10 +106,10 @@ points:
           - They made it all ahead, so it went cold | te-oku | That would be 作っておいて; すぎて says too much.
       - ja: 「調子が良すぎる人って、信用できないよね」
         hl: 良すぎる
-        en: '"You can''t trust people who are a bit too smooth, can you?"'
+        en: '"You can''t trust people who are too smooth-talking, can you?"'
         src: ninjal
         q: Who does the speaker distrust?
-        ok: People who are a little too smooth
+        ok: People who are too glib and smooth
         no:
           - People who seem to be on good form | sou-da-look | That would be 良さそう; すぎる says it's too much.
           - People who are easy to get along with | yasui | That would be 付き合いやすい人; すぎる marks a fault.
@@ -147,7 +147,7 @@ points:
         q: Why did the speaker nod off?
         ok: There was far too little to do
         no:
-          - They had too much work and were worn out | trap | 暇 is free time; 暇すぎて is too much free time, not too much work.
+          - Work looked quiet, so they risked a nap | sou-da-look | That would be 暇そうで; すぎて says it really was too quiet.
           - They had the afternoon off and took a nap | trap | 仕事が暇 is work being slow, not a day off.
       - ja: このバイト、時給がよすぎない？
         hl: よすぎない
@@ -389,7 +389,7 @@ points:
       - cue: Children catch colds easily, don't they?
         before: 子どもは風邪を
         answers: [ひきやすい]
-        also: [引きやすい, ひきやすいです, 引きやすいです]
+        also: [引きやすい]
         after: ですね。
         why: 'With a verb nobody does on purpose, やすい is a tendency: likely to catch.'
         note: Some write 引く in kanji; ひく in kana is more common for colds.
@@ -526,7 +526,7 @@ points:
         no:
           - They're impossible to learn | trap | にくい is hard, not impossible.
           - They're hard to write | trap | にくい goes with 覚える, learning, not writing.
-      - ja: この時間なら道が混みにくいから、車で行こう。
+      - ja: この時間帯は道が混みにくいから、車で行こう。
         hl: 混みにくい
         en: The roads don't usually get busy at this time, so let's drive.
         src: deck
