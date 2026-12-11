@@ -1177,9 +1177,10 @@ points:
         also: [停めないでください, とめないでください, 駐車しないでください]
         close:
           - 止めてはいけません | A rule, not a request.
-          - 止めないで | Too casual for a notice.
-          - 停めないで | Too casual for a notice.
-          - 止めないでくださいね | ね is chatty; a notice states it plainly.
+          - 止めないで | Too casual for a sign.
+          - 停めないで | Too casual for a sign.
+          - 止めないでくださいね | ね is chatty; a sign states it plainly.
+          - とめないで | Too casual for a sign.
         after: 。
         why: 'ないでください: please don''t.'
       - cue: (to a friend) Don't tell anyone, OK?

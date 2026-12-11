@@ -169,7 +169,6 @@ points:
       - cue: '(To a friend, when it starts raining) I''ll lend you my umbrella.'
         before: 傘、
         answers: [貸してあげる]
-        also: []
         close:
           - 貸す | Natural, but drops the "for you".
           - 貸してあげます | Polite; the cue is casual, to a friend.
@@ -390,10 +389,10 @@ points:
       - cue: (Politely, about your teacher) My teacher lent me a book.
         before: 先生が本を
         answers: [貸してくださいました]
-        also: [貸してくださった]
         close:
           - 貸してくれた | Right grammar, but the cue asks for polite.
           - 貸してくれました | Polite, but くださる shows respect to the teacher.
+          - 貸してくださった | Right grammar, but the cue asks for polite.
         after: 。
         why: 'A favour from a superior: くださる.'
       - cue: (To a friend) Thanks for coming all this way.
@@ -586,12 +585,13 @@ points:
       - cue: (Politely) My section manager treated me to lunch.
         before: 課長に昼ご飯を
         answers: [ごちそうしていただきました]
-        also: [ごちそうしていただいた, ごちそうになりました, おごっていただきました]
+        also: [ごちそうになりました, おごっていただきました]
         close:
           - ごちそうしてもらった | Right grammar, but the cue asks for polite.
           - おごってもらった | Right grammar, but the cue asks for polite.
           - ごちそうしてもらいました | Polite, but いただく shows respect to the manager.
           - おごってもらいました | Polite, but いただく shows respect to the manager.
+          - ごちそうしていただいた | Right grammar, but the cue asks for polite.
         after: 。
         why: 'The manager did it for the speaker: humble いただく.'
         note: ごちそうになる is a set phrase for this.

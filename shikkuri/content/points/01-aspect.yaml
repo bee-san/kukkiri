@@ -600,7 +600,7 @@ points:
       - cue: I forgot my umbrella on the train. (regret)
         before: 電車に傘を
         answers: [忘れてしまった]
-        also: [忘れちゃった, 忘れてしまいました, 忘れちゃいました, 置き忘れてしまった, 置き忘れちゃった, 忘れてきちゃった, 忘れてきてしまった]
+        also: [忘れちゃった, 忘れてしまいました, 忘れちゃいました, 置き忘れてしまった, 置き忘れちゃった, 忘れてきちゃった, 忘れてきてしまった, 忘れてきてしまいました, 忘れてきちゃいました]
         close:
           - 忘れた | Right meaning, but drops the regret of てしまう.
           - 忘れました | Right meaning, but drops the regret of てしまう.
