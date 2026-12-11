@@ -1,4 +1,24 @@
-# Card audit (draft content, 39 point notes, 93 cards)
+# Card audit
+
+## After the rewrite
+
+Everything below "Before" was fixed in the rewrite that followed this audit:
+
+| | Before | After |
+|---|---|---|
+| Catch sentences | 156 (4 per point) | 319 (8–10 per point; 254 NINJAL) |
+| Meet sentences | 2 per point, reused by Catch | 2 per point of its own (78) |
+| Build | 8 points, 1 fixed sentence each | all 39 points, 3 rotating sentences each (117), 81 "close" forms |
+| Right option strictly longest | 53% | 14%, and `make check` caps it at 40% per point |
+| Wrong options with no twin or `trap` | 39% | 0 (`make check` refuses them) |
+| Questions quoting Japanese | 6 | 0 (refused) |
+| Tell-apart items | 21, 4 of 7 sets on the last two days | 37, one set per slot |
+
+- **Concept bugs fixed.** ないで now teaches both "please don't" and "without doing", and ずに is the written form of the second. ている has result-state sentences. The "might rain" Build puts でしょう and 降りそう in `close`. もらう is no longer glossed "asked to". ている/てある has a 開いている item. The のに/ても punctuation item is gone.
+- **Giveaway words.** A scan for the cues named below finds only mild ones (全部 with てしまう, どうやら with らしい, one stated cause with ことになる, where the question asks something the cue doesn't settle).
+- **Still needs a person:** a native speaker's read of the deck-written sentences (65 Catch, 117 Build, all Tell-apart), and a check on real AnkiMobile and AnkiDroid.
+
+## Before (the audit of the first draft: 39 point notes, 93 cards)
 
 Each Catch sentence was read against one question: **can someone who doesn't know the target grammar still pick the right answer?** If they can, the card checks reading skill, not grammar.
 

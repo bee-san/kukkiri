@@ -1,4 +1,7 @@
 # How sure the speaker is, and where they got it from.
+# The scale: かもしれない (maybe) < でしょう/だろう (probably) < はずだ, に違いない (sure).
+# The source: そうだ (looks) is what you see; そうだ (hear) passes on a report; らしい is your own
+# hedged inference from what you've heard or seen.
 points:
   - id: kamoshirenai
     title: かもしれない
@@ -6,56 +9,134 @@ points:
     jlpt: N4
     stage: 2
     register: neutral
+    twins:
+      deshou: One step apart on the scale. かもしれない is only a maybe; でしょう is probably, a fair bet.
     meet:
       idea: It's possible. Maybe, maybe not; the speaker is far from sure.
       shape: Plain form ＋ かもしれない (な-adjective and noun drop だ)
-      notes: Speech shortens it to かも.
+      notes: The lowest step of the scale, below でしょう (probably) and はずだ / に違いない (sure). Speech shortens it to かも. It also softens what you say (it might not be very good, but...).
       english: might; may; perhaps
+      examples:
+        - ja: 「山の上は寒いかもしれません。厚手のセーターを持っていったほうがいいですよ」
+          hl: 寒いかもしれません
+          en: '"It might be cold up the mountain. You''d better take a thick jumper."'
+          src: ninjal
+        - ja: あれ、熱がある。もしかしたらインフルエンザかもしれない。明日は大事な予定があるのに、困ったなあ。
+          hl: インフルエンザかもしれない
+          en: Oh no, I've got a temperature. It might be flu. And I've got something important tomorrow.
+          src: ninjal
     catch:
       - ja: 今日は午後、夕立があるかもしれません。ご注意ください。
         hl: あるかもしれません
         en: There may be a sudden shower this afternoon. Please take care.
         src: ninjal
         q: How sure is the forecast of rain?
-        ok: It's a possibility
+        ok: It's only a possibility
         no:
-          - It's certain | ni-chigainai | That would be あるに違いありません.
-          - It's expected, on good grounds | hazu | That would be あるはずです.
+          - Rain is the likely outcome | deshou | That would be あるでしょう, probably.
+          - Rain is expected, going by the data | hazu | That would be あるはずです.
+          - Rain is bound to come | ni-chigainai | That would be あるに違いありません.
       - ja: あ、窓が開いていた。私の下手な歌を誰かに聞かれたかもしれないな。
         hl: 聞かれたかもしれない
         en: Oh, the window was open. Someone might have heard my terrible singing.
         src: ninjal
         q: Does the speaker know someone heard?
-        ok: No, they only suspect it
+        ok: No, it's only a worry
         no:
-          - Yes, someone told them | sou-da-hear | That would be 聞かれたそうだ.
-          - Yes, they are sure | ni-chigainai | かもしれない is only maybe.
+          - Yes, someone has told them so | sou-da-hear | That would be 聞かれたそうだ.
+          - No, but they're convinced of it | ni-chigainai | That would be 聞かれたに違いない.
       - ja: 「初めてパイを焼いてみたんです。おいしくないかもしれませんが、どうぞ」
         hl: おいしくないかもしれません
         en: '"It''s the first pie I''ve ever baked. It might not be very good, but please have some."'
         src: ninjal
-        q: Why say おいしくないかもしれません?
-        ok: To be modest about the pie
+        q: How does the baker present the pie?
+        ok: Modestly; it may not be good
         no:
-          - Because it is definitely bad | ni-chigainai | かもしれない softens it.
-          - Because someone said it's bad | sou-da-hear | Nobody told them.
+          - Sure that it tastes bad | ni-chigainai | That would be おいしくないに違いない; they're only being modest.
+          - Saying others found it bad | sou-da-hear | That would be おいしくないそうです; nobody has tried it.
+          - Saying it doesn't look good | sou-da-look | That would be おいしくなさそう.
       - ja: この天気じゃ、明日のキャンプは厳しいかもしれないね。
         hl: 厳しいかもしれない
         en: With this weather, tomorrow's camping trip might be tough.
         src: ninjal
-        q: Is the camping cancelled?
-        ok: Not yet; it might be hard
+        q: How sure is the speaker that camping will be hard?
+        ok: Only that it could be
         no:
-          - Yes, certainly | ni-chigainai | It's only a possibility.
-          - It looks great | sou-da-look | 厳しい is the worry.
+          - Fairly sure; it probably will | deshou | That would be 厳しいだろうね.
+          - Certain; it's bound to be | ni-chigainai | That would be 厳しいに違いない.
+      - ja: 「ヤンさんの引越し先、調べてみますけど、わからないかもしれませんよ」
+        hl: わからないかもしれません
+        en: '"I''ll look into where Yang moved to, but I might not be able to find out."'
+        src: ninjal
+        q: What does the speaker promise?
+        ok: To try, with no promise of success
+        no:
+          - To try, though it will probably fail | deshou | That would be わからないでしょう, a fair bet it fails.
+          - To try, though they're sure it will fail | ni-chigainai | That would be わからないに違いありません.
+      - ja: 「あそこに座っている人、知り合いかもしれません。ちょっと挨拶してきます。」
+        hl: 知り合いかもしれません
+        en: '"That person sitting over there might be someone I know. I''ll just go and say hello."'
+        src: ninjal
+        q: How sure is the speaker that they know the person?
+        ok: Not sure at all
+        no:
+          - Quite sure, from the face | ni-chigainai | That would be 知り合いに違いありません.
+          - They've been told it's a friend | sou-da-hear | That would be 知り合いだそうです.
+          - They gather it from others | rashii | That would be 知り合いらしいです.
+      - ja: 「このマンションはいかがですか」「うーん。ここは駅から遠いですね。通勤には不便かもしれません」
+        hl: 不便かもしれません
+        en: '"How about this flat?" "Hmm. It''s a long way from the station. It might be awkward for getting to work."'
+        src: ninjal
+        q: How firmly does the second speaker object?
+        ok: Gently; it might be a problem
+        no:
+          - Firmly; it's bound to be a problem | ni-chigainai | That would be 不便に違いありません.
+          - It looks a problem at a glance | sou-da-look | That would be 不便そうです.
+          - They've heard it's a problem | sou-da-hear | That would be 不便だそうです.
+      - ja: 「私、今年中に結婚するかもしれないの」
+        hl: 結婚するかもしれない
+        en: '"I might get married this year."'
+        src: ninjal
+        q: Is the speaker's wedding settled?
+        ok: No, it's just a chance
+        no:
+          - Yes, it has been arranged | koto-ni-naru | That would be 結婚することになったの.
+          - Yes, she has made up her mind | koto-ni-suru | That would be 結婚することにしたの.
+          - Not quite, but it's very likely | deshou | That would be 結婚するでしょう; かもしれない is only maybe.
     build:
       - cue: It might rain tomorrow.
         before: 明日は雨が
         answers: [降るかもしれない]
-        also: [降るかもしれません, 降るかも, 降るかもしれないね, 降るかもね, 降りそうだ, 降りそう, 降るでしょう, 降るだろう]
+        also: [降るかもしれません, 降るかもしれないです, 降るかも, 降るかもね, 降るかもしれないね, 降るかもしれませんね]
+        close:
+          - 降るでしょう | probably will; surer than might.
+          - 降るだろう | probably will; surer than might.
+          - 降りそうだ | it looks like it will, from what you see in the sky.
+          - 降りそう | it looks like it will, from what you see in the sky.
         after: 。
         why: かもしれない is the plain maybe.
-        note: 降りそう says it looks like rain; でしょう and だろう are surer than かもしれない. All are natural here.
+        note: かもしれません is polite; かも is casual speech.
+      - cue: (to a friend) Sorry, I might be a bit late tonight.
+        before: ごめん、今夜はちょっと
+        answers: [遅れるかも]
+        also: [遅れるかもしれない, 遅れるかもしれません, 遅れるかもしれないです, 遅くなるかも, 遅くなるかもしれない, 遅くなるかもしれません, 遅れるかもしれないから, 遅くなるかもしれないから]
+        close:
+          - 遅れそう | it looks like you will; surer, judging from how things are going.
+          - 遅くなりそう | it looks like you will; surer, judging from how things are going.
+        after: 。
+        why: Casual speech shortens かもしれない to かも.
+        note: 遅れる and 遅くなる both work; かもしれません is the polite form.
+      - cue: That woman might be Yamada's older sister.
+        before: あの人は山田さんのお姉さん
+        answers: [かもしれません]
+        also: [かもしれない, かもしれないです, かも]
+        close:
+          - でしょう | probably; surer than might.
+          - だろう | probably; surer than might.
+          - に違いない | must be; a firm conviction.
+        after: 。
+        why: A noun takes かもしれない directly, with no だ.
+        note: かもしれない is plain; かも is casual.
 
   - id: ni-chigainai
     title: に違いない
@@ -66,30 +147,40 @@ points:
     requires: [kamoshirenai]
     twins:
       kamoshirenai: Opposite ends of the scale. かもしれない is a maybe; に違いない is a firm conviction.
+      hazu: Both are sure. はずだ is worked out from facts you know (a timetable, someone's job); に違いない is a conviction, often jumped to from a clue in front of you.
     meet:
-      idea: The speaker is convinced; it must be so.
+      idea: The speaker is convinced; it must be so. The top of the scale.
       shape: Plain form ＋ に違いない (な-adjective and noun drop だ)
       notes: Mostly written or formal. In speech you'd say きっと〜だ or 〜に決まってる.
       english: must be; I'm sure that
+      examples:
+        - ja: この空模様だと、明日は雨に違いない。
+          hl: 雨に違いない
+          en: With the sky looking like this, it's bound to rain tomorrow.
+          src: ninjal
+        - ja: あの制服からすると、あの子たちは南高校の生徒に違いありません。
+          hl: 生徒に違いありません
+          en: Judging by the uniform, those kids must be from Minami High School.
+          src: ninjal
     catch:
       - ja: 部屋の電気がついているから、お隣の一家はもう旅行から戻ったに違いない。
         hl: 戻ったに違いない
         en: The lights are on, so the family next door must be back from their trip.
         src: ninjal
         q: How sure is the speaker?
-        ok: Very sure, from the evidence
+        ok: Very sure
         no:
           - Only half sure | kamoshirenai | That would be 戻ったかもしれない.
-          - They heard it from someone | sou-da-hear | The evidence is the lights.
+          - Fairly sure, but guessing | deshou | That would be 戻っただろう.
       - ja: 花子が泣きそうな顔をしている。今日の面接がうまくいかなかったに違いない。
         hl: うまくいかなかったに違いない
         en: Hanako looks close to tears. The interview today must have gone badly.
         src: ninjal
         q: Does the speaker know how the interview went?
-        ok: No, but they're convinced from her face
+        ok: No, but they're convinced
         no:
-          - Yes, Hanako told them | sou-da-hear | It's the speaker's own conclusion.
-          - They think it might have gone well | | に違いない is firm, and it says badly.
+          - Yes, Hanako has told them | sou-da-hear | That would be うまくいかなかったそうだ.
+          - No, they only half suspect it | kamoshirenai | That would be かもしれない; に違いない is firm.
       - ja: あの新藤監督のアクション映画なら、面白いに違いありません。楽しみです。
         hl: 面白いに違いありません
         en: If it's an action film by Shindo, it's bound to be good. I'm looking forward to it.
@@ -97,17 +188,90 @@ points:
         q: How does the speaker feel about the film?
         ok: Sure it will be good
         no:
-          - Unsure | kamoshirenai | 違いありません is certain.
-          - They've already seen it | | 楽しみです is looking forward.
+          - Hopeful, but unsure | kamoshirenai | That would be 面白いかもしれません.
+          - Told by others that it's good | rashii | That would be 面白いらしいです.
       - ja: 昼時なのにこの店には客がいない。おいしくないに違いない。別の店にしよう。
         hl: おいしくないに違いない
         en: It's lunchtime and this place has no customers. The food must be bad. Let's go somewhere else.
         src: ninjal
-        q: Why choose another shop?
-        ok: The speaker is sure the food is bad
+        q: How sure is the speaker about the food?
+        ok: Sure it's bad
         no:
-          - They heard it's bad | sou-da-hear | The evidence is the empty shop.
-          - The food looks bad | sou-da-look | It's reasoned from the lack of customers.
+          - Only that it might be bad | kamoshirenai | That would be おいしくないかもしれない.
+          - They've heard it's bad | sou-da-hear | That would be おいしくないそうだ.
+          - It looks bad on the plates | sou-da-look | That would be おいしくなさそう.
+      - ja: 父がこんなふうに笑うのを見るのは初めてだ。弟の優勝がよほどうれしいに違いない。
+        hl: うれしいに違いない
+        en: I've never seen Dad laugh like this. He must be really thrilled that my brother won.
+        src: ninjal
+        q: What is the speaker claiming about their father?
+        ok: That he must be thrilled
+        no:
+          - Only that he looks happy | sou-da-look | That would be うれしそうだ, the surface look.
+          - That he may be happy | kamoshirenai | That would be うれしいかもしれない.
+          - That he said he's happy | sou-da-hear | That would be うれしいそうだ.
+      - ja: 昨年のチャンピオンの西田が負けてしまうとは……。対戦相手はよほど強かったに違いない。
+        hl: 強かったに違いない
+        en: I can't believe last year's champion Nishida lost... The opponent must have been really strong.
+        src: ninjal
+        q: How does the speaker know about the opponent?
+        ok: They don't; they conclude it
+        no:
+          - They saw that the opponent looked strong | sou-da-look | That would be 強そうだった.
+          - They heard the opponent was strong | sou-da-hear | That would be 強かったそうだ.
+      - ja: 都会育ちの彼には、この小さな村での暮らしは不自由に違いない。
+        hl: 不自由に違いない
+        en: He grew up in the city, so life in this little village must be hard for him.
+        src: ninjal
+        q: Has he complained about village life?
+        ok: No; the speaker is sure of it
+        no:
+          - Yes, he has said so | sou-da-hear | That would be 不自由だそうだ.
+          - No, but he looks ill at ease | sou-da-look | That would be 不自由そうだ.
+          - No; it's just a passing thought | kamoshirenai | That would be 不自由かもしれない.
+      - ja: 明美は帰って来るとすぐ自分の部屋に入って出てこなかった。試験の結果が彼女の期待通りではなかったに違いない。
+        hl: 期待通りではなかったに違いない
+        en: Akemi went straight to her room when she got home and didn't come out. Her results can't have been what she hoped.
+        src: ninjal
+        q: How sure is the speaker about the results?
+        ok: Sure, though nobody said
+        no:
+          - Akemi has told them | sou-da-hear | That would be 期待通りではなかったそうだ.
+          - Only a passing worry | kamoshirenai | That would be かもしれない; に違いない is firm.
+          - Probably, at a guess | deshou | That would be だったのだろう; に違いない is firmer.
+    build:
+      - cue: The lights are off. They must have gone to bed already.
+        before: 電気が消えている。もう
+        answers: [寝たに違いない]
+        also: [寝たに違いありません, 寝たにちがいない, 寝たにちがいありません, 寝たに決まっている, 寝たに決まってる, 寝てしまったに違いない, 寝ちゃったに違いない]
+        close:
+          - 寝たのだろう | probably; not as sure.
+          - 寝ただろう | probably; not as sure.
+          - 寝たらしい | apparently; a hedged inference, not a conviction.
+        after: 。
+        why: に違いない is a firm conviction drawn from the evidence.
+        note: に違いありません is polite; に決まってる is casual and even more emphatic.
+      - cue: Their son has passed, so his parents must be overjoyed.
+        before: 息子が合格したんだから、ご両親は
+        answers: [喜んでいるに違いない]
+        also: [喜んでいるに違いありません, 喜んでるに違いない, うれしいに違いない, うれしいに違いありません, 喜んでいるに決まっている, 喜んでるに決まってる, 大喜びしているに違いない, 大喜びに違いない]
+        close:
+          - 喜んでいるだろう | probably; not as sure.
+          - 喜んでいるでしょう | probably; not as sure.
+        after: 。
+        why: Plain form ＋ に違いない; the speaker is convinced.
+        note: に違いありません is polite; に決まってる is casual.
+      - cue: Judging by the accent, that man must be from Osaka.
+        before: あの話し方からすると、あの人は大阪の人
+        answers: [に違いない]
+        also: [に違いありません, にちがいない, にちがいありません, に決まっている, に決まってる]
+        close:
+          - だろう | probably; not as sure.
+          - でしょう | probably; not as sure.
+          - らしい | apparently; hedged, not a conviction.
+        after: 。
+        why: A noun takes に違いない directly, with no だ.
+        note: に違いありません is polite; に決まってる is casual.
 
   - id: hazu
     title: はずだ
@@ -116,48 +280,134 @@ points:
     stage: 2
     register: neutral
     requires: [kamoshirenai]
+    twins:
+      ni-chigainai: Both are sure. はずだ is worked out from facts you know; に違いない is a conviction, often from a clue in front of you.
+      deshou: でしょう is a looser guess (probably). はずだ says the facts point that way, so it should be so.
     meet:
       idea: Should be, by the speaker's reckoning. Based on facts the speaker knows, this is the expected outcome.
       shape: Plain form ＋ はずだ (な-adjective ＋ な, noun ＋ の)
-      notes: はずだった is what was expected but didn't happen.
-      english: should; is expected to; ought to be
+      notes: Near the top of the scale, with に違いない. はずだった is what was expected but didn't happen. It can also mean no wonder, once you learn the reason (寒いはずだ).
+      english: should; is expected to; ought to be; no wonder
+      examples:
+        - ja: 井本さんはエンジニアですから、機械には強いはずです。
+          hl: 強いはず
+          en: Imoto is an engineer, so he should be good with machines.
+          src: ninjal
+        - ja: このレストランはテレビでも紹介された店だから、きっとおいしいはずです。
+          hl: おいしいはず
+          en: This restaurant has been on TV, so it should be good.
+          src: ninjal
     catch:
       - ja: 「あれ？ 今日は上田さんは？」「欠席の連絡はないから来るはずだよ」
         hl: 来るはず
         en: '"Huh? Where''s Ueda today?" "He hasn''t said he''s off, so he should be coming."'
         src: ninjal
-        q: Why does the speaker expect Ueda to come?
-        ok: There's been no word that he's absent
+        q: How does the second speaker see Ueda coming?
+        ok: As expected, by the facts
         no:
-          - Ueda said he'd come | sou-da-hear | It's reasoned from no message.
-          - Ueda must come by the rules | nakereba-naranai | はず is expectation, not duty.
+          - As a slim chance, no more | kamoshirenai | That would be 来るかもしれない.
+          - As a duty he can't skip | nakereba-naranai | That would be 来なければならない; はず is expectation.
+          - As something Ueda said himself | sou-da-hear | That would be 来るそうだ.
       - ja: 午前中に届くはずの荷物がまだ届いていない。
         hl: 届くはず
         en: The parcel that was supposed to arrive this morning still hasn't come.
         src: ninjal
-        q: What went wrong?
-        ok: The parcel was expected but hasn't arrived
+        q: What did the speaker know about the parcel?
+        ok: It was due this morning
         no:
-          - The parcel came early | | まだ届いていない says it hasn't come.
-          - Nobody knew when it would come | | はず shows it was expected.
+          - It might come this morning | kamoshirenai | That would be 届くかもしれない荷物.
+          - It was rumoured to come this morning | rashii | That would be 届くらしい荷物.
       - ja: 私が行くはずだった観光地で、昨日大地震があったそうだ。
         hl: 行くはずだった
         en: Apparently there was a big earthquake yesterday at the tourist spot I was supposed to go to.
         src: ninjal
         q: Did the speaker go there?
-        ok: No; it was the plan, but they didn't go
+        ok: No; it was planned, but no
         no:
-          - Yes, they were there | | はずだった is what didn't happen.
-          - They will go tomorrow | | だった is past.
-      - ja: 井本さんはエンジニアですから、機械には強いはずです。
-        hl: 強いはず
-        en: Imoto is an engineer, so he should be good with machines.
+          - Yes, they went as planned | trap | はずだった is what was expected but didn't happen.
+          - They have decided to go | koto-ni-suru | That would be 行くことにした.
+          - They might have gone | kamoshirenai | That would be 行ったかもしれない.
+      - ja: ミチコは猫が苦手だったはずなのに、どういうわけか、今では３匹も飼っている。
+        hl: 苦手だったはず
+        en: Michiko was supposed to dislike cats, but for some reason she now has three.
         src: ninjal
-        q: What is the guess based on?
-        ok: His job as an engineer
+        q: What did the speaker believe about Michiko?
+        ok: That she disliked cats
         no:
-          - What he looks like | sou-da-look | It's reasoned from a fact.
-          - A rumour | sou-da-hear | The speaker reasons it out.
+          - That she looked wary of cats | sou-da-look | That would be 苦手そうだった.
+          - That she might dislike cats | kamoshirenai | That would be 苦手だったかもしれない.
+          - That people said she disliked cats | sou-da-hear | That would be 苦手だったそうだ.
+      - ja: 「寒いねえ」「寒いはずですよ。窓が開いていますから」
+        hl: 寒いはず
+        en: '"It''s cold, isn''t it?" "No wonder. The window''s open."'
+        src: ninjal
+        q: What is the second speaker's point?
+        ok: Of course it's cold; here's why
+        no:
+          - It might get colder; the window's open | kamoshirenai | That would be 寒いかもしれません.
+          - It's been forecast to be cold | sou-da-hear | That would be 寒いそうですよ.
+          - The room looks cold; the window's open | sou-da-look | That would be 寒そうですよ.
+      - ja: 課長はお酒は嫌いではないはずだ。お世話になったお礼にお酒を贈ろう。
+        hl: 嫌いではないはず
+        en: The section manager shouldn't mind a drink. I'll give him some sake to thank him for his help.
+        src: ninjal
+        q: How sure is the speaker that the manager likes drink?
+        ok: Fairly sure, from what they know
+        no:
+          - Not sure; it's a gamble | kamoshirenai | That would be 嫌いではないかもしれない.
+          - He looks like a drinker | sou-da-look | That would be 嫌いではなさそうだ.
+          - Someone has told them so | sou-da-hear | That would be 嫌いではないそうだ.
+      - ja: あれ、英語の成績はBか。毎回の小テストはそんなに悪くなかったはずだけど……。
+        hl: 悪くなかったはず
+        en: What, a B for English? I thought my weekly quizzes weren't that bad...
+        src: ninjal
+        q: Why is the speaker puzzled?
+        ok: They recall doing well on quizzes
+        no:
+          - They aren't sure how the quizzes went | kamoshirenai | That would be 悪くなかったかもしれない.
+          - They heard the quizzes went fine | sou-da-hear | That would be 悪くなかったそうだ.
+      - ja: 変だなあ。美幸は確か2年前は僕のことを知らなかったはずだ。どうして前から知っていたような言い方をしたんだろう。
+        hl: 知らなかったはず
+        en: That's odd. I'm sure Miyuki didn't know me two years ago. Why did she talk as if she'd known me for ages?
+        src: ninjal
+        q: What does the speaker believe about two years ago?
+        ok: Miyuki didn't know him then
+        no:
+          - Miyuki may not have known him | kamoshirenai | That would be 知らなかったかもしれない.
+          - Miyuki is said not to have known him | sou-da-hear | That would be 知らなかったそうだ.
+    build:
+      - cue: I posted it yesterday, so it should arrive today.
+        before: 昨日送ったから、今日
+        answers: [届くはずだ]
+        also: [届くはずです, 届くはず, 届くはずだよ, 届くはずですよ, 着くはずだ, 着くはずです, 着くはず]
+        close:
+          - 届くでしょう | probably; a looser guess, not reckoned from the facts.
+          - 届くだろう | probably; a looser guess, not reckoned from the facts.
+          - 届くに違いない | must; a firm conviction rather than a reckoning.
+          - 届くかもしれない | might; only a possibility.
+        after: 。
+        why: はずだ is what the facts lead you to expect.
+        note: はずです is polite; plain はず ends casual speech.
+      - cue: I was supposed to go to Kyoto today, but the trip was cancelled.
+        before: 今日は京都に
+        answers: [行くはずだった]
+        also: [行くはずでした, 行く予定だった, 行く予定でした, 行くことになっていた, 行くことになっていました]
+        close:
+          - 行くつもりだった | meant to; about your own intention, not what was arranged.
+        after: のに、旅行が中止になった。
+        why: はずだった is what was expected but didn't happen.
+        note: 予定だった (was scheduled) and ことになっていた (was arranged) say the same.
+      - cue: Ms Sato is a nurse, so she should know about this.
+        before: 佐藤さんは看護師だから、このことは
+        answers: [知っているはずだ]
+        also: [知っているはずです, 知っているはず, 知ってるはずだ, 知ってるはずです, 知ってるはず, 知ってるはずだよ, 詳しいはずだ, 詳しいはずです]
+        close:
+          - 知っているでしょう | probably; a looser guess.
+          - 知っているだろう | probably; a looser guess.
+          - 知っているに違いない | must; a firm conviction rather than a reckoning.
+        after: 。
+        why: Her job is the fact the expectation rests on.
+        note: 知ってる is the spoken contraction; はずです is polite.
 
   - id: sou-da-look
     title: そうだ (looks like)
@@ -168,47 +418,128 @@ points:
     requires: [kamoshirenai]
     twins:
       sou-da-hear: Same sound, different job. Stem ＋ そう is what you see; plain form ＋ そう is what you heard.
+      rashii: Stem ＋ そう is your direct impression of how something looks. らしい is a conclusion drawn from signs or hearsay, kept at arm's length.
     meet:
-      idea: It looks that way. The speaker judges from what they can see.
+      idea: It looks that way. The speaker judges from what they can see, or says something looks about to happen.
       shape: Verb ます-stem, い-adjective minus い, or な-adjective ＋ そうだ (いい → よさそう, ない → なさそう)
-      english: looks; seems; looks like it will
+      notes: Before a noun it becomes そうな (おいしそうなケーキ). A noun can't take this そう.
+      english: looks; seems; looks like it will; is about to
+      misleads: "\"Seems\" can also translate らしい and plain-form そうだ (I hear). This そう is only what you see or sense yourself."
+      examples:
+        - ja: 「このランチセット、おいしそうだね。私はこれにする」
+          hl: おいしそう
+          en: '"This lunch set looks good. I''ll have this."'
+          src: ninjal
+        - ja: あ、シャツのボタンがとれそうだ。今、気がついてよかった。
+          hl: とれそう
+          en: Oh, my shirt button is about to come off. Good thing I noticed now.
+          src: ninjal
     catch:
-      - ja: 「このランチセット、おいしそうだね。私はこれにする」
-        hl: おいしそう
-        en: '"This lunch set looks good. I''ll have this."'
-        src: ninjal
-        q: Has the speaker tasted it?
-        ok: No, it just looks good
-        no:
-          - Yes, it was delicious | | そう after a stem is a look, not a taste.
-          - Someone told them it's good | sou-da-hear | That would be おいしいそうだ.
       - ja: 友達の子どもにおもちゃを買って行った。とてもうれしそうだったので、私もうれしかった。
         hl: うれしそう
         en: I took a toy for my friend's child. They looked so happy that I was happy too.
         src: ninjal
         q: How does the speaker know the child was happy?
-        ok: From how the child looked
+        ok: From the child's face
         no:
-          - The child said so | sou-da-hear | Stem ＋ そう is from looking.
-          - They didn't know | | They saw it.
+          - The child's parent said so | sou-da-hear | That would be うれしかったそうだ.
+          - They reasoned it out | ni-chigainai | That would be うれしかったに違いない.
       - ja: 「わあ、暖かそうなセーターですね」「ええ、とても暖かいですよ」
         hl: 暖かそう
         en: '"Wow, that sweater looks warm." "Yes, it''s very warm."'
         src: ninjal
-        q: What is the first speaker saying?
-        ok: The sweater looks warm
+        q: What is the first speaker's remark based on?
+        ok: How the sweater looks
         no:
-          - They heard it's warm | sou-da-hear | That would be 暖かいそうですね.
-          - It must be warm | ni-chigainai | そう is a look, not a conclusion.
+          - Something they've heard | sou-da-hear | That would be 暖かいそうですね.
+          - A firm conclusion | ni-chigainai | That would be 暖かいに違いない.
       - ja: 昼ご飯は終わったが、子どもがまだ何か食べたそうだったので、バナナを食べさせた。
         hl: 食べたそう
         en: Lunch was over, but the child looked like they still wanted something, so I gave them a banana.
         src: ninjal
         q: How did the parent know?
-        ok: The child looked hungry for more
+        ok: The child looked it
         no:
-          - The child said they were hungry | sou-da-hear | It's from the child's look.
-          - The child had eaten too much | sugiru | They wanted more.
+          - The child was said to want more | sou-da-hear | That would be 食べたいそうだった.
+          - The child had eaten too much | sugiru | That would be 食べすぎた; the child wanted more.
+      - ja: 強い風が吹いて、庭の木の枝が折れそうになった。
+        hl: 折れそう
+        en: A strong wind blew, and a branch of the tree in the garden nearly snapped.
+        src: ninjal
+        q: Did the branch break?
+        ok: No, it nearly did
+        no:
+          - Yes, so people say | sou-da-hear | That would be 折れたそうだ.
+          - Maybe; nobody knows | kamoshirenai | That would be 折れたかもしれない.
+          - Yes, it snapped off | te-shimau | That would be 折れてしまった.
+      - ja: もうすぐ塩がなくなりそうだから、買っておかないと。
+        hl: なくなりそう
+        en: We're about to run out of salt, so I'd better buy some.
+        src: ninjal
+        q: Where does the speaker's idea come from?
+        ok: Seeing how little is left
+        no:
+          - News of a salt shortage | sou-da-hear | That would be なくなるそうだ, a report.
+          - A vague chance it may run out | kamoshirenai | That would be なくなるかもしれない; they can see it running low.
+      - ja: このパソコンの修理にはちょっと時間がかかりそうだ。
+        hl: かかりそう
+        en: Repairing this computer looks like it'll take a while.
+        src: ninjal
+        q: How does the speaker know?
+        ok: It's their own impression
+        no:
+          - The repair shop told them | sou-da-hear | That would be かかるそうだ.
+          - They're certain of it | ni-chigainai | That would be かかるに違いない.
+          - It's only a slim chance | kamoshirenai | That would be かかるかもしれない.
+      - ja: 「弟さん、頭、よさそうね」「え、そう思う？」
+        hl: よさそう
+        en: '"Your brother looks clever." "Oh, you think so?"'
+        src: ninjal
+        q: What is the first speaker's comment based on?
+        ok: An impression of the brother
+        no:
+          - Something they've been told | sou-da-hear | That would be 頭がいいそうね.
+          - A firm conclusion from facts | hazu | That would be 頭がいいはずね.
+      - ja: このお菓子、妹が好きそうだから、買って帰ろう。
+        hl: 好きそう
+        en: These sweets look like my sister's kind of thing, so I'll take some home.
+        src: ninjal
+        q: Does the speaker know the sister likes them?
+        ok: No, they look her sort of thing
+        no:
+          - Yes, she's told people so | sou-da-hear | That would be 好きだそうだ.
+          - Not quite, but she's sure to | ni-chigainai | That would be 好きに違いない.
+    build:
+      - cue: This cake looks delicious!
+        before: このケーキ、
+        answers: [おいしそう]
+        also: [おいしそうだ, おいしそうです, おいしそうだね, おいしそうですね, 美味しそう, 美味しそうだね, うまそう, うまそうだ, うまそうだね]
+        close:
+          - おいしいそうだ | I hear it's good; a report, not how it looks.
+          - おいしいらしい | apparently it's good; gathered, not seen.
+        after: ！
+        why: い-adjective minus い ＋ そう is how something looks.
+        note: です makes it polite; うまそう is casual, mostly men's speech.
+      - cue: It looks like it's going to rain. Take an umbrella.
+        before: 雨が
+        answers: [降りそうだ]
+        also: [降りそうです, 降りそう, 降りそうだね, 降りそうだよ, 降りそうですね, 降りそうだから, 降りそうですから]
+        close:
+          - 降るかもしれない | might rain; a plain possibility, not what you see in the sky.
+          - 降るそうだ | I hear it will rain; a report, not your own look.
+          - 降るらしい | apparently it will rain; gathered, not seen.
+        after: 。傘を持っていって。
+        why: Stem ＋ そうだ says it looks about to happen.
+        note: です makes it polite; ね or よ only add tone.
+      - cue: I saw your mum yesterday. She looked well.
+        before: 昨日お母さんに会ったけど、
+        answers: [元気そうだった]
+        also: [元気そうでした, お元気そうでした, お元気そうだった, 元気そうだったよ, 元気そうでしたよ]
+        close:
+          - 元気だそうだ | I hear she's well; a report, not what you saw.
+        after: 。
+        why: な-adjective ＋ そう, past.
+        note: お元気 is polite about someone else's family.
 
   - id: sou-da-hear
     title: そうだ (I hear)
@@ -219,40 +550,32 @@ points:
     requires: [sou-da-look]
     twins:
       sou-da-look: Same sound, different job. Plain form ＋ そう is what you heard; stem ＋ そう is what you see.
-      rashii: Both pass on information. そうだ names a source more plainly; らしい sounds less sure.
+      rashii: そうだ passes on a report as you heard it. らしい is your own inference from what you've heard or seen, so it's hedged and impersonal.
     meet:
-      idea: I hear that; they say. The speaker passes on what they heard or read.
+      idea: I hear that; they say. The speaker passes on what they heard or read, as they heard it.
       shape: Plain form ＋ そうだ (な-adjective and noun ＋ だ)
-      notes: The source often comes first with によると or の話では.
+      notes: The source often comes first with によると or の話では. In casual speech, 〜んだって or 〜って does the same job.
       english: I hear; apparently; they say
+      misleads: Not "it seems" in the sense of looks; that is stem ＋ そう (降りそう). 降るそうだ is "I hear it will rain".
+      examples:
+        - ja: ニュースによると、ガソリンが値上がりするそうだ。
+          hl: 値上がりするそう
+          en: According to the news, petrol prices are going up.
+          src: ninjal
+        - ja: 「今日、太田さんは、来られないそうですよ。さっき連絡がありました」
+          hl: 来られないそう
+          en: '"Ota can''t come today, apparently. We just heard."'
+          src: ninjal
     catch:
-      - ja: ニュースによると、ガソリンが値上がりするそうだ。
-        hl: 値上がりするそう
-        en: According to the news, petrol prices are going up.
-        src: ninjal
-        q: Where does this information come from?
-        ok: The news
-        no:
-          - The speaker's guess from prices | sou-da-look | That would be 値上がりしそうだ.
-          - The speaker's own decision | koto-ni-suru | そうだ reports.
-      - ja: 「今日、太田さんは、来られないそうですよ。さっき連絡がありました」
-        hl: 来られないそう
-        en: '"Ota can''t come today, apparently. We just heard."'
-        src: ninjal
-        q: How does the speaker know?
-        ok: Ota got in touch
-        no:
-          - Ota looked unwell | sou-da-look | That would be 来られなさそう.
-          - It's just a guess | kamoshirenai | There was a message.
       - ja: 今年の冬はいつもの年より暖かいそうだ。
         hl: 暖かいそう
         en: They say this winter will be warmer than usual.
         src: ninjal
         q: Is this the speaker's own impression?
-        ok: No, it's reported
+        ok: No, it's a report
         no:
-          - Yes, it looks warm | sou-da-look | That would be 暖かそう.
-          - Yes, they are sure of it | ni-chigainai | Plain form ＋ そう reports.
+          - Yes, it feels mild so far | sou-da-look | That would be 暖かそうだ.
+          - Yes, and they're sure of it | ni-chigainai | That would be 暖かいに違いない.
       - ja: 「山田さんは甘いものが好きだそうだよ。お土産はあの店のケーキにしたらどうかな」
         hl: 好きだそう
         en: '"I hear Yamada likes sweet things. How about getting cake from that shop as a gift?"'
@@ -260,16 +583,87 @@ points:
         q: How does the speaker know what Yamada likes?
         ok: They heard it
         no:
-          - Yamada looks like a sweet-lover | sou-da-look | 好きだそう is hearsay.
-          - They're sure from experience | hazu | It's passed on.
+          - Yamada looks like a sweet-lover | sou-da-look | That would be 好きそうだよ.
+          - They worked it out from facts | hazu | That would be 好きなはずだよ.
+      - ja: 「部長は少し遅れるそうなので、そろそろミーティングを始めましょうか」
+        hl: 遅れるそう
+        en: '"The manager says he''ll be a bit late, so shall we get the meeting started?"'
+        src: ninjal
+        q: Why does the speaker think the manager will be late?
+        ok: Word has come in
+        no:
+          - He looked about to be held up | sou-da-look | That would be 遅れそうなので.
+          - It's just a hunch | kamoshirenai | That would be 遅れるかもしれないので.
+      - ja: 父「ゆりは今日は出かけたくないそうだよ」母「あら、そうなの」
+        hl: 出かけたくないそう
+        en: 'Dad: "Yuri says she doesn''t want to go out today." Mum: "Oh, really?"'
+        src: ninjal
+        q: How does Dad know what Yuri wants?
+        ok: He's passing on what he heard
+        no:
+          - He can tell from her face | sou-da-look | That would be 出かけたくなさそうだ.
+          - He's convinced of it | ni-chigainai | That would be 出かけたくないに違いない.
+      - ja: 「げん君のお父さんは昔、力士だったそうだよ。あまり強い力士じゃなかったそうだけど……」
+        hl: 力士だったそう
+        en: '"I hear Gen''s dad used to be a sumo wrestler. Not a very strong one, apparently..."'
+        src: ninjal
+        q: Has the speaker seen him wrestle?
+        ok: No, it's what they've heard
+        no:
+          - No; they're sure from his build | ni-chigainai | That would be 力士だったに違いない.
+          - No; it's just a hunch of theirs | kamoshirenai | That would be 力士だったかもしれない.
+      - ja: 駅前の電気屋はとても親切だそうだから、掃除機の修理はあの店に頼もう。
+        hl: 親切だそう
+        en: I hear the electrical shop by the station is really helpful, so I'll ask them to fix the vacuum cleaner.
+        src: ninjal
+        q: Has the speaker been to the shop?
+        ok: No, they've heard of it
+        no:
+          - Yes, the staff seemed kind | sou-da-look | That would be 親切そうだ.
+          - No, but they're sure it's good | ni-chigainai | That would be 親切に違いない.
+      - ja: 今度の台風で、農作物に深刻な被害が出たそうだ。
+        hl: 出たそう
+        en: Apparently the latest typhoon did serious damage to the crops.
+        src: ninjal
+        q: What does the speaker say about the crops?
+        ok: They were badly hit, by reports
+        no:
+          - They look likely to be hit | sou-da-look | That would be 被害が出そうだ.
+          - They might have been hit | kamoshirenai | That would be 出たかもしれない.
+      - ja: 今年の正月、リーさんは国へ帰れなかったそうです。
+        hl: 帰れなかったそう
+        en: I hear Lee couldn't go home for New Year this year.
+        src: ninjal
+        q: Did Lee get home for New Year?
+        ok: No, the speaker hears
+        no:
+          - He looks unlikely to manage it | sou-da-look | That would be 帰れなさそうです.
+          - Maybe not; the speaker is unsure | kamoshirenai | That would be 帰れなかったかもしれません.
     build:
       - cue: I hear Tanaka is getting married.
         before: 田中さんは
         answers: [結婚するそうだ]
-        also: [結婚するそうです, 結婚するそうだよ, 結婚するらしい, 結婚するらしいです, 結婚するんだって, 結婚するって]
+        also: [結婚するそうです, 結婚するそうだよ, 結婚するそうですよ, 結婚するらしい, 結婚するらしいです, 結婚するらしいよ, 結婚するんだって, 結婚するって, 結婚するんですって]
         after: 。
         why: Plain form ＋ そうだ passes on what you heard.
-        note: らしい sounds less sure; んだって and って are casual ways to say it.
+        note: らしい is more hedged and impersonal; んだって and って are casual ways to say it.
+      - cue: I hear the new teacher is very strict.
+        before: 新しい先生はとても
+        answers: [厳しいそうだ]
+        also: [厳しいそうです, 厳しいそうだよ, 厳しいそうですよ, 厳しいらしい, 厳しいらしいです, 厳しいらしいよ, 厳しいんだって, 厳しいって]
+        close:
+          - 厳しそうだ | looks strict; your own impression, not what you heard.
+          - 厳しそうです | looks strict; your own impression, not what you heard.
+        after: 。
+        why: Keep the い of the adjective; plain form ＋ そうだ reports.
+        note: らしい is more hedged; んだって and って are casual.
+      - cue: Apparently Ken's dad used to be a cook. (Ken told me.)
+        before: ケンのお父さんは昔、コック
+        answers: [だったそうだ]
+        also: [だったそうです, だったそうだよ, だったんだって, だったって, だったらしい, だったらしいです]
+        after: 。
+        why: Noun ＋ だった ＋ そうだ; the だ stays before this そう.
+        note: んだって and って are casual; らしい is more hedged.
 
   - id: rashii
     title: らしい
@@ -278,48 +672,126 @@ points:
     stage: 2
     register: neutral
     requires: [sou-da-hear]
+    twins:
+      sou-da-hear: そうだ passes on a report as you heard it. らしい is your own inference from what you've heard or seen, so it's hedged and impersonal; you don't vouch for it.
+      sou-da-look: そう after a stem is your direct impression of how something looks. らしい is a conclusion drawn from signs or hearsay, kept at arm's length.
+      ni-chigainai: Both draw a conclusion from evidence. に違いない is firm; らしい is hedged.
     meet:
       idea: Apparently; it seems. The speaker infers from what they saw or heard, without taking responsibility for it.
       shape: Plain form ＋ らしい (な-adjective and noun drop だ)
-      notes: Noun ＋ らしい can also mean typical of (春らしい = very spring-like).
-      english: apparently; seems; I gather
+      notes: Noun ＋ らしい can also mean typical of, true to type (春らしい = very spring-like; 彼らしい = just like him).
+      english: apparently; seems; I gather; typical of
+      examples:
+        - ja: 今日は店内の様子がいつもと違う。何かイベントがあるらしい。
+          hl: あるらしい
+          en: The shop looks different from usual today. There seems to be some kind of event on.
+          src: ninjal
+        - ja: 来週、超大型の台風が来るらしい。インターネットのニュースで見た。
+          hl: 来るらしい
+          en: Apparently a huge typhoon is coming next week. I saw it in the news online.
+          src: ninjal
     catch:
-      - ja: どうやら夜中に雨が降ったらしい。道が濡れている。
-        hl: 降ったらしい
-        en: It looks like it rained in the night. The road is wet.
-        src: ninjal
-        q: Did the speaker see it rain?
-        ok: No, they infer it from the wet road
-        no:
-          - Yes, they watched it | | らしい is inferred.
-          - It will rain soon | sou-da-look | That would be 降りそう.
       - ja: 新しくできた小児科の医院は評判がいいらしい。
         hl: いいらしい
         en: The new children's clinic apparently has a good reputation.
         src: ninjal
         q: Where does the speaker's view come from?
-        ok: Things they've heard
+        ok: What's going round
         no:
-          - Their own visit | | らしい keeps a distance.
-          - The clinic looks good | sou-da-look | That would be よさそう.
+          - The clinic looks good from outside | sou-da-look | That would be よさそうだ.
+          - They're sure from their own visit | ni-chigainai | That would be いいに違いない.
       - ja: タケシはまだ眠いらしくて、部屋から出てこない。
         hl: 眠いらしく
         en: Takeshi seems to still be sleepy; he isn't coming out of his room.
         src: ninjal
         q: How does the speaker know Takeshi is sleepy?
-        ok: They infer it from him staying in his room
+        ok: They infer it
         no:
-          - Takeshi told them | sou-da-hear | It's inferred from behaviour.
-          - They saw his sleepy face | sou-da-look | He hasn't come out.
-      - ja: 今日うちの犬は散歩に行きたくないらしいから、庭で遊ばせよう。
-        hl: 行きたくないらしい
-        en: Our dog doesn't seem to want a walk today, so let's let it play in the garden.
+          - Takeshi has told them | sou-da-hear | That would be 眠いそうで.
+          - They saw his sleepy face | sou-da-look | That would be 眠そうで; he hasn't come out.
+      - ja: みんな大きいエビが入ったスープを注文している。どうやらこれがこの店の人気メニューらしい。
+        hl: 人気メニューらしい
+        en: Everyone's ordering the soup with big prawns in it. It seems to be the most popular dish here.
         src: ninjal
-        q: How does the speaker know what the dog wants?
-        ok: They infer it from the dog's behaviour
+        q: How sure is the speaker that it's popular?
+        ok: Fairly; it's their inference
         no:
-          - The dog said so | | Inferred, of course.
-          - It's a rule not to walk the dog | te-wa-ikenai | It's about the dog's mood.
+          - Certain; it must be | ni-chigainai | That would be 人気メニューに違いない.
+          - The waiter has said so | sou-da-hear | That would be 人気メニューだそうだ.
+      - ja: 「斎藤さんは今日休み？」「うん、風邪らしいね」
+        hl: 風邪らしい
+        en: '"Is Saito off today?" "Yeah, a cold, it seems."'
+        src: ninjal
+        q: How sure is the second speaker that it's a cold?
+        ok: Not fully; that's what they gather
+        no:
+          - Sure; it must be a cold | ni-chigainai | That would be 風邪に違いない.
+          - Only that it could be a cold | kamoshirenai | That would be 風邪かもしれない; らしい rests on something heard or seen.
+      - ja: 「よくかんで食べるほうが太らないらしいよ。」
+        hl: 太らないらしい
+        en: '"Apparently you don''t put on weight as much if you chew your food well."'
+        src: ninjal
+        q: Is this the speaker's own finding?
+        ok: No, it's something they've picked up
+        no:
+          - Yes, it follows from what they know | hazu | That would be 太らないはずだよ.
+          - Yes, they're convinced of it | ni-chigainai | That would be 太らないに違いない.
+      - ja: 以前、中山さんと沢田さんはとても親しかったらしいが、今はどうかな。
+        hl: 親しかったらしい
+        en: Nakayama and Sawada were apparently very close once, but I wonder about now.
+        src: ninjal
+        q: Does the speaker know they were close?
+        ok: Only second-hand
+        no:
+          - Yes, they looked close back then | sou-da-look | That would be 親しそうだった.
+          - Yes, they're sure of it | ni-chigainai | That would be 親しかったに違いない.
+      - ja: 校長先生の話は子どもたちにはよくわからなかったらしく、話の途中で遊び始める子もいた。
+        hl: わからなかったらしく
+        en: The children didn't seem to follow the head teacher's talk; some started playing halfway through.
+        src: ninjal
+        q: Did the children say they didn't follow?
+        ok: No, it's inferred
+        no:
+          - Yes, that's what they reported | sou-da-hear | That would be わからなかったそうで.
+          - No, but it's certain | ni-chigainai | That would be に違いない; らしい is hedged.
+      - ja: もう諦めてしまうなんて、田中さんらしくないですよ。
+        hl: 田中さんらしくない
+        en: Giving up already? That's not like you, Tanaka.
+        src: ninjal
+        q: What is the speaker saying to Tanaka?
+        ok: Giving up isn't like him
+        no:
+          - It seems it wasn't Tanaka who gave up | trap | After a noun, らしい here means typical of, not apparently.
+          - They hear Tanaka isn't giving up | sou-da-hear | That would be 諦めないそうです.
+    build:
+      - cue: Apparently Mr Kato is leaving the company. (Everyone in the office is saying so.)
+        before: 加藤さんは会社を
+        answers: [辞めるらしい]
+        also: [辞めるらしいです, 辞めるらしいよ, 辞めるらしいですよ, やめるらしい, 辞めるそうだ, 辞めるそうです, 辞めるそうだよ, 辞めるんだって, 辞めるって]
+        after: 。
+        why: Plain form ＋ らしい passes on talk without vouching for it.
+        note: そうだ passes it on as heard, a little more directly; んだって and って are casual.
+      - cue: There's nobody here. It seems the shop is closed today.
+        before: 誰もいないね。この店、今日は
+        answers: [休みらしい]
+        also: [休みらしいです, 休みらしいね, 休みみたいだ, 休みみたい, 休みみたいだね, 休みみたいですね, 休みのようだ, 休みのようです]
+        close:
+          - 休みに違いない | must be; a firm conviction, not a hedge.
+          - 休みかもしれない | might be; only a possibility.
+          - 休みだそうだ | I hear it's closed; a report, not your own inference.
+        after: 。
+        why: A noun takes らしい directly; here it's inferred from what you see.
+        note: みたい is casual; ようだ is more formal. All are hedged inferences.
+      - cue: (It's April.) What a lovely, typically spring-like day.
+        before: 今日はとても
+        answers: [春らしい]
+        also: [春っぽい]
+        close:
+          - 春のような | like spring; a comparison, as if it weren't spring yet.
+          - 春みたいな | like spring; a comparison, as if it weren't spring yet.
+        after: いい天気ですね。
+        why: Noun ＋ らしい can mean typical of, true to type.
+        note: っぽい is casual.
 
   - id: deshou
     title: でしょう
@@ -328,44 +800,125 @@ points:
     stage: 2
     register: neutral
     requires: [kamoshirenai]
+    twins:
+      kamoshirenai: One step apart on the scale. でしょう is probably, a fair bet; かもしれない is only a maybe.
+      hazu: はずだ is surer, reckoned from facts. でしょう is a looser guess.
     meet:
-      idea: Probably. A fairly confident guess. With rising tone, it checks the listener agrees (right?).
-      shape: Plain form ＋ でしょう (な-adjective and noun drop だ). Plain speech says だろう.
+      idea: Probably. A fairly confident guess, surer than かもしれない but short of はずだ or に違いない. With rising tone, it checks the listener agrees (right?).
+      shape: Plain form ＋ でしょう (な-adjective and noun drop だ). Plain speech says だろう; でしょ is casual.
       english: probably; I expect; ..., right?
+      examples:
+        - ja: 今日は雨が降っていますが、明日は晴れるでしょう。
+          hl: 晴れるでしょう
+          en: It's raining today, but tomorrow will probably be sunny.
+          src: ninjal
+        - ja: 「この漢字、前に習ったでしょう？」
+          hl: 習ったでしょう
+          en: '"You''ve learnt this kanji before, haven''t you?"'
+          src: deck
     catch:
-      - ja: 今日は雨が降っていますが、明日は晴れるでしょう。
-        hl: 晴れるでしょう
-        en: It's raining today, but tomorrow will probably be sunny.
-        src: ninjal
-        q: How sure is the forecast?
-        ok: Fairly confident
-        no:
-          - Certain | ni-chigainai | でしょう leaves a little doubt.
-          - A long shot | kamoshirenai | でしょう is stronger than かもしれない.
       - ja: 「外は寒かったでしょう。さあ、暖かい部屋に入ってください」
         hl: 寒かったでしょう
         en: '"It must have been cold outside. Come on in where it''s warm."'
         src: ninjal
         q: What is the speaker doing?
-        ok: Showing sympathy; it was cold, wasn't it
+        ok: Showing sympathy for the guest
         no:
-          - Asking if it might be cold | kamoshirenai | It's past and shared.
-          - Reporting a forecast | sou-da-hear | It's addressed to the guest.
-      - ja: もし、速達で出していたら、明日にはその荷物は届いたでしょう。
-        hl: 届いたでしょう
-        en: If you'd sent it express, the parcel would probably have arrived tomorrow.
-        src: ninjal
-        q: Was it sent express?
-        ok: No; this is about what would have happened
-        no:
-          - Yes, so it arrives tomorrow | | もし...ていたら is contrary to fact.
-          - It's unknown how it was sent | | The sentence implies it wasn't.
+          - Wondering if it may get cold | kamoshirenai | That would be 寒いかもしれません.
+          - Passing on a weather report | sou-da-hear | That would be 寒かったそうです.
       - ja: 秋になっても、今年の10月はまだ暑いでしょう。
         hl: 暑いでしょう
         en: Even though it's autumn, this October will probably still be hot.
         src: ninjal
-        q: What kind of statement is this?
-        ok: A confident forecast
+        q: How sure is the speaker?
+        ok: Fairly confident
         no:
-          - A report of today's weather | | でしょう is a guess about later.
-          - A wish for heat | tai | Nobody wants anything here.
+          - Only that it could be | kamoshirenai | That would be 暑いかもしれません.
+          - Certain; no doubt about it | ni-chigainai | That would be 暑いに違いありません.
+          - Repeating what they've been told | sou-da-hear | That would be 暑いそうです.
+      - ja: このままだと、どんなに勉強しても、JLPTのN1に受からないでしょう。
+        hl: 受からないでしょう
+        en: At this rate, however hard you study, you probably won't pass N1.
+        src: ninjal
+        q: How sure is the speaker of failure?
+        ok: Pretty sure
+        no:
+          - It's a slim chance | kamoshirenai | That would be 受からないかもしれません.
+          - Completely certain | ni-chigainai | That would be 受からないに違いありません.
+      - ja: 「あの人、田中さんですよね？」「メガネをかけているので、田中さんではないでしょう」
+        hl: 田中さんではないでしょう
+        en: '"That''s Tanaka, isn''t it?" "He''s wearing glasses, so it probably isn''t him."'
+        src: ninjal
+        q: How sure is the second speaker that it isn't Tanaka?
+        ok: Fairly sure
+        no:
+          - Only half sure | kamoshirenai | That would be 田中さんではないかもしれません.
+          - Sure beyond doubt | ni-chigainai | That would be ではないに違いありません.
+          - Someone has told them | sou-da-hear | That would be ではないそうです.
+      - ja: 「スマホを買い替えたんですね。新しいスマホはとても快適でしょうね」
+        hl: 快適でしょう
+        en: '"You''ve got a new phone. I expect it''s really nice to use."'
+        src: ninjal
+        q: What is the speaker doing?
+        ok: Guessing how the phone feels
+        no:
+          - Saying the phone looks nice to use | sou-da-look | That would be 快適そうですね.
+          - Repeating what the owner has said | sou-da-hear | That would be 快適だそうですね.
+      - ja: これだけ本があれば、待ち時間も退屈ではないでしょう。
+        hl: 退屈ではないでしょう
+        en: With this many books, the wait probably won't be boring.
+        src: ninjal
+        q: How confident is the speaker?
+        ok: Fairly; a good guess
+        no:
+          - Hardly; it's a long shot | kamoshirenai | That would be 退屈ではないかもしれません.
+          - Completely; it must be so | ni-chigainai | That would be 退屈ではないに違いありません.
+      - ja: 「ほら、言っただろう？ 傘を持っていけって」
+        hl: 言っただろう
+        en: '"See? I told you, didn''t I? Take an umbrella, I said."'
+        src: deck
+        q: What is the speaker doing?
+        ok: Reminding them; I told you so
+        no:
+          - Wondering if they ever said it | kamoshirenai | That would be 言ったかもしれない.
+          - Saying someone else told them | sou-da-hear | That would be 言ったそうだ.
+      - ja: この渋滞じゃ、会議には間に合わないだろうな。
+        hl: 間に合わないだろう
+        en: In this traffic, I probably won't make it to the meeting.
+        src: deck
+        q: How sure is the speaker that they'll be late?
+        ok: Pretty sure
+        no:
+          - Only that they might be | kamoshirenai | That would be 間に合わないかもしれない.
+          - Certain; no chance at all | ni-chigainai | That would be 間に合わないに違いない.
+          - They've been told so | sou-da-hear | That would be 間に合わないそうだ.
+    build:
+      - cue: (weather forecast) Tomorrow will probably be cloudy.
+        before: 明日は
+        answers: [曇るでしょう]
+        also: [曇りでしょう, 曇るだろう, 曇りだろう, 曇るでしょうね, 曇りでしょうね]
+        close:
+          - 曇るかもしれません | might; less sure than probably.
+          - 曇りそうです | looks like it will; from what you see now.
+          - 曇るはずです | should; reckoned from facts, surer.
+        after: 。
+        why: でしょう is a fair bet; forecasts use it.
+        note: だろう is the plain form; 曇り is the noun.
+      - cue: You must be tired, right? Have a little rest.
+        before: 疲れた
+        answers: [でしょう]
+        also: [でしょ, だろう, だろ, よね, んじゃない, んでしょう, んでしょ, んじゃないですか]
+        after: ？ 少し休んで。
+        why: With rising tone, でしょう checks the listener agrees.
+        note: でしょ and だろ are casual; だろう sounds male or blunt; よね is a softer check.
+      - cue: (talking to yourself) He probably won't come today.
+        before: 彼は今日は
+        answers: [来ないだろう]
+        also: [来ないだろうな, 来ないでしょう, 来ないでしょうね, 来ないだろうね, こないだろう]
+        close:
+          - 来ないかもしれない | might not; less sure.
+          - 来ないはずだ | shouldn't; reckoned from facts, surer.
+          - 来ないに違いない | surely won't; a firm conviction.
+        after: 。
+        why: だろう is the plain form of でしょう.
+        note: でしょう is polite; な adds a musing tone.

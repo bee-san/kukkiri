@@ -11,43 +11,116 @@ points:
       shape: Verb plain form ＋ ことにする (decided → ことにした)
       notes: ことにしている is a rule you have set yourself.
       english: decide to
+      examples:
+        - ja: 子どもが大きくなったので、もう少し広い家に引っ越すことにした。
+          hl: 引っ越すことにした
+          en: The kids have grown, so we've decided to move to a bigger house.
+          src: ninjal
+        - ja: 頭が痛いから、薬を飲むことにする。
+          hl: 飲むことにする
+          en: My head hurts, so I'll take some medicine.
+          src: ninjal
     catch:
-      - ja: 頭が痛いから、薬を飲むことにする。
-        hl: 飲むことにする
-        en: My head hurts, so I'll take some medicine.
+      - ja: 「課長、これは大切な書類なので、直接先方に届けることにします」「そうか。では、よろしく」
+        hl: 届けることにします
+        en: '"This is an important document, so I''ll take it to them in person." "I see. Thanks, then."'
         src: ninjal
-        q: Who decided about the medicine?
-        ok: The speaker, themselves
+        q: Whose idea is it to deliver the papers in person?
+        ok: The speaker's own
         no:
-          - A doctor | koto-ni-naru | That would be 飲むことになった.
-          - Nobody; it's a habit | you-ni-suru | That would be 飲むようにしている.
-      - ja: 子どもが大きくなったので、もう少し広い家に引っ越すことにした。
-        hl: 引っ越すことにした
-        en: The kids have grown, so we've decided to move to a bigger house.
+          - The boss's; he gave the order | koto-ni-naru | That would be 届けることになりました, settled by someone else.
+          - The firm's; it's the usual rule | koto-ni-naru | That would be 届けることになっています, a standing rule.
+      - ja: 「この仕事は松本さんに任せることにしませんか。彼ならきっとしっかりやってくれますよ」
+        hl: 任せることにしませんか
+        en: '"Why don''t we leave this job to Matsumoto? I''m sure he''ll do it properly."'
         src: ninjal
-        q: Why are they moving?
-        ok: They chose to, because the kids grew
+        q: What is the speaker doing?
+        ok: Proposing they give it to Matsumoto
         no:
-          - Their company is sending them | koto-ni-naru | That would be 引っ越すことになった.
-          - They are being made to | | ことにした is their own choice.
+          - Reporting that Matsumoto has been given it | koto-ni-naru | That would be 任せることになりました, already settled.
+          - Asking whether Matsumoto ought to take it | hou-ga-ii | That would be 任せたほうがいいですか, asking advice.
       - ja: 雨も降りそうだし、今日の作業はこの辺で切り上げることにしよう。
         hl: 切り上げることにしよう
         en: It looks like rain, so let's call it a day here.
         src: ninjal
         q: What is the speaker proposing?
-        ok: That they decide to stop now
+        ok: That they choose to stop here
         no:
-          - That work must stop by rule | nakereba-naranai | It's a choice.
-          - That work continue until rain | | 切り上げる is to stop.
+          - That the rain will end up stopping them | koto-ni-naru | That would be 切り上げることになる, an outcome, not a choice.
+          - That the rules say work must stop now | nakereba-naranai | That would be 切り上げなければならない.
+      - ja: あの代表者は何だか信用できないので、我々のNPOとしてはこの団体からの資金援助はもう受けないことにしたい。
+        hl: 受けないことにしたい
+        en: I just don't trust their head, so I'd like our NPO to decide not to take any more money from that group.
+        src: ninjal
+        q: What does the speaker want?
+        ok: For the NPO to decide to refuse the money
+        no:
+          - For the NPO to try to rely less on the money | you-ni-suru | That would be 受けないようにしたい, an ongoing effort.
+          - To report that the funding has been cut off | koto-ni-naru | That would be 受けないことになった, settled from outside.
       - ja: A社のあのチョコレートを最近店頭で見かけなくなった。どうやらもう生産しないことにしたらしい。
         hl: 生産しないことにした
         en: I haven't seen Company A's chocolate in shops lately. It seems they've decided to stop making it.
         src: ninjal
         q: Why has the chocolate gone?
-        ok: The company apparently chose to stop
+        ok: The maker chose to stop
         no:
-          - A law banned it | koto-ni-naru | ことにした is the company's choice.
-          - It sold out once | | They stopped making it.
+          - A new rule stopped the maker | koto-ni-naru | That would be 生産しないことになった, decided from outside.
+          - The maker became unable to make it | you-ni-naru | That would be 生産できなくなった, a change, not a choice.
+      - ja: 今年の夏休みは、実家に帰らないことにした。
+        hl: 帰らないことにした
+        en: I've decided not to go home to my parents' this summer.
+        src: deck
+        q: Why isn't the speaker going home this summer?
+        ok: It's their own decision
+        no:
+          - Plans were settled for them by others | koto-ni-naru | That would be 帰らないことになった.
+          - Something has come up, so they can't | you-ni-naru | That would be 帰れなくなった, a change they didn't choose.
+      - ja: 夜十時を過ぎたら、スマホは見ないことにしている。
+        hl: 見ないことにしている
+        en: I make it a rule not to look at my phone after ten at night.
+        src: deck
+        q: Whose rule is this?
+        ok: The speaker's own
+        no:
+          - The family's house rule | koto-ni-naru | That would be 見ないことになっている, a rule set by others.
+          - Nobody's; the phone just stops working then | you-ni-naru | That would be 見られなくなる.
+      - ja: 「お酒、飲まないんですか」「ええ、平日は飲まないことにしているんです」
+        hl: 飲まないことにしている
+        en: '"Aren''t you drinking?" "No, I don''t drink on weekdays. It''s a rule of mine."'
+        src: deck
+        q: How firm is the second speaker about not drinking?
+        ok: It's a fixed rule they keep
+        no:
+          - They're only trying to cut down | you-ni-suru | That would be 飲まないようにしている, an effort that can slip.
+          - Their workplace doesn't allow it | koto-ni-naru | That would be 飲まないことになっている, a rule set by others.
+    build:
+      - cue: I've decided to quit my job at the end of next month. (my own choice)
+        before: 来月末で会社を
+        answers: [辞めることにした]
+        also: [辞めることにしました, やめることにした, やめることにしました]
+        close:
+          - 辞めることになった | なった sounds as if it was decided for you (or is a modest way to announce it).
+        after: 。
+        why: ことにした is a decision you made yourself.
+        note: ました is the polite form.
+      - cue: It's late, so let's decide to go home by taxi.
+        before: もう遅いから、タクシーで
+        answers: [帰ることにしよう]
+        also: [帰ることにしましょう, 帰ることにしない, 帰ることにしませんか]
+        close:
+          - 帰ろう | Just "let's go home"; it doesn't frame it as a decision.
+        after: 。
+        why: ことにしよう proposes a decision.
+        note: ましょう is polite; しない？ and しませんか put it as a question, which sounds softer.
+      - cue: I make it a rule to walk to the station every morning. (a rule I set myself)
+        before: 毎朝、駅まで
+        answers: [歩くことにしている]
+        also: [歩くことにしています, 歩くことにしてる, 歩くことにしてます]
+        close:
+          - 歩くようにしている | ようにしている is trying to; ことにしている is a firm rule.
+        after: 。
+        why: ことにしている is a rule you keep for yourself.
+        note: してる and してます drop the い, as people do in speech.
 
   - id: koto-ni-naru
     title: ことになる
@@ -63,6 +136,16 @@ points:
       shape: Verb plain form ＋ ことになる (it's been decided → ことになった)
       notes: People also use ことになりました for their own choices, to sound modest. ことになっている is a standing rule.
       english: it's been decided that; it turns out that; end up
+      misleads: '"It''s been decided" suggests someone else decided. Not always: 結婚することになりました is how people politely announce their own news.'
+      examples:
+        - ja: 来週から夜のシフトに入ることになった。
+          hl: 入ることになった
+          en: I've been put on the night shift from next week.
+          src: deck
+        - ja: このマンションでは、ごみは月曜と木曜に出すことになっている。
+          hl: 出すことになっている
+          en: In this block of flats, rubbish goes out on Mondays and Thursdays.
+          src: deck
     catch:
       - ja: 来月から大阪の支店で働くことになった。
         hl: 働くことになった
@@ -71,8 +154,8 @@ points:
         q: Who most likely decided the move?
         ok: The company
         no:
-          - The speaker, alone | koto-ni-suru | That would be 働くことにした.
-          - Nobody yet | | なった says it's settled.
+          - The speaker, on their own | koto-ni-suru | That would be 働くことにした.
+          - Nobody yet; it's just a chance | kamoshirenai | That would be 働くかもしれない; なった says it's settled.
       - ja: この建物の中ではたばこを吸わないことになっています。
         hl: 吸わないことになっています
         en: Smoking isn't allowed in this building.
@@ -80,26 +163,91 @@ points:
         q: What is this?
         ok: A standing rule of the building
         no:
-          - The speaker's personal habit | you-ni-suru | That would be 吸わないようにしています.
-          - A guess | kamoshirenai | ことになっている is a rule.
-      - ja: 雨のため、試合は来週に延期されることになりました。
-        hl: 延期されることになりました
-        en: Because of rain, the match has been postponed until next week.
+          - A rule the speaker set for themselves | koto-ni-suru | That would be 吸わないことにしています.
+          - Something the speaker is trying to avoid | you-ni-suru | That would be 吸わないようにしています.
+      - ja: 来年の春、結婚することになりました。
+        hl: 結婚することになりました
+        en: I'm getting married next spring.
         src: deck
-        q: Why was the match moved?
-        ok: The rain made it so
+        q: What is the speaker telling people?
+        ok: News of their wedding
         no:
-          - The players chose to | koto-ni-suru | なりました is a decision from outside.
-          - It might be moved | kamoshirenai | It is settled.
-      - ja: 父の病気で、私が店を継ぐことになった。
-        hl: 継ぐことになった
-        en: Because of my father's illness, I've ended up taking over the shop.
+          - That they hope to marry one day | tai | That would be 結婚したいです.
+          - That others forced the marriage on them | trap | Not so. People announce their own news this way, to sound modest.
+      - ja: 「じゃあ、私が一人で全部やることになるの？」
+        hl: やることになる
+        en: '"So I''ll end up doing it all on my own?"'
         src: deck
-        q: Did the speaker plan to take over?
-        ok: No, circumstances led to it
+        q: How does the speaker feel?
+        ok: Unhappy it's falling to them
         no:
-          - Yes, it was their dream | koto-ni-suru | That would be 継ぐことにした.
-          - They're trying it out | te-miru | That would be 継いでみる.
+          - Keen to take it all on | koto-ni-suru | That would be やることにする, their own choice.
+          - Eager to do it alone | tai | That would be やりたい.
+      - ja: 来週の会議には、私も出ることになった。
+        hl: 出ることになった
+        en: I've been told to attend next week's meeting too.
+        src: deck
+        q: How did the speaker come to attend?
+        ok: It was arranged for them
+        no:
+          - They chose to go along | koto-ni-suru | That would be 出ることにした.
+          - They'll try their best to go | you-ni-suru | That would be 出るようにする.
+      - ja: 部長が急に休んだので、私が代わりに発表することになった。
+        hl: 発表することになった
+        en: The manager was suddenly off, so I ended up giving the presentation instead.
+        src: deck
+        q: Did the speaker volunteer to present?
+        ok: No, it was put on them
+        no:
+          - Yes, they offered to step in | koto-ni-suru | That would be 発表することにした.
+          - No, and they might not even have to | kamoshirenai | That would be 発表するかもしれない; なった says it's settled.
+      - ja: 「明日は何時に集合？」「九時に駅の前に集まることになってるよ」
+        hl: 集まることになってる
+        en: '"What time are we meeting tomorrow?" "We''re meeting in front of the station at nine."'
+        src: deck
+        q: What does the second speaker say about nine o'clock?
+        ok: It's the arranged time
+        no:
+          - It's when they'll try to get there | you-ni-suru | That would be 集まるようにする, their own effort.
+          - It's their best guess at the time | deshou | That would be 集まるでしょう.
+      - ja: 引っ越したら、毎日一時間かけて通うことになる。
+        hl: 通うことになる
+        en: If I move, I'll end up commuting an hour each way every day.
+        src: deck
+        q: How does the speaker see the long commute?
+        ok: As what moving will bring
+        no:
+          - As something they've chosen to do | koto-ni-suru | That would be 通うことにする.
+          - As something they want to do | tai | That would be 通いたい.
+    build:
+      - cue: I'm being sent to Fukuoka in April. (the company decided)
+        before: 四月から福岡に
+        answers: [行くことになった]
+        also: [行くことになりました, 転勤することになった, 転勤することになりました]
+        close:
+          - 行くことにした | した makes it your own choice.
+        after: 。
+        why: ことになった is a decision made for you.
+        note: ました is polite. 転勤する names it as a job transfer.
+      - cue: At this school, pupils wear a uniform. (the school's rule)
+        before: この学校では、制服を
+        answers: [着ることになっている]
+        also: [着ることになっています, 着ることになってる, 着ることになってます]
+        close:
+          - 着なければならない | "must wear"; ことになっている presents it as the school's rule.
+        after: 。
+        why: ことになっている is a standing rule.
+        note: てる and てます drop the い, as people do in speech.
+      - cue: I'm getting married in June. (a polite, modest announcement)
+        before: 六月に
+        answers: [結婚することになりました]
+        also: [結婚することになった, 結婚することになったんです, 結婚することになりましたので]
+        close:
+          - 結婚することにしました | Fine, but it stresses that you decided; なりました is the modest way to announce it.
+          - 結婚します | A plain announcement, without the modest "it's been settled".
+        after: 。
+        why: ことになりました announces your own news modestly.
+        note: なった is the casual form; なったんです sounds as if you're explaining.
 
   - id: you-ni-suru
     title: ようにする
@@ -111,43 +259,116 @@ points:
       idea: Make a point of doing it; make an effort so that it happens, often as a habit.
       shape: Verb plain or ない-form ＋ ようにする (ongoing effort → ようにしている)
       english: try to; make sure to; make a habit of
+      examples:
+        - ja: 最近太ってきたので、甘いものはなるべく食べないようにしている。
+          hl: 食べないようにしている
+          en: I've been putting on weight, so I'm trying not to eat sweet things.
+          src: ninjal
+        - ja: 無理をして体調を崩したので、今はできるだけ規則正しい生活をするようにしています。
+          hl: するようにしています
+          en: I overdid it and got ill, so now I try to keep regular hours as much as I can.
+          src: ninjal
     catch:
-      - ja: 最近太ってきたので、甘いものはなるべく食べないようにしている。
-        hl: 食べないようにしている
-        en: I've been putting on weight, so I'm trying not to eat sweet things.
-        src: ninjal
-        q: What is the speaker doing?
-        ok: Making an ongoing effort to avoid sweets
-        no:
-          - Has become unable to eat sweets | you-ni-naru | That would be 食べられなくなった.
-          - Has decided once and for all | koto-ni-suru | ようにしている is a continuing effort.
       - ja: 「遅刻はしないでね」「わかりました。もっと早く来るようにします」
         hl: 来るようにします
         en: '"Don''t be late, OK?" "Understood. I''ll make sure to come earlier."'
         src: ninjal
-        q: What does the second speaker promise?
-        ok: To make an effort to come earlier
+        q: What is the second speaker doing?
+        ok: Promising to make an effort
         no:
-          - That they will come early from now as a change that just happens | you-ni-naru | する is effort; なる is change.
-          - That they have to come early | nakereba-naranai | It's a promise to try.
+          - Predicting they'll start arriving earlier | you-ni-naru | That would be 来るようになります, a change that comes about.
+          - Admitting they're required to come earlier | nakereba-naranai | That would be 来なければなりません.
       - ja: 資源の節約のために、ごみはできるだけ減らすようにしましょう。
         hl: 減らすようにしましょう
         en: To save resources, let's try to cut down on rubbish as much as we can.
         src: ninjal
-        q: What is being asked?
-        ok: A conscious effort to reduce rubbish
+        q: What is being asked of people?
+        ok: A steady effort to cut rubbish
         no:
-          - A ban on rubbish | te-wa-ikenai | It's about effort.
-          - A report that rubbish has dropped | you-ni-naru | It asks people to try.
+          - To notice that rubbish has gone down | you-ni-naru | That would be 減るようになった, a change.
+          - To make one firm decision about rubbish | koto-ni-suru | That would be 減らすことにしましょう.
       - ja: 過ぎてしまったことを後悔してもしょうがない。もう思い出さないようにしよう。
         hl: 思い出さないようにしよう
         en: There's no point regretting what's past. I'll try not to think about it any more.
         src: ninjal
         q: What does the speaker resolve?
-        ok: To make an effort not to dwell on it
+        ok: To try not to dwell on it
         no:
-          - That they can no longer remember it | you-ni-naru | That would be 思い出せなくなった.
-          - That they will remember it on purpose | | ないようにする is try not to.
+          - That they can no longer remember it | you-ni-naru | That would be 思い出せなくなった, a change.
+          - That they'll never think of it again, full stop | koto-ni-suru | That would be 思い出さないことにしよう, a firm decision.
+      - ja: お子さんには、できるだけ自分のことは自分でやらせるようにしてください。
+        hl: やらせるようにしてください
+        en: Please try, as far as you can, to have your child do things for themselves.
+        src: ninjal
+        q: What are the parents being asked to do?
+        ok: Keep letting the child do things alone
+        no:
+          - Wait until the child can manage alone | you-ni-naru | That would be やれるようになる, a change in the child.
+          - Do the child's things for them | te-ageru | That would be やってあげて; させる is have the child do it.
+      - ja: 「ありがとう」という挨拶を忘れないようにしたい。
+        hl: 忘れないようにしたい
+        en: I want to make sure I never forget to say thank you.
+        src: ninjal
+        q: What does the speaker want?
+        ok: To keep making a point of thanking people
+        no:
+          - To say sorry for having forgotten to thank | te-shimau | That would be 忘れてしまった.
+          - To become a person who simply never forgets | you-ni-naru | That would be 忘れなくなりたい, a change in themselves.
+      - ja: 毎日、日本語のニュースを聞くようにしています。
+        hl: 聞くようにしています
+        en: I make a point of listening to the news in Japanese every day.
+        src: deck
+        q: How does the speaker describe the news?
+        ok: As a habit they work at
+        no:
+          - As a fixed rule they never break | koto-ni-suru | That would be 聞くことにしています, a firm rule.
+          - As something that has just started happening | you-ni-naru | That would be 聞くようになりました.
+      - ja: 部屋のWi-Fiを、お客さんも使えるようにした。
+        hl: 使えるようにした
+        en: I've set up the Wi-Fi so that guests can use it too.
+        src: deck
+        q: What did the speaker do?
+        ok: Set things up for the guests
+        no:
+          - Noticed that guests could now use it | you-ni-naru | That would be 使えるようになった, without anyone doing it.
+          - Told the guests they were allowed to use it | te-mo-ii | That would be 使ってもいいと言った.
+      - ja: 疲れてるなら、今日は早く寝るようにしなよ。
+        hl: 寝るようにしな
+        en: If you're tired, make sure you get to bed early tonight.
+        src: deck
+        q: What is the speaker doing?
+        ok: Urging a friend to make sure they sleep early
+        no:
+          - Saying the friend now goes to bed early | you-ni-naru | That would be 寝るようになった.
+          - Telling the friend they're required to sleep | nakereba-naranai | That would be 寝なきゃだめだよ.
+    build:
+      - cue: These days I try to walk as much as I can.
+        before: 最近は、できるだけ
+        answers: [歩くようにしている]
+        also: [歩くようにしています, 歩くようにしてる, 歩くようにしてます]
+        close:
+          - 歩くことにしている | ことにしている is a firm rule; ようにしている is an effort.
+        after: 。
+        why: ようにしている is an ongoing effort.
+        note: してる and してます drop the い, as people do in speech.
+      - cue: (to your boss) I'll make sure I'm not late from now on.
+        before: 次からは
+        answers: [遅れないようにします]
+        also: [遅刻しないようにします, 遅れないようにいたします, 遅刻しないようにいたします]
+        close:
+          - 遅れません | A plain "I won't be late", with no sense of making an effort.
+        after: 。
+        why: ないようにします promises to try not to.
+        note: 遅刻する is "be late" for work or school; いたします is humbler still.
+      - cue: It's hot, so please make sure you drink plenty of water.
+        before: 暑いので、水をたくさん
+        answers: [飲むようにしてください]
+        also: [飲むようにして, 飲むようにしてね, 飲むようにしてくださいね]
+        close:
+          - 飲んでください | Just "please drink"; it doesn't ask for an ongoing effort.
+        after: 。
+        why: ようにしてください asks someone to make a point of it.
+        note: して and してね are the casual ways to ask.
 
   - id: you-ni-naru
     title: ようになる
@@ -162,25 +383,16 @@ points:
       idea: Come to be able to do, or come to do. A change in ability or habit.
       shape: Verb plain form (often potential) ＋ ようになる. For not any more, use なくなる.
       english: come to; become able to; start to
+      examples:
+        - ja: たくさん練習したので、人前でも緊張しないで演奏できるようになりました。
+          hl: できるようになりました
+          en: I practised a lot, so now I can play in front of people without getting nervous.
+          src: ninjal
+        - ja: 来月からこの店でもクレジットカードが使えるようになる。
+          hl: 使えるようになる
+          en: From next month, credit cards will be accepted at this shop too.
+          src: ninjal
     catch:
-      - ja: たくさん練習したので、人前でも緊張しないで演奏できるようになりました。
-        hl: できるようになりました
-        en: I practised a lot, so now I can play in front of people without getting nervous.
-        src: ninjal
-        q: What changed?
-        ok: The speaker became able to perform calmly
-        no:
-          - They are trying to be calm | you-ni-suru | That would be ようにしています.
-          - They decided to perform | koto-ni-suru | なる is a change in ability.
-      - ja: 来月からこの店でもクレジットカードが使えるようになる。
-        hl: 使えるようになる
-        en: From next month, credit cards will be accepted at this shop too.
-        src: ninjal
-        q: Can you use a card there now?
-        ok: Not yet; it changes next month
-        no:
-          - Yes, it always could | | ようになる is a change.
-          - No, and never will | | 来月から it will.
       - ja: 戦争を知らない世代が、日本人の大部分を占めるようになった。
         hl: 占めるようになった
         en: The generation that never knew war has come to make up most of Japan's people.
@@ -188,17 +400,95 @@ points:
         q: What does this describe?
         ok: A change over time
         no:
-          - A deliberate plan | you-ni-suru | なった is something that came about.
-          - Something always true | | ようになった is change.
+          - A deliberate plan to bring it about | you-ni-suru | That would be 占めるようにした.
+          - An outcome somebody officially decided | koto-ni-naru | That would be 占めることになった.
       - ja: 小説を読めば、人の気持ちがもっとよくわかるようになるかもしれない。
         hl: わかるようになる
         en: If you read novels, you might come to understand people's feelings better.
         src: ninjal
         q: What might novels do?
-        ok: Gradually improve your understanding of people
+        ok: Help you understand people better
         no:
-          - Make you try to understand | you-ni-suru | なる is the change itself.
-          - Force you to understand | nakereba-naranai | It's a possible change.
+          - Get you to make an effort to understand | you-ni-suru | That would be わかるようにする; なる is the change itself.
+          - Make it your duty to understand people | nakereba-naranai | That would be わからなければならない.
+      - ja: 近い将来、人の仕事の多くをロボットやAIがするようになっていくと言われている。
+        hl: するようになっていく
+        en: People say that in the near future, robots and AI will come to do much of the work people do.
+        src: ninjal
+        q: What is being predicted?
+        ok: Machines gradually taking over the work
+        no:
+          - Robots being made to try to do it | you-ni-suru | That would be するようにする, a deliberate effort.
+          - An official decision to hand work to robots | koto-ni-naru | That would be することになる.
+      - ja: 子どもが生まれてから、夜はあまり出かけなくなった。
+        hl: 出かけなくなった
+        en: Since the baby was born, I don't go out much at night any more.
+        src: deck
+        q: How did the change come about?
+        ok: It just happened with the baby
+        no:
+          - They've been trying hard to stay in | you-ni-suru | That would be 出かけないようにしている, an effort.
+          - They made a firm rule never to go out | koto-ni-suru | That would be 出かけないことにした.
+      - ja: 最近、メガネがないと小さい字が読めなくなった。
+        hl: 読めなくなった
+        en: Lately I can't read small print without my glasses any more.
+        src: deck
+        q: What is the speaker saying?
+        ok: They've lost the ability to read it
+        no:
+          - They avoid reading small print on purpose | you-ni-suru | That would be 読まないようにしている.
+          - They've only now become able to read it | trap | なくなった is "no longer"; that would be 読めるようになった.
+      - ja: 日本に来てから、朝ごはんを食べるようになった。
+        hl: 食べるようになった
+        en: Since coming to Japan, I've started eating breakfast.
+        src: deck
+        q: How did breakfast become part of the speaker's day?
+        ok: It just came about here
+        no:
+          - They made themselves eat it each day | you-ni-suru | That would be 食べるようにしている, a deliberate effort.
+          - They chose one day to start eating it | koto-ni-suru | That would be 食べることにした.
+      - ja: 息子は最近、言われなくても宿題をするようになった。
+        hl: するようになった
+        en: Lately my son has started doing his homework without being told.
+        src: deck
+        q: What is the parent describing?
+        ok: A change in their son
+        no:
+          - Their own efforts to get him to do it | you-ni-suru | That would be させるようにしている.
+          - A rule the family has set for him | koto-ni-naru | That would be することになっている.
+      - ja: この道は、去年から車が通れなくなった。
+        hl: 通れなくなった
+        en: Since last year, cars haven't been able to use this road.
+        src: deck
+        q: Can cars use this road now?
+        ok: No, not since last year
+        no:
+          - Yes, but drivers try to avoid it | you-ni-suru | That would be 通らないようにしている.
+          - Yes, it opened to them last year | trap | なくなった is "no longer"; that would be 通れるようになった.
+    build:
+      - cue: I can now swim a hundred metres.
+        before: 百メートル
+        answers: [泳げるようになった]
+        also: [泳げるようになりました]
+        after: 。
+        why: Potential ＋ ようになった is "have become able to".
+        note: ました is the polite form.
+      - cue: Since retiring, my father has started cooking.
+        before: 父は仕事を辞めてから、料理を
+        answers: [するようになった]
+        also: [するようになりました, 作るようになった, 作るようになりました]
+        close:
+          - するようにしている | That's an effort he makes, not a change you've noticed.
+        after: 。
+        why: ようになった is a change in habit.
+        note: ました is polite; 作る is "make" and fits 料理 just as well.
+      - cue: Lately I can't sleep well at night any more.
+        before: 最近、夜よく
+        answers: [眠れなくなった]
+        also: [眠れなくなりました, 寝られなくなった, 寝られなくなりました, 寝れなくなった, 寝れなくなりました]
+        after: 。
+        why: なくなった is "no longer", the negative of ようになった.
+        note: 寝れる is the casual potential of 寝る, common in speech; ました is polite.
 
   - id: you-ni
     title: ように (so that)
@@ -212,34 +502,25 @@ points:
       shape: Verb plain, potential or ない-form ＋ ように, then the action you take.
       notes: ために is for deliberate goals with control verbs (勉強するために). ように goes with can-forms, ない-forms and things outside control.
       english: so that; in order that
+      examples:
+        - ja: 買わなければいけないものは、忘れないようにメモしている。
+          hl: 忘れないように
+          en: I write down things I need to buy so I don't forget them.
+          src: ninjal
+        - ja: スピーチをするときは、遠くの人にも聞こえるように、大きな声で話してください。
+          hl: 聞こえるように
+          en: When you give a speech, speak loudly so that people at the back can hear.
+          src: ninjal
     catch:
-      - ja: スピーチをするときは、遠くの人にも聞こえるように、大きな声で話してください。
-        hl: 聞こえるように
-        en: When you give a speech, speak loudly so that people at the back can hear.
-        src: ninjal
-        q: Why speak loudly?
-        ok: So distant listeners can hear
-        no:
-          - Because you have become loud | you-ni-naru | ように here is a goal.
-          - Because it looks like they can't hear | sou-da-look | It's a purpose.
-      - ja: 買わなければいけないものは、忘れないようにメモしている。
-        hl: 忘れないように
-        en: I write down things I need to buy so I don't forget them.
-        src: ninjal
-        q: Why take notes?
-        ok: To avoid forgetting
-        no:
-          - Because they already forgot | te-shimau | ように is a goal ahead.
-          - Because they are told to | | It's the speaker's own aim.
       - ja: マッチやライターは、子どもが触らないように、見えないところにしまっておいたほうがいい。
         hl: 触らないように
         en: You should keep matches and lighters out of sight so children don't touch them.
         src: ninjal
         q: What is the point of hiding them?
-        ok: So the children won't touch them
+        ok: So children won't touch them
         no:
-          - So the children try them | te-miru | ないように is so they won't.
-          - Because children are told to hide them | | The adult hides them.
+          - Because children have touched them before | trap | ように looks ahead to a goal; a reason would be 触ったので.
+          - Because children were told not to touch them | trap | ように here gives the aim of hiding them, not a request.
       - ja: レタスは、食べやすいように小さくちぎる。
         hl: 食べやすいように
         en: Tear lettuce into small pieces so it's easy to eat.
@@ -247,5 +528,79 @@ points:
         q: Why tear it small?
         ok: To make it easy to eat
         no:
-          - Because it's hard to eat | nikui | The aim is easy to eat.
-          - Because it's eaten too much | sugiru | It's about size for eating.
+          - Because whole leaves are hard to eat | nikui | That would be 食べにくいから; ように gives the aim.
+          - In the way it is usually eaten | trap | ように here is "so that", not "like".
+      - ja: 発表会の曲はとても難しかったので、間違えずに弾けるように、何度も練習した。
+        hl: 弾けるように
+        en: The piece for the recital was very hard, so I practised it again and again so I could play it without mistakes.
+        src: ninjal
+        q: What was all the practice for?
+        ok: Playing it without slips
+        no:
+          - Because they could already play it perfectly | trap | ように looks ahead; a reason would be 弾けたので or 弾けたために.
+          - Because they had come to play it well | you-ni-naru | That would be 弾けるようになったので.
+      - ja: より多くの人がイベントに来てくれるように、ポスターを作って宣伝した。
+        hl: 来てくれるように
+        en: We made posters and advertised so that more people would come to the event.
+        src: ninjal
+        q: Why make the posters?
+        ok: Hoping more people would come
+        no:
+          - Because more people had started coming | you-ni-naru | That would be 来るようになったので.
+          - Because lots of people had come before | trap | Past ＋ ために can mean "because"; ように only looks ahead.
+      - ja: 風邪をひかないように、手洗い、うがいの習慣をつけよう。
+        hl: ひかないように
+        en: Let's get into the habit of washing our hands and gargling so we don't catch colds.
+        src: ninjal
+        q: What is the habit for?
+        ok: Not catching colds
+        no:
+          - Getting over a cold they already have | trap | ないように is so it won't happen; getting better would be 治すために.
+          - Doing what people with colds do | trap | ように here is "so that", not "like".
+      - ja: 仕事から帰った後で、急いで買い物に行かなくてもいいように、休日にまとめ買いをしている。
+        hl: 行かなくてもいいように
+        en: I do a big shop on my days off so I don't have to rush to the shops after work.
+        src: ninjal
+        q: Why the big weekend shop?
+        ok: So no rush after work is needed
+        no:
+          - So that they're allowed to shop after work | te-mo-ii | なくてもいい is "needn't"; allowed would be 行ってもいい.
+          - Because they must rush out after work | nakereba-naranai | That would be 行かなければならないから.
+      - ja: 割れた食器やガラスなどを捨てるときは、危なくないように、紙に包んで出してください。
+        hl: 危なくないように
+        en: When you throw out broken dishes or glass, please wrap them in paper so they're not dangerous.
+        src: ninjal
+        q: Why wrap the broken glass?
+        ok: So nobody gets hurt
+        no:
+          - As if it weren't dangerous at all | trap | ように here is "so that", not "as if".
+          - Because it doesn't look dangerous | sou-da-look | That would be 危なくなさそうだから.
+      - ja: 学校では、いつ災害が起こっても大丈夫なように、ときどき避難訓練をしている。
+        hl: 大丈夫なように
+        en: Schools hold evacuation drills now and then so they'll be ready whenever a disaster strikes.
+        src: ninjal
+        q: Why do the schools hold drills?
+        ok: To be ready for any disaster
+        no:
+          - Because each time disaster struck, they did | tara | That would be 起こったら訓練する, after the event.
+          - Because the schools are already perfectly safe | trap | 大丈夫なように is a goal, so they'll be fine.
+    build:
+      - cue: I set my alarm so that I won't oversleep tomorrow.
+        before: 明日
+        answers: [寝坊しないように]
+        also: [寝坊しないために]
+        after: 、目覚ましをかけた。
+        why: ないように gives the aim of setting the alarm.
+        note: ないために is also heard; it sounds more deliberate and written.
+      - cue: I sat at the front so I could see the board well.
+        before: 黒板がよく
+        answers: [見えるように]
+        after: 、前の席に座った。
+        why: With can-forms like 見える, use ように, not ために.
+      - cue: Please speak slowly so the children can understand too.
+        before: 子どもにも
+        answers: [わかるように]
+        also: [分かるように, 理解できるように]
+        after: 、ゆっくり話してください。
+        why: わかる isn't something you do on purpose, so ように.
+        note: 理解できる is the more formal "can understand".

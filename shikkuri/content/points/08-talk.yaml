@@ -9,45 +9,136 @@ points:
     meet:
       idea: The speaker half-remembers and is checking. "Was it...? Did I...?"
       shape: Plain past or だ/だった ＋ っけ; polite でしたっけ, ましたっけ
-      notes: Often said to yourself. It never asks for new information, only to confirm something you once knew.
+      notes: Often said to yourself. It never asks for new information, only to confirm something you once knew. The past form doesn't make it past (明日だったっけ is about tomorrow). In a story about your own past, たっけ can also be fond remembering, with no question at all.
       english: was it...?; did I...?; again?
+      examples:
+        - ja: 「あれ？ リビングのエアコン、消したっけ」「うん、消したよ」
+          hl: 消したっけ
+          en: '"Hang on, did I turn off the living-room air-con?" "Yes, you did."'
+          src: ninjal
+        - ja: 「娘さん、もう高校生でしたっけ。大きくなりましたねえ」
+          hl: 高校生でしたっけ
+          en: '"Your daughter''s at high school now, isn''t she? She''s grown so much."'
+          src: ninjal
     catch:
-      - ja: 「あれ？ リビングのエアコン、消したっけ」「うん、消したよ」
-        hl: 消したっけ
-        en: '"Hang on, did I turn off the living-room air-con?" "Yes, you did."'
-        src: ninjal
-        q: What is going on in the speaker's head?
-        ok: They can't quite remember turning it off
-        no:
-          - They want it turned off | tai | っけ checks a memory.
-          - They're asking someone to turn it off | | It's not a request.
       - ja: 冷蔵庫に牛乳、まだあったっけ。買って帰ったほうがいいかな。
         hl: あったっけ
         en: Is there still milk in the fridge? Maybe I should buy some on the way home.
         src: ninjal
         q: Is the speaker sure about the milk?
-        ok: No, they are trying to remember
+        ok: No, they're trying to remember
         no:
-          - Yes, there's milk | | っけ shows doubt.
-          - They heard there's none | sou-da-hear | It's their own memory.
+          - No, they've heard it's run out | sou-da-hear | That would be もうないそうだ; っけ checks their own memory.
+          - Yes, they know there was some | trap | The た doesn't report a fact here; っけ turns it into a question to yourself.
       - ja: 「お久しぶりです」「……。あの、失礼ですが、どこかでお会いしたこと、ありましたっけ」
         hl: ありましたっけ
         en: '"Long time no see." "...Um, excuse me, but have we met somewhere before?"'
         src: ninjal
         q: What is the second speaker's problem?
-        ok: They can't remember meeting the person
+        ok: They can't recall meeting before
         no:
-          - They're sure they've never met | | っけ is unsure, not sure.
-          - They want to meet again | tai | It's about remembering.
+          - They're sure they've never met | trap | っけ is unsure; it checks a fuzzy memory.
+          - They've been told they met before | sou-da-hear | That would be あったそうですね; っけ checks their own memory.
       - ja: 「明日、テストあったっけ？」「ううん、ないよ」
         hl: あったっけ
         en: '"Do we have a test tomorrow?" "No, we don''t."'
         src: ninjal
-        q: Why the past tense あった for tomorrow's test?
-        ok: っけ checks something heard before, so it uses past
+        q: What does the first speaker want to know?
+        ok: If there's a test tomorrow
         no:
-          - The test is over | | The test was to be tomorrow.
-          - It's a mistake | | It's normal with っけ.
+          - If there was a test yesterday | trap | The た here isn't past; っけ uses it to check a memory, even about tomorrow.
+          - If the other wants a test tomorrow | tai | That would be テストしたい?; this is about whether one is planned.
+      - ja: 妻「今日、残業だって言ってたっけ？」夫「うん、今日は残業になると思う」
+        hl: 言ってたっけ
+        en: 'Wife: "Did you say you''re working late today?" Husband: "Yes, I think I''ll have to."'
+        src: ninjal
+        q: What is the wife doing?
+        ok: Checking something he told her
+        no:
+          - Asking about it for the first time | trap | っけ checks something you once knew; a fresh question would be 残業なの?
+          - Passing on what someone else said | sou-da-hear | That would be 残業だそうだ.
+      - ja: 「えーと、平井さんが弾けるのってギターだっけ。ベースだっけ。今度聞かせてよ」
+        hl: ギターだっけ
+        en: '"Um, what is it you play, Hirai? Guitar? Or was it bass? Play for me sometime."'
+        src: ninjal
+        q: What does the speaker know about Hirai's instrument?
+        ok: They knew once but have forgotten
+        no:
+          - They've never been told what it is | trap | っけ checks something you once knew.
+          - They've heard he plays both | sou-da-hear | That would be 弾けるそうだ; っけ is the speaker's own memory.
+      - ja: 上司「次の出張は大阪だったっけ」部下「はい、火曜日に大阪出張です」
+        hl: 大阪だったっけ
+        en: 'Boss: "Your next business trip is Osaka, isn''t it?" Staff: "Yes, I''m going to Osaka on Tuesday."'
+        src: ninjal
+        q: What is the boss doing?
+        ok: Checking what he half remembers
+        no:
+          - Recalling an old trip to Osaka | trap | The た here isn't past; the trip is still to come.
+          - Passing on news of the trip | sou-da-hear | That would be 大阪だそうだ.
+      - ja: 「デザート、食べないんですか。甘いもの、苦手でしたっけ」「そうじゃないんですけど、最近ダイエットしているんです」
+        hl: 苦手でしたっけ
+        en: '"Aren''t you having dessert? You don''t like sweet things, do you?" "It''s not that. I''m on a diet at the moment."'
+        src: ninjal
+        q: What does the first speaker think about the listener?
+        ok: They seem to recall a dislike of sweets
+        no:
+          - They used to dislike sweets but not now | trap | でした isn't past here; っけ just checks a memory.
+          - They've been told the listener hates sweets | sou-da-hear | That would be 苦手だそうですね.
+      - ja: 初めて給料をもらったときは、本当にうれしかったっけ。
+        hl: うれしかったっけ
+        en: I remember how happy I was when I got my first pay packet.
+        src: ninjal
+        q: Is the speaker asking anything?
+        ok: No, just looking back fondly
+        no:
+          - Yes, whether they were happy then | trap | In a story about your own past, たっけ can be fond remembering, not a question.
+          - Yes, whether the listener was happy | trap | It's the speaker's own memory, said to themselves.
+      - ja: すみません、お名前、何でしたっけ。
+        hl: 何でしたっけ
+        en: Sorry, what was your name again?
+        src: deck
+        q: What does the speaker want?
+        ok: To be reminded of the name
+        no:
+          - To hear the name for the first time | trap | っけ means they were told before and forgot.
+          - To know what the name used to be | trap | でした isn't about the past here; っけ uses it to check a memory.
+      - ja: 会議って何時からでしたっけ。
+        hl: 何時からでしたっけ
+        en: What time does the meeting start again?
+        src: deck
+        q: What is the speaker asking?
+        ok: When the meeting starts, again
+        no:
+          - When the meeting started earlier | trap | でした isn't past here; the meeting is still to come.
+          - When they'd like it to start | tai | That would be 何時から始めたいですか.
+    build:
+      - cue: (Politely) Sorry, what was your name again?
+        before: すみません、お名前、何
+        answers: [でしたっけ]
+        also: [だっけ, だったっけ]
+        close:
+          - ですか | Asks for the name as new information, without the "again".
+        after: ？
+        why: でしたっけ asks politely about something you were told and forgot.
+        note: だっけ and だったっけ are the casual forms; to someone you've just met, でしたっけ is safer.
+      - cue: (Talking to yourself) Did I lock the front door?
+        before: あれ、玄関の鍵、
+        answers: [かけたっけ]
+        also: [閉めたっけ]
+        close:
+          - かけたかな | "I wonder if I locked it"; close, but without the sense of a fading memory.
+        after: 。
+        why: Plain past ＋ っけ checks something you did but can't quite remember.
+        note: 鍵を閉める is also a common way to say lock.
+      - cue: (Casually, to a friend) The drinks are on Saturday, aren't they? I've forgotten.
+        before: 飲み会って土曜日
+        answers: [だっけ]
+        also: [だったっけ, でしたっけ]
+        close:
+          - だよね | "Saturday, right?"; you're fairly sure, not half-remembering.
+        after: ？
+        why: Noun ＋ だっけ checks a date you were once told.
+        note: だったっけ means the same; でしたっけ is the polite form.
 
   - id: noda
     title: のだ ・ んだ
@@ -58,42 +149,109 @@ points:
     meet:
       idea: Explains. It gives the background or reason behind what's happening, or asks for one.
       shape: Plain form ＋ のだ (な-adjective and noun ＋ な). Speech says んだ, polite んです.
-      notes: Learners overuse it. Without a situation to explain, plain だ or です is enough.
+      notes: Learners overuse it. Without a situation to explain, plain だ or です is enough. It also asks about something you can see (どうしたの?), sets up a request (〜んですが), and marks a realisation ("so that's why").
       english: "the thing is; it's that; you see"
+      examples:
+        - ja: 来月から忙しくなる。会社が新しい企画を立ち上げたのだ。
+          hl: 立ち上げたのだ
+          en: I'm going to be busy from next month. You see, the company has launched a new project.
+          src: ninjal
+        - ja: 「どうしたんですか」「ちょっと頭が痛いんです」
+          hl: 痛いんです
+          en: '"What''s the matter?" "I''ve got a bit of a headache."'
+          src: deck
     catch:
-      - ja: 来月から忙しくなる。会社が新しい企画を立ち上げたのだ。
-        hl: 立ち上げたのだ
-        en: I'm going to be busy from next month. You see, the company has launched a new project.
-        src: ninjal
-        q: What does the second sentence do?
-        ok: Explains why the speaker will be busy
-        no:
-          - Adds an unrelated piece of news | | のだ ties it to the first sentence.
-          - Guesses about the company | kamoshirenai | It states the reason.
       - ja: 今日は一日中うれしい気分でした。先生がレポートを褒めてくれたのです。
         hl: 褒めてくれたのです
         en: I was happy all day today. My teacher praised my report, you see.
         src: ninjal
-        q: Why the のです?
-        ok: It explains the happy mood
+        q: How do the two sentences fit together?
+        ok: The second says why they were happy
         no:
-          - It reports something someone said | sou-da-hear | It gives a reason.
-          - It's a polite command | | It explains.
+          - They're two separate bits of news | trap | のです ties the second sentence to the first as its reason.
+          - The second is something they've heard | sou-da-hear | That would be 褒めてくれたそうです.
       - ja: 「あのー、1時間以上前に注文したピザがまだ届いていないのですが……」
         hl: 届いていないのですが
         en: '"Um, the pizza I ordered over an hour ago still hasn''t arrived..."'
         src: ninjal
         q: What is the caller doing?
-        ok: Setting up the situation so the shop will help
+        ok: Leading up to asking for help
         no:
-          - Cancelling the order | | のですが sets up a request.
-          - Ordering another pizza | | It explains a problem.
+          - Just stating a fact about the order | trap | のですが sets up a request; they want the shop to act.
+          - Guessing the pizza might be lost | kamoshirenai | That would be 届かないかもしれない; they're explaining a problem.
       - ja: あいつは考え方が甘いのだ。世の中いつも自分の思い通りになると思っている。
         hl: 甘いのだ
         en: The thing is, he's naive. He thinks the world always goes his way.
         src: ninjal
         q: What is the speaker doing?
-        ok: Giving their explanation of the person's behaviour
+        ok: Explaining why he is how he is
         no:
-          - Saying he likes sweet things | | 考え方が甘い is a naive way of thinking.
-          - Hoping he will change | tai | It's an explanation.
+          - Guessing he might be naive | kamoshirenai | That would be 甘いのかもしれない; のだ states it.
+          - Reporting what others say of him | sou-da-hear | That would be 甘いそうだ.
+      - ja: あの頃は毎晩酒を飲んでいた。一人暮らしが寂しかったのだ。
+        hl: 寂しかったのだ
+        en: Back then I drank every night. Living alone was lonely, you see.
+        src: ninjal
+        q: What does the second sentence do?
+        ok: Gives the reason for the drinking
+        no:
+          - Adds a separate memory of that time | trap | のだ ties it to the drinking as its cause.
+          - Guesses at a reason, unsure | deshou | That would be 寂しかったのだろう; のだ on its own states it.
+      - ja: どうも着心地が悪いと思った。服が後ろ前逆だったのだ。
+        hl: 逆だったのだ
+        en: I thought it felt uncomfortable. I had my clothes on back to front!
+        src: ninjal
+        q: What has just happened?
+        ok: The speaker worked out the cause
+        no:
+          - Someone told them it was backwards | sou-da-hear | That would be 逆だったそうだ; のだ is their own discovery.
+          - They suspect it might be backwards | kamoshirenai | That would be 逆なのかもしれない; のだ is sure.
+      - ja: ああ、山小屋の夜はこんなに静かなのだ。
+        hl: 静かなのだ
+        en: Oh, so this is how quiet nights in a mountain hut are.
+        src: ninjal
+        q: What is the speaker expressing?
+        ok: Finding out how quiet it is
+        no:
+          - Telling someone the nights are quiet | trap | のだ here is the speaker's own discovery, not a report to others.
+          - Guessing the nights must be quiet | deshou | That would be 静かなのだろう; they're there, finding out.
+      - ja: 「その大きい荷物、どうしたの？」「実家から野菜が届いたんだ」
+        hl: どうしたの
+        en: '"What''s with that big bag?" "My parents sent me some vegetables."'
+        src: deck
+        q: What does the first speaker want?
+        ok: The story behind the bag
+        no:
+          - To know what was done to the bag | trap | の asks for the background to something seen, not what was done to it.
+          - To offer to carry the bag | te-ageru | That would be 持ってあげようか.
+      - ja: 「明日のパーティー、行かないんですか」「ええ、ちょっと用事があるんです」
+        hl: 用事があるんです
+        en: '"Aren''t you going to the party tomorrow?" "No, I''ve got something on."'
+        src: deck
+        q: What does the reply do?
+        ok: Gives a reason for not going
+        no:
+          - Just lists their plans for tomorrow | trap | んです makes it the reason, not a bare fact.
+          - Says they might be busy | kamoshirenai | That would be あるかもしれません; んです states it.
+    build:
+      - cue: (Explaining why you're late, politely) Sorry, the train was delayed.
+        before: すみません、電車が
+        answers: [遅れたんです]
+        also: [遅れたのです, 遅れてしまったんです, 遅れちゃったんです, 遅れたので, 遅れまして, 遅れて]
+        after: 。
+        why: んです offers the reason behind the situation, here being late.
+        note: のです is more formal. ので and まして leave the sentence hanging as a reason, which is natural when apologising. てしまった/ちゃった add regret.
+      - cue: (Seeing a friend's bandaged arm) What happened to your arm?
+        before: その腕、
+        answers: [どうしたの]
+        also: [どうしたんだ, どうしたんですか, どうしたんだよ, どうした]
+        after: ？
+        why: の asks for the story behind something you can see.
+        note: んですか is polite; んだ and どうした? on its own sound more masculine or blunt.
+      - cue: (On the phone to a restaurant, leading up to a request) I'd like to change my booking...
+        before: すみません、予約を
+        answers: [変更したいんですが]
+        also: [変更したいのですが, 変えたいんですが, 変えたいのですが, 変更したいんですけど, 変えたいんですけど, 変更したいのですけど, 変えたいのですけど]
+        after: ……。
+        why: んですが sets out your situation so the listener can help.
+        note: のですが is more formal; けど is more casual than が. 変える is the everyday word, 変更する a little more formal.

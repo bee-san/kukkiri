@@ -25,6 +25,18 @@ sets:
           - おいしいそう | sou-da-hear | Nobody has told you anything; it's in front of you.
         after: ！ 一つ食べてもいい？
         en: This cake looks delicious! Can I have one?
+      - before: シャツのボタンが
+        ok: 取れそうだ | sou-da-look | You can see it hanging loose.
+        no:
+          - 取れるそうだ | sou-da-hear | Nobody told you; you're looking at your own shirt.
+        after: 。縫っておこう。
+        en: This shirt button looks like it's about to come off. I'll sew it on.
+      - before: 兄からのメールによると、兄は来月アメリカに
+        ok: 行くそうだ | sou-da-hear | The email is the source; you're passing it on.
+        no:
+          - 行きそうだ | sou-da-look | You can't see next month's trip; you read about it.
+        after: 。
+        en: According to my brother's email, he's going to America next month.
 
   - id: ageru-kureru-morau
     title: てあげる, てくれる or てもらう
@@ -52,6 +64,20 @@ sets:
           - 直してあげた | te-ageru | That would mean I corrected the teacher's essay.
         after: 。
         en: I had my teacher correct my essay.
+      - before: 母が私の誕生日にケーキを
+        ok: 作ってくれた | te-kureru | Mum (が) did it for me.
+        no:
+          - 作ってあげた | te-ageru | あげる would send the favour away from me, but the cake is for me.
+          - 作ってもらった | te-morau | With もらう the doer takes に (母に作ってもらった).
+        after: 。
+        en: My mum made me a cake for my birthday.
+      - before: 道がわからなかったので、駅員さんに
+        ok: 教えてもらった | te-morau | I received the help; に marks the station attendant who gave it.
+        no:
+          - 教えてくれた | te-kureru | With くれる the attendant would take が.
+          - 教えてあげた | te-ageru | That would mean I showed the attendant the way.
+        after: 。
+        en: I didn't know the way, so I asked the station attendant and got directions.
 
   - id: you-ni-suru-vs-naru
     title: ようにする or ようになる
@@ -68,14 +94,29 @@ sets:
         ok: ようになった | you-ni-naru | An ability that came about over a year.
         no:
           - ようにした | you-ni-suru | You can't just decide to be able to speak.
+          - ようにしている | you-ni-suru | Being able to speak isn't an effort you keep up; it came about.
         after: 。
         en: After a year in Japan, I can speak a little Japanese now.
       - before: 赤ちゃんが歩ける
         ok: ようになった | you-ni-naru | The baby's new ability came about.
         no:
           - ようにした | you-ni-suru | The baby isn't making a policy.
+          - ようにしている | you-ni-suru | Walking became possible; the baby isn't making an ongoing effort.
         after: 。
         en: The baby has started to walk.
+      - before: 眼鏡をかけたら、黒板の字がよく見える
+        ok: ようになった | you-ni-naru | Seeing clearly came about with the glasses.
+        no:
+          - ようにした | you-ni-suru | Seeing isn't an effort you make; it's a change that happened.
+          - ようにしている | you-ni-suru | You don't keep up an effort to see; the glasses made the change.
+        after: 。
+        en: Since I started wearing glasses, I can see the board clearly.
+      - before: 忘れ物をしないように、前の晩にかばんを準備する
+        ok: ようにしている | you-ni-suru | A habit you keep up on purpose, for a reason.
+        no:
+          - ようになっている | you-ni-naru | なる is a change that came about; packing the night before is your own effort.
+        after: 。
+        en: So I don't forget things, I make a point of packing my bag the night before.
 
   - id: koto-ni-suru-vs-naru
     title: ことにする or ことになる
@@ -86,12 +127,14 @@ sets:
         ok: ことにする | koto-ni-suru | よし marks your own resolve, made right now.
         no:
           - ことになる | koto-ni-naru | なる is for decisions made by others or by circumstances; it can't carry よし.
+          - ことになっている | koto-ni-naru | That is a standing rule someone else set, not a resolve made right now.
         after: ！
         en: Right, I'm quitting smoking from today!
       - before: 会社の決定で、来年から東京に転勤する
         ok: ことになった | koto-ni-naru | 会社の決定で says the company decided.
         no:
           - ことにした | koto-ni-suru | The speaker didn't choose this.
+          - ことにしている | koto-ni-suru | That is a personal rule you keep, not a one-off transfer.
         after: 。
         en: The company has decided I'm being transferred to Tokyo next year.
       - before: この寮では、夜十時までに帰る
@@ -100,6 +143,18 @@ sets:
           - ことにしている | koto-ni-suru | That would be a personal rule, but this one is the dorm's.
         after: 。
         en: In this dorm, you have to be back by ten at night.
+      - before: 健康のために、毎朝ジョギングをする
+        ok: ことにしている | koto-ni-suru | A rule you set yourself, for your own health.
+        no:
+          - ことになっている | koto-ni-naru | That would be a rule set by someone else, like a school's or a company's.
+        after: 。
+        en: For my health, I've made it a rule to go jogging every morning.
+      - before: いろいろ考えたが、大学院には進まない
+        ok: ことにした | koto-ni-suru | いろいろ考えた says you weighed it up and chose.
+        no:
+          - ことになった | koto-ni-naru | なった would say it was settled for you, not chosen after thinking it over.
+        after: 。
+        en: I thought about it a lot, and I've decided not to go on to graduate school.
 
   - id: te-iru-vs-te-aru
     title: ている or てある
@@ -124,6 +179,19 @@ sets:
           - 開けている | te-iru | The window can't be doing the opening.
         after: 。空気を入れ替えるためだ。
         en: The window has been opened. It's to air the room.
+      - before: 風で窓が
+        ok: 開いている | te-iru | The window is just open; the wind did it, with no one's purpose.
+        no:
+          - 開けてある | te-aru | てある needs someone who opened it on purpose; the wind isn't someone.
+          - 開けている | te-iru | 開ける needs a doer opening something; the window can't open itself.
+        after: 。
+        en: The window is open because of the wind.
+      - before: 弟は部屋で音楽を
+        ok: 聞いている | te-iru | A person doing something right now.
+        no:
+          - 聞いてある | te-aru | てある is a result left on purpose; listening leaves nothing behind.
+        after: 。
+        en: My younger brother is listening to music in his room.
 
   - id: tara-to-nara
     title: たら, と or なら
@@ -150,11 +218,24 @@ sets:
           - 押すなら | nara | なら takes up someone's plan; this is how the machine behaves.
         after: 、お湯が出ます。
         en: Press this button and hot water comes out.
+      - before: 寿司を
+        ok: 食べるなら | nara | Advice about a plan to eat sushi.
+        no:
+          - 食べたら | tara | That would be once you've eaten, too late to pick the shop.
+          - 食べると | to-cond | と can't carry advice like 〜がいいよ.
+        after: 、駅前の店がいいよ。
+        en: If you're going to have sushi, the place in front of the station is good.
+      - before: 家に
+        ok: 帰ったら | tara | First you got home, then you found your mum there.
+        no:
+          - 帰るなら | nara | なら takes up a plan; this is what you found when you got home.
+        after: 、母が来ていた。
+        en: When I got home, my mum was there.
 
   - id: noni-vs-temo
     title: のに or ても
     members: [noni, temo]
-    rule: のに is about something that really happened, with frustration. ても is even if, often about what hasn't happened, or no matter how.
+    rule: のに is about something that really happened, with surprise or frustration. ても is even if, about what hasn't happened, or no matter how.
     items:
       - before: 明日雨が
         ok: 降っても | temo | Tomorrow hasn't happened; it's a what-if.
@@ -162,15 +243,27 @@ sets:
           - 降るのに | noni | のに is about something already true.
         after: 、試合はあります。
         en: Even if it rains tomorrow, the match is on.
-      - before: せっかく作
-        ok: ったのに | noni | のに can end a sentence as a complaint about what really happened.
+      - before: もう三月
+        ok: なのに | noni | It really is March, and the snow is a let-down.
         no:
-          - っても | temo | ても can't end a sentence on its own; it needs what follows.
-        after: 。
-        en: And after I went to all the trouble of making it...
+          - でも | temo | でも would be even if it were March; it is March.
+        after: 、まだ雪が降っている。
+        en: It's already March, and yet it's still snowing.
       - before: どんなに
         ok: '頑張っても | temo | どんなに goes with ても: no matter how.'
         no:
           - 頑張ったのに | noni | どんなに needs ても.
         after: 、一日では終わらない。
         en: No matter how hard you try, it won't be done in a day.
+      - before: たとえ親に
+        ok: '反対されても | temo | たとえ marks a what-if: even if they object.'
+        no:
+          - 反対されたのに | noni | のに needs something that really happened, and たとえ says it hasn't.
+        after: 、留学するつもりだ。
+        en: Even if my parents object, I intend to study abroad.
+      - before: 昨日は早く
+        ok: 寝たのに | noni | You really did go to bed early, and you're still sleepy.
+        no:
+          - 寝ても | temo | ても is even if; it can't report what actually happened last night.
+        after: 、今朝はまだ眠い。
+        en: I went to bed early last night, and yet I'm still sleepy this morning.
