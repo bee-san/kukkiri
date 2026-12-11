@@ -955,7 +955,7 @@ points:
         ok: Being able to pass
         no:
           - Because they've become able to pass | you-ni-naru | That would be 合格できるようになったので, a change.
-          - Because they've been told they must pass | nakereba-naranai | That would be 合格しなければならないから.
+          - Because passing is compulsory for them | nakereba-naranai | That would be 合格しなければならないから.
       - ja: 雨が降っても困らないように、かばんに傘を入れておいた。
         hl: 困らないように
         en: I put an umbrella in my bag so I'd be fine if it rained.
