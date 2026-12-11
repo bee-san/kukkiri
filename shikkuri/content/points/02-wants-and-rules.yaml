@@ -542,7 +542,7 @@ points:
           - If they'd better eat it | hou-ga-ii | That would be 食べたほうがいい？
       - ja: 先生「何を調べてもいいですから、残りの問題を全部やっておいてください。明日までの宿題です」
         hl: 調べてもいい
-        en: 'Teacher: "You can look up whatever you like, but do all the remaining questions. They''re homework for tomorrow."'
+        en: 'Teacher: "You can look up whatever you like, so do all the remaining questions. They''re homework for tomorrow."'
         src: ninjal
         q: What does the teacher say about looking things up?
         ok: Anything may be looked up

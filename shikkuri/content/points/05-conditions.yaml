@@ -8,7 +8,7 @@ points:
     stage: 2
     register: neutral
     meet:
-      idea: Once (or if) this happens, then the next thing. 〜たら？ suggests. When the main clause is past, it reports what you found.
+      idea: Once (or if) this happens, then the next thing. 〜たら？ suggests. With a past main clause, it reports what happened next or what you found.
       shape: Plain past (た) ＋ ら
       notes: 'The most general "if". Unlike と, it can take a request, plan or wish after it. The た is not past: 着いたら can be tomorrow.'
       english: when, once, if, why not...?
@@ -216,7 +216,7 @@ points:
     register: neutral
     requires: [tara]
     meet:
-      idea: 'Whenever A happens, B follows: natural results, directions, habits. When the main clause is past, it reports what you found.'
+      idea: 'Whenever A happens, B follows: natural results, directions, habits. With a one-off past event after it, it reports what happened next or what you found.'
       shape: Plain non-past ＋ と (な-adj / noun ＋ だと)
       notes: The second half can't be a request, wish, plan or advice.
       english: when(ever), if (always)
