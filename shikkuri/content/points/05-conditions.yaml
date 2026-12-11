@@ -551,7 +551,7 @@ points:
         en: '"My new part-time job doesn''t seem too hard." "If it''s not hard, put me forward for it too."'
         src: ninjal
         q: Why does the second speaker want to be put forward?
-        ok: The friend says it's easy
+        ok: The friend says it doesn't seem hard
         no:
           - They want the job, hard or not | temo | That would be 大変でも.
           - They'll ask once it's proved easy | tara | なら takes the friend's word now; they aren't waiting to find out.
