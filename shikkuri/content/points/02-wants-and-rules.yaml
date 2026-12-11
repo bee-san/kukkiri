@@ -46,10 +46,10 @@ points:
         en: '"To tell the truth, I didn''t want to break up with her, but..."'
         src: ninjal
         q: What does the speaker admit?
-        ok: He didn't want the break-up
+        ok: They didn't want the break-up
         no:
           - They never actually broke up | trap | たくなかった is about the wish, not whether it happened.
-          - He wasn't allowed to break up with her | te-wa-ikenai | That would be 別れちゃいけなかった.
+          - They weren't allowed to break up with her | te-wa-ikenai | That would be 別れちゃいけなかった.
       - ja: 娘がバレエを習いたがっているが、どうしようか。
         hl: 習いたがっている
         en: My daughter wants to learn ballet. What should we do?
@@ -64,19 +64,19 @@ points:
         en: '"Are you going to study in Canada?" "No. I''d like to study abroad, but I don''t have the time or the money, so I don''t think I can."'
         src: ninjal
         q: What about studying abroad?
-        ok: They'd love to, but can't
+        ok: They'd like to, but can't
         no:
-          - They're meant to, but can't | nakereba-naranai | That would be 留学しなければならない; たい is a wish.
+          - They have to, but can't | nakereba-naranai | That would be 留学しなければならない; たい is a wish.
           - They're allowed to, but can't | te-mo-ii | That would be 留学してもいいんですが.
       - ja: 田中さんは、子どもの頃、美容師になりたかったそうだ。
         hl: なりたかった
-        en: Apparently Mr Tanaka wanted to be a hairdresser when he was a child.
+        en: Apparently Tanaka wanted to be a hairdresser as a child.
         src: ninjal
-        q: What do we learn about Mr Tanaka as a child?
-        ok: Being a hairdresser was his dream
+        q: What do we learn about Tanaka as a child?
+        ok: Being a hairdresser was their dream
         no:
-          - He worked as a hairdresser | trap | たかった is a wish, not something he did.
-          - He looked like a future hairdresser | sou-da-look | That would be なりそうだった.
+          - They worked as a hairdresser | trap | たかった is a wish, not something they did.
+          - They looked like a future hairdresser | sou-da-look | That would be なりそうだった.
       - ja: 夫は会社のことを話したがらないので、私も聞かないことにしている。
         hl: 話したがらない
         en: My husband doesn't like talking about work, so I make a point of not asking.
@@ -99,20 +99,20 @@ points:
         hl: 食べたくない
         en: I keep telling Mum I don't want anything sweet, but she's bought sweets again.
         src: ninjal
-        q: What has the speaker been telling her mum?
-        ok: She doesn't want sweet things
+        q: What has the speaker been telling their mum?
+        ok: They don't want sweet things
         no:
-          - She isn't allowed sweet things | te-wa-ikenai | That would be 食べちゃいけないって.
-          - She never eats sweet things | trap | That would be 食べないって.
+          - They aren't allowed sweet things | te-wa-ikenai | That would be 食べちゃいけないって.
+          - They never eat sweet things | trap | That would be 食べないって.
       - ja: 「夏休みはどうするんですか」「家族が北海道に行きたがっているんで、行ってくるよ。佐藤さんはどうするの？」
         hl: 行きたがっている
         en: '"What are you doing over the summer holidays?" "My family are keen to go to Hokkaido, so I''m off there. What about you, Sato?"'
         src: ninjal
         q: Why is the speaker going to Hokkaido?
-        ok: His family are keen to go
+        ok: Their family are keen to go
         no:
-          - His family are already there | te-iru | That would be 行っている; here ている is part of たがっている (keen to).
-          - He's keen to go himself | trap | たがる is someone else's wish; here the family's.
+          - Their family are already there | te-iru | That would be 行っている; here ている is part of たがっている (keen to).
+          - They're keen to go themselves | trap | たがる is someone else's wish; here the family's.
       - ja: このアルバイト、全然大変じゃないのに、どうしてみんなやりたがらないのかな。
         hl: やりたがらない
         en: This part-time job isn't hard at all, so why is nobody keen to do it?
@@ -124,22 +124,22 @@ points:
           - Nobody is able to do the job | trap | That would be できない; たがらない is not wanting to.
       - ja: この子は鉄道マニアで、鉄道のこととなるとどんなことでも知りたがる。
         hl: 知りたがる
-        en: This kid is mad about trains. When it comes to railways, he wants to know absolutely everything.
+        en: This kid is mad about trains. When it comes to railways, they want to know absolutely everything.
         src: ninjal
         q: What is the child like about railways?
-        ok: He's eager to know it all
+        ok: They're eager to know it all
         no:
-          - He already knows it all | te-iru | That would be 知っている; たがる is wanting to know.
-          - He's expected to know it all | nakereba-naranai | That would be 知らなければならない.
+          - They already know it all | te-iru | That would be 知っている; たがる is wanting to know.
+          - They have to know it all | nakereba-naranai | That would be 知らなければならない.
       - ja: 「晩ご飯、何食べたい？」「さっぱりした物っていうか脂っこくない物っていうか、何か胃に優しそうなものがいいな」
         hl: 何食べたい
         en: '"What do you fancy for dinner?" "Something light... I mean, not greasy. Something easy on the stomach."'
         src: ninjal
         q: What is the first speaker asking?
-        ok: What the other fancies
+        ok: What the listener would like
         no:
-          - What the other is supposed to eat | nakereba-naranai | That would be 何食べなきゃいけない？
-          - What the other has eaten | trap | That would be 何食べた？
+          - What the listener has to eat | nakereba-naranai | That would be 何食べなきゃいけない？
+          - What the listener has eaten | trap | That would be 何食べた？
       - ja: 先生「卒業後はどうするつもりですか」学生「国へ帰って就職したいと思っています」
         hl: 就職したい
         en: 'Teacher: "What are you planning to do after you graduate?" Student: "I''m hoping to go home and find a job."'
@@ -272,7 +272,7 @@ points:
         ok: Whether the form is required
         no:
           - Whether they may hand the form in | te-mo-ii | That would be 出してもいいですか.
-          - Whether handing it in is not allowed | te-wa-ikenai | That would be 出してはいけませんか.
+          - Whether handing it in is forbidden | te-wa-ikenai | That would be 出してはいけませんか.
       - ja: しまった！ 塩を入れる前に砂糖を入れないといけなかったんだ。
         hl: 入れないといけなかった
         en: Oh no! I was supposed to put the sugar in before the salt.
@@ -403,7 +403,7 @@ points:
     register: neutral
     requires: [nakereba-naranai]
     twins:
-      te-wa-ikenai: てもいい gives permission; てはいけない takes it away.
+      te-wa-ikenai: てもいい allows it; てはいけない forbids it.
     meet:
       idea: You may do it.
       shape: Vて ＋ もいい (adj くてもいい, noun でもいい)
@@ -599,7 +599,7 @@ points:
     requires: [te-mo-ii]
     meet:
       idea: You must not.
-      shape: Vて ＋ はいけない (casual ちゃいけない, ちゃだめ)
+      shape: Vて ＋ はいけない (adj くてはいけない, noun ではいけない; casual ちゃいけない, ちゃだめ)
       notes: てはならない means the same but is formal, mostly written (rules, laws, warnings).
       english: must not, may not
       misleads: Only "mustn't", never "don't have to" (なくてもいい).
@@ -657,7 +657,7 @@ points:
         ok: That they mustn't fail
         no:
           - That failing is fine | te-mo-ii | That would be 失敗してもいい.
-          - That they're bound to fail | te-shimau | That would be 失敗しちゃう.
+          - That they'll end up failing | te-shimau | That would be 失敗しちゃう.
       - ja: 部長「書類にこんなに誤字が多くちゃいけないね。もっとよく確認して」
         hl: 多くちゃいけない
         en: 'Manager: "You can''t have this many typos in a document. Check it more carefully."'
@@ -796,9 +796,9 @@ points:
     meet:
       idea: 'Advice: better to do it (or not).'
       shape: Vた ＋ ほうがいい; Vない ＋ ほうがいい
-      notes: The た is not past.
+      notes: The た is not past. With a noun or adjective it states a preference (黒のほうがいい).
       english: had better, should
-      misleads: Not a threat like English "you'd better" can be; just advice. Said flatly to a superior it sounds pushy; soften with と思います.
+      misleads: 'Firm advice, never a threat ("You''d better pay up!"). Said flatly to a superior it sounds pushy; soften with と思います.'
       examples:
         - ja: 「体に悪いから、あまりお酒を飲みすぎないほうがいいよ」
           hl: 飲みすぎないほうがいい
@@ -924,7 +924,7 @@ points:
         q: What does the speaker say about taking flowers?
         ok: Better not to
         no:
-          - His hospital bans them | te-wa-ikenai | The speaker only says some places do.
+          - The manager's hospital bans them | te-wa-ikenai | The speaker only says some places do.
           - The plan to take them was dropped | trap | The た in ほうがいい is not past.
       - ja: 「旅行カバン、ある？ あまり大型じゃない方がいいんだけど」
         hl: 大型じゃない方がいい
@@ -958,7 +958,7 @@ points:
         close:
           - 飲んではいけない | A rule, stronger than advice.
         after: 。
-        why: 'Advice not to: ない-form, not た-form.'
+        why: 'Advice not to: ない-form ＋ ほうがいい, never なかった.'
       - cue: (to a customer) You should book in advance.
         before: 前もって
         answers: [予約したほうがいい]
@@ -1011,10 +1011,10 @@ points:
         en: '"Sis, let me use the computer." "OK, but don''t delete my data."'
         src: ninjal
         q: What is the sister's condition?
-        ok: Her data is left alone
+        ok: Don't delete her data
         no:
-          - Her data is cleared out first | te-oku | That would be 消しておいて.
-          - Her data may be deleted | te-mo-ii | That would be 消してもいい.
+          - Delete her data first | te-oku | That would be 消しておいて.
+          - Deleting her data is fine | te-mo-ii | That would be 消してもいい.
       - ja: 「あれ、髪、切ったんだね」「うーん。美容院の人にはあんまり短くしないでって言ったんだけどね」
         hl: 短くしないで
         en: '"Oh, you''ve had your hair cut." "Hmm. I did tell the hairdresser not to make it too short, though."'
@@ -1023,7 +1023,7 @@ points:
         ok: It's shorter than they asked for
         no:
           - It's as short as they wanted | trap | They asked for it not to be too short; んだけど says it came out short anyway.
-          - They went without a short cut | trap | ないでって言った reports a request, not "without".
+          - They didn't have it cut short | trap | ないでって言った reports a request, not "without".
       - ja: 先輩「ちょっと寒気がする」後輩「大丈夫ですか。風邪、ひかないでくださいね」
         hl: ひかないでください
         en: 'Senior: "I feel a bit shivery." Junior: "Are you all right? Don''t go catching a cold."'
@@ -1056,10 +1056,10 @@ points:
         en: '"I can''t get this bookcase together." "You should just follow the steps in the instructions. You''re trying to build it without looking at anything..."'
         src: ninjal
         q: What is the second speaker's complaint?
-        ok: The other is building it without the instructions
+        ok: You're building it without looking
         no:
-          - The other is reading while building | nagara | That would be 見ながら.
-          - The other was told not to look at them | trap | ないで joins on to 作ろうとする; building without looking.
+          - You're reading as you build | nagara | That would be 見ながら.
+          - You were told not to look | trap | ないで joins on to 作ろうとする; building without looking.
       - ja: 迷ったが、結局ラーメンは大盛りにはしないで、普通のにした。
         hl: 大盛りにはしないで
         en: I couldn't decide, but in the end I had a regular ramen instead of a large one.
@@ -1107,7 +1107,7 @@ points:
           - It got binned by mistake | te-shimau | That would be 捨ててしまった.
       - ja: 朝まで寝ないでずっとゲームをやっていた。
         hl: 寝ないで
-        en: I stayed up all night playing games without any sleep.
+        en: I played games all night long without going to sleep.
         src: ninjal
         q: How did the speaker spend the night?
         ok: Gaming, with no sleep
@@ -1134,12 +1134,12 @@ points:
           - Rest here, as going out is not allowed | te-wa-ikenai | That would be 出かけてはいけない; it's the guest's own choice.
       - ja: 佐藤氏は、誰も真剣に聞いていないことに気づかないで、話し続けた。
         hl: 気づかないで
-        en: Mr Sato carried on talking without noticing that nobody was really listening.
+        en: Sato carried on talking without noticing that nobody was really listening.
         src: ninjal
-        q: What did Mr Sato do?
+        q: What did Sato do?
         ok: Talked on, unaware
         no:
-          - Talked on, though he'd noticed | temo | That would be 気づいても.
+          - Talked on, though they'd noticed | temo | That would be 気づいても.
           - Noticed, then talked on | trap | That would be 気づいて; ないで means he didn't notice.
     build:
       - cue: (a sign) Please don't park here.
