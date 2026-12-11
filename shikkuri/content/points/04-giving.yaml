@@ -372,7 +372,7 @@ points:
       - cue: (Casually, to a friend) Could you wait a moment?
         before: ちょっと
         answers: [待ってくれる]
-        also: [待ってくれない, 待ってもらえる, 待ってもらえない]
+        also: [待ってくれない, 待ってもらえる, 待ってもらえない, 待っててくれる, 待っててくれない]
         close:
           - 待って | Fine, but blunter; くれる？ asks it as a favour.
           - 待ってくれますか | Right grammar, but the cue asks for casual.

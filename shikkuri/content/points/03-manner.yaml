@@ -162,7 +162,7 @@ points:
       - cue: This coffee is too hot to drink.
         before: このコーヒーは
         answers: [熱すぎて]
-        also: [熱過ぎて, 熱すぎるから, 熱すぎるので, 熱過ぎるから, 熱過ぎるので]
+        also: [熱過ぎて, 熱すぎるから, 熱すぎるので, 熱過ぎるから, 熱過ぎるので, あつすぎて, あつすぎるから, あつすぎるので]
         close:
           - 熱くて | Just "hot", not too hot.
         after: 飲めない。
@@ -199,7 +199,7 @@ points:
       - cue: I slept too much yesterday, so I've got a headache. (casual)
         before: 昨日
         answers: [寝すぎて]
-        also: [寝過ぎて, 寝すぎたから, 寝過ぎたから, 寝すぎたので, 寝過ぎたので, 寝すぎちゃって, 寝すぎたせいで]
+        also: [寝過ぎて, 寝すぎたから, 寝過ぎたから, 寝すぎたので, 寝過ぎたので, 寝すぎちゃって, 寝すぎたせいで, 寝すぎちゃったから, 寝過ぎちゃって]
         after: 頭が痛い。
         why: 寝 ＋ すぎる; the て-form gives the reason.
 
@@ -583,7 +583,7 @@ points:
       - cue: This is a bit hard to say, but… (casual)
         before: ちょっと
         answers: [言いにくい]
-        also: [言いづらい]
+        also: [言いづらい, 話しにくい, 話しづらい]
         after: んだけど……
         why: 言い ＋ にくい; 言いにくいんだけど is a set way to lead into something awkward.
       - cue: My new phone was hard to use at first. (polite)
@@ -1150,7 +1150,7 @@ points:
       - cue: I went to school without eating breakfast.
         before: 朝ご飯を
         answers: [食べずに]
-        also: [食べないで]
+        also: [食べないで, 食べず]
         after: 学校へ行った。
         why: ない-form minus ない ＋ ずに.
         note: ないで means the same, more spoken.
@@ -1163,18 +1163,18 @@ points:
       - cue: I passed without studying at all.
         before: 全然
         answers: [勉強せずに]
-        also: [勉強しないで]
+        also: [勉強しないで, 勉強せず]
         after: 合格した。
         why: する becomes せずに.
       - cue: Please wait here without going anywhere. (polite)
         before: どこにも
         answers: [行かずに]
-        also: [行かないで]
+        also: [行かないで, 行かず]
         after: 、ここで待っていてください。
         why: 行か ＋ ずに.
       - cue: I came by bike instead of taking the bus. (casual)
         before: バスに
         answers: [乗らずに]
-        also: [乗らないで, 乗る代わりに]
+        also: [乗らないで, 乗る代わりに, 乗らず]
         after: 自転車で来た。
         why: ずに can mean "instead of".
