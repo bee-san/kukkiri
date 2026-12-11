@@ -846,7 +846,7 @@ points:
         q: Why tear it small?
         ok: To make it easy to eat
         no:
-          - Because lettuce tears easily | yasui | That would be ちぎりやすいから; ように gives the aim.
+          - Because it's easy to eat | yasui | That would be 食べやすいから; ように gives the aim.
           - In the way it is usually eaten | trap | ように here is "so that", not "like".
       - ja: 発表会の曲はとても難しかったので、間違えずに弾けるように、何度も練習した。
         hl: 弾けるように
@@ -900,7 +900,7 @@ points:
         q: Why do the schools hold drills?
         ok: To be ready for any disaster
         no:
-          - To train only after a disaster has struck | tara | That would be 災害が起こったら訓練をする; いつ…ても means whenever one strikes.
+          - To train only after a disaster has struck | tara | That would be 災害が起こったら訓練をする; いつ…ても means no matter when one strikes, so the drills come first.
           - Because the schools are already perfectly safe | trap | 大丈夫なように is a goal, not a present fact.
       - ja: 下に厚手のセーターを着てもきつくないように、ゆとりのあるサイズのコートを選びました。
         hl: きつくないように

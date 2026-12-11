@@ -960,7 +960,7 @@ points:
         ok: If finishing today would be best
         no:
           - If finishing today is all right | te-mo-ii | That would be 完成させてもいいですか.
-          - If it was finished today | trap | The た before ほうがいい is not past; this is advice.
+          - If it was finished today | trap | The た before ほうがいい is not past; they're asking for advice.
       - ja: 「入院している部長のお見舞い、花やなんかはやめたほうがいいよ。最近は持ち込み禁止のところもあるみたいだし」
         hl: やめたほうがいい
         en: '"When you visit the manager in hospital, better not take flowers or anything like that. Apparently some places don''t allow them now."'

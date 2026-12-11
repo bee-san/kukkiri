@@ -924,7 +924,7 @@ points:
         ok: Take a look and find out what's wrong
         no:
           - Check the dog over now, ready for a later visit | te-oku | That would be 診ておきましょう; みましょう is a look to find out.
-          - Ask the owner to keep an eye on the dog at home | te-morau | That would be おうちで様子を見てもらいましょう; 診てみましょう is the vet offering to look.
+          - Get another vet to examine the dog | te-morau | That would be ほかの先生に診てもらいましょう; 診てみましょう is the vet offering to look.
       - ja: 「部長、企画書を書いてみましたので、ご覧いただけますか」
         hl: 書いてみました
         en: '"I''ve had a go at writing the proposal. Could you take a look?"'

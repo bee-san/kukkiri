@@ -931,7 +931,7 @@ points:
         q: What is the speaker reacting to?
         ok: Thin clothes on a really cold day
         no:
-          - Thin clothes in case it turns cold later | tara | That would be 寒くなったら; のに means it's already cold now.
+          - Thin clothes if it turns cold later | tara | That would be 寒くなったら; のに means it's already cold now.
           - Thin clothes even if it gets cold | temo | That would be 寒くても.
       - ja: この料理は簡単なのに、とても豪華に見えます。
         hl: 簡単なのに
