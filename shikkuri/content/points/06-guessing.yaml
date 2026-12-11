@@ -1540,10 +1540,8 @@ points:
       - cue: That's probably not his umbrella. His is black.
         before: それは彼の傘
         answers: [じゃないでしょう]
-        also: [ではないでしょう, じゃないだろう, ではないだろう, じゃないでしょうね, ではないでしょうね, じゃないだろうね, じゃないと思う, ではないと思う]
+        also: [ではないでしょう, じゃないだろう, ではないだろう, じゃないでしょうね, ではないでしょうね, じゃないだろうね, じゃないと思う, ではないと思う, じゃないと思います, ではないと思います]
         close:
-          - じゃないと思います | Polite ending clashes with the casual 彼のは黒いから.
-          - ではないと思います | Polite ending clashes with the casual 彼のは黒いから.
           - 'じゃないかもしれない | Might not be: less sure.'
           - 'じゃないはずだ | Shouldn''t be: reckoned, surer.'
           - 'じゃないに違いない | Surely isn''t: a conviction.'
