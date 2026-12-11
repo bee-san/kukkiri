@@ -77,7 +77,8 @@ class Sentences:
         return {"w": found} if found else {}
 
     def segs(self, src: str, ja: str) -> Segments:
-        if src == "deck":
+        # readings.json also holds hand-corrected furigana for a quoted sentence, which wins over the source's.
+        if src == "deck" or ja in self.readings:
             return self.readings[ja]
         found = self.corpus.sentence(src, ja)
         assert found is not None, ja
