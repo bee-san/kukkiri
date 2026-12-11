@@ -8,11 +8,11 @@ points:
     stage: 1
     register: neutral
     meet:
-      idea: The action is going on now, or its result is still in place, or it happens again and again as a habit or job.
-      shape: Verb て-form ＋ いる (casual speech drops the い, 食べてる)
-      notes: With verbs of change like 結婚する, 来る, 知る, 住む or 死ぬ it means the result is still in place (結婚している = is married). Some verbs, like 似る (resemble), are almost always used this way. It can also put a past event on record (3回負けている = has lost three times), and ていない often means "haven't (yet, lately)".
-      english: is doing; has been doing; (habitually) does; is (married), has (come)
-      misleads: '"Is doing" is wrong for verbs of change. 結婚している is "is married", not "is getting married"; 来ている is "has come, is here", not "is coming"; 知っている is "knows"; 死んでいる is "is dead", not "is dying".'
+      idea: Going on now, a result still in place, or a habit or job.
+      shape: Vて ＋ いる
+      notes: 'With change verbs (結婚する, 来る, 知る, 住む, 死ぬ) it is the result: 結婚している = is married. It can also record a past event (3回負けている = has lost three times).'
+      english: is doing, has been doing, does (as a habit), is married
+      misleads: 'With change verbs it isn''t "is doing": 来ている = has come, 死んでいる = is dead.'
       examples:
         - ja: この飛行機は今、富士山の上空を飛んでいます。
           hl: 飛んでいます
@@ -30,7 +30,7 @@ points:
         q: What is the brother's situation?
         ok: Teaching maths is his job
         no:
-          - He is giving a maths lesson right now | trap | With a job, ている means the role he has, not one lesson.
+          - He is giving a maths lesson right now | trap | With a job, ている is the role, not one lesson.
           - He is training to become a maths teacher | trap | ている with a job means he already does it.
       - ja: 電話が鳴った。国の母からだった。ちょうど母のことを考えていたので、その偶然に驚いた。
         hl: 考えていた
@@ -40,7 +40,7 @@ points:
         ok: Mum rang while the speaker was thinking of her
         no:
           - Mum rang just as the speaker decided to ring her | trap | 考えていた is thinking going on, not a decision.
-          - Mum rang, and the speaker always thinks of her anyway | trap | ちょうど ties it to that moment; it isn't a habit here.
+          - Mum rang, and the speaker always thinks of her anyway | trap | ちょうど ties it to that moment, not a habit.
       - ja: 「おばあさんはどこ？」「あそこです。あの着物を着ているのが祖母です」
         hl: 着ている
         en: '"Where''s your grandmother?" "Over there. The one in the kimono is my grandmother."'
@@ -48,7 +48,7 @@ points:
         q: How can you spot the grandmother?
         ok: She has a kimono on
         no:
-          - She is in the middle of putting a kimono on | trap | With 着る, ている is the result, wearing it, not the putting on.
+          - She is in the middle of putting a kimono on | trap | With 着る, ている is wearing it.
           - She is about to change into a kimono | trap | ている is never "about to".
       - ja: あれ、ちゃんと電気を消して出たのに、うちの部屋の電気がついている。
         hl: ついている
@@ -57,7 +57,7 @@ points:
         q: What does the speaker find when they get back?
         ok: The light is on
         no:
-          - The light is coming on as they watch | trap | つく is a change; ついている is the result, the light being on.
+          - 'The light is coming on as they watch | trap | ついている is the result: the light is on.'
           - Someone has put the light on for them on purpose | te-aru | That would be つけてある.
       - ja: 玄関に500円玉が落ちていた。誰のかな？
         hl: 落ちていた
@@ -84,7 +84,7 @@ points:
         q: What does the speaker say about vitamin pills?
         ok: They take them as a regular thing
         no:
-          - They have taken them at some point before | trap | That would be 飲んだことがある; ている here is a habit that is still going on.
+          - They have taken them at some point before | trap | That would be 飲んだことがある; this is a habit.
           - They tried one once to see | te-miru | That would be 飲んでみた.
       - ja: 「誰も見ていないなら、テレビは消しましょうか」
         hl: 見ていない
@@ -120,7 +120,7 @@ points:
         q: What does the speaker say about measles?
         ok: They had it once, as a child
         no:
-          - They have had it ever since they were three | trap | Here ている puts a past event on record; it isn't a lasting illness.
+          - They have had it ever since they were three | trap | ている records a past event, not a lasting illness.
           - They are ill with it at the moment | trap | ている here records the past illness, not one going on now.
       - ja: 「明日の試合、楽しみだね。原選手は今までこの相手には3回負けているんだけど、明日は勝ってほしいね」
         hl: 負けている
@@ -148,7 +148,7 @@ points:
         ok: In Japan, having landed
         no:
           - In the air, on the way to Japan | trap | 着く is arriving; 着いている is having arrived.
-          - At the airport, just setting off | trap | 着いている puts them at the end of the trip, not the start.
+          - At the airport, just setting off | trap | 着いている is the end of the trip.
       - ja: あの店は先週からずっとシャッターが閉まっています。どうしたんでしょう。
         hl: 閉まっています
         en: That shop has had its shutters down since last week. I wonder what's happened.
@@ -157,7 +157,7 @@ points:
         ok: Its shutters have stayed down
         no:
           - Its shutters keep going up and down | trap | 閉まっている is the shut state, not closing again and again.
-          - Its shutters are coming down for good | trap | 閉まる is a change; ている is the result, shut, not the closing.
+          - Its shutters are coming down for good | trap | ている is the result, shut, not the closing.
       - ja: 弟は父に声が似ていて、電話だと間違えそうになる。
         hl: 似ていて
         en: My younger brother sounds just like my father, so on the phone I nearly mix them up.
@@ -191,40 +191,36 @@ points:
         answers: [結婚しています]
         also: [結婚している, 結婚してる, 結婚してます]
         close:
-          - 結婚します | That says she is going to get married, not that she is married.
+          - 結婚します | Will get married, not is married.
         after: 。
-        why: With 結婚する, ている is the result still in place, being married.
-        note: してる and してます drop the い, as casual speech does.
+        why: 'With 結婚する, ている is the result: being married.'
       - cue: The kids are playing in the park right now. (casual)
         before: 子どもたちは今、公園で
         answers: [遊んでる]
         also: [遊んでいる, 遊んでいます, 遊んでます, 遊んでるよ]
         after: 。
-        why: ている for an action going on now.
-        note: 遊んでる is the casual short form; 遊んでいます is polite.
+        why: 'ている: going on now.'
       - cue: Do you know Mr Tanaka's email address? (polite)
         before: 田中さんのメールアドレスを
         answers: [知っていますか]
         also: [知ってますか, 知ってる, 知っている, 知ってる？, 知っていますか？, ご存じですか, ご存知ですか]
         after: 。
-        why: Knowing is always 知っている; the plain 知る is the moment of finding out.
-        note: 知ってる is the casual way to ask; 知ってますか drops the い; ご存じですか is the very polite way to ask someone senior.
+        why: Knowing is always 知っている; 知る is finding out.
+        note: ご存じですか is very polite.
       - cue: It's been raining since this morning. (polite)
         before: 朝から雨が
         answers: [降っています]
         also: [降っている, 降ってる, 降ってます, 降っていますね, 降ってますね, 降ってるね]
         after: 。
-        why: Rain that started this morning and is still falling is ている; English "has been raining" is ている too.
-        note: 降ってる and 降ってます drop the い; ね asks the listener to agree.
+        why: 'Started this morning and still falling: ている.'
       - cue: My father works at a hospital. (polite)
         before: 父は病院で
         answers: [働いています]
         also: [働いている, 働いてる, 働いてます]
         close:
-          - 働きます | The plain form sounds like a plan ("will work"), not his job.
+          - 働きます | Sounds like a plan, not his job.
         after: 。
-        why: A job you have is ongoing, so ている, even when he isn't at work right now.
-        note: 働いてる and 働いてます drop the い; 働いている is the plain written form.
+        why: A job is ongoing, so ている.
 
   - id: te-aru
     title: てある
@@ -236,9 +232,9 @@ points:
     twins:
       te-iru: Both describe a state. てある says someone did it on purpose and the result was left there.
     meet:
-      idea: Someone did this on purpose, and the result is still there, ready.
-      shape: Transitive verb て-form ＋ ある (the thing is marked with が or は)
-      notes: The doer is usually not mentioned. Compare 窓が開いている (the window is open) and 窓が開けてある (someone has opened the window, on purpose). With を (チケットを買ってある) the speaker is usually the one who did it.
+      idea: Someone did it on purpose, and the result is still there.
+      shape: Transitive Vて ＋ ある (thing ＋ が/は)
+      notes: Compare 窓が開いている (is open) and 窓が開けてある (someone has opened it).
       english: has been done (and left that way)
       examples:
         - ja: 「寒いから、窓、閉めませんか」「あ、換気しようと思って、開けてあったんですが、もう大丈夫ですね」
@@ -356,7 +352,7 @@ points:
         q: What does the speaker notice?
         ok: Someone has switched the light off
         no:
-          - The light has gone off by itself | te-iru | That would be 消えている, which says nothing about anyone switching it off.
+          - The light has gone off by itself | te-iru | That would be 消えている, with no one switching it off.
           - Someone is switching the light off now | te-iru | That would be 消している.
       - ja: 「この本、大事なところに線が引いてあるね」
         hl: 引いてある
@@ -386,53 +382,49 @@ points:
           - Staff in the middle of folding towels | te-iru | That would be たたんでいた, the folding going on.
           - A pile of towels waiting to be folded | trap | てあった says the folding is done; the towels were already folded.
     build:
-      - cue: The windows have been opened (on purpose, by someone).
+      - cue: 'The windows have been opened (by someone, on purpose).'
         before: 窓が
         answers: [開けてあります]
         also: [開けてある, 開けてあるよ, 開けてありますよ]
         close:
-          - 開いています | 開いている just says the windows are open, not that someone opened them on purpose.
-          - 開いている | 開いている just says the windows are open, not that someone opened them on purpose.
-          - 開いてる | 開いてる just says the windows are open, not that someone opened them on purpose.
+          - 開いています | Just says they are open.
+          - 開いている | Just says they are open.
+          - 開いてる | Just says they are open.
         after: 。
-        why: Transitive 開ける ＋ ある shows the result of someone's action, left in place.
-        note: 開けてある is the plain form.
+        why: 'Transitive 開ける ＋ ある: someone''s action, left in place.'
       - cue: Your name is written on the back of the card. (casual)
         before: カードの裏に名前が
         answers: [書いてある]
         also: [書いてあるよ, 書いてあります, 書いてありますよ]
         after: 。
-        why: Writing is done and left there to read, so 書いてある.
-        note: 書いてあります is the polite form.
+        why: Written and left there, so 書いてある.
       - cue: I've already bought the tickets, so they're ready. (polite)
         before: チケットはもう
         answers: [買ってあります]
         also: [買ってある, 買ってあるよ, 買ってありますよ]
         close:
-          - 買っておきました | ておく tells what you did ahead of time; てある, which the cue asks for, says the tickets are there and ready.
-          - 買っておいた | ておく tells what you did ahead of time; てある says the tickets are there and ready.
-          - 買っといた | とく (ておく) tells what you did ahead of time; てある says the tickets are there and ready.
+          - 買っておきました | ておく is what you did ahead; てある says they are ready.
+          - 買っておいた | ておく is what you did ahead; てある says they are ready.
+          - 買っといた | とく is what you did ahead; てある says they are ready.
         after: 。
-        why: てある reports the result in place, ready to use.
-        note: The plain form is for friends.
+        why: 'てある: the result is in place, ready.'
       - cue: The plates have already been set out on the table for dinner. (casual)
         before: テーブルにもう晩ご飯のお皿が
         answers: [並べてある]
         also: [並べてあるよ, 並べてあります, 並べてありますよ, 出してある, 出してあるよ, 出してあります, 置いてある, 置いてあるよ, 置いてあります]
         close:
-          - 並んでいる | 並んでいる just says the plates are in a row, not that someone set them out.
+          - 並んでいる | Just says the plates are in a row.
         after: 。
-        why: Someone set the plates out on purpose and they are ready, so transitive 並べる ＋ ある.
-        note: 並べてあります is polite; 出してある (put out) and 置いてある (put there) mean the same here.
+        why: 'Set out on purpose and ready: 並べる ＋ ある.'
+        note: 出してある and 置いてある also work.
       - cue: The car's been parked in front of the house. (polite)
         before: 車は家の前に
         answers: [止めてあります]
         also: [停めてあります, 止めてある, 停めてある, 止めてありますよ, 停めてありますよ, 置いてあります, 置いてある]
         close:
-          - 止まっています | 止まっている just says the car is standing there, not that someone parked it there.
+          - 止まっています | Just says the car is standing there.
         after: 。
-        why: Someone parked it there and left it, so transitive 止める ＋ ある.
-        note: 停める is another way to write 止める for parking; 止めてある is the plain form; 置いてある (left there) is the everyday spoken alternative.
+        why: 'Parked and left there: 止める ＋ ある.'
 
   - id: te-shimau
     title: てしまう ・ ちゃう
@@ -442,11 +434,11 @@ points:
     register: neutral
     requires: [te-iru]
     meet:
-      idea: The action is done completely, often with regret that it happened or relief that it is out of the way.
-      shape: Verb て-form ＋ しまう. Casual speech shortens it to ちゃう (でしまう → じゃう).
-      notes: Context tells regret from completion. 忘れてしまった is almost always regret; 書いてしまった can be either. In the non-past it can warn of what will happen (遅れちゃう = we'll end up late).
-      english: end up doing; go and do; get it done
-      misleads: English "have done" is usually just た. てしまう adds that it is over and done with, often with regret, and isn't needed for every past action.
+      idea: Done completely, often with regret, or relief that it's over.
+      shape: Vて ＋ しまう (casual ちゃう / じゃう)
+      notes: 'Context tells regret from completion. In the non-past it can warn: 遅れちゃう = we''ll end up late.'
+      english: end up doing, go and do, get it done
+      misleads: 'Not every "have done": plain た is usual. てしまう adds over and done with, often with regret.'
       examples:
         - ja: 新しいシャツにコーヒーをこぼしてしまった。
           hl: こぼしてしまった
@@ -500,7 +492,7 @@ points:
         q: Why did the student look bored?
         ok: They had already finished every answer
         no:
-          - They had written wrong answers by mistake and given up | trap | Here てしまう is getting it all done, not a slip.
+          - They had written wrong answers by mistake and given up | trap | Here てしまう is getting it all done.
           - They had tried a few answers and stopped | te-miru | That would be 書いてみて.
       - ja: 先に段取りを決めてしまえば、あとの作業は楽だ。
         hl: 決めてしまえば
@@ -590,37 +582,32 @@ points:
         also: [忘れちゃった, 忘れてしまいました, 忘れちゃいました, 置き忘れてしまった, 置き忘れちゃった]
         after: 。
         why: てしまう carries the regret.
-        note: ちゃった is the casual way to say it; てしまいました is the polite one.
       - cue: Let's get the dishes washed before the film starts.
         before: 映画が始まる前に、お皿を
         answers: [洗ってしまおう]
         also: [洗っちゃおう, 洗ってしまいましょう, 洗っちゃいましょう]
         close:
-          - 洗っておこう | ておく is washing them ahead for later, not getting the chore out of the way.
+          - 洗っておこう | ておく is preparing for later, not getting it out of the way.
         after: 。
-        why: てしまう for getting a job completely done.
-        note: ちゃおう is casual; しまいましょう is polite.
+        why: 'てしまう: getting a job completely done.'
       - cue: Sorry, I drank your juice. (casual, admitting it)
         before: ごめん、君のジュース、
         answers: [飲んじゃった]
         also: [飲んでしまった, 飲んじゃいました, 飲んでしまいました]
         after: 。
-        why: 飲む has the て-form 飲んで, so しまう becomes じゃう in casual speech.
-        note: 飲んでしまった is the full form; the ました forms are polite.
-      - cue: I've already got all my homework done and out of the way. (casual)
+        why: 飲んで, so しまう becomes じゃう.
+      - cue: 'I''ve already got all my homework done and out of the way. (casual)'
         before: 宿題はもう全部
         answers: [やっちゃった]
         also: [やってしまった, やっちゃいました, やってしまいました, 済ませちゃった, 済ませてしまった, 終わらせちゃった, 終わらせてしまった]
         after: 。
-        why: てしまう says the job is completely done, here with relief.
-        note: やっちゃった is casual; 済ませる and 終わらせる (get finished) say the same.
+        why: 'てしまう: completely done, with relief.'
       - cue: I'm very sorry, I've lost the key you lent me. (polite)
         before: お借りした鍵を
         answers: [なくしてしまいました]
         also: [無くしてしまいました, 失くしてしまいました, なくしちゃいました, なくしてしまった, なくしちゃった, 紛失してしまいました]
         after: 。
-        why: てしまう carries the regret of something that went wrong.
-        note: なくしちゃいました is less formal; 紛失してしまいました is stiffer, office language.
+        why: てしまう carries the regret.
 
   - id: te-oku
     title: ておく ・ とく
@@ -632,10 +619,10 @@ points:
     twins:
       te-aru: てある looks at the result that is in place. ておく looks at doing it now for later.
     meet:
-      idea: Do it now, ahead of time, so things go well later. Or leave something as it is, on purpose.
-      shape: Verb て-form ＋ おく. Casual speech shortens it to とく (でおく → どく).
-      notes: With a causative (寝させておく, 遊ばせておく) it means letting someone carry on as they are.
-      english: do in advance; get done (for later); leave as is
+      idea: Do it now so things go well later, or leave something as it is.
+      shape: Vて ＋ おく (casual とく / どく)
+      notes: With a causative (遊ばせておく) it is letting someone carry on.
+      english: do in advance, get done, leave as is
       examples:
         - ja: 大会のスタッフたちは疲れて戻ってきます。人数分の弁当を買っておきましょう。
           hl: 買っておきましょう
@@ -782,43 +769,38 @@ points:
           - Check if the beer is in the fridge | te-aru | That would be 入れてある？
           - Try the beer in the fridge to see | te-miru | That would be 入れてみて.
     build:
-      - cue: I'll check the train times before we go. (casual)
+      - cue: 'I''ll check the train times before we go. (casual)'
         before: 出かける前に電車の時間を
         answers: [調べておく]
         also: [調べとく, 調べておくね, 調べとくね, 調べておきます, 調べときます, 確認しておく, 確認しとく, 確認しておきます, 確認しときます]
         after: 。
-        why: ておく is doing it now so the trip goes smoothly later.
-        note: とく is the casual way to say ておく; 確認する (check) works as well as 調べる.
+        why: 'Doing it now so the trip goes smoothly: ておく.'
       - cue: It's hot, so please leave the window open.
         before: 暑いから、窓は
         answers: [開けておいてください]
         also: [開けといてください, 開けておいて, 開けといて, 開けたままにしておいてください, 開けたままにしてください, 開けたままにしといて, 開けたままにして, 開けておいてくれる？, 開けといてくれる？]
         after: 。
-        why: ておく also means leave something as it is, on purpose.
-        note: とく is casual; たままにして puts "as it is" into words.
+        why: ておく also means leaving something as it is.
       - cue: We booked the restaurant last week, in advance.
         before: レストランは先週
         answers: [予約しておきました]
         also: [予約しておいた, 予約しといた, 予約しときました]
         close:
-          - 予約してあります | てある says the booking is in place now, not that you did it last week ahead of time.
+          - 予約してあります | Says the booking is in place, not that you did it ahead.
         after: 。
-        why: ておく for something done ahead so things go smoothly.
-        note: しといた is the casual short form.
+        why: 'ておく: done ahead.'
       - cue: Please read these papers before the meeting. (polite)
         before: 会議の前に、この資料を
         answers: [読んでおいてください]
         also: [読んどいてください, 読んでおいて, 読んどいて, 読んでおいてくれる？, 読んどいてくれる？, 読んでおいてくれますか, 読んでおいていただけますか, 目を通しておいてください, 目を通しといてください]
         after: 。
-        why: Reading now so the meeting goes well later is ておく.
-        note: でおく shortens to どく (読んどいて), which is casual; 目を通す is "look through".
+        why: 'Reading now for the meeting later: ておく.'
       - cue: I'll write it in my diary so I don't forget. (casual)
         before: 忘れないように、手帳に
         answers: [書いておく]
         also: [書いとく, 書いておくね, 書いとくね, 書いておきます, 書いときます, メモしておく, メモしとく, メモしておきます, メモしときます]
         after: 。
-        why: Writing it down now for later is ておく.
-        note: とく is casual; メモする (note down) works as well as 書く.
+        why: 'Writing it down now for later: ておく.'
 
   - id: te-miru
     title: てみる
@@ -828,11 +810,11 @@ points:
     register: neutral
     requires: [te-iru]
     meet:
-      idea: Try doing it to see what happens or what it is like.
-      shape: Verb て-form ＋ みる
-      notes: The みる is written in kana; it isn't 見る (look). てみたい is "want to try"; てみたら is "when I tried, I found".
-      english: try doing; do and see
-      misleads: English "try to do" is often 〜ようとする (attempt, maybe fail). てみる is doing it to see what it's like, and you do it.
+      idea: Try it and see.
+      shape: Vて ＋ みる
+      notes: みる is written in kana, not 見る.
+      english: try doing, do and see
+      misleads: '"Try to" (attempt, may fail) is 〜ようとする. With てみる you do it.'
       examples:
         - ja: 「この靴、サイズが合うかどうか、ちょっと履いてみてもいいですか」
           hl: 履いてみて
@@ -967,7 +949,7 @@ points:
         q: What has the speaker decided?
         ok: To live alone and see how it goes
         no:
-          - To live alone first, to get used to it for later | te-oku | That would be 暮らしておく, preparing for later; てみる is a trial to see how it goes.
+          - To live alone first, to get used to it for later | te-oku | That would be 暮らしておく, preparing; てみる is a trial.
           - To live alone for good, whatever happens | trap | てみる makes it a trial, not a final choice.
       - ja: 「このアプリ、使ってみた？便利だよ」
         hl: 使ってみた
@@ -984,35 +966,30 @@ points:
         answers: [聞いてみます]
         also: [聞いてみる, 聞いてみよう, 聞いてみようと思います, 聞いてみようと思う, 尋ねてみます, 尋ねてみる, 訊いてみます, 訊いてみる, 質問してみます, 質問してみる]
         after: 。
-        why: てみる for trying something to see what happens.
-        note: 聞いてみる is plain; 聞いてみよう is "I think I'll ask".
+        why: 'てみる: trying to see what happens.'
       - cue: This cake is good. Try some! (casual)
         before: このケーキ、おいしいよ。
         answers: [食べてみて]
         also: [食べてみてよ, 食べてみな, 食べてみなよ, 食べてみてください, 食べてみたら, 食べてみたら？]
         after: 。
-        why: て-form request with てみる invites someone to try.
-        note: 食べてみな is very casual; 食べてみてください is polite; 食べてみたら is a suggestion.
+        why: てみて invites someone to try.
       - cue: I tried on a kimono for the first time.
         before: 初めて着物を
         answers: [着てみました]
         also: [着てみた, 着てみましたよ, 着てみたよ]
         after: 。
-        why: てみた reports a first try.
-        note: 着てみた is the plain form.
+        why: 'てみた: a first try.'
       - cue: Some day I'd like to try making sushi. (polite)
         before: いつかお寿司を
         answers: [作ってみたいです]
         also: [作ってみたい, 作ってみたいと思います, 作ってみたいと思っています, 握ってみたいです, 握ってみたい, 握ってみたいと思います]
         close:
-          - 作りたいです | 作りたい is just "want to make"; みたい adds "try it and see".
+          - 作りたいです | Just "want to make"; みたい adds "try".
         after: 。
-        why: てみる ＋ たい is wanting to try something.
-        note: 握る is the sushi chef's word for making it; 作ってみたい is plain.
+        why: 'てみる ＋ たい: want to try.'
       - cue: I tried ringing him, but he didn't pick up. (casual)
         before: 彼に
         answers: [電話してみた]
         also: [電話をかけてみた, 電話かけてみた, 電話してみました, 電話をかけてみました, かけてみた, かけてみました, 電話してみたんだ, 電話してみたんです, かけてみたんだ]
         after: けど、出なかった。
-        why: てみた reports what you did to see what would happen.
-        note: 電話をかける is the same as 電話する; the ました forms are polite.
+        why: 'てみた: what you did to see.'

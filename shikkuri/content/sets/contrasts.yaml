@@ -5,756 +5,756 @@ sets:
   - id: sou-da-look-vs-hear
     title: そうだ (looks) or そうだ (I hear)
     members: [sou-da-look, sou-da-hear]
-    rule: Stem ＋ そう is what you can see. Plain form ＋ そう is what someone told you.
+    rule: 'Stem ＋ そう: what you see. Plain form ＋ そう: what you were told.'
     items:
       - before: 空が暗い。雨が
-        ok: 降りそうだ | sou-da-look | You're looking at the dark sky.
+        ok: 降りそうだ | sou-da-look | You can see the sky.
         no:
-          - 降るそうだ | sou-da-hear | Nobody told you; you can see the sky.
+          - 降るそうだ | sou-da-hear | Nobody told you.
         after: 。
         en: The sky is dark. It looks like it's going to rain.
       - before: 天気予報によると、明日は雨が
-        ok: 降るそうだ | sou-da-hear | The forecast is your source, so you're passing on what you heard.
+        ok: 降るそうだ | sou-da-hear | You're quoting the forecast.
         no:
-          - 降りそうだ | sou-da-look | That's your own impression from what you can see, but you're quoting the forecast.
+          - 降りそうだ | sou-da-look | That's what you see, but you're quoting the forecast.
         after: 。
         en: According to the forecast, it's going to rain tomorrow.
       - before: このケーキ、
-        ok: おいしそう | sou-da-look | You're looking at the cake.
+        ok: おいしそう | sou-da-look | The cake is in front of you.
         no:
-          - おいしいそう | sou-da-hear | Nobody has told you anything; it's in front of you.
+          - おいしいそう | sou-da-hear | Nobody told you.
         after: ！ 一つ食べてもいい？
         en: This cake looks delicious! Can I have a piece?
       - before: シャツのボタンが
         ok: 取れそうだ | sou-da-look | You can see it hanging loose.
         no:
-          - 取れるそうだ | sou-da-hear | Nobody told you; you're looking at your own shirt.
+          - 取れるそうだ | sou-da-hear | Nobody told you.
         after: 。縫っておこう。
         en: My shirt button looks like it's about to come off. I'll sew it on.
       - before: 兄からメールが来た。兄は来月、仕事でアメリカに
-        ok: 行くそうだ | sou-da-hear | You read it in the email and you're passing it on.
+        ok: 行くそうだ | sou-da-hear | Your brother told you.
         no:
-          - 行きそうだ | sou-da-look | That's a guess from how things look, but your brother told you.
+          - 行きそうだ | sou-da-look | A guess from looks, but you were told.
         after: 。
         en: I got an email from my brother. He's going to America for work next month.
       - before: さっき姉から電話があった。来週、赤ちゃんが
-        ok: 生まれるそうだ | sou-da-hear | Your sister told you on the phone.
+        ok: 生まれるそうだ | sou-da-hear | Your sister told you.
         no:
-          - 生まれそうだ | sou-da-look | That would be your own impression, but you only heard it on the phone.
+          - 生まれそうだ | sou-da-look | Your impression, but you were told.
         after: 。
         en: My sister rang just now. She says the baby's due next week.
       - before: 山田さん、先月
         ok: 結婚したそうです | sou-da-hear | A past event you were told about.
         no:
-          - 結婚しそうです | sou-da-look | 先月 is past; stem ＋ そう is how things look now, or what's about to happen.
+          - 結婚しそうです | sou-da-look | 先月 is past; stem ＋ そう is now or about to happen.
         after: よ。
         en: I hear Yamada got married last month.
       - before: ポスターを見ただけだけど、この映画は
-        ok: 怖そうだ | sou-da-look | You're going by the poster you saw.
+        ok: 怖そうだ | sou-da-look | You've seen the poster.
         no:
-          - 怖いそうだ | sou-da-hear | Nobody told you; you've only looked at the poster.
+          - 怖いそうだ | sou-da-hear | Nobody told you.
         after: ね。
         en: I've only seen the poster, but this film looks scary.
       - before: 田中さん、その箱、
-        ok: 重そうですね | sou-da-look | You can see Tanaka struggling with it.
+        ok: 重そうですね | sou-da-look | You can see it.
         no:
-          - 重いそうですね | sou-da-hear | Nobody told you; the box is right there in front of you.
+          - 重いそうですね | sou-da-hear | Nobody told you; it's in front of you.
         after: 。手伝いましょうか。
         en: Tanaka, that box looks heavy. Shall I give you a hand?
       - before: 先輩の話では、新しい先生はとても
-        ok: 厳しいそうだ | sou-da-hear | 先輩の話では gives your source, so you're passing on what you heard.
+        ok: 厳しいそうだ | sou-da-hear | 先輩の話では names your source.
         no:
-          - 厳しそうだ | sou-da-look | That's your own impression from looking, but you're passing on what a senior told you.
+          - 厳しそうだ | sou-da-look | Your impression, but a senior told you.
         after: 。
         en: According to one of the older students, the new teacher is very strict.
 
   - id: ageru-kureru-morau
     title: てあげる, てくれる or てもらう
     members: [te-ageru, te-kureru, te-morau]
-    rule: あげる sends a favour away from me. くれる brings one to me, and the doer takes が. もらう is from my side, and the doer takes に.
+    rule: 'あげる: a favour away from me. くれる: to me, doer ＋ が. もらう: I receive, doer ＋ に.'
     items:
       - before: 友達が駅まで車で
         ok: 送ってくれた | te-kureru | The friend (が) did me a favour.
         no:
-          - 送ってあげた | te-ageru | That would mean my friend drove someone else, not me.
-          - 送ってもらった | te-morau | With もらう the doer takes に (友達に送ってもらった).
+          - 送ってあげた | te-ageru | My friend would have driven someone else.
+          - 送ってもらった | te-morau | With もらう the doer takes に.
         after: 。
         en: My friend drove me to the station.
       - before: 私は妹に宿題を
-        ok: 教えてあげた | te-ageru | I'm the giver; my sister receives.
+        ok: 教えてあげた | te-ageru | I give; my sister receives.
         no:
-          - 教えてくれた | te-kureru | くれる would bring the favour to me.
-          - 教えてもらった | te-morau | That would mean my sister taught me.
+          - 教えてくれた | te-kureru | That would be a favour to me.
+          - 教えてもらった | te-morau | My sister would have taught me.
         after: 。
         en: I helped my little sister with her homework.
       - before: 私は先生に作文を
-        ok: 直してもらった | te-morau | I received; に marks the teacher who did it.
+        ok: 直してもらった | te-morau | I received; に marks the teacher.
         no:
-          - 直してくれた | te-kureru | With くれる the teacher would take が.
-          - 直してあげた | te-ageru | That would mean I corrected the teacher's essay.
+          - 直してくれた | te-kureru | With くれる the teacher takes が.
+          - 直してあげた | te-ageru | I would have corrected the teacher's essay.
         after: 。
         en: I had my teacher correct my essay.
       - before: 母が私の誕生日にケーキを
         ok: 作ってくれた | te-kureru | Mum (が) did it for me.
         no:
-          - 作ってあげた | te-ageru | あげる would send the favour away from me, but the cake is for me.
-          - 作ってもらった | te-morau | With もらう the doer takes に (母に作ってもらった).
+          - 作ってあげた | te-ageru | The cake is for me, not from me.
+          - 作ってもらった | te-morau | With もらう the doer takes に.
         after: 。
         en: My mum made me a cake for my birthday.
       - before: 道がわからなかったので、駅員さんに
-        ok: 教えてもらった | te-morau | I received the help; に marks the station attendant who gave it.
+        ok: 教えてもらった | te-morau | I received; に marks the attendant.
         no:
-          - 教えてくれた | te-kureru | With くれる the attendant would take が.
-          - 教えてあげた | te-ageru | That would mean I showed the attendant the way.
+          - 教えてくれた | te-kureru | With くれる the attendant takes が.
+          - 教えてあげた | te-ageru | I would have shown the attendant.
         after: 。
         en: I didn't know the way, so I asked the station attendant and got directions.
       - before: おばあさんが重い荷物を持っていたので、私が
-        ok: 持ってあげた | te-ageru | I'm doing the favour, for the old lady.
+        ok: 持ってあげた | te-ageru | I'm doing the old lady a favour.
         no:
-          - 持ってくれた | te-kureru | くれる brings a favour to me, but I'm the one helping.
-          - 持ってもらった | te-morau | That would mean someone carried something for me.
+          - 持ってくれた | te-kureru | That would be a favour to me.
+          - 持ってもらった | te-morau | Someone would have carried something for me.
         after: 。
         en: An old lady had a heavy bag, so I carried it for her.
       - before: 田中さんは山田さんに駅までの道を
-        ok: 教えてあげた | te-ageru | A favour between two other people, so it goes away from me.
+        ok: 教えてあげた | te-ageru | A favour between two others.
         no:
-          - 教えてくれた | te-kureru | くれる needs the favour to come to me or my side, but I'm not in this.
-          - 教えてもらった | te-morau | That would mean Yamada showed Tanaka the way.
+          - 教えてくれた | te-kureru | Needs the favour to come to my side.
+          - 教えてもらった | te-morau | Yamada would have shown Tanaka.
         after: 。
         en: Tanaka showed Yamada the way to the station.
       - before: 隣の人が、うちの子供に絵本を
-        ok: 読んでくれた | te-kureru | My child is on my side, so the favour comes to us.
+        ok: 読んでくれた | te-kureru | My child is on my side.
         no:
-          - 読んであげた | te-ageru | That would treat my own child as someone outside my side.
-          - 読んでもらった | te-morau | With もらう the neighbour would take に, not が.
+          - 読んであげた | te-ageru | Treats my child as outside my side.
+          - 読んでもらった | te-morau | With もらう the neighbour takes に.
         after: 。
         en: Our neighbour read a picture book to my child.
       - before: 熱があったので、母に病院へ
-        ok: 連れて行ってもらった | te-morau | I had the fever and received the help; に marks Mum.
+        ok: 連れて行ってもらった | te-morau | I received; に marks Mum.
         no:
-          - 連れて行ってくれた | te-kureru | With くれる Mum would take が (母が連れて行ってくれた).
-          - 連れて行ってあげた | te-ageru | That would mean I took Mum to hospital, but I'm the one with the fever.
+          - 連れて行ってくれた | te-kureru | With くれる Mum takes が.
+          - 連れて行ってあげた | te-ageru | I would have taken Mum.
         after: 。
         en: I had a temperature, so my mum took me to the hospital.
       - before: この写真は、旅行中に知らない人に
-        ok: 撮ってもらった | te-morau | We received the favour; に marks the stranger who took it.
+        ok: 撮ってもらった | te-morau | We received; に marks the stranger.
         no:
-          - 撮ってくれた | te-kureru | With くれる the stranger would take が.
-          - 撮ってあげた | te-ageru | That would mean we took a photo for the stranger.
+          - 撮ってくれた | te-kureru | With くれる the stranger takes が.
+          - 撮ってあげた | te-ageru | We would have taken the stranger's photo.
         after: 。
         en: We asked a stranger to take this photo while we were travelling.
 
   - id: you-ni-suru-vs-naru
     title: ようにする or ようになる
     members: [you-ni-suru, you-ni-naru]
-    rule: ようにする is effort you put in. ようになる is a change that comes about, often in what you can do.
+    rule: 'ようにする: an effort. ようになる: a change that comes about.'
     items:
       - before: 健康のために、毎日歩く
-        ok: ようにしている | you-ni-suru | 健康のために is a reason for effort.
+        ok: ようにしている | you-ni-suru | An effort, for health.
         no:
-          - ようになっている | you-ni-naru | なる is a change that happens, not an effort for a reason.
+          - ようになっている | you-ni-naru | A change, not an effort.
         after: 。
         en: For my health, I make a point of walking every day.
       - before: 日本に来て一年で、日本語が少し話せる
-        ok: ようになった | you-ni-naru | An ability that came about over a year.
+        ok: ようになった | you-ni-naru | An ability that came about.
         no:
-          - ようにした | you-ni-suru | You can't just decide to be able to speak.
-          - ようにしている | you-ni-suru | Being able to speak isn't an effort you keep up; it came about.
+          - ようにした | you-ni-suru | You can't decide to be able to.
+          - ようにしている | you-ni-suru | Ability isn't an effort.
         after: 。
         en: After a year in Japan, I can speak a little Japanese now.
       - before: 赤ちゃんが歩ける
-        ok: ようになった | you-ni-naru | The baby's new ability came about.
+        ok: ようになった | you-ni-naru | A new ability.
         no:
           - ようにした | you-ni-suru | The baby isn't making a policy.
-          - ようにしている | you-ni-suru | Walking became possible; the baby isn't making an ongoing effort.
+          - ようにしている | you-ni-suru | Not an effort; it came about.
         after: 。
         en: The baby has started to walk.
       - before: 眼鏡をかけたら、黒板の字がよく見える
-        ok: ようになった | you-ni-naru | Seeing clearly came about with the glasses.
+        ok: ようになった | you-ni-naru | The glasses brought a change.
         no:
-          - ようにした | you-ni-suru | Seeing isn't an effort you make; it's a change that happened.
-          - ようにしている | you-ni-suru | You don't keep up an effort to see; the glasses made the change.
+          - ようにした | you-ni-suru | Seeing isn't an effort.
+          - ようにしている | you-ni-suru | Seeing isn't an effort.
         after: 。
         en: Since I started wearing glasses, I can see the board clearly.
       - before: 忘れ物をしないように、前の晩にかばんを準備する
-        ok: ようにしている | you-ni-suru | A habit you keep up on purpose, for a reason.
+        ok: ようにしている | you-ni-suru | A habit kept on purpose.
         no:
-          - ようになっている | you-ni-naru | なる is a change that came about; packing the night before is your own effort.
+          - ようになっている | you-ni-naru | Packing is your own effort.
         after: 。
         en: So I don't forget things, I make a point of packing my bag the night before.
       - before: エレベーターはなるべく使わないで、階段を使う
-        ok: ようにしている | you-ni-suru | なるべく says you try; it's an effort you keep up.
+        ok: 'ようにしている | you-ni-suru | なるべく: you try.'
         no:
-          - ようになった | you-ni-naru | That would be "I've started to", a change that came about; the English is an effort you keep up.
+          - ようになった | you-ni-naru | "I've started to", not an effort.
         after: 。
         en: I try to take the stairs instead of the lift whenever I can.
       - before: すみません。明日からは遅刻しない
-        ok: ようにします | you-ni-suru | A promise to make an effort.
+        ok: ようにします | you-ni-suru | A promise of effort.
         no:
-          - ようになります | you-ni-naru | You can't promise that a change will just come about by itself.
+          - ようになります | you-ni-naru | You can't promise a change.
         after: 。
         en: I'm sorry. I'll make sure I'm not late from tomorrow.
       - before: 授業中は、スマホの電源を切る
-        ok: ようにしてください | you-ni-suru | You're asking people to make an effort.
+        ok: ようにしてください | you-ni-suru | Asking for effort.
         no:
-          - ようになってください | you-ni-naru | なる is a change that comes about; you can't ask someone to make it happen to them.
+          - ようになってください | you-ni-naru | You can't ask for a change to happen.
         after: 。
         en: Please make sure your phones are switched off during lessons.
       - before: 年を取って、朝早く目が覚める
-        ok: ようになった | you-ni-naru | Waking early isn't something you do on purpose; it came with age.
+        ok: ようになった | you-ni-naru | It came with age.
         no:
-          - ようにしている | you-ni-suru | You can't make an effort to wake up; it just happens.
-          - ようにした | you-ni-suru | Waking up isn't something you can decide to do.
+          - ようにしている | you-ni-suru | Waking isn't an effort.
+          - ようにした | you-ni-suru | You can't decide to wake.
         after: 。
         en: Now that I'm older, I've started waking up early.
       - before: 最近は、小学生もスマホを持つ
-        ok: ようになった | you-ni-naru | A change in how things are, that came about over time.
+        ok: ようになった | you-ni-naru | A change over time.
         no:
-          - ようにしている | you-ni-suru | That would make it an effort the children keep up on purpose.
+          - ようにしている | you-ni-suru | That would be the children's effort.
         after: 。
         en: These days, even primary school children have started carrying smartphones.
 
   - id: koto-ni-suru-vs-naru
     title: ことにする or ことになる
     members: [koto-ni-suru, koto-ni-naru]
-    rule: ことにする is my own choice. ことになる is decided by others or by circumstances.
+    rule: 'ことにする: my own choice. ことになる: decided by others or events.'
     items:
       - before: よし、今日からたばこをやめる
-        ok: ことにする | koto-ni-suru | よし marks your own resolve, made right now.
+        ok: 'ことにする | koto-ni-suru | よし: your resolve, now.'
         no:
-          - ことになる | koto-ni-naru | なる is for decisions made by others or by circumstances; it can't carry よし.
-          - ことになっている | koto-ni-naru | That is a standing rule someone else set, not a resolve made right now.
+          - ことになる | koto-ni-naru | Decided by others; can't take よし.
+          - ことになっている | koto-ni-naru | A rule someone else set.
         after: ！
         en: Right, I'm quitting smoking from today!
       - before: 会社の決定で、来年から東京に転勤する
-        ok: ことになった | koto-ni-naru | 会社の決定で says the company decided.
+        ok: ことになった | koto-ni-naru | The company decided.
         no:
-          - ことにした | koto-ni-suru | The speaker didn't choose this.
-          - ことにしている | koto-ni-suru | That is a personal rule you keep, not a one-off transfer.
+          - ことにした | koto-ni-suru | The speaker didn't choose.
+          - ことにしている | koto-ni-suru | A personal rule, not a transfer.
         after: 。
         en: The company has decided I'm being transferred to Tokyo next year.
       - before: この寮の規則では、夜十時までに帰る
-        ok: ことになっている | koto-ni-naru | A standing rule of the dormitory.
+        ok: ことになっている | koto-ni-naru | The dorm's rule.
         no:
-          - ことにしている | koto-ni-suru | That would be a personal rule, but this one is the dorm's.
+          - ことにしている | koto-ni-suru | A personal rule.
         after: 。
         en: Under the rules of this dorm, you have to be back by ten at night.
       - before: 健康のために、毎朝ジョギングをする
-        ok: ことにしている | koto-ni-suru | A rule you set yourself, for your own health.
+        ok: ことにしている | koto-ni-suru | A rule you set yourself.
         no:
-          - ことになっている | koto-ni-naru | That would be a rule set by someone else, like a school's or a company's.
+          - ことになっている | koto-ni-naru | A rule someone else set.
         after: 。
         en: For my health, I've made it a rule to go jogging every morning.
       - before: 親は行けと言うけれど、私は大学院には進まない
-        ok: ことにした | koto-ni-suru | You're choosing for yourself, against your parents' wishes.
+        ok: ことにした | koto-ni-suru | Your own choice.
         no:
-          - ことになった | koto-ni-naru | なった would say it was settled for you, but you're going your own way.
+          - ことになった | koto-ni-naru | Settled for you, but you chose.
         after: 。
         en: My parents want me to go, but I've decided not to go on to graduate school.
       - before: このたび、四月から大阪支社で働く
-        ok: ことになりました | koto-ni-naru | Your company decides where you work; you're announcing the news.
+        ok: ことになりました | koto-ni-naru | The company decided your posting.
         no:
-          - ことにしました | koto-ni-suru | That would claim you picked your own posting.
-          - ことにしています | koto-ni-suru | That is a habit you keep, not a new posting.
+          - ことにしました | koto-ni-suru | Claims you picked it.
+          - ことにしています | koto-ni-suru | A habit, not a posting.
         after: 。
         en: I'd like to let you know that from April I'll be working at our Osaka branch.
       - before: くじ引きで、私が学級委員をする
-        ok: ことになった | koto-ni-naru | The draw decided it, not you.
+        ok: ことになった | koto-ni-naru | The draw decided.
         no:
-          - ことにした | koto-ni-suru | That would be your own choice, but it came out of a draw.
+          - ことにした | koto-ni-suru | Your choice, but it was a draw.
         after: 。
         en: We drew lots, and I've ended up as class representative.
       - before: 明日は十時に駅で友達と会う
-        ok: ことになっている | koto-ni-naru | An arrangement that's already fixed.
+        ok: ことになっている | koto-ni-naru | Already arranged.
         no:
-          - ことにしている | koto-ni-suru | That is a habit you keep, but this is one meeting, tomorrow.
+          - ことにしている | koto-ni-suru | A habit, but this is one meeting.
         after: 。
         en: I'm meeting a friend at the station at ten tomorrow.
       - before: 疲れたから、今日はもう寝る
-        ok: ことにする | koto-ni-suru | You're choosing right now.
+        ok: ことにする | koto-ni-suru | You're choosing now.
         no:
-          - ことになる | koto-ni-naru | なる would say someone else or circumstances settled it, but you're tired and choosing.
+          - ことになる | koto-ni-naru | Settled by others, but you're choosing.
         after: 。
         en: I'm tired, so I'm going to call it a night.
       - before: せっかくの休みだから、一人で温泉に行く
-        ok: ことにした | koto-ni-suru | Your own plan for your day off.
+        ok: ことにした | koto-ni-suru | Your own plan.
         no:
-          - ことになった | koto-ni-naru | That would say it was arranged for you, but it's your free day.
-          - ことにしている | koto-ni-suru | That is a habit you keep, but せっかくの休み is about this one holiday.
+          - ことになった | koto-ni-naru | Arranged for you, but it's your day off.
+          - ことにしている | koto-ni-suru | A habit, but this is one holiday.
         after: 。
         en: It's a rare day off, so I've decided to go to a hot spring on my own.
 
   - id: te-iru-vs-te-aru
     title: ている or てある
     members: [te-iru, te-aru]
-    rule: ている is an action going on (or a state the subject is in). てある is a result someone left on purpose, with the thing as が.
+    rule: 'ている: an action going on, or a state. てある: a result left on purpose, thing ＋ が.'
     items:
       - before: 田中さんは今、手紙を
         ok: 書いている | te-iru | A person doing it right now.
         no:
-          - 書いてある | te-aru | てある describes the thing written (手紙が書いてある), not the writer.
+          - 書いてある | te-aru | てある describes the thing written, not the writer.
         after: 。
         en: Tanaka is writing a letter right now.
       - before: 壁にカレンダーが
-        ok: かけてある | te-aru | Someone hung it there and left it.
+        ok: かけてある | te-aru | Hung there and left.
         no:
-          - かけている | te-iru | The calendar isn't hanging itself up.
+          - かけている | te-iru | The calendar isn't hanging anything.
         after: 。
         en: A calendar has been hung on the wall.
       - before: 部屋の窓が
-        ok: 開けてある | te-aru | Someone opened it on purpose, to air the room.
+        ok: 開けてある | te-aru | Opened on purpose.
         no:
-          - 開けている | te-iru | The window can't be doing the opening.
+          - 開けている | te-iru | The window isn't opening anything.
         after: 。空気を入れ替えるためだ。
         en: The window has been opened. It's to air the room.
       - before: 風で窓が
-        ok: 開いている | te-iru | The window is just open; the wind did it, with no one's purpose.
+        ok: 開いている | te-iru | Just open; the wind did it.
         no:
-          - 開けてある | te-aru | てある needs someone who opened it on purpose; the wind isn't someone.
-          - 開けている | te-iru | 開ける needs a doer opening something; the window can't open itself.
+          - 開けてある | te-aru | Needs a person acting on purpose.
+          - 開けている | te-iru | The window can't open itself.
         after: 。
         en: The wind has blown the window open.
       - before: 弟は部屋で音楽を
-        ok: 聞いている | te-iru | A person doing something right now.
+        ok: 聞いている | te-iru | An action going on.
         no:
-          - 聞いてある | te-aru | てある is a result left on purpose; listening to music leaves nothing behind.
+          - 聞いてある | te-aru | Listening leaves no result.
         after: 。
         en: My younger brother is listening to music in his room.
       - before: 冷蔵庫にビールが
-        ok: 冷やしてある | te-aru | Someone put it in to chill, ready for you.
+        ok: 冷やしてある | te-aru | Put in to chill, ready.
         no:
-          - 冷やしている | te-iru | The beer can't be chilling something.
+          - 冷やしている | te-iru | The beer isn't chilling anything.
         after: から、飲んでいいよ。
         en: There's beer chilling in the fridge, so help yourself.
       - before: 黒板に明日の予定が
-        ok: 書いてある | te-aru | Someone wrote it and left it there for people to read.
+        ok: 書いてある | te-aru | Written and left to read.
         no:
-          - 書いている | te-iru | The schedule can't be doing the writing.
+          - 書いている | te-iru | The schedule isn't writing.
         after: 。
         en: Tomorrow's schedule is written on the board.
       - before: お客さんが来るので、テーブルに花が
-        ok: 飾ってある | te-aru | Someone put the flowers out, ready for the guests.
+        ok: 飾ってある | te-aru | Put out for the guests.
         no:
-          - 飾っている | te-iru | The flowers can't be doing the decorating.
+          - 飾っている | te-iru | The flowers aren't decorating.
         after: 。
         en: We've got guests coming, so flowers have been put out on the table.
       - before: あれ、道に財布が
-        ok: 落ちている | te-iru | The wallet is just lying there; nobody put it there on purpose.
+        ok: 落ちている | te-iru | Just lying there.
         no:
-          - 落としてある | te-aru | てある means someone left it there on purpose, but a dropped wallet was an accident.
-          - 落としている | te-iru | 落とす needs a person doing the dropping; the wallet can't drop itself.
+          - 落としてある | te-aru | A dropped wallet wasn't left on purpose.
+          - 落としている | te-iru | The wallet can't drop itself.
         after: 。
         en: Oh, there's a wallet lying in the road.
       - before: 旅行の準備はもう
-        ok: してある | te-aru | It's done and ready, so all that's left is bed.
+        ok: してある | te-aru | Done and ready.
         no:
-          - している | te-iru | That would be packing right now, but all that's left is to go to bed.
+          - している | te-iru | Packing now, but it's done.
         after: から、あとは寝るだけだ。
         en: I've already packed for the trip, so all that's left is to go to bed.
 
   - id: tara-to-nara
     title: たら, と or なら
     members: [tara, to-cond, nara]
-    rule: たら is once it happens, then. と is a fixed result every time, never a request, wish or advice. なら takes up a plan or what someone said, and comments on it, even before it happens.
+    rule: 'たら: once it happens. と: a fixed result, never a request or advice. なら: takes up a plan or topic, even before it happens.'
     items:
       - before: 駅に
-        ok: 着いたら | tara | First you arrive, then you call.
+        ok: 着いたら | tara | Arrive, then call.
         no:
-          - 着くと | to-cond | と can't be followed by a request like 電話してください.
-          - 着くなら | nara | なら would mean call before you arrive.
+          - 着くと | to-cond | と can't take a request.
+          - 着くなら | nara | You'd call before arriving.
         after: 、電話してください。
         en: Please call me when you get to the station.
       - before: 京都に
-        ok: 行くなら | nara | Advice for a plan, to act on before you go.
+        ok: 行くなら | nara | Advice before you go.
         no:
-          - 行ったら | tara | That would mean buying the ticket after you're there.
-          - 行くと | to-cond | と can't carry advice.
+          - 行ったら | tara | You'd buy it after arriving.
+          - 行くと | to-cond | と can't give advice.
         after: 、この切符を先に買ったほうがいい。
         en: If you're going to Kyoto, you'd better buy this ticket first.
       - before: このボタンを
-        ok: '押すと | to-cond | How a machine works: every time, the same result.'
+        ok: 押すと | to-cond | How a machine works.
         no:
-          - 押すなら | nara | なら takes up someone's plan; this is how the machine behaves.
+          - 押すなら | nara | Not a plan; how the machine behaves.
         after: 、お湯が出ます。
         en: Press this button and hot water comes out.
       - before: 寿司を
-        ok: 食べるなら | nara | Advice about a plan to eat sushi.
+        ok: 食べるなら | nara | Advice about a plan.
         no:
-          - 食べたら | tara | That would be once you've eaten, too late to pick the shop.
-          - 食べると | to-cond | と can't carry advice like 〜がいいよ.
+          - '食べたら | tara | After eating: too late.'
+          - 食べると | to-cond | と can't give advice.
         after: 、駅前の店がいいよ。
         en: If you're going to have sushi, the place in front of the station is good.
       - before: 家に
-        ok: 帰ったら | tara | First you got home, then you found your mum there.
+        ok: 帰ったら | tara | Got home, then found Mum.
         no:
-          - 帰るなら | nara | なら takes up a plan; this is what you found when you got home.
+          - 帰るなら | nara | No plan; this is what you found.
         after: 、母が来ていた。
         en: When I got home, my mum was there.
       - before: 春に
-        ok: なると | to-cond | It happens every year, as a matter of course.
+        ok: なると | to-cond | Happens every year.
         no:
-          - なるなら | nara | なら takes up a plan or what someone said; spring coming isn't anyone's plan.
+          - なるなら | nara | Spring isn't anyone's plan.
         after: 、この川沿いに桜が咲きます。
         en: When spring comes, the cherry trees along this river blossom.
       - before: 私はお酒を少しでも
         ok: 飲むと | to-cond | It happens to you every time.
         no:
-          - 飲むなら | nara | なら would take up a plan to drink and comment on it; this is what always happens.
+          - 飲むなら | nara | No plan; this always happens.
         after: 、すぐ顔が赤くなる。
         en: If I drink even a little alcohol, my face goes red straight away.
       - before: もし宝くじが
-        ok: 当たったら | tara | Once it happens (if it ever does), then the wish.
+        ok: 当たったら | tara | If it ever happens, then the wish.
         no:
-          - 当たると | to-cond | と is a fixed result every time; it can't lead into a wish like 〜たい.
+          - 当たると | to-cond | と can't lead into a wish.
         after: 、世界一周旅行がしたい。
         en: If I won the lottery, I'd love to travel round the world.
       - before: 雨が
-        ok: 止んだら | tara | First the rain stops, then you go out.
+        ok: 止んだら | tara | Rain stops, then you go.
         no:
-          - 止むと | to-cond | と can't be followed by an invitation like 〜ましょう.
-          - 止むなら | nara | なら would mean going out before the rain has stopped.
+          - 止むと | to-cond | と can't take an invitation.
+          - 止むなら | nara | You'd go before it stops.
         after: 、散歩に行きましょう。
         en: Let's go for a walk once the rain stops.
       - before: 「ちょっと頭が痛くて」「頭が痛い
-        ok: なら | nara | You take up what your friend just told you and give advice.
+        ok: なら | nara | Takes up what the friend said, with advice.
         no:
-          - と | to-cond | と can't carry advice like 〜ほうがいい.
+          - と | to-cond | と can't give advice.
         after: 、今日は早く帰ったほうがいいよ」
         en: '"I''ve got a bit of a headache." "If you''ve got a headache, you''d better go home early today."'
 
   - id: noni-vs-temo
     title: のに or ても
     members: [noni, temo]
-    rule: のに is about something that is really so, with surprise or frustration, and can't lead into a request, wish or decision. ても is even if (a what-if, or no matter what), and can.
+    rule: 'のに: something real, with surprise or frustration; can''t lead into a request, wish or decision. ても: even if; can.'
     items:
       - before: 明日雨が
-        ok: 降っても | temo | Tomorrow hasn't happened; it's a what-if.
+        ok: '降っても | temo | Tomorrow: a what-if.'
         no:
-          - 降るのに | noni | のに is about something already true.
+          - 降るのに | noni | のに needs something already true.
         after: 、試合はあります。
         en: Even if it rains tomorrow, the match is on.
       - before: もう三月
-        ok: なのに | noni | It really is March, and the snow is a let-down.
+        ok: 'なのに | noni | It really is March: a let-down.'
         no:
-          - でも | temo | でも would be even if it were March; it is March.
+          - でも | temo | "Even if it were March", but it is.
         after: 、まだ雪が降っている。
         en: It's already March, and yet it's still snowing.
       - before: 今から三人で
-        ok: 頑張っても | temo | The effort is still ahead, so it can only be even if.
+        ok: 頑張っても | temo | The effort is still ahead.
         no:
-          - 頑張ったのに | noni | のに needs something that already happened, but you're only starting now.
+          - 頑張ったのに | noni | Needs a real past effort.
         after: 、今日中には終わらないだろう。
         en: Even if the three of us work hard from now on, it probably won't be finished today.
       - before: 全部
-        ok: わからなくても | temo | A what-if, followed by a request.
+        ok: わからなくても | temo | A what-if, then a request.
         no:
-          - わからないのに | noni | のに can't lead into a request like 〜ないでください.
+          - わからないのに | noni | のに can't lead into a request.
         after: 、気にしないでください。
         en: Don't worry even if you don't understand all of it.
       - before: 昨日は早く
-        ok: 寝たのに | noni | You really did go to bed early, and you're still sleepy.
+        ok: 寝たのに | noni | You really did, and you're still sleepy.
         no:
-          - 寝ても | temo | ても is even if; one real night followed by a let-down is のに.
+          - 寝ても | temo | It really happened, so のに.
         after: 、今朝はまだ眠い。
         en: I went to bed early last night, and yet I'm still sleepy this morning.
       - before: このかさ、先週買ったばかり
-        ok: なのに | noni | You really did buy it last week, and it's a let-down.
+        ok: 'なのに | noni | You really bought it: a let-down.'
         no:
-          - でも | temo | でも would be even if, but you know you bought it last week.
+          - でも | temo | "Even if", but you know you bought it.
         after: 、もう壊れた。
         en: I only bought this umbrella last week, and it's already broken.
       - before: 「絶対行く」って
-        ok: 言ったのに | noni | They really did say it, and you're reproaching them.
+        ok: '言ったのに | noni | They really said it: a reproach.'
         no:
-          - 言っても | temo | ても is even if; it can't carry a reproach like どうして〜の？ about something they really said.
+          - 言っても | temo | ても can't reproach something really said.
         after: 、どうして来なかったの？
         en: You said you'd definitely come, so why didn't you?
       - before: 風邪をひいている
-        ok: のに | noni | The cold is real, and you're annoyed at what the child is doing.
+        ok: のに | noni | The cold is real; you're annoyed.
         no:
-          - ても | temo | ても would be even if, but you know the child has a cold.
+          - ても | temo | "Even if", but the cold is real.
         after: 、どうして外で遊んでいるの？
         en: You've got a cold, so why are you out playing?
       - before: 少し
-        ok: 高くても | temo | Even if, and it leads into your decision.
+        ok: 高くても | temo | Even if, then a decision.
         no:
-          - 高いのに | noni | のに can't lead into a decision like 絶対に買う.
+          - 高いのに | noni | のに can't lead into a decision.
         after: 、この時計は絶対に買う。
         en: Even if it's a bit expensive, I'm definitely buying this watch.
       - before: 一回
         ok: 失敗しても | temo | A what-if, followed by advice.
         no:
-          - 失敗したのに | noni | のに can't lead into advice like 〜ばいい.
+          - 失敗したのに | noni | のに can't lead into advice.
         after: 、またやればいい。
         en: Even if you fail once, you can just try again.
 
   - id: kamoshirenai-hazu-chigainai
     title: かもしれない, はず or に違いない
     members: [kamoshirenai, hazu, ni-chigainai]
-    rule: かもしれない is only a maybe; it leaves room for no. はず is what should be so, worked out from what you know, so it can turn out wrong (はずなのに). に違いない is a firm conclusion; it can't be anything else.
+    rule: 'かもしれない: only maybe. はず: should be, from what you know, so it can prove wrong (はずなのに). に違いない: a firm conclusion.'
     items:
       - before: 週末は雨が
-        ok: 降るかもしれない | kamoshirenai | Only a maybe, so it can be followed by "or it might not".
+        ok: 降るかもしれない | kamoshirenai | Only a maybe, so "or it might not" fits.
         no:
-          - 降るはずだ | hazu | はず says the facts point to rain; you can't then say it might not.
-          - 降るに違いない | ni-chigainai | You can't be convinced it will rain and then say it might not.
+          - 降るはずだ | hazu | The facts point to rain; "might not" clashes.
+          - 降るに違いない | ni-chigainai | Convinced, so "might not" clashes.
         after: し、降らないかもしれない。
         en: It might rain at the weekend, or it might not.
       - before: 田中さん、明日のパーティーに来るかな。うーん、わからない。来ない
-        ok: かもしれない | kamoshirenai | You've just said you don't know, so it is only a maybe.
+        ok: 'かもしれない | kamoshirenai | You don''t know: only a maybe.'
         no:
-          - はずだ | hazu | はず says you've worked it out, but you've just said you don't know.
-          - に違いない | ni-chigainai | That's a firm conclusion, but you've just said you don't know.
+          - はずだ | hazu | Worked out, but you don't know.
+          - に違いない | ni-chigainai | Firm, but you don't know.
         after: 。
         en: I wonder if Tanaka's coming to the party tomorrow. Hmm, I don't know. He might not.
       - before: その話は本当
-        ok: かもしれない | kamoshirenai | You allow that it may be true, then say you don't believe it.
+        ok: かもしれない | kamoshirenai | You allow it, then doubt it.
         no:
-          - に違いない | ni-chigainai | You can't be convinced it's true and then not believe it.
+          - に違いない | ni-chigainai | Convinced, then not believing clashes.
         after: けど、私は信じない。
         en: That story may well be true, but I don't believe it.
       - before: 会議に来る人が増える
-        ok: かもしれない | kamoshirenai | 念のため (just in case) is for something that only might happen.
+        ok: かもしれない | kamoshirenai | 念のため (just in case) fits a mere chance.
         no:
-          - に違いない | ni-chigainai | If you were sure, it wouldn't be just in case.
-          - はずだ | hazu | はず says you expect it, but 念のため is for a mere chance.
+          - に違いない | ni-chigainai | If sure, it isn't "just in case".
+          - はずだ | hazu | Expected, but 念のため is for a mere chance.
         after: から、念のため、資料をもう一部コピーしておこう。
         en: More people might come to the meeting, so let's make one more copy just in case.
       - before: 財布はかばんに
-        ok: 入れたはずなのに | hazu | What you counted on, and it turned out wrong.
+        ok: 入れたはずなのに | hazu | You counted on it, and it proved wrong.
         no:
-          - 入れたかもしれないのに | kamoshirenai | A maybe can't let you down; のに needs something you counted on.
+          - 入れたかもしれないのに | kamoshirenai | のに needs something you counted on.
         after: 、見つからない。
         en: I'm sure I put my wallet in my bag, but I can't find it.
       - before: 田中さんがそんなひどいことを言う
-        ok: はずがない | hazu | From what you know of him, it can't be so.
+        ok: はずがない | hazu | From what you know of him, it can't be.
         no:
-          - に違いない | ni-chigainai | That's sure he would say it, but you then say he's kind.
-          - かもしれない | kamoshirenai | That leaves it open, but you're ruling it out because he's kind.
+          - に違いない | ni-chigainai | Sure he'd say it, but he's kind.
+          - かもしれない | kamoshirenai | Leaves it open, but you rule it out.
         after: 。とても優しい人だから。
         en: Tanaka would never say something so cruel. He's a really kind person.
       - before: 三時に着く
-        ok: はずだった | hazu | What should have happened by the timetable, and then it didn't.
+        ok: はずだった | hazu | Should have, by the timetable, but didn't.
         no:
-          - に違いなかった | ni-chigainai | に違いない is a conclusion; it doesn't set up a plan that went wrong.
-          - かもしれなかった | kamoshirenai | That's only a maybe; it doesn't set up a plan that went wrong.
+          - に違いなかった | ni-chigainai | A conclusion, not a plan that failed.
+          - かもしれなかった | kamoshirenai | A maybe, not a plan that failed.
         after: が、電車が遅れて四時になった。
         en: I was supposed to get in at three, but the train was late and it was four.
       - before: ケーキがない。今日家にいたのは弟だけだ。食べたのはきっと弟
-        ok: に違いない | ni-chigainai | He was the only one home, so it can't be anyone else.
+        ok: 'に違いない | ni-chigainai | Only he was home: it must be him.'
         no:
-          - かもしれない | kamoshirenai | Only a maybe, but きっと and "only he was home" make you sure.
+          - かもしれない | kamoshirenai | きっと and the facts make you sure.
         after: 。
         en: The cake's gone. My little brother was the only one home today. It must have been him who ate it.
       - before: このメモを書いたのは、きっと田中さん
-        ok: に違いない | ni-chigainai | Nobody else writes like that, so it must be him.
+        ok: に違いない | ni-chigainai | Nobody else writes like that.
         no:
-          - かもしれない | kamoshirenai | Only a maybe, but きっと and "nobody else writes like this" make you sure.
+          - かもしれない | kamoshirenai | きっと and the facts make you sure.
         after: 。こんなに下手な字を書く人は、ほかにいない。
         en: Tanaka must have written this note. Nobody else has handwriting this messy.
 
   - id: rashii-vs-sou-da
     title: らしい or そうだ
     members: [rashii, sou-da-look, sou-da-hear]
-    rule: らしい is a conclusion you draw from signs or talk, kept at arm's length (it seems). Stem ＋ そう is how something looks to you right now, often about to happen. Plain form ＋ そう passes on what someone told you.
+    rule: 'らしい: a conclusion from signs or talk (it seems). Stem ＋ そう: how it looks now, often about to happen. Plain ＋ そう: what you were told.'
     items:
       - before: 部屋の電気が消えている。田中さんはもう
-        ok: 帰ったらしい | rashii | You're drawing a conclusion from the dark room.
+        ok: 帰ったらしい | rashii | A conclusion from the dark room.
         no:
-          - 帰りそうだ | sou-da-look | That's about to leave, but the lights say he's already gone.
-          - 帰ったそうだ | sou-da-hear | Nobody told you; you're reading the signs.
+          - 帰りそうだ | sou-da-look | "About to leave", but he's gone.
+          - 帰ったそうだ | sou-da-hear | Nobody told you.
         after: 。
         en: The lights in his room are off. It seems Tanaka has already gone home.
       - before: 台所からいいにおいがする。母が夕飯を
-        ok: 作っているらしい | rashii | You're working it out from the smell.
+        ok: 作っているらしい | rashii | Worked out from the smell.
         no:
-          - 作りそうだ | sou-da-look | That's about to start, but the smell says she's already cooking.
-          - 作っているそうだ | sou-da-hear | Nobody told you; you can smell it.
+          - 作りそうだ | sou-da-look | "About to", but she's already cooking.
+          - 作っているそうだ | sou-da-hear | Nobody told you.
         after: 。
         en: There's a lovely smell from the kitchen. It seems Mum's making dinner.
       - before: 駅のほうからサイレンが聞こえる。何か事故が
-        ok: あったらしい | rashii | You're drawing a conclusion from the sirens.
+        ok: あったらしい | rashii | A conclusion from the sirens.
         no:
-          - ありそうだ | sou-da-look | That's about to happen, but the sirens say something already has.
-          - あったそうだ | sou-da-hear | Nobody told you; you can hear the sirens.
+          - ありそうだ | sou-da-look | "About to", but it has happened.
+          - あったそうだ | sou-da-hear | Nobody told you.
         after: 。
         en: I can hear sirens from the station. There seems to have been an accident.
       - before: 教室でみんなが笑っている。先生がおもしろいことを
-        ok: 言ったらしい | rashii | You weren't there, so you work it out from the laughter.
+        ok: 言ったらしい | rashii | Worked out from the laughter.
         no:
-          - 言いそうだ | sou-da-look | That's about to say it, but everyone is already laughing.
-          - 言ったそうだ | sou-da-hear | Nobody told you; you can hear them laughing.
+          - 言いそうだ | sou-da-look | "About to say", but they're laughing.
+          - 言ったそうだ | sou-da-hear | Nobody told you.
         after: 。
         en: Everyone in the classroom is laughing. The teacher seems to have said something funny.
       - before: 玄関に知らない靴がある。お客さんが
-        ok: 来ているらしい | rashii | You're working it out from the shoes.
+        ok: 来ているらしい | rashii | Worked out from the shoes.
         no:
-          - 来そうだ | sou-da-look | That's about to come, but the shoes say the guest is already here.
-          - 来ているそうだ | sou-da-hear | Nobody told you; you've just seen the shoes.
+          - 来そうだ | sou-da-look | "About to come", but they're here.
+          - 来ているそうだ | sou-da-hear | Nobody told you.
         after: 。
         en: There are shoes I don't know in the hall. It seems we've got a visitor.
       - before: あ、コップが
-        ok: 落ちそう | sou-da-look | You can see it right on the edge, about to go.
+        ok: 落ちそう | sou-da-look | You can see it about to go.
         no:
-          - 落ちるらしい | rashii | That's a conclusion kept at arm's length, but it's right in front of you.
-          - 落ちるそう | sou-da-hear | Nobody told you; you're watching it.
+          - 落ちるらしい | rashii | A distant conclusion, but it's in front of you.
+          - 落ちるそう | sou-da-hear | Nobody told you.
         after: ！ 気をつけて。
         en: That glass looks like it's going to fall! Careful.
       - before: 田中さん、顔が青いですよ。気分が
         ok: 悪そうですね | sou-da-look | You can see his face.
         no:
-          - 悪いらしいですね | rashii | That's a conclusion from signs or hearsay, but you're looking straight at him.
-          - 悪いそうですね | sou-da-hear | Nobody told you; he's right in front of you.
+          - 悪いらしいですね | rashii | You're looking straight at him.
+          - 悪いそうですね | sou-da-hear | Nobody told you.
         after: 。
         en: You look pale, Tanaka. You look like you're not feeling well.
       - before: このはしご、ぐらぐらしている。乗ったら
-        ok: 壊れそうだ | sou-da-look | Your own impression, from the wobbling you can see.
+        ok: 壊れそうだ | sou-da-look | You can feel it wobbling.
         no:
-          - 壊れるらしい | rashii | That's a conclusion from signs or talk, but you can feel it wobbling.
-          - 壊れるそうだ | sou-da-hear | Nobody told you; you're judging by the ladder in front of you.
+          - 壊れるらしい | rashii | A distant conclusion, but you can feel it.
+          - 壊れるそうだ | sou-da-hear | Nobody told you.
         after: 。
         en: This ladder is wobbly. It looks like it'd break if I stood on it.
 
   - id: nagara-mama-naide
     title: ながら, まま or ないで
     members: [nagara, mama, naide]
-    rule: ながら is two actions going on at once. まま is a state left as it is while something else happens. ないで is the first thing not happening at all.
+    rule: 'ながら: two actions at once. まま: a state left as it is. ないで: without doing it at all.'
     items:
       - before: 弟はいつもイヤホンで音楽を
-        ok: 聞きながら | nagara | Listening and doing homework, both at once.
+        ok: 聞きながら | nagara | Listening and doing homework at once.
         no:
-          - 聞かないで | naide | That says he doesn't listen, but he's got his earphones in.
+          - 聞かないで | naide | He does listen; he has earphones in.
         after: 宿題をしている。
         en: My little brother always does his homework listening to music on his earphones.
       - before: 母は好きなドラマを
-        ok: 見ながら | nagara | Watching and folding, both at once.
+        ok: 見ながら | nagara | Watching and folding at once.
         no:
-          - 見たまま | mama | まま is a state left as it is; watching is an action going on.
+          - 見たまま | mama | Watching is an action, not a state.
         after: 、洗濯物をたたんでいる。
         en: Mum is folding the washing while she watches her favourite drama.
       - before: 兄は大学に
-        ok: 通いながら | nagara | Studying and working, both going on in the same period.
+        ok: 通いながら | nagara | Both going on in the same period.
         no:
-          - 通わないで | naide | That would be working instead of going to university, but he's at university.
-          - 通ったまま | mama | まま keeps the state left by a one-off act; going to university is something you keep doing.
+          - 通わないで | naide | "Instead of university", but he goes.
+          - 通ったまま | mama | Going to university is ongoing, not a state.
         after: 、コンビニでアルバイトをしている。
         en: My older brother works part-time at a convenience store while he's at university.
       - before: 電車が混んでいて、駅に着くまでずっと
-        ok: 立ったまま | mama | 立つ happens in a moment; you stayed in that state.
+        ok: 立ったまま | mama | Stood up and stayed standing.
         no:
-          - 立ちながら | nagara | 立つ is over in a moment, so it can't run alongside another action.
-          - 立たないで | naide | That would be without standing, but the train was packed.
+          - 立ちながら | nagara | 立つ is over in a moment.
+          - 立たないで | naide | "Without standing", but it was packed.
         after: 本を読んでいた。
         en: The train was packed, so I read my book standing all the way.
       - before: 部屋の電気を
         ok: つけたまま | mama | The light stayed on all night.
         no:
-          - つけながら | nagara | Switching on is over in a moment; it can't go on while you sleep.
-          - つけないで | naide | That says you didn't switch it on, but the room was bright till morning.
+          - つけながら | nagara | Switching on is over in a moment.
+          - つけないで | naide | Then the room wouldn't be bright.
         after: 寝てしまって、朝まで明るかった。
         en: I fell asleep with the light on, and it was bright in my room till morning.
       - before: 日本の家では、靴を
-        ok: はいたまま | mama | The state of having shoes on, kept as you go in.
+        ok: はいたまま | mama | Shoes kept on as you go in.
         no:
-          - はきながら | nagara | That would be putting your shoes on as you step in.
+          - はきながら | nagara | Putting shoes on as you step in.
         after: 上がってはいけない。
         en: In a Japanese house, you mustn't go in with your shoes on.
       - before: 窓を
-        ok: 開けたまま | mama | You left it open, so the rain got in.
+        ok: 開けたまま | mama | Left open, so the rain got in.
         no:
-          - 開けながら | nagara | Opening is over in a moment; it can't go on while you're out.
-          - 開けないで | naide | If you didn't open it, the rain couldn't have got in.
+          - 開けながら | nagara | Opening is over in a moment.
+          - 開けないで | naide | Then the rain couldn't get in.
         after: 出かけたので、部屋に雨が入っていた。
         en: I went out with the window open, and the rain had got into my room.
       - before: 朝ご飯を
-        ok: 食べないで | naide | You didn't eat at all, so you were hungry.
+        ok: 食べないで | naide | You didn't eat at all.
         no:
-          - 食べながら | nagara | Eating on the way out would mean you did eat.
-          - 食べたまま | mama | まま needs a state left as it is; eating isn't one.
+          - 食べながら | nagara | Then you did eat.
+          - 食べたまま | mama | Eating isn't a state.
         after: 家を出たので、昼までおなかがすいていた。
         en: I left home without having breakfast, so I was hungry until lunch.
       - before: 傘を
-        ok: 持たないで | naide | You didn't take one, so you got wet.
+        ok: 持たないで | naide | You didn't take one.
         no:
-          - 持ったまま | mama | If you had your umbrella with you, you wouldn't get caught.
-          - 持ちながら | nagara | ながら is two actions at once; this is about not having it.
+          - 持ったまま | mama | With one, you'd stay dry.
+          - 持ちながら | nagara | This is about not having it.
         after: 出かけたら、雨に降られてしまった。
         en: I went out without an umbrella and got caught in the rain.
       - before: 今日はバスに
-        ok: 乗らないで | naide | Instead of the bus, you walked.
+        ok: 乗らないで | naide | Walked instead of the bus.
         no:
-          - 乗ったまま | mama | You can't walk while you're still on the bus.
-          - 乗りながら | nagara | You can't ride the bus and walk at the same time.
+          - 乗ったまま | mama | You can't walk while on the bus.
+          - 乗りながら | nagara | You can't ride and walk at once.
         after: 、駅まで歩いた。
         en: Today I walked to the station instead of getting the bus.
 
   - id: shimau-oku-miru
     title: てしまう, ておく or てみる
     members: [te-shimau, te-oku, te-miru]
-    rule: てしまう is done and can't be undone, often with regret. ておく is done now on purpose, ready for later, or left as it is. てみる is tried, to see what it's like.
+    rule: 'てしまう: done, can''t be undone, often regret. ておく: done now for later, or left as it is. てみる: tried to see.'
     items:
       - before: 大事なお皿を
-        ok: 割ってしまった | te-shimau | An accident you can't undo, with regret.
+        ok: 割ってしまった | te-shimau | An accident, with regret.
         no:
-          - 割っておいた | te-oku | That would be breaking it on purpose, ready for later.
-          - 割ってみた | te-miru | That would be breaking it to see what happens.
+          - 割っておいた | te-oku | Broken on purpose, for later.
+          - 割ってみた | te-miru | Broken to see what happens.
         after: 。母に怒られる。
         en: I've broken one of our good plates. Mum's going to be cross.
       - before: 電車に傘を
-        ok: 忘れてしまった | te-shimau | It happened by accident, and you regret it.
+        ok: 忘れてしまった | te-shimau | An accident you regret.
         no:
-          - 忘れておいた | te-oku | That would be leaving it there on purpose, for later.
-          - 忘れてみた | te-miru | You can't try forgetting something to see what it's like.
+          - 忘れておいた | te-oku | Left on purpose, for later.
+          - 忘れてみた | te-miru | You can't try forgetting.
         after: 。新しいのを買わなきゃ。
         en: I left my umbrella on the train. I'll have to buy a new one.
       - before: ケーキ、全部
-        ok: 食べちゃった | te-shimau | It's all gone and can't be undone, so you apologise.
+        ok: 食べちゃった | te-shimau | All gone, so you apologise.
         no:
-          - 食べてみた | te-miru | That would be tasting to see what it's like, not eating the lot.
+          - 食べてみた | te-miru | A taste, not the lot.
         after: 。ごめんね、一つ残しておけばよかった。
         en: I ate all the cake. Sorry, I should have saved you a piece.
       - before: この本、おもしろくて一晩で全部
-        ok: 読んでしまった | te-shimau | Done completely, all in one go.
+        ok: 読んでしまった | te-shimau | All read in one go.
         no:
-          - 読んでおいた | te-oku | That would be reading it ahead for something later; it was just too good to stop.
-          - 読んでみた | te-miru | That would be trying it out, but you couldn't stop because it was good.
+          - 読んでおいた | te-oku | Read ahead for later; it was just too good.
+          - 読んでみた | te-miru | A try, but you couldn't stop.
         after: 。
         en: This book was so good I read the whole thing in one night.
       - before: 使ったはさみは、そのまま机の上に
-        ok: 置いておいて | te-oku | Leave it as it is, on purpose; you'll deal with it later.
+        ok: 置いておいて | te-oku | Leave it; you'll deal with it later.
         no:
-          - 置いてしまって | te-shimau | That's done and over with; そのまま and あとで are about leaving it for later.
-          - 置いてみて | te-miru | That would be putting it down to see what happens.
+          - 置いてしまって | te-shimau | そのまま and あとで mean leaving it for later.
+          - 置いてみて | te-miru | Put down to see what happens.
         after: ください。あとで私が片付けます。
         en: Just leave the scissors on the desk when you've finished. I'll put them away later.
       - before: 着いてから探すのは大変だから、ホテルは先に
-        ok: 予約しておいた | te-oku | Done ahead of time, so things go well later.
+        ok: 予約しておいた | te-oku | Done ahead, so things go well.
         no:
-          - 予約してみた | te-miru | That would be booking just to see what it's like, but you booked so you'd have somewhere.
+          - 予約してみた | te-miru | Booked to see, but you needed a room.
         after: 。
         en: It's a pain finding somewhere after you arrive, so I booked the hotel in advance.
       - before: 忘れないように、電話番号を手帳に
-        ok: 書いておこう | te-oku | Done now so you'll have it later.
+        ok: 書いておこう | te-oku | Done now for later.
         no:
-          - 書いてみよう | te-miru | That would be writing it to see what happens, but it's so you won't forget.
+          - 書いてみよう | te-miru | Written to see, but it's so you won't forget.
         after: 。
         en: I'll write the phone number in my diary so I don't forget it.
       - before: 新しくできたラーメン屋に行って
-        ok: みた | te-miru | You tried it to see what it was like.
+        ok: みた | te-miru | Tried to see what it was like.
         no:
-          - おいた | te-oku | That would be going there ahead of time for something later.
+          - おいた | te-oku | Gone ahead for something later.
         after: 。思ったよりおいしかった。
         en: I tried the new ramen place. It was better than I expected.
       - before: 似合うかどうかわからないから、一度着て
         ok: みる | te-miru | You'll try it on to find out.
         no:
-          - おく | te-oku | That would be putting it on now, ready for later; it doesn't find out whether it suits you.
-          - しまう | te-shimau | That would be getting it over with; you want to see if it suits you.
+          - おく | te-oku | On now, ready for later; it doesn't test the fit.
+          - しまう | te-shimau | Getting it over with; you want to see.
         after: ね。
         en: I'm not sure it suits me, so I'll try it on.
       - before: おいしいかどうか、一口食べて
         ok: みて | te-miru | Try it and see.
         no:
-          - しまって | te-shimau | That would be finishing it off, but it's one bite to see if it's good.
+          - しまって | te-shimau | Finishing it, but it's one bite to see.
         after: 。
         en: Have a bite and see if you like it.

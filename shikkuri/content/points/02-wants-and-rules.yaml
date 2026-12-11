@@ -9,10 +9,10 @@ points:
     register: neutral
     meet:
       idea: The speaker wants to do it.
-      shape: Verb ます-stem ＋ たい (it then works like an い-adjective). For someone else, ます-stem ＋ たがる, usually as たがっている.
-      notes: Plain たい is for your own wishes (or a question to the listener). For a third person, Japanese says たがっている (they show they want to) or reports it (なりたかったそうだ).
+      shape: Vます-stem ＋ たい (an い-adjective); for others, たがっている
+      notes: Plain たい is for your own wishes, or asking the listener. For someone else, use たがっている or report it (なりたかったそうだ).
       english: want to
-      misleads: English says "he wants to" as freely as "I want to". In Japanese, plain たい about someone else sounds as if you can read their mind; use たがっている, or report it (と言っている, そうだ).
+      misleads: Plain たい about someone else sounds like mind-reading.
       examples:
         - ja: ああ、のどがかわいた。冷たい水が飲みたい。
           hl: 飲みたい
@@ -48,7 +48,7 @@ points:
         q: What does the speaker admit?
         ok: He didn't want the break-up
         no:
-          - They never actually broke up | trap | たくなかった is about the wish; the なかった doesn't mean it didn't happen.
+          - They never actually broke up | trap | たくなかった is about the wish, not whether it happened.
           - He wasn't allowed to break up with her | te-wa-ikenai | That would be 別れちゃいけなかった.
       - ja: 娘がバレエを習いたがっているが、どうしようか。
         hl: 習いたがっている
@@ -58,7 +58,7 @@ points:
         ok: The daughter is keen to learn
         no:
           - The parent wants the daughter to learn | trap | That would be 習わせたい. たがる is the daughter's own wish.
-          - The daughter already goes to ballet classes | te-iru | Here ている is part of たがっている; she wants to, she hasn't started.
+          - The daughter already goes to ballet classes | te-iru | ている belongs to たがっている; she hasn't started.
       - ja: 「カナダに留学されるんですか」「いえ、留学はしたいですが、時間もお金もないので無理だと思います」
         hl: 留学はしたい
         en: '"Are you going to study in Canada?" "No. I''d like to study abroad, but I don''t have the time or the money, so I don''t think I can."'
@@ -164,41 +164,36 @@ points:
         answers: [行きたいです]
         also: [行きたい, 行きたいな, 行きたいなあ, 行ってみたいです, 行ってみたい, 行きたいと思います, 行きたいと思っています]
         after: 。
-        why: Verb ます-stem ＋ たい; です makes it polite.
-        note: 行きたい and 行きたいな are casual; 行ってみたい is "I'd like to try going"; と思います sounds softer.
+        why: Vます-stem ＋ たい; です makes it polite.
       - cue: I don't want to eat anything today. (casual)
         before: 今日は何も
         answers: [食べたくない]
         also: [食べたくないです, 食べたくありません, 食べたくないな, 食べたくないなあ]
         after: 。
-        why: たい works like an い-adjective, so the negative is たくない.
-        note: 食べたくないです and 食べたくありません are polite.
+        why: 'たい works like an い-adjective: negative たくない.'
       - cue: My little brother wants to get a dog.
         before: 弟は犬を
         answers: [飼いたがっている]
         also: [飼いたがっています, 飼いたがってる, 飼いたがってます, 飼いたいと言っている, 飼いたいと言っています, 飼いたいと言ってる, 飼いたいって言ってる, 欲しがっている, 欲しがっています, 欲しがってる]
         close:
-          - 飼いたいそうだ | そうだ reports something you heard; the cue just states his wish.
-          - 飼いたいらしい | らしい is a guess or hearsay, not a plain statement.
+          - 飼いたいそうだ | Reports something you heard.
+          - 飼いたいらしい | A guess or hearsay.
         after: 。
-        why: For another person's wish, use たがっている.
-        note: たがってる is casual; 飼いたいと言っている says he has said so; 欲しがっている (wants to have) works the same way.
+        why: 'Another person''s wish: たがっている.'
       - cue: (in a clothes shop, politely) Excuse me, I'd like to try this on.
         before: すみません、これを
         answers: [試着したいんですが]
         also: [試着したいのですが, 試着したいです, 試着したいんですけど, 着てみたいんですが, 着てみたいのですが, 着てみたいんですけど, 着てみたいです]
         close:
-          - 試着してもいいですか | Asks permission rather than saying what you'd like; just as natural in a shop.
+          - 試着してもいいですか | Asks permission; just as natural in a shop.
         after: 。
-        why: たいんですが states a wish and leaves it open, a polite way to ask for something.
-        note: 着てみたい is "I'd like to try wearing it"; けど is a little more casual than が.
+        why: 'たいんですが states a wish and leaves it open: a polite request.'
       - cue: (to a friend) I wanted to see that film too.
         before: 私もあの映画、
         answers: [見たかった]
         also: [見たかったな, 見たかったなあ, 見たかったよ, 見たかったです, 観たかった, 観たかったな, 観たかったです, 見てみたかった, 見たかったのに]
         after: 。
-        why: たい works like an い-adjective, so the past is たかった.
-        note: です is polite; 観る is the kanji often used for films; のに adds "but I didn't get to".
+        why: 'たい works like an い-adjective: past たかった.'
 
   - id: nakereba-naranai
     title: なければならない ・ なきゃ
@@ -208,11 +203,11 @@ points:
     register: neutral
     requires: [tai]
     meet:
-      idea: It has to be done; there is no way around it.
-      shape: Verb ない-form minus い ＋ ければならない; い-adjectives take くなければ, nouns and な-adjectives でなければ. Casual speech says なきゃ (and often stops there).
-      notes: なければいけない, なくてはならない and ないといけない are close. In speech you will hear なきゃ, なくちゃ and ないと far more than the full form.
-      english: must; have to
-      misleads: English "must" can also be a guess ("he must be tired"). なければならない is never a guess; that is に違いない or はずだ.
+      idea: It has to be done.
+      shape: Vない minus い ＋ ければならない (casual なきゃ)
+      notes: In speech, なきゃ, なくちゃ and ないと are far more common.
+      english: must, have to
+      misleads: Never a guess like "he must be tired"; that is に違いない or はずだ.
       examples:
         - ja: 「あなたに謝らなければならないことがあるんです」
           hl: 謝らなければならない
@@ -374,36 +369,31 @@ points:
         answers: [起きなければならない]
         also: [起きなきゃ, 起きなくちゃ, 起きなければいけない, 起きないといけない, 起きなければなりません, 起きなきゃいけない, 起きなくてはいけない, 起きなくてはならない, 起きなければいけません, 起きないといけません, 起きなくてはなりません, 起きなくちゃいけない, 起きなきゃならない, 起きないと]
         after: 。
-        why: Any must-form fits. なきゃ and なくちゃ are the spoken ones.
-        note: ならない is the fullest, most written-sounding form; なきゃ is what friends say.
+        why: Any must-form fits; なきゃ and なくちゃ are spoken.
       - cue: (at work, politely) I have to hand in this report by Friday.
         before: 金曜日までにこのレポートを
         answers: [出さなければなりません]
         also: [出さなければいけません, 出さないといけません, 出さなくてはなりません, 出さなくてはいけません, 出さなければならない, 出さなければいけない, 出さないといけない, 出さなくてはならない, 出さなくてはいけない, 出さなきゃ, 出さなくちゃ, 出さなきゃいけない, 出さなきゃいけません, 提出しなければなりません, 提出しなければいけません, 提出しないといけません, 提出しなければならない, 提出しないといけない]
         after: 。
-        why: Verb ない-form minus い ＋ ければなりません, the polite must.
-        note: The plain forms are fine with friends; 提出する is the formal word for handing in.
+        why: 'ければなりません: the polite must.'
       - cue: (to a friend) Ah, I've got to buy milk on the way home.
         before: あ、帰りに牛乳を
         answers: [買わなきゃ]
         also: [買わなくちゃ, 買わないと, 買わなきゃいけない, 買わなくちゃいけない, 買わないといけない, 買わなければならない, 買わなければいけない, 買わなきゃならない, 買わなくてはいけない, 買わなくてはならない]
         after: 。
-        why: なきゃ is the casual must, often left on its own at the end.
-        note: なくちゃ and ないと are just as casual; the full forms sound stiff to a friend.
+        why: 'なきゃ: the casual must, often left on its own.'
       - cue: (exam instructions) Answers must be in English.
         before: 解答は英語
         answers: [でなければなりません]
         also: [でなければならない, でなければいけません, でなければいけない, でないといけません, でないといけない, でなくてはなりません, でなくてはならない, でなくてはいけません, でなくてはいけない, じゃなければいけない, じゃないといけない, でなきゃいけない, じゃなきゃいけない, でなきゃ, じゃなきゃ, で書かなければなりません, で書かなければならない, で書かないといけません, で書かなくてはなりません]
         after: 。
-        why: After a noun, the must-form is でなければなりません.
-        note: じゃ and なきゃ forms are spoken; で書かなければ says "must be written in", the same rule.
+        why: 'After a noun: でなければなりません.'
       - cue: Yesterday I had to work until ten.
         before: 昨日は十時まで
         answers: [働かなければならなかった]
         also: [働かなければいけなかった, 働かないといけなかった, 働かなくてはならなかった, 働かなくてはいけなかった, 働かなきゃいけなかった, 働かなくちゃいけなかった, 働かなきゃならなかった, 働かなければなりませんでした, 働かなければいけませんでした, 働かないといけませんでした, 働かなくてはなりませんでした, 仕事しなければならなかった, 仕事しなきゃいけなかった, 仕事しないといけなかった, 仕事をしなければならなかった, 仕事をしなきゃいけなかった, 仕事をしないといけなかった]
         after: 。
-        why: The past of ならない is ならなかった.
-        note: なきゃ on its own can't be past, so the spoken form is なきゃいけなかった; ませんでした is polite.
+        why: 'Past: ならなかった.'
 
   - id: te-mo-ii
     title: てもいい
@@ -415,11 +405,11 @@ points:
     twins:
       te-wa-ikenai: てもいい gives permission; てはいけない takes it away.
     meet:
-      idea: It is all right to do it; you may.
-      shape: Verb て-form ＋ もいい. As a question it asks permission. てもよい is the formal form; い-adjectives take くてもいい, nouns でもいい.
-      notes: It can also accept something less than ideal (狭くてもいい, "small is fine"), or offer to do something (私がやってもいいですが). Speech often drops も (帰っていい); てもかまわない ("I don't mind if") is a little more formal.
-      english: may; it's OK to
-      misleads: '"Can I...?" in English asks permission, but the Japanese can-form (られる) is about ability. To ask permission, use てもいいですか. And "you don''t have to" is なくてもいい, not てもいい.'
+      idea: You may do it.
+      shape: Vて ＋ もいい (adj くてもいい, noun でもいい)
+      notes: It can also accept less than ideal (狭くてもいい, "small is fine"). Speech often drops も.
+      english: may, it's OK to
+      misleads: '"Can I...?" is てもいいですか, not the can-form. "Don''t have to" is なくてもいい.'
       examples:
         - ja: 「この傘、借りてもいいですか」「ええ、いいですよ。どうぞ」
           hl: 借りてもいい
@@ -573,37 +563,32 @@ points:
         also: [開けてもいい, 開けてもいい？, 開けてもよろしいですか, 開けていいですか, 開けてもかまいませんか, 開けても構いませんか, 開けていい？, 開けてもよろしいでしょうか, 開けてもいいでしょうか]
         after: 。
         why: てもいいですか asks permission.
-        note: てもよろしいですか is the more polite one; 開けていい？ is casual.
       - cue: (boss to staff) You can go home now.
         before: もう
         answers: [帰ってもいい]
         also: [帰っていい, 帰ってもかまわない, 帰っても構わない, 帰ってもよい, 帰っても大丈夫]
         after: ですよ。
         why: てもいい gives permission.
-        note: 帰っていい drops も, as speech does; かまわない is a little more formal.
       - cue: It's fine if it's a bit old, I just want a cheap car.
         before: 少し
         answers: [古くてもいい]
         also: [古くていい, 古くてもかまわない, 古くても構わない, 古くてもよい, 古くても大丈夫]
         after: から、安い車が欲しい。
-        why: い-adjective く ＋ てもいい accepts something less than ideal.
-        note: かまわない and よい are a little more formal.
+        why: く ＋ てもいい accepts less than ideal.
       - cue: (to a friend) You can use my bike if you like.
         before: よかったら、僕の自転車、
         answers: [使ってもいい]
         also: [使っていい, 使ってもかまわない, 使っても構わない, 使っても大丈夫, 乗ってもいい, 乗っていい, 乗っても大丈夫, 乗ってもかまわない]
         after: よ。
-        why: てもいい gives permission, here as a friendly offer.
-        note: Dropping も (使っていい) is the most casual; 乗る ("ride") works just as well.
+        why: てもいい, as a friendly offer.
       - cue: (patient to doctor) Is it all right if I have a bath tonight?
         before: 今夜、お風呂に
         answers: [入ってもいいですか]
         also: [入ってもいい？, 入ってもいい, 入っていいですか, 入っていい？, 入ってもよろしいですか, 入ってもよろしいでしょうか, 入ってもいいでしょうか, 入ってもかまいませんか, 入っても構いませんか, 入っても大丈夫ですか, 入っても大丈夫でしょうか]
         close:
-          - 入ったほうがいいですか | Asks for advice ("should I?"), not permission.
+          - 入ったほうがいいですか | Asks for advice, not permission.
         after: 。
-        why: てもいいですか asks whether something is all right.
-        note: よろしいでしょうか is the most polite; 大丈夫ですか asks whether it's safe, which here comes to the same.
+        why: てもいいですか asks if it's all right.
 
   - id: te-wa-ikenai
     title: てはいけない
@@ -613,11 +598,11 @@ points:
     register: neutral
     requires: [te-mo-ii]
     meet:
-      idea: It is not allowed; you must not.
-      shape: Verb て-form ＋ はいけない; い-adjectives take くてはいけない, nouns and な-adjectives ではいけない. Speech shortens ては to ちゃ and では to じゃ (ちゃいけない, じゃいけない, ちゃだめ).
-      notes: てはだめ is more casual; てはならない (であってはならない) is formal and written. As a question (てはいけませんか) it is a polite way to ask "would it be a problem if...?".
-      english: must not; may not
-      misleads: English "you don't have to" and "you mustn't" sound close to learners, but てはいけない is only "mustn't". "Don't have to" is なくてもいい.
+      idea: You must not.
+      shape: Vて ＋ はいけない (casual ちゃいけない, ちゃだめ)
+      notes: てはならない is formal and written.
+      english: must not, may not
+      misleads: Only "mustn't", never "don't have to" (なくてもいい).
       examples:
         - ja: 試験のとき、他の人の答案を見てはいけない。
           hl: 見てはいけない
@@ -769,42 +754,37 @@ points:
         answers: [撮ってはいけません]
         also: [撮ってはいけない, 撮っちゃいけない, 撮っちゃいけません, 撮ってはだめ, 撮ってはだめです, 撮っちゃだめ, 撮っちゃだめです, 撮ってはなりません, 撮ってはならない, 撮るな]
         close:
-          - 撮らないでください | A polite request not to, not a rule.
+          - 撮らないでください | A request, not a rule.
         after: 。
-        why: て-form ＋ はいけません says it is not allowed.
-        note: ちゃいけない and ちゃだめ are spoken; てはならない is formal; 撮るな is a blunt command.
+        why: 'てはいけません: not allowed.'
       - cue: (Mum to child) You mustn't eat that, it's dirty!
         before: それ、
         answers: [食べてはいけない]
         also: [食べちゃいけない, 食べちゃだめ, 食べてはだめ, 食べたらだめ, 食べたらいけない, 食べてはいけません, 食べちゃいけません, 食べちゃだめです]
         close:
-          - 食べないで | A request not to; the cue says it isn't allowed.
+          - 食べないで | A request, not a ban.
         after: よ。汚いから。
         why: てはいけない forbids it.
-        note: A parent would usually say 食べちゃだめ or 食べちゃいけない; 食べたらだめ is just as natural.
       - cue: Passwords mustn't be short.
         before: パスワードは
         answers: [短くてはいけない]
         also: [短くてはいけません, 短くちゃいけない, 短くてはだめ, 短くちゃだめ, 短くてはならない, 短くてはなりません, 短すぎてはいけない, 短すぎてはいけません]
         after: 。
         why: い-adjective く ＋ てはいけない.
-        note: ちゃ forms are spoken; てはならない is formal; 短すぎて says "too short".
       - cue: (teacher to class) You mustn't use your phones during the test.
         before: テスト中は携帯を
         answers: [使ってはいけません]
         also: [使ってはいけない, 使っちゃいけません, 使っちゃいけない, 使ってはだめです, 使ってはだめ, 使っちゃだめです, 使っちゃだめ, 使ったらだめです, 使ったらだめ, 使ったらいけません, 使ってはなりません, 使ってはならない, 見てはいけません, 見ちゃいけません, 見ちゃだめです, 見ちゃだめ]
         close:
-          - 使わないでください | A polite request not to, softer than a rule.
+          - 使わないでください | A request, softer than a rule.
         after: 。
-        why: てはいけません states a rule against it.
-        note: ちゃいけない and ちゃだめ are what a teacher would say aloud; 見る ("look at") works just as well.
+        why: 'てはいけません: a rule against it.'
       - cue: At my old school we weren't allowed to dye our hair.
         before: 前の学校では、髪を
         answers: [染めてはいけなかった]
         also: [染めちゃいけなかった, 染めてはだめだった, 染めちゃだめだった, 染めたらだめだった, 染めたらいけなかった, 染めてはいけませんでした, 染めちゃいけませんでした, 染めてはならなかった, 染めてはなりませんでした, 染めてはいけないことになっていた, 染めちゃいけないことになってた]
         after: 。
-        why: いけない works like an い-adjective, so the past is いけなかった.
-        note: ちゃ and だめ forms are spoken; ことになっていた stresses that it was a school rule.
+        why: 'Past: いけなかった.'
 
   - id: hou-ga-ii
     title: ほうがいい
@@ -814,11 +794,11 @@ points:
     register: neutral
     requires: [te-mo-ii]
     meet:
-      idea: Advice. Doing this (or not doing it) is the better choice.
-      shape: Verb た-form ＋ ほうがいい; for advice not to, Verb ない-form ＋ ほうがいい
-      notes: The た-form here is not past. It is just the form this pattern takes. With an adjective or noun it states a preference (大きいほうがいい, 大型じゃないほうがいい). んじゃない？ and かも make it softer.
-      english: had better; should
-      misleads: English "you'd better" can sound like a warning or a threat. ほうがいい is ordinary, friendly advice, though said straight to a superior it can still sound pushy.
+      idea: 'Advice: better to do it (or not).'
+      shape: Vた ＋ ほうがいい; Vない ＋ ほうがいい
+      notes: The た is not past.
+      english: had better, should
+      misleads: Ordinary friendly advice, not a threat, but blunt to a superior.
       examples:
         - ja: 「体に悪いから、あまりお酒を飲みすぎないほうがいいよ」
           hl: 飲みすぎないほうがいい
@@ -908,7 +888,7 @@ points:
         q: What does the speaker say about a mask?
         ok: Wearing one would be wise
         no:
-          - The listener wore one | trap | The た in ほうがいい is not past; this is advice for later.
+          - The listener wore one | trap | The た is not past; this is advice.
           - Wearing one is compulsory | nakereba-naranai | That would be して行かなきゃいけない.
       - ja: 「ちょっとテレビの音を小さくしたほうがいいかも。外まで聞こえそう」
         hl: 小さくしたほうがいい
@@ -926,7 +906,7 @@ points:
         q: What is the first speaker wondering?
         ok: Whether to book just in case
         no:
-          - Whether they booked already | trap | The た in ほうがいい is not past; とく here means "in advance".
+          - Whether they booked already | trap | The た is not past; とく means "in advance".
           - Whether they may book | te-mo-ii | That would be 入れてもいいかな.
       - ja: 「この報告書は今日中に完成させたほうがいいですか」「今日中でなくてもかまわないけど、できるだけ早くお願いします」
         hl: 完成させたほうがいい
@@ -970,44 +950,39 @@ points:
         answers: [行ったほうがいい]
         also: [行ったほうがいいよ, 行ったほうがいいですよ, 行った方がいい, 行った方がいいよ, 行った方がいいですよ, 行ったほうがいいと思う, 行った方がいいと思う, 行ったほうがいいと思います, 行ったら？, 行ったほうがいいです]
         after: 。
-        why: Verb た-form ＋ ほうがいい gives advice.
-        note: 行ったら？ is a softer, spoken suggestion; ほうがいい is firmer.
+        why: 'た-form ＋ ほうがいい: advice.'
       - cue: You'd better not drink coffee at night.
         before: 夜はコーヒーを
         answers: [飲まないほうがいい]
         also: [飲まない方がいい, 飲まないほうがいいよ, 飲まない方がいいよ, 飲まないほうがいいですよ, 飲まない方がいいですよ, 飲まないほうがいいです, 飲まないほうがいいと思う, 飲まないほうがいいと思います]
         close:
-          - 飲んではいけない | A rule that forbids it, stronger than advice.
+          - 飲んではいけない | A rule, stronger than advice.
         after: 。
-        why: For advice not to, use the ない-form, not the た-form.
-        note: よ and と思う soften or warm it up; the meaning is the same.
+        why: 'Advice not to: ない-form, not た-form.'
       - cue: (to a customer) You should book in advance.
         before: 前もって
         answers: [予約したほうがいい]
         also: [予約した方がいい, 予約しておいたほうがいい, 予約しておいた方がいい, 予約しといたほうがいい, 予約しといた方がいい, 予約なさったほうがいい, 予約なさった方がいい]
         after: ですよ。
         why: た-form ＋ ほうがいい, with ですよ for a customer.
-        note: しておいた adds "ahead of time" (ておく); なさった is more respectful.
       - cue: (to a friend) You'd better not tell your mum yet.
         before: まだお母さんには
         answers: [言わないほうがいい]
         also: [言わない方がいい, 話さないほうがいい, 話さない方がいい, 言わないほうがいいと思う, 言わない方がいいと思う, 話さないほうがいいと思う, 言わないでおいたほうがいい, 言わないでおいた方がいい, 黙っておいたほうがいい, 黙っておいた方がいい, 黙ってたほうがいい, 黙ってた方がいい]
         close:
-          - 言わないで | A request not to tell, not advice.
-          - 言っちゃいけない | Forbids it, stronger than advice.
+          - 言わないで | A request, not advice.
+          - 言っちゃいけない | Forbids it.
         after: よ。
-        why: ない-form ＋ ほうがいい advises against something.
-        note: 話す means the same as 言う here; 黙っておいた ("keep quiet") says it the other way round.
+        why: ない-form ＋ ほうがいい advises against.
       - cue: (doctor to patient) You should rest for a few days.
         before: 二、三日はゆっくり
         answers: [休んだほうがいい]
         also: [休んだ方がいい, 休まれたほうがいい, 休まれた方がいい, 休んだほうがよい, 休んだ方がよい, 休んでいたほうがいい, 休んでいた方がいい, 休んでたほうがいい]
         close:
-          - 休まないといけない | Says you must, stronger than advice.
-          - 休まなければいけない | Says you must, stronger than advice.
+          - 休まないといけない | "Must", stronger than advice.
+          - 休まなければいけない | "Must", stronger than advice.
         after: ですね。
-        why: た-form ＋ ほうがいい gives advice; the た is not past.
-        note: 休まれた is more respectful; 休んでいた says "stay resting".
+        why: 'た-form ＋ ほうがいい: advice; the た is not past.'
 
   - id: naide
     title: ないで
@@ -1017,11 +992,10 @@ points:
     register: neutral
     requires: [te-wa-ikenai]
     meet:
-      idea: 'Not doing something, in two ways: asking someone not to do it, or doing B without (or instead of) doing A.'
-      shape: Verb ない-form ＋ で. At the end of a sentence, or with ください, it is a request not to (食べないで(ください)). Followed by another verb, it means without doing, or instead of doing (傘を持たないで出かけた).
-      notes: In writing, the "without" use is often ずに (持たずに出かけた). ずに cannot make a request.
-      english: please don't; without doing; instead of doing
-      misleads: In English "please don't" and "without doing" look unrelated, but in Japanese they are the same form. What comes after ないで decides which it is.
+      idea: 'Not doing: asking someone not to, or doing B without (or instead of) A.'
+      shape: Vない ＋ で (ください)
+      notes: Ending the sentence, it is a request not to; before another verb, "without" or "instead of". Written ずに can't be a request.
+      english: please don't, without doing, instead of doing
       examples:
         - ja: 兄「ゆり、それ、僕のケーキだよ。食べないでね」
           hl: 食べないで
@@ -1173,37 +1147,33 @@ points:
         answers: [止めないでください]
         also: [停めないでください, とめないでください, 止めないで, 停めないで, 駐車しないでください, 止めないでくださいね]
         close:
-          - 止めてはいけません | A rule that forbids it, not a request.
+          - 止めてはいけません | A rule, not a request.
         after: 。
-        why: ない-form ＋ でください asks politely not to.
-        note: 止めないで alone is casual; 駐車する is the formal word for parking.
+        why: 'ないでください: please don''t.'
       - cue: (to a friend) Don't tell anyone, OK?
         before: 誰にも
         answers: [言わないで]
         also: [話さないで, しゃべらないで, 言わないでください, 話さないでください, 言わないでよ]
         after: ね。
-        why: ないで on its own is a casual request not to.
-        note: ないでください is the polite form.
+        why: 'ないで alone: a casual "don''t".'
       - cue: Last night I went to bed without brushing my teeth.
         before: 昨日の夜は歯を
         answers: [磨かないで]
         also: [磨かずに, みがかないで, みがかずに]
         after: 寝てしまった。
-        why: ないで followed by another verb means "without doing".
-        note: ずに means the same but is more written.
+        why: 'ないで ＋ verb: "without doing".'
+        note: ずに is the written equivalent.
       - cue: (hotel notice) Please don't smoke in your room.
         before: お部屋ではタバコを
         answers: [吸わないでください]
         also: [お吸いにならないでください, 吸わないで, 吸わないでくださいね, 吸わないでいただけますか, 吸わないでもらえますか, 吸わないようにお願いします, 吸わないようにしてください]
         close:
-          - 吸ってはいけません | A rule that forbids it, not a request.
+          - 吸ってはいけません | A rule, not a request.
         after: 。
-        why: ない-form ＋ でください asks politely not to.
-        note: お吸いにならないで is more respectful; ないでいただけますか is a softer request.
+        why: 'ないでください: please don''t.'
       - cue: I walked to the station instead of taking the bus.
         before: バスに
         answers: [乗らないで]
         also: [乗らずに, のらないで, のらずに]
         after: 、駅まで歩いた。
-        why: ないで followed by another verb can mean "instead of doing".
-        note: ずに means the same but sounds more written.
+        why: ないで ＋ verb can mean "instead of doing".
