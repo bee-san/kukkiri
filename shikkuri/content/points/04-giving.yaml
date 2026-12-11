@@ -64,7 +64,7 @@ points:
         q: What is the speaker suggesting?
         ok: Adding a map for the guests' sake
         no:
-          - Adding a map for the speaker's sake | te-kureru | That would be 同封してくれたら?, a favour to the speaker.
+          - Adding a map for the speaker's sake | te-kureru | That would be 同封してくれない?, a request for the speaker's own sake.
           - Getting someone else to add a map | te-morau | That would be 同封してもらったら?; someone else would do it.
       - ja: 昨日、ケンにカレーを作ってあげたんだ。
         hl: 作ってあげた
