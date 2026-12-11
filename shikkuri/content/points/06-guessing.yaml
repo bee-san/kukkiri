@@ -182,10 +182,13 @@ points:
       - cue: (to a friend) Sorry, I might be a bit late tonight.
         before: ごめん、今夜はちょっと
         answers: [遅れるかも]
-        also: [遅れるかもしれない, 遅れるかもしれません, 遅れるかもしれないです, 遅くなるかも, 遅くなるかもしれない, 遅くなるかもしれません, 遅れるかもしれないから, 遅くなるかもしれないから, 遅刻するかも, 遅刻するかもしれない, 遅刻するかもしれません]
+        also: [遅れるかもしれない, 遅れるかもしれないです, 遅くなるかも, 遅くなるかもしれない, 遅れるかもしれないから, 遅くなるかもしれないから, 遅刻するかも, 遅刻するかもしれない]
         close:
           - '遅れそう | Looks like it: judged from how things stand, not a maybe.'
           - '遅くなりそう | Looks like it: judged from how things stand, not a maybe.'
+          - 遅れるかもしれません | Polite; the cue is to a friend.
+          - 遅くなるかもしれません | Polite; the cue is to a friend.
+          - 遅刻するかもしれません | Polite; the cue is to a friend.
         after: 。
         why: To a friend, かもしれない shortens to かも.
       - cue: That woman might be Yamada's older sister.
@@ -210,10 +213,12 @@ points:
       - cue: (to a customer in a bookshop) This book might be a little difficult for children.
         before: この本は子どもにはちょっと
         answers: [難しいかもしれません]
-        also: [難しいかもしれない, 難しいかもしれないです, 難しいかも]
+        also: [難しいかもしれないです]
         close:
           - '難しいでしょう | Probably: surer.'
           - '難しそうです | Looks difficult: an impression.'
+          - 難しいかもしれない | Too casual for a customer.
+          - 難しいかも | Too casual for a customer.
         after: 。
         why: かもしれません softens the warning to a customer. 難しい keeps its い.
 
@@ -843,9 +848,13 @@ points:
       - cue: (to an older neighbour) That bag looks heavy. Shall I carry it?
         before: そのかばん、
         answers: [重そうですね]
-        also: [重そうです, 重そうだね, 重そうね, 重そう, 重そうだ]
+        also: [重そうです]
         close:
           - '重いでしょう | "Must be heavy": a guess, not how it looks.'
+          - 重そうだね | Too casual for an older neighbour.
+          - 重そうね | Too casual for an older neighbour.
+          - 重そう | Too casual for an older neighbour.
+          - 重そうだ | Too casual for an older neighbour.
         after: 。持ちましょうか。
         why: 'Adj minus い ＋ そう: how it looks.'
       - cue: It doesn't look as if this work will be finished by tomorrow.
@@ -1461,11 +1470,13 @@ points:
       - cue: (talking to yourself) He probably won't come today.
         before: 彼は今日は
         answers: [来ないだろう]
-        also: [来ないだろうな, 来ないでしょう, 来ないでしょうね, 来ないだろうね, こないだろう]
+        also: [来ないだろうな, 来ないだろうね, こないだろう]
         close:
           - '来ないかもしれない | Might not: less sure.'
           - '来ないはずだ | Shouldn''t: reckoned, surer.'
           - '来ないに違いない | Surely won''t: a conviction.'
+          - 来ないでしょう | でしょう is for a listener; to yourself, use だろう.
+          - 来ないでしょうね | でしょう is for a listener; to yourself, use だろう.
         after: 。
         why: 'だろう: casual でしょう, the form for thinking aloud.'
       - cue: (an economist on TV) Prices will probably go up next year.

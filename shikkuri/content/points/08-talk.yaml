@@ -181,7 +181,7 @@ points:
         also: []
         close:
           - ですか | Asks as new information.
-          - でしたか | Possible, but more formal, and doesn't show you've forgotten.
+          - でしたか | Possible, but っけ shows more clearly you've forgotten.
           - だっけ | Right grammar, but the cue asks for polite.
           - だったっけ | Right grammar, but the cue asks for polite.
         after: ？
@@ -425,7 +425,9 @@ points:
       - cue: (Seeing a friend's bandaged arm) What happened to your arm?
         before: その腕、
         answers: [どうしたの]
-        also: [どうしたんだ, どうしたんですか, どうしたんだよ, どうした, どうかしたの]
+        also: [どうしたんだ, どうしたんだよ, どうした, どうかしたの]
+        close:
+          - どうしたんですか | Polite; the cue is casual, to a friend.
         after: ？
         why: の asks for the story behind what you see.
       - cue: (On the phone to a restaurant, leading up to a request) I'd like to change my booking...

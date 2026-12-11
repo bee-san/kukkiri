@@ -169,9 +169,10 @@ points:
       - cue: '(To a friend, when it starts raining) I''ll lend you my umbrella.'
         before: 傘、
         answers: [貸してあげる]
-        also: [貸してあげます]
+        also: []
         close:
           - 貸す | Natural, but drops the "for you".
+          - 貸してあげます | Polite; the cue is casual, to a friend.
         after: よ。
         why: 'A favour from the speaker to the listener: あげる.'
       - cue: Tanaka kindly took the lost child to the police box.
@@ -186,9 +187,11 @@ points:
       - cue: (To your sister) Let's buy Mum some flowers for her birthday.
         before: お母さんの誕生日に花を
         answers: [買ってあげよう]
-        also: [買ってあげようよ, 買ってあげましょう, 買ってあげましょうよ]
+        also: [買ってあげようよ]
         close:
           - 買おう | Natural, but drops the "for her".
+          - 買ってあげましょう | Polite; the cue is casual, to your sister.
+          - 買ってあげましょうよ | Polite; the cue is casual, to your sister.
         after: 。
         why: 'You and your sister do it for Mum: あげる; よう is "let''s".'
       - cue: I hear Kenta carried an old lady's bags for her.
@@ -369,7 +372,9 @@ points:
       - cue: (Casually, to a friend) Could you wait a moment?
         before: ちょっと
         answers: [待ってくれる]
-        also: [待ってくれない, 待ってもらえる, 待ってもらえない, 待って]
+        also: [待ってくれない, 待ってもらえる, 待ってもらえない]
+        close:
+          - 待って | A command; くれる？ asks it as a favour.
         after: ？
         why: 'Asking a favour: くれる.'
         note: ない makes it softer.
@@ -385,16 +390,19 @@ points:
       - cue: (Politely, about your teacher) My teacher lent me a book.
         before: 先生が本を
         answers: [貸してくださいました]
-        also: [貸してくださった, 貸してくれました]
+        also: [貸してくださった]
         close:
           - 貸してくれた | Right grammar, but the cue asks for polite.
+          - 貸してくれました | Polite, but くださる shows respect to the teacher.
         after: 。
         why: 'A favour from a superior: くださる.'
         note: くれた is correct but shows no respect.
       - cue: (To a friend) Thanks for coming all this way.
         before: 遠いところ、わざわざ
         answers: [来てくれて]
-        also: [来てくださって, 来てもらって]
+        also: [来てもらって]
+        close:
+          - 来てくださって | Too respectful for a friend.
         after: ありがとう。
         why: 'A favour to the speaker: くれる; て joins ありがとう.'
 
@@ -589,7 +597,7 @@ points:
       - cue: I want my parents to come and watch my match.
         before: 両親に試合を
         answers: [見に来てもらいたい]
-        also: [見に来てもらいたいです, 見に来てほしい, 見に来てほしいです, 見に来ていただきたい, 見に来ていただきたいです]
+        also: [見に来てもらいたいです, 見に来てほしい, 見に来てほしいです]
         close:
           - 見に来たい | "I want to come and watch".
         after: 。

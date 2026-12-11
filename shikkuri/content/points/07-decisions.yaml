@@ -160,10 +160,9 @@ points:
       - cue: I've decided to quit my job at the end of next month. (my own choice)
         before: 来月末で会社を
         answers: [辞めることにした]
-        also: [辞めることにしました, やめることにした, やめることにしました]
+        also: [辞めることにしました, やめることにした, やめることにしました, 辞めることに決めた]
         close:
           - 辞めることになった | Sounds decided for you.
-          - 辞めることに決めた | Natural, but this card is for ことにする.
         after: 。
         why: 'ことにした: your own decision.'
       - cue: It's late, so let's go home by taxi. (proposing we settle on it)
@@ -191,9 +190,12 @@ points:
       - cue: We've decided not to hold a party this year. (our own choice, polite)
         before: 今年は、パーティーを
         answers: [しないことにしました]
-        also: [しないことにした, やらないことにしました, やらないことにした, 開かないことにしました, 開かないことにした]
+        also: [やらないことにしました, 開かないことにしました]
         close:
           - しないことになりました | Sounds settled for you.
+          - しないことにした | Right grammar, but the cue asks for polite.
+          - やらないことにした | Right grammar, but the cue asks for polite.
+          - 開かないことにした | Right grammar, but the cue asks for polite.
         after: 。
         why: 'ないことにした: a decision not to.'
 
@@ -376,10 +378,11 @@ points:
       - cue: I'm getting married in June. (a polite, modest announcement)
         before: 六月に
         answers: [結婚することになりました]
-        also: [結婚することになった, 結婚することになったんです]
+        also: [結婚することになったんです]
         close:
           - 結婚することにしました | Stresses that you decided.
           - 結婚します | Just states it, without the modest tone.
+          - 結婚することになった | Right grammar, but the cue asks for polite.
         after: 。
         why: 'ことになりました: a modest announcement.'
       - cue: If we miss this train, we'll end up waiting an hour.
@@ -394,9 +397,11 @@ points:
       - cue: Because of the rain, the event has been called off. (an announcement)
         before: 雨のため、イベントは
         answers: [中止することになりました]
-        also: [中止することになった, 中止になりました, 中止になった, 中止となりました]
+        also: [中止になりました, 中止となりました]
         close:
           - 中止することにしました | Stresses the organisers' choice.
+          - 中止することになった | Right grammar, but the cue asks for polite.
+          - 中止になった | Right grammar, but the cue asks for polite.
         after: 。
         why: 'ことになりました: a settled outcome.'
         note: 中止になる is the usual short form.
@@ -788,7 +793,10 @@ points:
       - cue: You can now buy tickets online. (a polite notice)
         before: チケットはインターネットで
         answers: [買えるようになりました]
-        also: [買えるようになった, 購入できるようになりました, 購入できるようになった]
+        also: [購入できるようになりました]
+        close:
+          - 買えるようになった | Right grammar, but the cue asks for polite.
+          - 購入できるようになった | Right grammar, but the cue asks for polite.
         after: 。
         why: 'Potential ＋ ようになりました: newly possible.'
 

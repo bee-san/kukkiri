@@ -186,9 +186,11 @@ points:
       - cue: (To a friend who looks worn out) Why don't you go home early today?
         before: 今日は早く
         answers: [帰ったら]
-        also: [帰ったらどう, 帰ったらどうですか, 帰ったらいかがですか, 帰れば, 帰ったらどうかな]
+        also: [帰ったらどう, 帰れば, 帰ったらどうかな]
         close:
           - 帰ったほうがいい | Firmer advice.
+          - 帰ったらどうですか | Polite; the cue is casual, to a friend.
+          - 帰ったらいかがですか | Polite; the cue is casual, to a friend.
         after: ？
         why: Rising 〜たら？ suggests.
       - cue: (Text to a friend) Give me a ring when you get to the station.
@@ -973,17 +975,21 @@ points:
       - cue: It's Sunday, and yet my husband has gone to work. (polite, a bit fed up)
         before: 日曜日
         answers: [なのに]
-        also: [だというのに, にもかかわらず, だけど, ですけど, ですが, だが]
+        also: [だというのに, にもかかわらず]
         close:
           - 'でも | "Even on a Sunday": states it, without the fed-up tone.'
+          - だけど | Plain 'but'; なのに adds the fed-up tone.
+          - ですけど | Plain 'but'; なのに adds the fed-up tone.
+          - ですが | Plain 'but'; なのに adds the fed-up tone.
         after: 、夫は仕事に行きました。
         why: 'Noun ＋ なのに: a real Sunday, and the speaker is unhappy.'
       - cue: I studied so hard, and I still failed. (casual, upset)
         before: あんなに
         answers: [勉強したのに]
-        also: [勉強したけど, 勉強したけれど, 勉強したけれども, 頑張ったのに, 勉強したにもかかわらず]
+        also: [勉強したけど, 勉強したけれど, 勉強したけれども, 頑張ったのに]
         close:
           - '勉強しても | "Even though": resigned, not upset.'
+          - 勉強したにもかかわらず | Too formal for casual speech.
         after: 、落ちちゃった。
         why: 'Real effort, unfair result: のに.'
       - cue: (To a friend who missed the party) It was great fun. You should have come!

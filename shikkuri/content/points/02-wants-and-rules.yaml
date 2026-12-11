@@ -201,7 +201,10 @@ points:
       - cue: (to a friend) I wanted to see that film too.
         before: 私もあの映画、
         answers: [見たかった]
-        also: [見たかったな, 見たかったなあ, 見たかったよ, 見たかったです, 観たかった, 観たかったな, 観たかったです, 見てみたかった, 見たかったのに]
+        also: [見たかったな, 見たかったなあ, 見たかったよ, 観たかった, 観たかったな, 見てみたかった, 見たかったのに]
+        close:
+          - 見たかったです | Polite; the cue is casual, to a friend.
+          - 観たかったです | Polite; the cue is casual, to a friend.
         after: 。
         why: 'たい works like an い-adjective: past たかった.'
 
@@ -406,7 +409,14 @@ points:
       - cue: (exam instructions) Answers must be in English.
         before: 解答は英語
         answers: [でなければなりません]
-        also: [でなければならない, でなければいけません, でなければいけない, でないといけません, でないといけない, でなくてはなりません, でなくてはならない, でなくてはいけません, でなくてはいけない, じゃなければいけない, じゃないといけない, でなきゃいけない, じゃなきゃいけない, でなきゃ, じゃなきゃ, で書かなければなりません, で書かなければならない, で書かないといけません, で書かなくてはなりません]
+        also: [でなければならない, でなければいけません, でなければいけない, でないといけません, でないといけない, でなくてはなりません, でなくてはならない, でなくてはいけません, でなくてはいけない, で書かなければなりません, で書かなければならない, で書かないといけません, で書かなくてはなりません]
+        close:
+          - でなきゃ | Too casual for written instructions.
+          - じゃなきゃ | Too casual for written instructions.
+          - じゃなきゃいけない | Too casual for written instructions.
+          - でなきゃいけない | Too casual for written instructions.
+          - じゃなければいけない | Too casual for written instructions.
+          - じゃないといけない | Too casual for written instructions.
         after: 。
         why: 'After a noun: でなければなりません.'
       - cue: Yesterday I had to work until ten.
@@ -607,9 +617,12 @@ points:
       - cue: (patient to doctor) Is it all right if I have a bath tonight?
         before: 今夜、お風呂に
         answers: [入ってもいいですか]
-        also: [入ってもいい？, 入ってもいい, 入っていいですか, 入っていい？, 入ってもよろしいですか, 入ってもよろしいでしょうか, 入ってもいいでしょうか, 入ってもかまいませんか, 入っても構いませんか, 入っても大丈夫ですか, 入っても大丈夫でしょうか]
+        also: [入っていいですか, 入ってもよろしいですか, 入ってもよろしいでしょうか, 入ってもいいでしょうか, 入ってもかまいませんか, 入っても構いませんか, 入っても大丈夫ですか, 入っても大丈夫でしょうか]
         close:
           - 入ったほうがいいですか | Asks for advice, not permission.
+          - 入ってもいい？ | Too casual for a doctor.
+          - 入ってもいい | Too casual for a doctor.
+          - 入っていい？ | Too casual for a doctor.
         after: 。
         why: てもいいですか asks if it's all right.
 
@@ -775,9 +788,15 @@ points:
       - cue: (a sign) You must not take photos here.
         before: ここで写真を
         answers: [撮ってはいけません]
-        also: [撮ってはいけない, 撮っちゃいけない, 撮っちゃいけません, 撮ってはだめ, 撮ってはだめです, 撮っちゃだめ, 撮っちゃだめです, 撮ってはなりません, 撮ってはならない, 撮るな]
+        also: [撮ってはいけない, 撮ってはなりません, 撮ってはならない, 撮るな]
         close:
           - 撮らないでください | A request, not a rule.
+          - 撮っちゃいけない | Spoken; a sign uses てはいけません.
+          - 撮っちゃだめ | Spoken; a sign uses てはいけません.
+          - 撮っちゃだめです | Spoken; a sign uses てはいけません.
+          - 撮っちゃいけません | Spoken; a sign uses てはいけません.
+          - 撮ってはだめ | Spoken; a sign uses てはいけません.
+          - 撮ってはだめです | Spoken; a sign uses てはいけません.
         after: 。
         why: 'てはいけません: not allowed.'
       - cue: (Mum to child) You mustn't eat that, it's dirty!
@@ -1193,16 +1212,17 @@ points:
       - cue: (hotel notice) Please don't smoke in your room.
         before: お部屋ではタバコを
         answers: [吸わないでください]
-        also: [お吸いにならないでください, 吸わないで, 吸わないでくださいね, 吸わないでいただけますか, 吸わないでもらえますか, 吸わないようにお願いします, 吸わないようにしてください]
+        also: [お吸いにならないでください, 吸わないでくださいね, 吸わないようにお願いします, 吸わないようにしてください]
         close:
           - 吸ってはいけません | A rule, not a request.
+          - 吸わないで | Too casual or chatty for a notice.
+          - 吸わないでもらえますか | Too casual or chatty for a notice.
+          - 吸わないでいただけますか | Too casual or chatty for a notice.
         after: 。
         why: 'ないでください: please don''t.'
       - cue: I walked to the station instead of taking the bus.
         before: バスに
         answers: [乗らないで]
-        also: [乗らずに, のらないで, のらずに]
-        close:
-          - 乗る代わりに | Natural, but this card is for ないで.
+        also: [乗らずに, のらないで, のらずに, 乗る代わりに]
         after: 、駅まで歩いた。
         why: ないで ＋ verb can mean "instead of doing".

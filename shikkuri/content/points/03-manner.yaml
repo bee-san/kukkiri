@@ -961,7 +961,7 @@ points:
         answers: [履いたまま]
         also: [はいたまま, 履いたままで, はいたままで]
         close:
-          - 履いて | Natural, but まま stresses you keep them on.
+          - 履いて | Sounds like 'put shoes on, then enter'.
         after: お入りください。
         why: 'た-form ＋ まま: keep them on.'
       - cue: The window stayed open all night.
@@ -979,7 +979,7 @@ points:
       - cue: This town hasn't changed since the old days. (polite)
         before: この町は
         answers: [昔のまま]
-        also: [昔のままで]
+        also: []
         after: です。
         why: 'Noun ＋ の ＋ まま: as it was.'
 

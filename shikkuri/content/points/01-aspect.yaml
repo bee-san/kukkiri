@@ -404,8 +404,8 @@ points:
           - 開いています | Only says they are open, not that someone opened them.
           - 開いている | Only says they are open, not that someone opened them.
           - 開いてる | Only says they are open, not that someone opened them.
-          - '開けられています | Plain passive: they are open. てある adds someone opened them on purpose.'
-          - '開けられている | Plain passive: they are open. てある adds someone opened them on purpose.'
+          - '開けられています | Passive: opened by someone. てある adds on purpose, ready.'
+          - '開けられている | Passive: opened by someone. てある adds on purpose, ready.'
         after: 。
         why: 'Transitive 開ける ＋ ある: someone''s action, left in place.'
       - cue: Your name is written on the back of the card. (casual)
@@ -649,11 +649,12 @@ points:
       - cue: I'm very sorry, I've lost the key you lent me. (polite)
         before: お借りした鍵を
         answers: [なくしてしまいました]
-        also: [無くしてしまいました, 失くしてしまいました, なくしちゃいました, 紛失してしまいました]
+        also: [無くしてしまいました, 失くしてしまいました, 紛失してしまいました]
         close:
           - なくしました | Right meaning, but drops the apology of てしまう.
           - なくしてしまった | Right grammar, but the cue asks for polite.
           - なくしちゃった | Right grammar, but the cue asks for polite.
+          - なくしちゃいました | Too casual for this apology; use てしまいました.
         after: 。
         why: てしまう carries the regret.
 
@@ -822,7 +823,7 @@ points:
         answers: [調べておく]
         also: [調べとく, 調べておくね, 調べとくね, 確認しておく, 確認しとく]
         close:
-          - 調べる | Fine, but ておく adds "before we go".
+          - 調べる | Fine, but ておく adds 'in advance, to be ready'.
           - 調べておきます | Right grammar, but the cue asks for casual.
           - 調べときます | Right grammar, but the cue asks for casual.
           - 確認しておきます | Right grammar, but the cue asks for casual.
@@ -851,7 +852,7 @@ points:
         answers: [読んでおいてください]
         also: [読んどいてください, 読んでおいてくれますか, 読んでおいていただけますか, 目を通しておいてください, 目を通しといてください]
         close:
-          - 読んでください | Just "read"; ておく adds "ahead of the meeting".
+          - 読んでください | Just 'read'; ておく adds 'in preparation'.
           - 読んでおいて | Right grammar, but the cue asks for polite.
           - 読んどいて | Right grammar, but the cue asks for polite.
           - 読んでおいてくれる？ | Right grammar, but the cue asks for polite.
@@ -1066,7 +1067,7 @@ points:
         answers: [作ってみたいです]
         also: [作ってみたいと思います, 作ってみたいと思っています, 握ってみたいです, 握ってみたいと思います]
         close:
-          - 作りたいです | Just "want to make"; みたい adds "try".
+          - 作りたいです | Just 'want to make'; てみたい adds 'try'.
           - 作ってみたい | Right grammar, but the cue asks for polite.
           - 握ってみたい | Right grammar, but the cue asks for polite.
         after: 。
