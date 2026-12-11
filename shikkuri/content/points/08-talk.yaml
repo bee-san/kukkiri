@@ -8,8 +8,8 @@ points:
     register: casual
     meet:
       idea: 'Checking something half-remembered: "Was it...? Did I...?"'
-      shape: Plain past / だ / だった ＋ っけ (polite でしたっけ)
-      notes: 'It only checks what you once knew. The た isn''t past: 明日だったっけ is about tomorrow. Telling your own past, たっけ can be fond remembering.'
+      shape: Plain past, or だ(った), ＋ っけ. Also んだっけ, でしたっけ, ましたっけ.
+      notes: 'It only checks what you once knew or were told. The た isn''t past: 明日だったっけ is about tomorrow. Telling your own past, たっけ can be fond remembering.'
       english: was it...?, did I...?, again?
       examples:
         - ja: 「あれ？ リビングのエアコン、消したっけ」「うん、消したよ」
@@ -65,7 +65,7 @@ points:
         ok: They knew once but have forgotten
         no:
           - They've never been told what it is | trap | っけ checks something you once knew.
-          - They've heard he plays both of them | sou-da-hear | っけ is the speaker's own memory.
+          - They've heard he plays both of them | sou-da-hear | They're asking which one; っけ checks their own memory.
       - ja: 上司「次の出張は大阪だったっけ」部下「はい、火曜日に大阪出張です」
         hl: 大阪だったっけ
         en: 'Boss: "Your next business trip is Osaka, isn''t it?" Staff: "Yes, I''m going to Osaka on Tuesday."'
@@ -82,7 +82,7 @@ points:
         q: What does the first speaker think of the listener?
         ok: They seem to recall a dislike of sweets
         no:
-          - They used to dislike sweets but not now | trap | でした isn't past here; っけ just checks a memory.
+          - They used to dislike sweets but not now | trap | でした isn't past here; っけ checks a memory.
           - They've been told the listener hates sweets | sou-da-hear | That would be 苦手だそうですね.
       - ja: 初めて給料をもらったときは、本当にうれしかったっけ。
         hl: うれしかったっけ
@@ -122,7 +122,7 @@ points:
           - They've heard it was good | sou-da-hear | That would be よかったそうです; っけ checks their own memory.
       - ja: 「鈴木先生のレポートってメールで送ってもよかったっけ？」「うん、先生いいって言ってたよ」
         hl: 送ってもよかったっけ
-        en: '"Were we allowed to send Mr Suzuki''s report by email?" "Yeah, he said that was fine."'
+        en: '"Were we allowed to email the report for Mr Suzuki''s class?" "Yeah, he said that was fine."'
         src: ninjal
         q: What is the first speaker doing?
         ok: Checking what they were told
@@ -146,7 +146,7 @@ points:
         ok: They knew the reading but it's slipped
         no:
           - They've never seen this word before | trap | っけ checks something you once knew.
-          - They're asking which reading is better | hou-ga-ii | They're trying to recall the right one.
+          - They're asking which reading is better | hou-ga-ii | Only one is right; っけ means they're trying to recall it.
       - ja: 就職したばかりのときは、よく先輩に怒られたっけ。そんな私が今は指導係かあ。
         hl: 怒られたっけ
         en: When I'd just started work, I was always getting told off by my seniors. And now I'm the one training people.
@@ -181,7 +181,7 @@ points:
         also: [だっけ, だったっけ]
         close:
           - ですか | Asks as new information.
-          - でしたか | Lacks the half-remembered sense.
+          - でしたか | Possible, but more formal, and doesn't show you've forgotten.
         after: ？
         why: 'でしたっけ: politely checking something you forgot.'
         note: だっけ is the casual form.
@@ -190,7 +190,7 @@ points:
         answers: [かけたっけ]
         also: [掛けたっけ, 閉めたっけ]
         close:
-          - 'かけたかな | "I wonder if": no fading memory.'
+          - 'かけたかな | "I wonder if I did": doesn''t show you''re trying to remember.'
         after: 。
         why: Plain past ＋ っけ checks a half-memory.
       - cue: (Casually, to a friend) The drinks are on Saturday, aren't they? I've forgotten.

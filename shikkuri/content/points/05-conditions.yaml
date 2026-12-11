@@ -8,9 +8,9 @@ points:
     stage: 2
     register: neutral
     meet:
-      idea: Once (or if) this happens, then the next thing. 〜たら？ suggests; with a past ending, it reports what you found.
+      idea: Once (or if) this happens, then the next thing. 〜たら？ suggests. When the main clause is past, it reports what you found.
       shape: Plain past (た) ＋ ら
-      notes: 'The safe all-purpose "if", and the one that allows a request or plan after it. The た is not past: 着いたら can be tomorrow.'
+      notes: 'The most general "if". Unlike と, it can take a request, plan or wish after it. The た is not past: 着いたら can be tomorrow.'
       english: when, once, if, why not...?
       examples:
         - ja: 「その本、面白そうだね」「面白いよ。読み終わったら貸してあげる」
@@ -38,7 +38,7 @@ points:
         q: When will the speaker be free?
         ok: Once the holidays begin
         no:
-          - Every summer, as a general rule | to-cond | That would be なると; たら is this summer.
+          - Every summer, as a general rule | to-cond | That would be なると; 何をしようかな shows it's this summer.
           - Already, as the holidays have begun | trap | The た in たら isn't past.
       - ja: このパソコンが壊れたら、私は仕事ができなくなってしまう。
         hl: 壊れたら
@@ -48,7 +48,7 @@ points:
         ok: No, the speaker fears it might break
         no:
           - Yes, it broke, and now they can't work | trap | The た isn't past; it's a what-if.
-          - Yes, it keeps breaking down every week | to-cond | That would be 壊れると, a thing that keeps happening.
+          - Yes, it keeps breaking down every week | to-cond | Nothing says it breaks often; 壊れたら is a what-if.
       - ja: 奨学金を打ち切られたら、どうしよう。
         hl: 打ち切られたら
         en: What will I do if my scholarship gets stopped?
@@ -57,7 +57,7 @@ points:
         ok: Fearing a cut that may come
         no:
           - The cut has happened; now what? | trap | たら is not past tense; the cut hasn't happened.
-          - The cut is settled; how to prepare? | nara | That would be 打ち切られるなら, taking it as given.
+          - The cut has been announced; how to prepare? | nara | That would be 打ち切られるなら, taking up news already heard.
       - ja: 「食事会はいつがいい？」「月曜日じゃなかったら、私はいつでもいいよ」
         hl: 月曜日じゃなかったら
         en: '"When suits you for the dinner?" "Any day except Monday is fine for me."'
@@ -84,7 +84,7 @@ points:
         ok: For the listener to take the day off
         no:
           - To know if the listener stayed off today | trap | たら？ suggests; it doesn't ask about the past.
-          - To say a day off would be allowed, if asked | te-mo-ii | That would be 休んでもいい; たら？ actively recommends it.
+          - To give permission for a day off | te-mo-ii | That would be 休んでもいい; たら？ recommends it.
       - ja: 「粉チーズってどこにあるんだろう」「うーん、お店の人に聞いてみたら？」
         hl: 聞いてみたら
         en: '"I wonder where the grated cheese is." "Hmm, why not ask someone who works here?"'
@@ -102,7 +102,7 @@ points:
         ok: When their turn comes
         no:
           - Right now, as their turn has come | trap | The た in たら isn't past.
-          - Just before their turn, to get ready | nara | That would be 来るなら; たら puts the call after.
+          - Just before their turn, to get ready | nara | たら puts the call after the turn comes, not before.
       - ja: 体調が悪いと思ったら、すぐに医者に診てもらったほうがいい。
         hl: 思ったら
         en: If you think you're unwell, you should see a doctor straight away.
@@ -111,7 +111,7 @@ points:
         ok: See a doctor as soon as you feel ill
         no:
           - See a doctor, since you've been ill | trap | The た in 思ったら isn't past.
-          - People always end up seeing a doctor when ill | to-cond | That would be 思うと, which can't give advice.
+          - People always end up seeing a doctor when ill | to-cond | ほうがいい is advice, not a habit, and と can't carry advice.
       - ja: この企画が通らなかったら、私は会社を辞めるつもりだ。
         hl: 通らなかったら
         en: If this proposal doesn't get through, I intend to quit the company.
@@ -165,7 +165,7 @@ points:
         ok: The cake was gone when they looked
         no:
           - The cake will be gone if they open the fridge | trap | なくなってた is past; it's a real discovery.
-          - Opening the fridge always loses them cake | to-cond | Nothing here marks a habit; なくなってた reports one discovery.
+          - Cake always vanishes when they open the fridge | to-cond | Nothing here marks a habit; なくなってた reports one discovery.
     build:
       - cue: (Parent to child) Once your homework's done, you can watch TV.
         before: 宿題が
@@ -180,7 +180,7 @@ points:
         answers: [降ったら]
         also: [降れば]
         close:
-          - 降ると | と is for what always follows.
+          - 降ると | と sounds like a fixed rule, not a one-off plan for tomorrow.
         after: 、ピクニックは中止です。
         why: A what-if about tomorrow; the た isn't past.
       - cue: (To a friend who looks worn out) Why don't you go home early today?
@@ -215,7 +215,7 @@ points:
     register: neutral
     requires: [tara]
     meet:
-      idea: 'Whenever A happens, B follows: natural results, steps, habits. With a past ending, it reports what you found.'
+      idea: 'Whenever A happens, B follows: natural results, directions, habits. When the main clause is past, it reports what you found.'
       shape: Plain non-past ＋ と (な-adj / noun ＋ だと)
       notes: The second half can't be a request, wish, plan or advice.
       english: when(ever), if (always)
@@ -246,7 +246,7 @@ points:
         q: What is the speaker doing?
         ok: Explaining how the light works
         no:
-          - Asking the listener to press the switch | tara | A request needs たら (押したら…ください); と can't carry one.
+          - Asking the listener to press the switch | tara | A request would be 押してください; と can't carry one.
           - Saying the light might come on | kamoshirenai | と states a sure result.
       - ja: 次の角を右に曲がって少し行くと、スーパーがあります。
         hl: 行くと
@@ -274,7 +274,7 @@ points:
         ok: What the pupils do whenever it's dull
         no:
           - What they'll do if today's talk is dull | tara | That would be 面白くなかったら, one case.
-          - Advice for a teacher whose talk is dull | nara | Advice would need なら; と can't carry it.
+          - Advice for a teacher whose talk is dull | nara | The sentence describes the pupils, and と can't carry advice.
       - ja: 独身時代は、夏休みが始まるとすぐ故郷に帰っていた。
         hl: 始まると
         en: When I was single, I used to go straight home as soon as the summer holidays began.
@@ -282,7 +282,7 @@ points:
         q: How often did the speaker go home this way?
         ok: Every summer back then
         no:
-          - Just once, one summer | tara | That would be 始まったら…帰った, one occasion.
+          - 'Just once, one summer | tara | 独身時代は…帰っていた means "used to": a habit.'
           - Only when they planned to | nara | と is what always happened.
       - ja: 褒められると、やる気が出ます。
         hl: 褒められると
@@ -327,7 +327,7 @@ points:
         q: How often does the speaker overeat?
         ok: Whenever a meal is good
         no:
-          - Once, at one good meal | tara | That would be おいしかったら…しまいました, one occasion.
+          - 'Once, at one good meal | tara | しまいます is non-past: it''s what keeps happening.'
           - Only at this meal, as it's so good | nara | と states what always happens.
       - ja: ここから東京駅まで車だと１時間かかります。
         hl: 車だと
@@ -337,7 +337,7 @@ points:
         ok: Going by car, it's an hour
         no:
           - Even by car, it's a whole hour | temo | That would be 車でも, "even by car".
-          - If you're driving, allow an hour | nara | Advice would need なら; だと states the result.
+          - If you're driving, allow an hour | nara | かかります states a fact; it gives no advice.
       - ja: 睡眠時間が少ないと、健康によくない。
         hl: 少ないと
         en: Not getting enough sleep is bad for your health.
@@ -345,8 +345,8 @@ points:
         q: Is this about one particular night?
         ok: No, it's true in general
         no:
-          - Yes, a worry about last night | tara | That would be 少なかったら, about one occasion.
-          - No, it's advice on how long to sleep | nara | Advice would need なら; と states a general result.
+          - Yes, a worry about tonight | tara | That would be 少なかったら, about one occasion.
+          - No, it's advice on how long to sleep | nara | It says what's bad for you, not how long to sleep.
       - ja: ドアを開けると、知らない人が立っていた。
         hl: 開けると
         en: When I opened the door, there was a stranger standing there.
@@ -406,7 +406,7 @@ points:
     requires: [tara]
     meet:
       idea: 'Given that: picks up a topic, plan or what was just said, and gives advice or a comment on it.'
-      shape: Plain form / noun ＋ なら
+      shape: Plain form ＋ なら; な-adj / noun ＋ なら (no だ)
       notes: 'The second half can come first in time: 留学するなら、今から準備しよう. After a noun it is "as for".'
       english: if (that's the case), if you're going to, as for
       examples:
@@ -480,7 +480,7 @@ points:
         q: What is the speaker responding to?
         ok: How the listener seems right now
         no:
-          - A rule that applies at every meal | to-cond | That would be 食べたくないと.
+          - A rule that applies at every meal | to-cond | と can't carry permission like 食べなくてもいい.
           - Something that might happen at a later meal | tara | なら takes up what the speaker sees now.
       - ja: 「来年は就職活動だから、今やってる家庭教師のアルバイトはもうしないつもりなんだ」「君がしないなら、僕がその家庭教師引き受けようか」
         hl: しないなら
@@ -489,7 +489,7 @@ points:
         q: What is the second speaker's offer based on?
         ok: The friend's plan to stop
         no:
-          - The friend having actually quit already | tara | That would be やめたら, after the fact.
+          - Waiting until the friend has actually quit | tara | That would be やめたら; なら offers now, on the plan.
           - Nothing; they'd take it even if the friend stayed | temo | That would be 君がしても.
       - ja: 「今日は忙しくて晩ご飯作れないかも」「そんなに忙しいなら、僕が作るよ」
         hl: 忙しいなら
@@ -507,7 +507,7 @@ points:
         q: When does the speaker want the help?
         ok: Now, as the listener looks free
         no:
-          - Whenever the listener is free, as a rule | to-cond | That would be 暇だと; と can't carry a request.
+          - Whenever the listener is free, as a rule | to-cond | Nothing makes it a rule, and と can't carry a request like 手伝って.
           - Later, once the listener gets some time | tara | That would be 暇になったら.
       - ja: 「友達からお金を貸してほしいって言われているんだ。ほんとは嫌なんだけど、なかなか断れなくて……」「だめだよ。嫌ならきっぱりと断らなきゃ」
         hl: 嫌なら
@@ -517,7 +517,7 @@ points:
         ok: Since you don't want to, refuse
         no:
           - Refuse, even if you don't mind lending | temo | That would be 嫌じゃなくても.
-          - Always refuse loans, as a rule | to-cond | That would be 嫌だと, which can't give advice.
+          - Always refuse loans, as a rule | to-cond | It's about this friend, and と can't carry advice like 断らなきゃ.
       - ja: 「あれ、車の鍵、どこにおいたかな」「鍵ならリビングのテーブルの上にあったよ」
         hl: 鍵なら
         en: '"Hmm, where did I put the car keys?" "The keys? They were on the living-room table."'
@@ -526,7 +526,7 @@ points:
         ok: Picks up the keys just mentioned
         no:
           - Says even the keys were on the table | temo | That would be 鍵でも, "even the keys".
-          - Says keys always end up on that table | to-cond | That would be と, a rule.
+          - Says keys always end up on that table | to-cond | あった is one sighting, not a rule.
       - ja: 「さっき２人で見たの、幽霊じゃないよね」「幽霊じゃないなら、何だったの？」
         hl: 幽霊じゃないなら
         en: '"That thing we both saw just now wasn''t a ghost, was it?" "If it wasn''t a ghost, then what was it?"'
@@ -574,7 +574,7 @@ points:
         answers: [疲れているなら]
         also: [疲れてるなら, 疲れているんなら, 疲れてるんなら, 疲れているんだったら, 疲れてるんだったら, 疲れているのなら]
         close:
-          - 疲れたら | "Whenever you get tired"; なら reacts to now.
+          - 疲れたら | "If you get tired" later; なら reacts to how you are now.
         after: 、早く寝たほうがいいよ。
         why: なら takes up what you see and advises.
       - cue: If you're going to buy a car, you'd better compare a few first. (polite)
@@ -626,7 +626,7 @@ points:
         ok: No, it goes ahead regardless
         no:
           - Yes, no approval means no marriage | tara | That would be くれなかったら.
-          - They've already refused, and it still goes ahead | noni | That would be くれなかったのに; もし…ても is a what-if.
+          - They've already refused, and it still goes ahead | noni | もし…ても is a what-if; they haven't refused yet.
       - ja: 今回の試験は簡単そうだから、勉強しなくてもいい点が取れるかもしれない。
         hl: しなくても
         en: This exam looks easy, so I might get a good score even without studying.
@@ -671,7 +671,7 @@ points:
         ok: Paying more is fine
         no:
           - Pricey means it had better be good | nara | That would be 高いなら.
-          - It's pricey, and that annoys them | noni | That would be 高いのに, about a real price.
+          - It's pricey, and that annoys them | noni | ても here accepts the price; nothing shows annoyance.
       - ja: 「宿題が終わっても、テレビは９時までだよ」
         hl: 終わっても
         en: '"Even when your homework''s done, TV stops at nine."'
@@ -734,7 +734,7 @@ points:
         ok: No, they'll leave anyway
         no:
           - Yes, if it's fun enough | tara | That would be 楽しかったら, letting the fun decide.
-          - No, and they're cross that it's fun | noni | That would be 楽しいのに.
+          - No, and they're cross that it's fun | noni | The party hasn't happened yet; いくら…ても is a what-if.
       - ja: 書道をやってみませんか。はじめは上手じゃなくても、こつをつかめば、きれいな字が書けるようになりますよ。
         hl: 上手じゃなくても
         en: Why not try calligraphy? Even if you're not good at first, once you get the knack you'll write beautifully.
@@ -742,8 +742,8 @@ points:
         q: What about being bad at first?
         ok: It doesn't matter
         no:
-          - It's what you need to join | nara | That would be 上手じゃないなら, singling those people out.
-          - It's a shame, as you are bad at first | noni | That would be 上手じゃないのに.
+          - It's what you need to join | nara | ても says it doesn't matter, not that it's required.
+          - It's a shame, as you are bad at first | noni | It's a what-if about any beginner, not a complaint.
       - ja: 暑くても寒くても、人間の体温は36度から37度に保たれている。
         hl: 暑くても寒くても
         en: Hot or cold, the human body stays between 36 and 37 degrees.
@@ -784,8 +784,6 @@ points:
         before: 値段が
         answers: [高くても]
         also: [高くたって, 高かったとしても, 高いとしても]
-        close:
-          - '高いのに | "Although it is expensive": a known fact.'
         after: 、買うつもりだ。
         why: 'The price won''t change the plan: ても.'
 
@@ -801,7 +799,7 @@ points:
     meet:
       idea: Although A, B happened, and the speaker finds it surprising or unfair.
       shape: Plain form ＋ のに (な-adj / noun ＋ なのに)
-      notes: It carries feeling; neutral "although" is けど. At the end of a sentence it regrets (言ってくれればよかったのに). Never "because" (ので).
+      notes: 'It carries surprise or frustration; a neutral "although" is けど. Both halves are real facts, so no plan, request or wish can follow it. At the end of a sentence it regrets: 言ってくれればよかったのに. Never "because" (ので).'
       english: although, and yet, if only
       examples:
         - ja: ヒロ君は今日うちに遊びに来るって言ったのに、来なかった。
@@ -810,7 +808,7 @@ points:
           src: ninjal
         - ja: 息子は受験生なのに、全然勉強しないので困っている。
           hl: 受験生なのに
-          en: My son is studying for entrance exams, yet he doesn't study at all, and it worries me.
+          en: My son has entrance exams coming up, yet he doesn't study at all, and it worries me.
           src: ninjal
     catch:
       - ja: アメリカに留学して３年にもなるのに、まだ英語がうまく話せません。
@@ -830,7 +828,7 @@ points:
         ok: As unexpected
         no:
           - As what would happen even if it were hard | temo | That would be 難しくても.
-          - As the usual result of a hard test | to-cond | That would be と; のに marks a clash.
+          - As the usual result of a hard test | to-cond | のに marks a clash with what you'd expect.
       - ja: 昨日はあんなに天気がよかったのに、どこへも出かけなかった。
         hl: よかったのに
         en: The weather was so lovely yesterday, and yet I didn't go anywhere.
@@ -860,7 +858,7 @@ points:
           - Thanking the listener for telling them | te-kureru | くれれば…のに says the listener didn't tell them.
       - ja: 「また眠そうだね。もっと早く寝ればいいのに」
         hl: いいのに
-        en: '"You look sleepy again. You should go to bed earlier."'
+        en: '"You look sleepy again. You really ought to go to bed earlier."'
         src: deck
         q: What is the speaker doing?
         ok: Grumbling about the late nights
@@ -977,7 +975,7 @@ points:
         answers: [なのに]
         also: [だというのに, にもかかわらず, だけど, ですけど, ですが, だが]
         close:
-          - 'でも | "Even on Sundays": a habit.'
+          - 'でも | "Even on a Sunday": states it, without the fed-up tone.'
         after: 、夫は仕事に行きました。
         why: 'Noun ＋ なのに: a real Sunday, and the speaker is unhappy.'
       - cue: I studied so hard, and I still failed. (casual, upset)
