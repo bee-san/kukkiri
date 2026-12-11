@@ -1304,8 +1304,14 @@ points:
       - cue: His car isn't there. It seems he's already gone home.
         before: 車がない。もう
         answers: [帰ったらしい]
-        also: [帰ったらしいね, 帰ったらしいです, 帰ったらしいですね, 帰っちゃったらしい, 帰ってしまったらしい, 帰ったみたい, 帰ったみたいだ, 帰ったみたいだね, 帰ったみたいですね, 帰ったようだ, 帰ったようです, 帰ったようですね, 帰っちゃったみたい, 帰ったみたいです]
+        also: [帰ったらしいね, 帰っちゃったらしい, 帰ってしまったらしい, 帰ったみたい, 帰ったみたいだ, 帰ったみたいだね, 帰ったようだ, 帰っちゃったみたい]
         close:
+          - 帰ったらしいです | Polite ending clashes with the casual 車がない.
+          - 帰ったらしいですね | Polite ending clashes with the casual 車がない.
+          - 帰ったみたいです | Polite ending clashes with the casual 車がない.
+          - 帰ったみたいですね | Polite ending clashes with the casual 車がない.
+          - 帰ったようです | Polite ending clashes with the casual 車がない.
+          - 帰ったようですね | Polite ending clashes with the casual 車がない.
           - '帰ったに違いない | Must have: a conviction.'
           - '帰ったかもしれない | Might have: only possible.'
           - '帰ったそうだ | I hear: a report.'
@@ -1534,8 +1540,10 @@ points:
       - cue: That's probably not his umbrella. His is black.
         before: それは彼の傘
         answers: [じゃないでしょう]
-        also: [ではないでしょう, じゃないだろう, ではないだろう, じゃないでしょうね, ではないでしょうね, じゃないだろうね, じゃないと思う, じゃないと思います, ではないと思います, ではないと思う]
+        also: [ではないでしょう, じゃないだろう, ではないだろう, じゃないでしょうね, ではないでしょうね, じゃないだろうね, じゃないと思う, ではないと思う]
         close:
+          - じゃないと思います | Polite ending clashes with the casual 彼のは黒いから.
+          - ではないと思います | Polite ending clashes with the casual 彼のは黒いから.
           - 'じゃないかもしれない | Might not be: less sure.'
           - 'じゃないはずだ | Shouldn''t be: reckoned, surer.'
           - 'じゃないに違いない | Surely isn''t: a conviction.'

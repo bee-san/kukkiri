@@ -1066,14 +1066,14 @@ points:
           - 食べてみてください | Right grammar, but the cue asks for casual.
         after: 。
         why: てみて invites someone to try.
-      - cue: I tried on a kimono for the first time.
+      - cue: For the first time, I tried wearing a kimono to see what it was like.
         before: 初めて着物を
         answers: [着てみました]
         also: [着てみた, 着てみましたよ, 着てみたよ, 試着してみました, 試着してみた]
         close:
-          - 着ました | Just "wore"; てみた is "tried it on".
-          - 着た | Just "wore"; てみた is "tried it on".
-          - 試着しました | Fine, but てみた adds trying it to see what it's like.
+          - 着ました | Just "wore"; てみた adds "to see what it was like".
+          - 着た | Just "wore"; てみた adds "to see what it was like".
+          - 試着しました | 試着 is trying on (usually in a shop); てみた adds "to see what it was like".
         after: 。
         why: 'てみた: did it to see what it was like.'
       - cue: Some day I'd like to try making sushi. (polite)
