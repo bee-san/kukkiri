@@ -102,3 +102,5 @@ make deck       # optional: build and re-import
 ```
 
 Leave `status: draft` until someone other than the author has done every card in Anki. Then change it to `audited`.
+
+Before a release, run `make native-check` and send `reports/native-check.csv` to a native speaker. It lists every deck-written sentence, and every answer a Build card accepts spelled out as a whole sentence, with columns for a verdict and a comment.

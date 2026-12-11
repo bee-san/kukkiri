@@ -1,7 +1,7 @@
 # Shikkuri: run from this folder. `make` lists the targets.
 PY ?= python3
 
-.PHONY: help install fetch readings check test deck personal candidates clean
+.PHONY: help install fetch readings check test deck personal candidates native-check clean
 
 help:
 	@echo "make install     install build and test dependencies"
@@ -12,6 +12,7 @@ help:
 	@echo "make deck        build and verify dist/Shikkuri.apkg"
 	@echo "make personal    build with local/ too (commercial sentences: never publish)"
 	@echo "make candidates  write reports/candidates.csv"
+	@echo "make native-check write reports/native-check.csv: every deck-written sentence, for a native speaker"
 
 install:
 	$(PY) -m pip install -r requirements.txt -r requirements-readings.txt -r requirements-dev.txt
@@ -34,6 +35,9 @@ deck:
 
 personal:
 	$(PY) build.py --personal build
+
+native-check:
+	$(PY) tools/native_check.py
 
 candidates:
 	$(PY) tools/candidates.py
