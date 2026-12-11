@@ -282,7 +282,7 @@ sets:
         ok: 開いている | te-iru | Just open; the wind did it.
         no:
           - 開けてある | te-aru | Needs a person acting on purpose.
-          - 開けている | te-iru | 開ける needs someone opening something; the window opened by itself, so 開いている.
+          - 開けている | te-iru | 開ける takes the person who opens it as subject; with 窓が as subject, use 開いている.
         after: 。
         en: The wind has blown the window open.
       - before: 弟は部屋で音楽を
@@ -313,7 +313,7 @@ sets:
         ok: 落ちている | te-iru | Just lying there.
         no:
           - 落としてある | te-aru | A dropped wallet wasn't left on purpose.
-          - 落としている | te-iru | 落とす needs someone dropping something; the wallet fell by itself, so 落ちている.
+          - 落としている | te-iru | 落とす takes the person who dropped it as subject; with 財布が as subject, use 落ちている.
         after: 。
         en: Oh, there's a wallet lying in the road.
 
@@ -390,7 +390,7 @@ sets:
   - id: noni-vs-temo
     title: のに or ても
     members: [noni, temo]
-    rule: 'のに: A is real and B goes against what you expected; no request, advice or plan after it. ても: even if or even though A, B still holds, with no complaint.'
+    rule: 'のに: A is real and B goes against what you expected; no request, advice or decision after it. ても: even if or even though A, B still holds, with no complaint.'
     items:
       - before: 明日雨が
         ok: '降っても | temo | Tomorrow: a what-if.'
@@ -401,7 +401,7 @@ sets:
       - before: もう三月
         ok: 'なのに | noni | It really is March: a let-down.'
         no:
-          - でも | temo | でも just says even in March; the surprise of もう…まだ needs のに.
+          - 'でも | temo | 三月でも just means "even in March"; the surprise of もう…まだ needs のに.'
         after: 、まだ雪が降っている。
         en: It's already March, and yet it's still snowing.
       - before: 今から三人で
