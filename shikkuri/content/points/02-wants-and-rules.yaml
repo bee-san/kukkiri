@@ -788,7 +788,7 @@ points:
           - 撮っちゃいけません | Spoken; too casual for a sign.
           - 撮ってはだめ | Spoken; too casual for a sign.
           - 撮ってはだめです | Spoken; too casual for a sign.
-          - 撮るな | Blunt command; too rough for a sign.
+          - 撮るな | A blunt order, not a stated rule.
         after: 。
         why: 'てはいけません: not allowed.'
       - cue: (Mum to child) You mustn't eat that, it's dirty!

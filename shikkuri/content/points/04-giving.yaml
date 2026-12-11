@@ -557,11 +557,11 @@ points:
         hl: 入れてもらった
         en: It suddenly started raining, and a stranger let me share their umbrella to the station.
         src: deck
-        q: Whose umbrella was it?
-        ok: The stranger's; the speaker was let under it
+        q: What did the stranger do?
+        ok: Let the speaker under their umbrella
         no:
-          - The speaker's; they let the stranger under it | te-ageru | That would be 傘に入れてあげた.
-          - Neither; the stranger lent the speaker one | trap | 傘に入れる is sharing your umbrella.
+          - Got under the speaker's umbrella | te-ageru | That would be 傘に入れてあげた.
+          - Lent the speaker an umbrella | trap | 傘に入れる is sharing your umbrella, not lending one.
     build:
       - cue: I had a friend look over my essay.
         before: 友達に作文を
