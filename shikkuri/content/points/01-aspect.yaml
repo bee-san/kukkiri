@@ -910,7 +910,7 @@ points:
         q: How does the speaker present the proposal?
         ok: As an attempt, open to comment
         no:
-          - As finished and final, with nothing more to add | te-shimau | That would be 書いてしまいました; てみました keeps it modest.
+          - As something they regret writing | te-shimau | That would be 書いてしまいました; てみました is a modest attempt.
           - As something written long ago and left in a file | te-aru | That would be 書いてあります.
       - ja: 「駅前にある『さくら井』っていうラーメン屋、知ってますか。おいしいですよ」「そうですか。今度行ってみます」
         hl: 行ってみます
