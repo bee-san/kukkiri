@@ -392,7 +392,7 @@ points:
         close:
           - 貸してくれた | Right grammar, but the cue asks for polite.
           - 貸してくれました | Polite, but くださる shows respect to the teacher.
-          - 貸してくださった | Right grammar, but the cue asks for polite.
+          - 貸してくださった | くださる is right, but the cue asks for ます.
         after: 。
         why: 'A favour from a superior: くださる.'
       - cue: (To a friend) Thanks for coming all this way.
@@ -591,7 +591,9 @@ points:
           - おごってもらった | Right grammar, but the cue asks for polite.
           - ごちそうしてもらいました | Polite, but いただく shows respect to the manager.
           - おごってもらいました | Polite, but いただく shows respect to the manager.
-          - ごちそうしていただいた | Right grammar, but the cue asks for polite.
+          - ごちそうしていただいた | いただく is right, but the cue asks for ます.
+          - おごっていただいた | いただく is right, but the cue asks for ます.
+          - ごちそうになった | Right phrase, but the cue asks for ます.
         after: 。
         why: 'The manager did it for the speaker: humble いただく.'
         note: ごちそうになる is a set phrase for this.

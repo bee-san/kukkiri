@@ -1181,6 +1181,8 @@ points:
           - 停めないで | Too casual for a sign.
           - 止めないでくださいね | ね is chatty; a sign states it plainly.
           - とめないで | Too casual for a sign.
+          - 停めないでくださいね | ね is chatty; a sign states it plainly.
+          - 駐車しないで | Too casual for a sign.
         after: 。
         why: 'ないでください: please don''t.'
       - cue: (to a friend) Don't tell anyone, OK?

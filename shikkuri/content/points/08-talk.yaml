@@ -8,7 +8,7 @@ points:
     register: casual
     meet:
       idea: 'Checking something half-remembered: "Was it...? Did I...?"'
-      shape: Plain past, or だ(った), ＋ っけ. Also んだっけ, でしたっけ, ましたっけ. Casually also plain non-past (辛いっけ).
+      shape: Plain past, or だ(った), ＋ っけ. Also んだっけ, でしたっけ, ましたっけ. Casually also plain non-past (あるっけ, 辛いっけ).
       notes: 'It only checks what you once knew or were told. The た isn''t past: 明日だったっけ is about tomorrow. About your own past, たっけ can also be fond remembering.'
       english: was it...?, did I...?, again?
       examples:

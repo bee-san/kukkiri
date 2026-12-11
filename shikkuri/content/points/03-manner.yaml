@@ -679,7 +679,7 @@ points:
         ok: Studying while still in hospital
         no:
           - Studying once out of hospital | tara | That would be 退院したら.
-          - 'Studying while visiting a patient | trap | 病院にいながら: the one studying is the one in hospital.'
+          - 'Studying while visiting a patient | trap | 病院にいながら here is the patient: stuck in hospital, yet able to study.'
       - ja: テレビを見ながら宿題をするのはやめなさい。
         hl: 見ながら
         en: Stop doing your homework in front of the TV.
