@@ -763,7 +763,7 @@ points:
         q: What is the speaker promising?
         ok: That the skill will come
         no:
-          - That you'll be made to speak | koto-ni-naru | That would be 話すことになります, an arrangement.
+          - That you'll be scheduled to speak | koto-ni-naru | That would be 話すことになります, an arrangement made for you; ようになります is a skill you gain.
           - That they'll make sure you can speak | you-ni-suru | That would be 話せるようにします, the speaker's doing.
     build:
       - cue: I can now swim a hundred metres.

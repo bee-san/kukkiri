@@ -1271,7 +1271,7 @@ points:
         q: What does the writer say about the colours?
         ok: They were typical of him
         no:
-          - They seemed to be his work | trap | とても can't describe a bare noun like 彼, so this is the "typical of" らしい; very typical of him.
+          - They seemed to be his work | trap | とても can't describe a bare noun like 彼, so this is the "typical of" らしい, meaning very typical of him.
           - He was said to have chosen them | sou-da-hear | That would be 彼が選んだそうだ; 彼らしかった means typical of him.
     build:
       - cue: Apparently Mr Kato is leaving the company. (Everyone in the office is saying so.)

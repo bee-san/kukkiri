@@ -98,7 +98,7 @@ sets:
         ok: 持ってあげた | te-ageru | I'm doing the old lady a favour.
         no:
           - 持ってくれた | te-kureru | くれる can't have 私 as the doer.
-          - 持ってもらった | te-morau | The old lady would have carried it for me.
+          - 持ってもらった | te-morau | もらう makes you the one getting help, but you helped her.
         after: 。
         en: An old lady had a heavy bag, so I carried it for her.
       - before: 田中さんは山田さんに駅までの道を
@@ -157,7 +157,7 @@ sets:
       - before: 眼鏡をかけたら、黒板の字がよく見える
         ok: ようになった | you-ni-naru | The glasses brought a change.
         no:
-          - ようにした | you-ni-suru | 見える isn't something you do; the glasses brought the change.
+          - ようにした | you-ni-suru | ようにした says you set it up; with 眼鏡をかけたら you're reporting a change you noticed.
           - ようにしている | you-ni-suru | An ongoing effort, but you just see better now.
         after: 。
         en: Since I started wearing glasses, I can see the board clearly.
@@ -182,7 +182,7 @@ sets:
       - before: 年を取って、朝早く目が覚める
         ok: ようになった | you-ni-naru | It came with age.
         no:
-          - ようにしている | you-ni-suru | Waking isn't an effort.
+          - ようにしている | you-ni-suru | An effort you make, but 年を取って points to a change age brought on.
           - ようにした | you-ni-suru | Age brought it on; you didn't arrange it.
         after: 。
         en: Now that I'm older, I've started waking up early.
@@ -209,7 +209,7 @@ sets:
         ok: ことになった | koto-ni-naru | The company decided.
         no:
           - ことにした | koto-ni-suru | The speaker didn't choose.
-          - ことにしている | koto-ni-suru | A personal rule, not a transfer.
+          - ことにしている | koto-ni-suru | Your own standing decision, but 会社の決定 means the company decided.
         after: 。
         en: The company has decided I'm being transferred to Tokyo next year.
       - before: この寮の規則では、夜十時までに帰る
@@ -233,7 +233,7 @@ sets:
       - before: このたび、四月から大阪支社で働く
         ok: ことになりました | koto-ni-naru | このたび…ことになりました is the set way to announce a posting.
         no:
-          - ことにしています | koto-ni-suru | A habit, not a posting.
+          - ことにしています | koto-ni-suru | Your own decision, but a posting is decided by the company.
         after: 。
         en: I'd like to let you know that from April I'll be working at our Osaka branch.
       - before: くじ引きで、私が学級委員をする
@@ -252,7 +252,6 @@ sets:
         ok: ことにした | koto-ni-suru | Your own plan.
         no:
           - ことになった | koto-ni-naru | Arranged for you, but this is your own plan.
-          - ことにしている | koto-ni-suru | A habit, but this is one holiday.
         after: 。
         en: It's a rare day off, so I've decided to go to a hot spring on my own.
 

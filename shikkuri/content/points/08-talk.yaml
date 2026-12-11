@@ -366,7 +366,7 @@ points:
         ok: No, they've only just found out
         no:
           - Yes, they'd reasoned it must be snowing | hazu | That would be 降っているはずだ; のだ is a fresh discovery.
-          - Yes, they'd heard it on the news | sou-da-hear | のだ is what they see themselves.
+          - Yes, they'd heard it on the news | sou-da-hear | That would be 降っていたそうだ; のだ marks their own discovery.
       - ja: そうか、このやり方では効率がよくないのだ。どうして今まで気がつかなかったかな。
         hl: よくないのだ
         en: I see, this way of doing it isn't efficient. Why didn't I notice before?
