@@ -154,7 +154,7 @@ points:
         en: That shop has had its shutters down since last week. I wonder what's happened.
         src: ninjal
         q: What's odd about the shop?
-        ok: Its shutters have been down all week
+        ok: Its shutters have been down since last week
         no:
           - Its shutters keep going up and down | trap | ずっと閉まっている is shut the whole time.
           - Its shutters are slowly coming down | trap | 閉まっている is the result, shut, not the closing.
@@ -166,7 +166,7 @@ points:
         ok: It sounds like Dad's
         no:
           - It is slowly turning into Dad's | trap | That would be 似てきて; 似ている is being alike.
-          - It used to sound like Dad's | trap | 似ていて takes its tense from the final なる, which is non-past, so it is true now.
+          - It used to sound like Dad's | trap | 似ている is a present state; past would be 似ていた.
       - ja: では、来週水曜日にお会いしましょう。9時に会議室でお待ちしています。
         hl: お待ちしています
         en: Right, let's meet next Wednesday. I'll be waiting for you in the meeting room at nine.
@@ -198,7 +198,7 @@ points:
       - cue: The kids are playing in the park right now. (casual)
         before: 子どもたちは今、公園で
         answers: [遊んでる]
-        also: [遊んでいる, 遊んでるよ]
+        also: [遊んでいる, 遊んでるよ, 遊んでいるよ]
         close:
           - 遊んでいます | Right grammar, but the cue asks for casual.
           - 遊んでます | Right grammar, but the cue asks for casual.
@@ -253,7 +253,7 @@ points:
       examples:
         - ja: 「寒いから、窓、閉めませんか」「あ、換気しようと思って、開けてあったんですが、もう大丈夫ですね」
           hl: 開けてあった
-          en: '"It''s cold. Shall we shut the window?" "Oh, I''d left it open to air the room, but it''s fine now."'
+          en: '"It''s cold. Shall we shut the window?" "Oh, I''d left it open to air the room, but we can shut it now."'
           src: ninjal
         - ja: 子どものとき、実家では、急な来客のためにいつもお菓子が買ってあった。
           hl: 買ってあった
@@ -278,15 +278,6 @@ points:
         no:
           - It is being set at this moment | te-iru | てある says the setting is done.
           - It is going to be set later tonight | te-oku | That would be セットしておく, a plan to do it.
-      - ja: 「田中君、忘年会は12月の3週目だよね」「はい、23日に会場を予約してあります」
-        hl: 予約してあります
-        en: '"Tanaka, the year-end party is in the third week of December, right?" "Yes, I''ve booked the venue for the 23rd."'
-        src: ninjal
-        q: Does Tanaka still need to book the venue?
-        ok: No, it's already booked
-        no:
-          - Yes, Tanaka is booking it now | te-iru | That would be 予約しています.
-          - Yes, Tanaka will book it ahead of time | te-oku | That would be 予約しておきます; てあります says it is done.
       - ja: あそこに置いてあるかばんは早川さんのだと思うけど、早川さん、どこに行ったのかな。
         hl: 置いてある
         en: I think that bag left over there is Hayakawa's, but where has Hayakawa gone?
@@ -609,7 +600,7 @@ points:
       - cue: I forgot my umbrella on the train. (regret)
         before: 電車に傘を
         answers: [忘れてしまった]
-        also: [忘れちゃった, 忘れてしまいました, 忘れちゃいました, 置き忘れてしまった, 置き忘れちゃった]
+        also: [忘れちゃった, 忘れてしまいました, 忘れちゃいました, 置き忘れてしまった, 置き忘れちゃった, 忘れてきちゃった, 忘れてきてしまった]
         close:
           - 忘れた | Right meaning, but drops the regret of てしまう.
           - 忘れました | Right meaning, but drops the regret of てしまう.
@@ -683,7 +674,7 @@ points:
     catch:
       - ja: 「飛行機のチケットとホテルは大丈夫？」「はい、ちゃんと予約しておきました」
         hl: 予約しておきました
-        en: '"Are the plane tickets and hotel sorted?" "Yes, I booked them properly in advance."'
+        en: '"Are the plane tickets and hotel sorted?" "Yes, I made sure to book them in advance."'
         src: ninjal
         q: What did the speaker do?
         ok: Booked them in advance
@@ -891,12 +882,12 @@ points:
           src: ninjal
         - ja: 「同じ日本酒なのにそんなに味が違うんですか」「ええ、ぜひ飲み比べてみてください。味の違いがわかりますよ」
           hl: 飲み比べてみてください
-          en: '"Is the same sake really that different in taste?" "Yes, do try them side by side. You''ll taste the difference."'
+          en: '"Can different sakes really taste that different?" "Yes, do try them side by side. You''ll taste the difference."'
           src: ninjal
     catch:
       - ja: 今と昔で、日本の食生活がどのように変わってきたか、調べてみよう。
         hl: 調べてみよう
-        en: Let's look into how Japanese eating habits have changed from then to now.
+        en: Let's look into how Japanese eating habits have changed over the years.
         src: ninjal
         q: What is the speaker proposing?
         ok: To look into it and see

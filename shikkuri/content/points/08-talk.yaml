@@ -8,7 +8,7 @@ points:
     register: casual
     meet:
       idea: 'Checking something half-remembered: "Was it...? Did I...?"'
-      shape: Plain past, or だ(った), ＋ っけ. Also んだっけ, でしたっけ, ましたっけ.
+      shape: Plain past, or だ(った), ＋ っけ. Also んだっけ, でしたっけ, ましたっけ. Casually also plain non-past (辛いっけ).
       notes: 'It only checks what you once knew or were told. The た isn''t past: 明日だったっけ is about tomorrow. About your own past, たっけ can also be fond remembering.'
       english: was it...?, did I...?, again?
       examples:
@@ -128,7 +128,7 @@ points:
         ok: Checking a rule they half remember
         no:
           - Asking the friend for permission | te-mo-ii | That would be 送ってもいい？.
-          - Asking if emailing it went well | trap | The た isn't past; nothing is sent yet.
+          - Asking if emailing it went well | trap | The た isn't past; nothing has been sent yet.
       - ja: 上司「太田さん、英語得意だっけ？ 海外支社から視察のとき、通訳頼めるかな」太田「留学はしていましたけど、ビジネスレベルの英語は自信がないんです」
         hl: 得意だっけ
         en: 'Boss: "Ota, you''re good at English, aren''t you? Could I ask you to interpret when people from the overseas branch visit?" Ota: "I did study abroad, but I''m not confident with business English."'
@@ -139,14 +139,14 @@ points:
           - Asking for the first time | trap | っけ checks something you once knew or heard.
           - Passing on what others say of Ota | sou-da-hear | That would be 得意だそうだね; っけ asks.
       - ja: 「早急」の読み方って「さっきゅう」だっけ。「そうきゅう」だっけ。どっちだっけ。
-        hl: さっきゅう」だっけ
+        hl: だっけ
         en: Is 早急 read "sakkyuu" or "soukyuu"? Which one was it?
         src: ninjal
         q: What is going on in the speaker's head?
         ok: They knew the reading but it's slipped
         no:
           - They've never seen this word before | trap | っけ checks something you once knew.
-          - They're asking which reading is better | hou-ga-ii | Only one is right; っけ means they're trying to recall it.
+          - They're asking which reading is better | hou-ga-ii | っけ means they're recalling a reading they once knew.
       - ja: 就職したばかりのときは、よく先輩に怒られたっけ。そんな私が今は指導係かあ。
         hl: 怒られたっけ
         en: When I'd just started work, I was always getting told off by my seniors. And now I'm the one training people.
@@ -189,7 +189,7 @@ points:
       - cue: (Talking to yourself) Did I lock the front door?
         before: あれ、玄関の鍵、
         answers: [かけたっけ]
-        also: [掛けたっけ, 閉めたっけ]
+        also: [掛けたっけ, 閉めたっけ, かけてきたっけ, 閉めてきたっけ]
         close:
           - 'かけたかな | "I wonder if I did": doesn''t show you''re trying to remember.'
         after: 。
@@ -197,7 +197,7 @@ points:
       - cue: (Casually, to a friend) The drinks are on Saturday, aren't they? I've forgotten.
         before: 飲み会って土曜日
         answers: [だっけ]
-        also: [だったっけ]
+        also: [だったっけ, じゃなかったっけ]
         close:
           - 'だよね | "Right?": fairly sure.'
           - でしたっけ | Right grammar, but the cue asks for casual.
@@ -206,7 +206,7 @@ points:
       - cue: (Politely, to a colleague, half remembering) Yamada, you have a dog, don't you?
         before: 山田さんって、犬を
         answers: [飼ってましたっけ]
-        also: [飼っていましたっけ]
+        also: [飼っていましたっけ, 飼ってるんでしたっけ, 飼っているんでしたっけ, 飼ってらっしゃいましたっけ]
         close:
           - 飼ってますか | Asks as new information.
           - '飼ってますよね | "Don''t you?": fairly sure.'
@@ -440,7 +440,7 @@ points:
       - cue: (Politely, noticing a colleague's tan) Oh, you're tanned. Did you go somewhere?
         before: 日焼けしてますね。どこか
         answers: [行ったんですか]
-        also: [行ったのですか, 行かれたんですか, 行かれたのですか, 行ってきたんですか, 行ってきたのですか]
+        also: [行ったのですか, 行かれたんですか, 行かれたのですか, 行ってきたんですか, 行ってきたのですか, 行ってたんですか, 行っていたんですか]
         close:
           - 行きましたか | A plain question, not tied to the tan.
           - 行ったの | Right grammar, but the cue asks for polite.
@@ -450,7 +450,7 @@ points:
       - cue: (Firmly, to yourself) This year I'm going to pass that exam, no matter what.
         before: 今年こそ、絶対に試験に
         answers: [受かるんだ]
-        also: [受かるのだ, 合格するんだ, 合格するのだ, 受かってみせる, 合格してみせる]
+        also: [受かるのだ, 合格するんだ, 合格するのだ, 受かってみせる, 合格してみせる, 受かってやる, 合格してやる]
         close:
           - 受かりたい | A wish, not a resolve.
           - 受かる | A plain statement; んだ adds the resolve.

@@ -386,7 +386,7 @@ points:
       - cue: (at work, politely) I have to hand in this report by Friday.
         before: 金曜日までにこのレポートを
         answers: [出さなければなりません]
-        also: [出さなければいけません, 出さないといけません, 出さなくてはなりません, 出さなくてはいけません, 出さなきゃいけません, 提出しなければなりません, 提出しなければいけません, 提出しないといけません]
+        also: [出さなければいけません, 出さないといけません, 出さなくてはなりません, 出さなくてはいけません, 出さなきゃいけません, 提出しなければなりません, 提出しなければいけません, 提出しないといけません, 提出しなくてはなりません, 提出しなくてはいけません, 出さなくちゃいけません]
         close:
           - 出さなければならない | Right grammar, but the cue asks for polite.
           - 出さなければいけない | Right grammar, but the cue asks for polite.
@@ -748,15 +748,6 @@ points:
         no:
           - It's required | nakereba-naranai | That would be 摂取しなければなりません.
           - It's fine | te-mo-ii | That would be 摂取してもいいです.
-      - ja: 飛行機の機内に持ち込みができる手荷物は、10キロ以上重くてはならないという制限がある。
-        hl: 重くてはならない
-        en: There's a rule that hand luggage taken on board mustn't weigh 10 kilos or more.
-        src: ninjal
-        q: What is the rule about the weight of hand luggage?
-        ok: It mustn't reach 10 kilos
-        no:
-          - It must be at least 10 kilos | nakereba-naranai | That would be 重くなければならない.
-          - 10 kilos or more is fine | te-mo-ii | That would be 重くてもいい.
       - ja: 正義のヒーローはどんなときでも臆病であってはならないのだろうか。臆病なヒーローがいてもいいと私は思う。
         hl: 臆病であってはならない
         en: Must a hero never be a coward, no matter what? I think a cowardly hero is fine.
@@ -841,7 +832,7 @@ points:
       shape: Vた ＋ ほうがいい; Vない ＋ ほうがいい
       notes: The た is not past. With a noun or adjective it states a preference (黒のほうがいい).
       english: had better, should
-      misleads: 'Firm advice, never a threat ("You''d better pay up!"). Said flatly to a superior it sounds pushy; soften with と思います.'
+      misleads: 'Milder than English "you''d better", which can sound threatening. Said flatly to a superior it sounds pushy; soften with と思います.'
       examples:
         - ja: 「体に悪いから、あまりお酒を飲みすぎないほうがいいよ」
           hl: 飲みすぎないほうがいい
@@ -980,7 +971,7 @@ points:
           - Any size, even a big one | te-mo-ii | That would be 大型でもいい.
       - ja: 「今日は天気がよくないから、川遊びはやめたほうがいいよね」
         hl: やめたほうがいい
-        en: '"The weather''s not great today, so we''d better skip playing in the river, hadn''t we?"'
+        en: '"The weather''s not great today, so we should give the river a miss, right?"'
         src: ninjal
         q: What does the speaker think of playing in the river?
         ok: Best to give it a miss
@@ -1082,7 +1073,7 @@ points:
           - You probably won't catch a cold | deshou | That would be ひかないでしょう.
       - ja: １階から事務所のある５階まで、私はエレベーターを使わないで歩いて上る。
         hl: 使わないで
-        en: I walk all the way up from the ground floor to our office on the fifth, rather than take the lift.
+        en: I walk all the way up from the ground floor to our office on the fourth, rather than take the lift.
         src: ninjal
         q: How does the speaker get up to the office?
         ok: On foot, not by lift
@@ -1098,7 +1089,7 @@ points:
         no:
           - They doze off while eating | nagara | That would be 食べながら.
           - 'They''re told not to eat before bed | trap | ないで joins 寝る: they sleep without eating.'
-      - ja: 「本棚がうまく組み立てられないよ」「説明書の通りの順番にしたらいいのに。何も見ないで作ろうとするから･･･」
+      - ja: 「本棚がうまく組み立てられないよ」「説明書の通りの順番にしたらいいのに。何も見ないで作ろうとするから……」
         hl: 見ないで
         en: '"I can''t get this bookcase together." "You should just follow the steps in the instructions. You''re trying to build it without looking at anything..."'
         src: ninjal
@@ -1170,15 +1161,6 @@ points:
         no:
           - Ask around while deciding | nagara | That would be 聞きながら.
           - Ask others first, then decide | trap | That would be 聞いて; ないで means without asking.
-      - ja: 客「今日は体調が良くないので、出かけないでこちらで休んでいることにします」旅館の従業員「そうでしたか。体調がおよろしくないのならば、ご心配ですね。どうぞお大事になさってください」
-        hl: 出かけないで
-        en: 'Guest: "I''m not feeling well today, so I''ll rest here instead of going out." Inn staff: "Oh dear. I''m sorry you''re unwell. Please look after yourself."'
-        src: ninjal
-        q: What will the guest do today?
-        ok: Rest here instead of going out
-        no:
-          - Go out, then rest here | trap | ないで means instead of going out.
-          - Rest here, as going out is not allowed | te-wa-ikenai | That would be 出かけてはいけない; it's the guest's own choice.
       - ja: 佐藤氏は、誰も真剣に聞いていないことに気づかないで、話し続けた。
         hl: 気づかないで
         en: Sato carried on talking without noticing that nobody was really listening.
@@ -1186,21 +1168,27 @@ points:
         q: What did Sato do?
         ok: Talked on, unaware
         no:
-          - Talked on, though they'd noticed | noni | That would be 気づいていたのに.
+          - Talked on, though he'd noticed | noni | That would be 気づいていたのに.
           - Noticed, then talked on | trap | That would be 気づいて; ないで means he didn't notice.
     build:
       - cue: (a sign) Please don't park here.
         before: ここに車を
         answers: [止めないでください]
-        also: [停めないでください, とめないでください, 止めないで, 停めないで, 駐車しないでください, 止めないでくださいね]
+        also: [停めないでください, とめないでください, 駐車しないでください]
         close:
           - 止めてはいけません | A rule, not a request.
+          - 止めないで | Too casual for a notice.
+          - 停めないで | Too casual for a notice.
+          - 止めないでくださいね | ね is chatty; a notice states it plainly.
         after: 。
         why: 'ないでください: please don''t.'
       - cue: (to a friend) Don't tell anyone, OK?
         before: 誰にも
         answers: [言わないで]
-        also: [話さないで, しゃべらないで, 言わないでください, 話さないでください, 言わないでよ]
+        also: [話さないで, しゃべらないで, 言わないでよ]
+        close:
+          - 言わないでください | Right grammar, but the cue asks for casual.
+          - 話さないでください | Right grammar, but the cue asks for casual.
         after: ね。
         why: 'ないで alone: a casual "don''t".'
       - cue: Last night I went to bed without brushing my teeth.

@@ -425,8 +425,8 @@ points:
         close:
           - '空いているだろう | Probably: less sure.'
           - '空いているでしょう | Probably: less sure.'
-          - 空いているはずだ | はず is what should be so, by reasoning. に違いない is a firm hunch.
-          - 空いてるはずだ | はず is what should be so, by reasoning. に違いない is a firm hunch.
+          - 空いているはずだ | はず reasons from known facts; に違いない is a conviction.
+          - 空いてるはずだ | はず reasons from known facts; に違いない is a conviction.
         after: 。
         why: Not eating all day is the clue; に違いない states a firm conclusion.
       - cue: Her eyes are bright red. She must have been crying.
@@ -630,7 +630,7 @@ points:
       - cue: Sato is a nurse, so they should know about this.
         before: 佐藤さんは看護師だから、このことは
         answers: [知っているはずだ]
-        also: [知っているはずです, 知っているはず, 知ってるはずだ, 知ってるはずです, 知ってるはず, 知ってるはずだよ, 詳しいはずだ, 詳しいはずです]
+        also: [知っているはずです, 知っているはず, 知ってるはずだ, 知ってるはずです, 知ってるはず, 知ってるはずだよ]
         close:
           - '知っているでしょう | Probably: a looser guess.'
           - '知っているだろう | Probably: a looser guess.'
@@ -822,7 +822,7 @@ points:
       - cue: This cake looks delicious!
         before: このケーキ、
         answers: [おいしそう]
-        also: [おいしそうだ, おいしそうです, おいしそうだね, おいしそうですね, 美味しそう, 美味しそうだね, うまそう, うまそうだ, うまそうだね]
+        also: [おいしそうだ, おいしそうです, おいしそうだね, おいしそうですね, 美味しそう, 美味しそうだね, うまそう, うまそうだ, うまそうだね, 美味しそうだ, 美味しそうです, 美味しそうですね]
         close:
           - 'おいしいそうだ | I hear: a report.'
           - 'おいしいらしい | Apparently: gathered, not seen.'
@@ -1455,11 +1455,13 @@ points:
       - cue: (weather forecast) Tomorrow will probably be cloudy.
         before: 明日は
         answers: [曇るでしょう]
-        also: [曇りでしょう, 曇るだろう, 曇りだろう, 曇るでしょうね, 曇りでしょうね]
+        also: [曇りでしょう, 曇るでしょうね, 曇りでしょうね]
         close:
           - '曇るかもしれません | Might: less sure.'
           - '曇りそうです | Looks like it: an impression from the sky now, not a forecast.'
           - '曇るはずです | Should: reckoned, surer.'
+          - 曇るだろう | Plain form; forecasts use でしょう.
+          - 曇りだろう | Plain form; forecasts use でしょう.
         after: 。
         why: 'でしょう: a fair bet, as forecasts use.'
       - cue: You must be tired, right? Have a little rest.
@@ -1483,11 +1485,14 @@ points:
       - cue: (an economist on TV) Prices will probably go up next year.
         before: 来年は物価が
         answers: [上がるでしょう]
-        also: [上がるだろう, 上がるでしょうね, 上がるだろうね, 上がるだろうと思います, 上がると思います, 上がると思う, 上がるのではないでしょうか, 上がるんじゃないでしょうか, 上がるのではないかと思います]
+        also: [上がるでしょうね, 上がるだろうと思います, 上がると思います, 上がるのではないでしょうか, 上がるんじゃないでしょうか, 上がるのではないかと思います]
         close:
           - '上がるかもしれません | Might: less sure.'
           - '上がるはずです | Should: reckoned, surer.'
           - '上がりそうです | Looks set to: an impression from current signs.'
+          - 上がるだろう | Too casual for a TV expert.
+          - 上がるだろうね | Too casual for a TV expert.
+          - 上がると思う | Too casual for a TV expert.
         after: 。
         why: 'でしょう: a fair bet, usual for predictions.'
       - cue: That's probably not his umbrella. His is black.

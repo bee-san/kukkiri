@@ -305,7 +305,7 @@ points:
         ok: The speaker
         no:
           - The lecturer, written by the speaker | te-ageru | That would be 先生に書いてさしあげました.
-          - 'Another student | te-ageru | くださいました brings the favour to the speaker. For someone else it would be 書いてあげました.'
+          - 'Another student | te-ageru | くださいました means the speaker received the favour.'
       - ja: 駅の階段で転んだとき、高校生が荷物を拾ってくれた。
         hl: 拾ってくれた
         en: When I fell on the station stairs, a high-school kid picked up my things.
@@ -374,7 +374,7 @@ points:
         answers: [待ってくれる]
         also: [待ってくれない, 待ってもらえる, 待ってもらえない]
         close:
-          - 待って | A command; くれる？ asks it as a favour.
+          - 待って | Fine, but blunter; くれる？ asks it as a favour.
         after: ？
         why: 'Asking a favour: くれる.'
         note: ない forms are softer; もらえる is a bit more polite.
@@ -567,7 +567,7 @@ points:
       - cue: I had a friend look over my essay.
         before: 友達に作文を
         answers: [見てもらった]
-        also: [見てもらいました, チェックしてもらった, チェックしてもらいました]
+        also: [見てもらいました, チェックしてもらった, チェックしてもらいました, 読んでもらった, 読んでもらいました]
         after: 。
         why: 'The friend did it for the speaker: もらう, friend ＋ に.'
       - cue: (Politely) Could you write your name here, please?
@@ -586,10 +586,12 @@ points:
       - cue: (Politely) My section manager treated me to lunch.
         before: 課長に昼ご飯を
         answers: [ごちそうしていただきました]
-        also: [ごちそうしていただいた, ごちそうしてもらいました, ごちそうになりました, おごっていただきました, おごってもらいました]
+        also: [ごちそうしていただいた, ごちそうになりました, おごっていただきました]
         close:
           - ごちそうしてもらった | Right grammar, but the cue asks for polite.
           - おごってもらった | Right grammar, but the cue asks for polite.
+          - ごちそうしてもらいました | Polite, but いただく shows respect to the manager.
+          - おごってもらいました | Polite, but いただく shows respect to the manager.
         after: 。
         why: 'The manager did it for the speaker: humble いただく.'
         note: ごちそうになる is a set phrase for this.

@@ -198,7 +198,6 @@ points:
         answers: [着いたら]
         also: [着いてから]
         close:
-          - 着くと | と can't take a request after it.
           - 着くなら | "If you're going"; the call would come first.
         after: 、電話して。
         why: Arrive, then ring. A request after it needs たら.
@@ -549,9 +548,9 @@ points:
           - No reason; fish whatever lunch was | temo | That would be 肉でも.
       - ja: 「今度のアルバイト、あまり大変じゃないみたいだ」「大変じゃないなら私にも紹介してよ」
         hl: 大変じゃないなら
-        en: '"My new part-time job doesn''t seem too hard." "If it''s not hard, introduce me too."'
+        en: '"My new part-time job doesn''t seem too hard." "If it''s not hard, put me forward for it too."'
         src: ninjal
-        q: Why does the second speaker want an introduction?
+        q: Why does the second speaker want to be put forward?
         ok: The friend says it's easy
         no:
           - They want the job, hard or not | temo | That would be 大変でも.
@@ -759,7 +758,7 @@ points:
       - cue: Even if you ring them now, they won't answer. They're asleep.
         before: 今電話
         answers: [しても]
-        also: [したって, したとしても]
+        also: [したって, したとしても, かけても, かけたって]
         after: 、出ないよ。寝てるから。
         why: 'Ringing won''t help: ても.'
       - cue: My father goes to the office even on Sundays. (polite)
@@ -779,7 +778,9 @@ points:
       - cue: However many times I ask, they won't tell me. (polite)
         before: 何度
         answers: [聞いても]
-        also: [聞いたって, 尋ねても, 頼んでも]
+        also: [尋ねても, 頼んでも]
+        close:
+          - 聞いたって | Casual; the cue is polite.
         after: 、教えてくれません。
         why: 'Asking changes nothing: ても.'
       - cue: Even if it's expensive, I'm going to buy it. My mind's made up.
@@ -820,7 +821,7 @@ points:
         q: How does the speaker feel?
         ok: Frustrated it hasn't improved
         no:
-          - Worried it may never improve | temo | ても would be a what-if; this is real.
+          - Worried it may never improve | temo | のに reports a real let-down now, not a worry about later.
           - Calm, just stating the facts | trap | のに adds a let-down; a neutral although is けど.
       - ja: 先週のテストは難しかったのに、みんな点数がよかった。
         hl: 難しかったのに
@@ -848,7 +849,7 @@ points:
         ok: Dismay that it's got worse
         no:
           - Relief that yesterday was easier | trap | A trailing のに carries a let-down, not relief.
-          - The reason it hurts today | noda | That would be んだ; のに sets yesterday against today.
+          - The reason it hurts today | noda | のに contrasts yesterday with today; it gives no reason.
       - ja: 「えっ、田中さん、もう帰ったの？ 言ってくれればよかったのに」
         hl: よかったのに
         en: '"What, Tanaka''s already gone home? You could have told me."'
@@ -963,7 +964,6 @@ points:
         answers: [のに]
         also: [けど, けれど, けれども, が, ものの, にもかかわらず, んだけど]
         close:
-          - 'ても | "Even if": a what-if, not the real car.'
         after: 、事故が怖くてまだ一度も運転していない。
         why: Any "although" fits; のに adds frustration.
       - cue: If you'd rung me, I'd have come to pick you up. (You didn't ring.)

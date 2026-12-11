@@ -390,8 +390,8 @@ points:
         answers: [待つことになる]
         also: [待つことになります, 待つことになるよ, 待つことになっちゃう, 待つことになってしまう]
         close:
-          - 待たなきゃいけない | "We'll have to wait", an obligation, not where things lead.
-          - '待たなければならない | "We''ll have to wait": a duty, not where things end up.'
+          - 待たなきゃいけない | An obligation, not where things lead.
+          - 待たなければならない | An obligation, not where things lead.
         after: 。
         why: 'ことになる: where things lead.'
       - cue: Because of the rain, the event has been called off. (an announcement)
@@ -460,7 +460,7 @@ points:
         q: What are the parents being asked to do?
         ok: Keep letting the child do things alone
         no:
-          - Wait until the child can manage alone | you-ni-naru | That would be やれるようになる, a change in the child.
+          - Wait until the child can manage alone | you-ni-naru | That would be できるようになるまで待つ.
           - Make one firm decision about it | koto-ni-suru | ようにして asks for steady effort, not a decision.
       - ja: 「ありがとう」という挨拶を忘れないようにしたい。
         hl: 忘れないようにしたい
@@ -470,7 +470,7 @@ points:
         ok: To keep making a point of thanking people
         no:
           - To set a strict rule of always thanking | koto-ni-suru | That would be 必ず言うことにしたい. You can't decide not to forget; ようにしたい is an effort.
-          - To become a person who simply never forgets | you-ni-naru | That would be 忘れないようになりたい, a change in themselves.
+          - To become a person who simply never forgets | you-ni-naru | That would be 忘れない人になりたい, a change in themselves.
       - ja: 毎日、日本語のニュースを聞くようにしています。
         hl: 聞くようにしています
         en: I make a point of listening to the news in Japanese every day.
@@ -893,7 +893,7 @@ points:
         ok: To be ready for any disaster
         no:
           - To react once a disaster has struck | tara | That would be 起こったら.
-          - Because the schools are already perfectly safe | trap | 大丈夫なように is a goal, so they'll be fine.
+          - Because the schools are already perfectly safe | trap | 大丈夫なように is a goal, not a present fact.
       - ja: 下に厚手のセーターを着てもきつくないように、ゆとりのあるサイズのコートを選びました。
         hl: きつくないように
         en: I chose a roomy coat so it wouldn't be tight even with a thick jumper underneath.
@@ -963,7 +963,7 @@ points:
         answers: [寝坊しないように]
         also: [寝坊しないよう]
         close:
-          - 寝坊しないために | Heard, but oversleeping isn't something you choose, so ように is the safe choice.
+          - '寝坊しないために | Common in speech, but oversleeping isn''t chosen: ように.'
         after: 、目覚ましをかけた。
         why: 'ないように: the aim of the alarm.'
       - cue: I sat at the front so I could see the board well.

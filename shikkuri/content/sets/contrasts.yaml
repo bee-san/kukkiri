@@ -183,7 +183,7 @@ sets:
         ok: ようになった | you-ni-naru | It came with age.
         no:
           - ようにしている | you-ni-suru | Waking isn't an effort.
-          - ようにした | you-ni-suru | You can't decide to wake.
+          - ようにした | you-ni-suru | Age brought it on; you didn't arrange it.
         after: 。
         en: Now that I'm older, I've started waking up early.
       - before: 最近は、小学生もスマホを持つ

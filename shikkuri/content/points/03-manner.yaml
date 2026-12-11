@@ -156,7 +156,7 @@ points:
         q: How does the speaker feel about the pay?
         ok: It seems too good to be true
         no:
-          - Delighted; the pay is great | trap | すぎる means more than seems right, so they're suspicious.
+          - About what they expected | trap | すぎる is more than seems right, not just right.
           - Let down; the pay isn't good | trap | すぎない？ is a question, "isn't it too good?".
     build:
       - cue: This coffee is too hot to drink.
@@ -545,7 +545,7 @@ points:
         q: What is the speaker's problem?
         ok: It feels awkward to ask
         no:
-          - The teacher is hard to hear | trap | 先生に聞く is to ask the teacher; hard to hear would be 先生の声が聞きにくい.
+          - The teacher is hard to hear | trap | 先生に聞く is to ask; hard to hear would be 先生の声が聞き取りにくい.
           - Asking the teacher isn't allowed | te-wa-ikenai | にくい is about feeling awkward, not a rule.
       - ja: 昨日の試験の問題は、ちょっと答えにくかったです。
         hl: 答えにくかった
@@ -583,7 +583,7 @@ points:
         answers: [言いにくい]
         also: [言いづらい]
         after: んだけど……
-        why: 言い ＋ にくい; 言いにくいんだけど is a set way to lead into bad news.
+        why: 言い ＋ にくい; 言いにくいんだけど is a set way to lead into something awkward.
       - cue: My new phone was hard to use at first. (polite)
         before: 新しいスマホは、最初は
         answers: [使いにくかったです]
@@ -679,7 +679,7 @@ points:
         ok: Studying while still in hospital
         no:
           - Studying once out of hospital | tara | That would be 退院したら.
-          - 'Studying while visiting a patient | trap | ながら keeps one subject: the person in hospital studies.'
+          - 'Studying while visiting a patient | trap | Online classes help people stuck in hospital: the patients.'
       - ja: テレビを見ながら宿題をするのはやめなさい。
         hl: 見ながら
         en: Stop doing your homework in front of the TV.
@@ -850,7 +850,7 @@ points:
           - Put here on purpose to keep it safe | te-oku | That would be 置いておいて.
       - ja: 免許証が先月で切れていた。免許が切れたまま２週間も運転していたのだ。
         hl: 切れたまま
-        en: My driving licence had expired last month. I'd been driving for two weeks on an expired licence.
+        en: My driving licence expired at the end of last month. I'd been driving on an expired licence for two whole weeks.
         src: ninjal
         q: What was the speaker doing for two weeks?
         ok: Driving on an expired licence

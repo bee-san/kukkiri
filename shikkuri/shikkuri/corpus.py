@@ -53,12 +53,13 @@ class Corpus:
         return self.sentences.get(source, {}).get(ja)
 
 
-# A few source sentences write the katakana long-vowel mark as a dash (スカイツリ―); quote them with ー.
+# A few source sentences write the katakana long-vowel mark as a dash (スカイツリ―), or an ellipsis
+# as half-width dots (･･･); quote them with ー and ……
 _DASH_AS_CHOONPU = re.compile(r"(?<=[ァ-ヶ])[―‐－]")
 
 
 def _fix_typos(text: str) -> str:
-    return _DASH_AS_CHOONPU.sub("ー", text)
+    return _DASH_AS_CHOONPU.sub("ー", text).replace("･･･", "……")
 
 
 def load_corpus(path: Path) -> Corpus:
