@@ -182,7 +182,7 @@ points:
       - cue: (to a friend) Sorry, I might be a bit late tonight.
         before: ごめん、今夜はちょっと
         answers: [遅れるかも]
-        also: [遅れるかもしれない, 遅れるかもしれません, 遅れるかもしれないです, 遅くなるかも, 遅くなるかもしれない, 遅くなるかもしれません, 遅れるかもしれないから, 遅くなるかもしれないから]
+        also: [遅れるかもしれない, 遅れるかもしれません, 遅れるかもしれないです, 遅くなるかも, 遅くなるかもしれない, 遅くなるかもしれません, 遅れるかもしれないから, 遅くなるかもしれないから, 遅刻するかも, 遅刻するかもしれない, 遅刻するかもしれません]
         close:
           - '遅れそう | Looks like it: judged from how things stand, not a maybe.'
           - '遅くなりそう | Looks like it: judged from how things stand, not a maybe.'
@@ -445,7 +445,7 @@ points:
     meet:
       idea: Should be, reckoned from facts the speaker knows.
       shape: Plain form ＋ はずだ (な-adj ＋ な, noun ＋ の)
-      notes: 'はずだった: expected but didn''t happen. It can also mean "no wonder" (寒いはずだ). Not for your own future plans: use 予定だ or つもりだ.'
+      notes: 'はずだった: expected but didn''t happen. It can also mean "no wonder" (寒いはずだ). Not for what you yourself intend to do: use つもりだ or 予定だ. A plan of yours that fell through can still take はずだった.'
       english: should, is expected to, no wonder
       examples:
         - ja: 井本さんはエンジニアですから、機械には強いはずです。
@@ -521,7 +521,7 @@ points:
         en: What, a B for English? I thought my weekly quizzes weren't that bad...
         src: ninjal
         q: Why is the speaker puzzled?
-        ok: They recall doing well on quizzes
+        ok: They remember the quizzes going all right
         no:
           - They aren't sure how the quizzes went | kamoshirenai | That would be 悪くなかったかもしれない.
           - They heard the quizzes went fine | sou-da-hear | That would be 悪くなかったそうだ.
@@ -549,7 +549,7 @@ points:
         en: '"We don''t seem to have a booking from you..." "What? I definitely booked a week ago."'
         src: ninjal
         q: What is the customer claiming?
-        ok: They know they booked
+        ok: They're sure they booked
         no:
           - They may have booked | kamoshirenai | That would be 予約したかもしれません.
           - Someone said they'd booked | sou-da-hear | That would be 予約したそうです.
@@ -558,13 +558,13 @@ points:
         en: '"If you follow these instructions, putting the shelves together shouldn''t be that hard. Have a go yourself."'
         src: ninjal
         q: Why does the speaker say to try it alone?
-        ok: The steps make it easy
+        ok: The instructions should make it easy
         no:
           - It looks easy at a glance | sou-da-look | That would be 難しくなさそうだよ.
           - It might turn out easy | kamoshirenai | That would be 難しくないかもしれないよ.
       - ja: 村田君、遅いなあ、約束の時間は5時のはずだ。手帳にちゃんとそう書いてある。
         hl: 5時のはず
-        en: Murata's late. We said five o'clock; it's written right here in my diary.
+        en: Murata's late. We were meeting at five, I'm sure. It's written right here in my diary.
         src: ninjal
         q: What does the speaker believe about the time?
         ok: Five, as arranged

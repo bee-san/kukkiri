@@ -73,18 +73,10 @@ sets:
     members: [te-ageru, te-kureru, te-morau]
     rule: 'あげる: from me, or between others. くれる: to me or my side; doer ＋ が. もらう: I get it; doer ＋ に.'
     items:
-      - before: 友達が駅まで車で
-        ok: 送ってくれた | te-kureru | The friend (が) did me a favour.
-        no:
-          - 送ってあげた | te-ageru | My friend would have driven someone else.
-          - 送ってもらった | te-morau | With もらう the doer takes に.
-        after: 。
-        en: My friend drove me to the station.
       - before: 私は妹に宿題を
         ok: 教えてあげた | te-ageru | I give; my sister receives.
         no:
           - 教えてくれた | te-kureru | くれる can't have 私 as the doer.
-          - 教えてもらった | te-morau | My sister would have taught me.
         after: 。
         en: I helped my little sister with her homework.
       - before: 私は先生に作文を
@@ -119,7 +111,6 @@ sets:
         ok: 教えてあげた | te-ageru | A favour between two others.
         no:
           - 教えてくれた | te-kureru | Needs the favour to come to my side.
-          - 教えてもらった | te-morau | Yamada would have shown Tanaka.
         after: 。
         en: Tanaka showed Yamada the way to the station.
       - before: 隣の人が、うちの子供に絵本を
@@ -182,12 +173,6 @@ sets:
           - ようになっている | you-ni-naru | Packing is your own effort.
         after: 。
         en: So I don't forget things, I make a point of packing my bag the night before.
-      - before: エレベーターはなるべく使わないで、階段を使う
-        ok: 'ようにしている | you-ni-suru | なるべく (as far as possible) shows you''re trying.'
-        no:
-          - ようになった | you-ni-naru | "I've started to", not an effort.
-        after: 。
-        en: I try to take the stairs instead of the lift whenever I can.
       - before: すみません。明日からは遅刻しない
         ok: ようにします | you-ni-suru | A promise of effort.
         no:
@@ -254,7 +239,6 @@ sets:
       - before: このたび、四月から大阪支社で働く
         ok: ことになりました | koto-ni-naru | このたび…ことになりました is the set way to announce a posting.
         no:
-          - ことにしました | koto-ni-suru | Claims you picked it; a posting is the company's call.
           - ことにしています | koto-ni-suru | A habit, not a posting.
         after: 。
         en: I'd like to let you know that from April I'll be working at our Osaka branch.
@@ -339,12 +323,6 @@ sets:
           - 落としている | te-iru | The wallet can't drop itself.
         after: 。
         en: Oh, there's a wallet lying in the road.
-      - before: 旅行の準備はもう
-        ok: してある | te-aru | Done and ready.
-        no:
-          - している | te-iru | Packing in progress, but もう and あとは寝るだけ say it's done.
-        after: から、あとは寝るだけだ。
-        en: I've already packed for the trip, so all that's left is to go to bed.
 
   - id: tara-to-nara
     title: たら, と or なら
@@ -635,7 +613,7 @@ sets:
       - before: 電車が混んでいて、駅に着くまでずっと
         ok: 立ったまま | mama | Stood up and stayed standing.
         no:
-          - 立ちながら | nagara | 立つ is over in a moment.
+          - 立ちながら | nagara | 立つ (stand up) is over in a moment; staying on your feet is 立ったまま.
           - 立たないで | naide | "Without standing", but it was packed.
         after: 本を読んでいた。
         en: The train was packed, so I read my book standing all the way.
@@ -723,7 +701,7 @@ sets:
       - before: 着いてから探すのは大変だから、ホテルは先に
         ok: 予約しておいた | te-oku | Done ahead, so things go well.
         no:
-          - 予約してみた | te-miru | Booked to see, but you needed a room.
+          - 予約してみた | te-miru | Booked to see what happens, but 大変だから shows you booked to be ready.
         after: 。
         en: It's a pain finding somewhere after you arrive, so I booked the hotel in advance.
       - before: 忘れないように、電話番号を手帳に
