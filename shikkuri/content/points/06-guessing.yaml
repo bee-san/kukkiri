@@ -846,11 +846,14 @@ points:
       - cue: It looks like it's going to rain. Take an umbrella.
         before: 雨が
         answers: [降りそうだ]
-        also: [降りそうです, 降りそう, 降りそうだね, 降りそうだよ, 降りそうですね, 降りそうだから, 降りそうですから]
+        also: [降りそう, 降りそうだね, 降りそうだよ, 降りそうだから]
         close:
           - '降るかもしれない | Might: not what you see.'
           - '降るそうだ | I hear: a report.'
           - '降るらしい | Apparently: gathered, not seen.'
+          - 降りそうです | Polite, but the sentence ends in casual 持っていって.
+          - 降りそうですね | Polite, but the sentence ends in casual 持っていって.
+          - 降りそうですから | Polite, but the sentence ends in casual 持っていって.
         after: 。傘を持っていって。
         why: 'Stem ＋ そうだ: looks about to happen.'
       - cue: I saw your mum yesterday. She looked well.
@@ -1267,11 +1270,15 @@ points:
       - cue: There's nobody here. It seems the shop is closed today.
         before: 誰もいないね。この店、今日は
         answers: [休みらしい]
-        also: [休みらしいです, 休みらしいね, '休みみたいだ | みたい is the casual way to say it.', '休みみたい | みたい is the casual way to say it.', '休みみたいだね | みたい is the casual way to say it.', '休みみたいですね | みたい is the casual way to say it.', '休みのようだ | ようだ is the more formal way to say it.', '休みのようです | ようだ is the more formal way to say it.', '休みみたいです | みたい is the casual way to say it.', 閉まっているらしい, 閉まってるらしい]
+        also: [休みらしいね, '休みみたいだ | みたい is the casual way to say it.', '休みみたい | みたい is the casual way to say it.', '休みみたいだね | みたい is the casual way to say it.', '休みのようだ | ようだ is the more formal way to say it.', 閉まっているらしい, 閉まってるらしい]
         close:
           - '休みに違いない | Must be: a conviction.'
           - '休みかもしれない | Might be: only possible.'
           - '休みだそうだ | I hear: a report.'
+          - 休みらしいです | Polite ending clashes with the casual 誰もいないね.
+          - 休みみたいですね | Polite ending clashes with the casual 誰もいないね.
+          - 休みのようです | Polite ending clashes with the casual 誰もいないね.
+          - 休みみたいです | Polite ending clashes with the casual 誰もいないね.
         after: 。
         why: 'Noun ＋ らしい: inferred from what you see.'
       - cue: (It's April.) What a lovely, typically spring-like day.
@@ -1483,7 +1490,9 @@ points:
       - cue: You must be tired, right? Have a little rest.
         before: 疲れた
         answers: [でしょう]
-        also: [でしょ, だろう, だろ, よね, んじゃない, んでしょう, んでしょ, んじゃないですか, んだろう, んだろ]
+        also: [でしょ, だろう, だろ, よね, んじゃない, んでしょう, んでしょ, んだろう, んだろ]
+        close:
+          - んじゃないですか | Polite ですか clashes with the casual 少し休んで.
         after: ？ 少し休んで。
         why: Rising でしょう checks agreement.
       - cue: (talking to yourself) He probably won't come today.

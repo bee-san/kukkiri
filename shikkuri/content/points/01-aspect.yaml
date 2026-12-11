@@ -860,13 +860,15 @@ points:
       - cue: Please read these papers before the meeting. (polite)
         before: 会議の前に、この資料を
         answers: [読んでおいてください]
-        also: [読んどいてください, 読んでおいてくれますか, 読んでおいていただけますか, 目を通しておいてください, 目を通しといてください, 読んでおいてもらえますか]
+        also: [読んどいてください, 読んでおいてくれますか, 読んでおいていただけますか, 読んでおいてもらえますか]
         close:
           - 読んでください | Just 'read'; ておく adds 'in preparation'.
           - 読んでおいて | Right grammar, but the cue asks for polite.
           - 読んどいて | Right grammar, but the cue asks for polite.
           - 読んでおいてくれる？ | Right grammar, but the cue asks for polite.
           - 読んどいてくれる？ | Right grammar, but the cue asks for polite.
+          - '目を通しておいてください | 目を通す takes に: この資料に目を通しておいてください.'
+          - '目を通しといてください | 目を通す takes に: この資料に目を通しといてください.'
         after: 。
         why: 'Reading now for the meeting later: ておく.'
       - cue: I'll write it in my diary so I don't forget. (casual)

@@ -616,9 +616,11 @@ points:
       - cue: (to a friend) You can use my bike if you like.
         before: よかったら、僕の自転車、
         answers: [使ってもいい]
-        also: [使っていい, 使ってもかまわない, 使っても構わない, 使っても大丈夫, 乗ってもいい, 乗っていい, 乗っても大丈夫, 乗ってもかまわない, 乗っても構わない, 使っても大丈夫だ, 乗っても大丈夫だ]
+        also: [使っていい, 使ってもかまわない, 使っても構わない, 乗ってもいい, 乗っていい, 乗ってもかまわない, 乗っても構わない, 使っても大丈夫だ, 乗っても大丈夫だ]
         close:
           - 使ってもいいです | Right grammar, but the cue asks for casual.
+          - '使っても大丈夫 | Add だ: 大丈夫だよ. 大丈夫よ sounds feminine next to 僕.'
+          - '乗っても大丈夫 | Add だ: 大丈夫だよ. 大丈夫よ sounds feminine next to 僕.'
         after: よ。
         why: てもいい, as a friendly offer.
       - cue: (patient to doctor) Is it all right if I have a bath tonight?
