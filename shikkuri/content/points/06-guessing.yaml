@@ -314,7 +314,7 @@ points:
         ok: No, but the speaker is sure it's hard
         no:
           - Yes, he has said so | sou-da-hear | That would be 不自由だそうだ.
-          - No, but he looks ill at ease | sou-da-look | That would be 不自由そうだ.
+          - No, but he looks like he's struggling | sou-da-look | That would be 不自由そうだ.
           - No; it's only a possibility | kamoshirenai | That would be 不自由かもしれない.
       - ja: 明美は帰って来るとすぐ自分の部屋に入って出てこなかった。試験の結果が彼女の期待通りではなかったに違いない。
         hl: 期待通りではなかったに違いない
@@ -614,7 +614,7 @@ points:
         q: What is the speaker's reaction to the crowd?
         ok: It makes sense now
         no:
-          - It might get busier still | kamoshirenai | That would be 混むかもしれない.
+          - It might get busier still | kamoshirenai | That would be もっと混むかもしれない.
           - The pool looks set to fill up | sou-da-look | That would be 混みそうだ.
       - ja: あれ、この問題文、数字が1つ抜けている。これじゃ解けないはずだ。
         hl: 解けないはず
@@ -800,7 +800,7 @@ points:
         ok: Seeing Takeshita
         no:
           - What the family said | sou-da-hear | That would be 元気だそうだ.
-          - Second-hand signs | rashii | That would be 元気だったらしい.
+          - Hints from other people | rashii | That would be 元気だったらしい.
       - ja: 3人の女性が楽しそうにおしゃべりしながら山道を登って行った。
         hl: 楽しそう
         en: Three women went up the mountain path, chatting away happily.
@@ -844,7 +844,7 @@ points:
         q: Why didn't the speaker join?
         ok: The sign-up looked a hassle
         no:
-          - They'd heard the sign-up was a hassle | sou-da-hear | That would be 面倒だと聞いたので; hearsay そうだ has no past form.
+          - They'd heard the sign-up was a hassle | sou-da-hear | That would be 面倒だそうなので, a report; 面倒そう is how it looked.
           - The sign-up was bound to be a hassle | ni-chigainai | That would be 面倒に違いなかったので.
     build:
       - cue: This cake looks delicious!

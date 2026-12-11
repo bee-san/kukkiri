@@ -743,7 +743,7 @@ points:
         q: What does the speaker say about being bad at first?
         ok: It doesn't matter
         no:
-          - Only beginners should try it | nara | That would be 上手じゃないなら, picking out the unskilled.
+          - It's advice only for people who are bad at it | nara | That would be 上手じゃないなら, aimed just at the unskilled; ても says it doesn't matter.
           - It's a shame, as you are bad at first | noni | It's a what-if about any beginner, not a complaint.
       - ja: 暑くても寒くても、人間の体温は36度から37度に保たれている。
         hl: 暑くても寒くても
@@ -823,7 +823,7 @@ points:
         q: How does the speaker feel?
         ok: Frustrated it hasn't improved
         no:
-          - Worried it may never improve | temo | のに reports a real let-down now, not a worry about later.
+          - Resigned; it won't improve however long they stay | temo | That would be 何年いても上手にならない; のに is a let-down about the three real years.
           - Calm, just stating the facts | trap | のに adds a let-down; a neutral although is けど.
       - ja: 先週のテストは難しかったのに、みんな点数がよかった。
         hl: 難しかったのに
@@ -886,7 +886,7 @@ points:
         q: Did the speaker really love him?
         ok: Yes, though now they feel nothing
         no:
-          - No, they only thought they might | kamoshirenai | のに looks back at something real.
+          - Maybe; they aren't sure they did | kamoshirenai | That would be 好きだったかもしれない; のに looks back at something real.
           - They'd feel nothing even if they had | temo | That would be 好きでも.
       - ja: 「あの家、外に洗濯物干してある」「気の毒。こんなに雨、降ってるのにね」
         hl: 降ってるのに
