@@ -61,12 +61,6 @@ sets:
           - 重いそうですね | sou-da-hear | Nobody told you; it's in front of you.
         after: 。手伝いましょうか。
         en: Tanaka, that box looks heavy. Shall I give you a hand?
-      - before: 先輩の話では、新しい先生はとても
-        ok: 厳しいそうだ | sou-da-hear | 先輩の話では names your source.
-        no:
-          - 厳しそうだ | sou-da-look | Your impression, but a senior told you.
-        after: 。
-        en: According to one of the older students, the new teacher is very strict.
 
   - id: ageru-kureru-morau
     title: てあげる, てくれる or てもらう
@@ -233,7 +227,7 @@ sets:
       - before: 親は行けと言うけれど、私は大学院には進まない
         ok: ことにした | koto-ni-suru | Your own choice.
         no:
-          - ことになった | koto-ni-naru | Settled for you, but you're going against your parents.
+          - ことになった | koto-ni-naru | Settled for you, but this is your own choice.
         after: 。
         en: My parents want me to go, but I've decided not to go on to graduate school.
       - before: このたび、四月から大阪支社で働く
@@ -257,7 +251,7 @@ sets:
       - before: せっかくの休みだから、一人で温泉に行く
         ok: ことにした | koto-ni-suru | Your own plan.
         no:
-          - ことになった | koto-ni-naru | Arranged for you, but せっかくの休みだから is your own reason.
+          - ことになった | koto-ni-naru | Arranged for you, but this is your own plan.
           - ことにしている | koto-ni-suru | A habit, but this is one holiday.
         after: 。
         en: It's a rare day off, so I've decided to go to a hot spring on my own.
@@ -384,7 +378,7 @@ sets:
         ok: 止んだら | tara | Rain stops, then you go.
         no:
           - 止むと | to-cond | と can't take an invitation.
-          - 止むなら | nara | You'd go before it stops.
+          - 止むなら | nara | "If it's going to stop"; you mean once it has.
         after: 、散歩に行きましょう。
         en: Let's go for a walk once the rain stops.
       - before: 「ちょっと頭が痛くて」「頭が痛い
@@ -441,10 +435,10 @@ sets:
           - 言っても | temo | ても makes it a what-if, but you really said it.
         after: 、どうして来なかったの？
         en: You said you'd definitely come, so why didn't you?
-      - before: 風邪をひいている
-        ok: のに | noni | The cold is real; you're annoyed.
+      - before: 風邪をひいて
+        ok: いるのに | noni | The cold is real; you're annoyed.
         no:
-          - ても | temo | "Even if", but the cold is real.
+          - いても | temo | "Even if", but the cold is real.
         after: 、どうして外で遊んでいるの？
         en: You've got a cold, so why are you out playing?
       - before: 少し
@@ -489,7 +483,6 @@ sets:
         ok: かもしれない | kamoshirenai | 念のため (just in case) fits a mere chance.
         no:
           - に違いない | ni-chigainai | If sure, it isn't "just in case".
-          - はずだ | hazu | Expected, but 念のため is for a mere chance.
         after: から、念のため、資料をもう一部コピーしておこう。
         en: More people might come to the meeting, so let's make one more copy just in case.
       - before: 財布はかばんに
@@ -499,7 +492,7 @@ sets:
         after: 、見つからない。
         en: I'm sure I put my wallet in my bag, but I can't find it.
       - before: 田中さんがそんなひどいことを言う
-        ok: はずがない | hazu | From what you know of him, it can't be.
+        ok: はずがない | hazu | From what you know of Tanaka, it can't be.
         no:
           - に違いない | ni-chigainai | Sure Tanaka would say it, but 優しい rules that out.
           - かもしれない | kamoshirenai | Leaves it open, but you rule it out.
@@ -613,7 +606,6 @@ sets:
       - before: 電車が混んでいて、駅に着くまでずっと
         ok: 立ったまま | mama | Stood up and stayed standing.
         no:
-          - 立ちながら | nagara | 立つ (stand up) is over in a moment; staying on your feet is 立ったまま.
           - 立たないで | naide | "Without standing", but it was packed.
         after: 本を読んでいた。
         en: The train was packed, so I read my book standing all the way.
@@ -681,7 +673,7 @@ sets:
       - before: ケーキ、全部
         ok: 食べちゃった | te-shimau | All gone, so you apologise.
         no:
-          - 食べてみた | te-miru | A taste, not the lot.
+          - 食べてみた | te-miru | Just trying it, but ごめんね shows regret.
         after: 。ごめんね、一つ残しておけばよかった。
         en: I ate all the cake. Sorry, I should have saved you a piece.
       - before: この本、おもしろくて一晩で全部
@@ -694,14 +686,14 @@ sets:
       - before: 使ったはさみは、そのまま机の上に
         ok: 置いておいて | te-oku | Leave it; you'll deal with it later.
         no:
-          - 置いてしまって | te-shimau | Done and regretted, but そのまま and あとで mean leave it for now.
+          - 置いてしまって | te-shimau | "Get it done", but そのまま and あとで mean leave it for now.
           - 置いてみて | te-miru | Put down to see what happens.
         after: ください。あとで私が片付けます。
         en: Just leave the scissors on the desk when you've finished. I'll put them away later.
       - before: 着いてから探すのは大変だから、ホテルは先に
         ok: 予約しておいた | te-oku | Done ahead, so things go well.
         no:
-          - 予約してみた | te-miru | Booked to see what happens, but 大変だから shows you booked to be ready.
+          - 予約してみた | te-miru | Just trying it, but you booked to be ready.
         after: 。
         en: It's a pain finding somewhere after you arrive, so I booked the hotel in advance.
       - before: 忘れないように、電話番号を手帳に
