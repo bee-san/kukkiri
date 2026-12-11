@@ -233,7 +233,7 @@ sets:
       - before: このたび、四月から大阪支社で働く
         ok: ことになりました | koto-ni-naru | このたび…ことになりました is the set way to announce a posting.
         no:
-          - ことにしています | koto-ni-suru | Your own rule or plan, but a posting is decided by the company.
+          - ことにしています | koto-ni-suru | ことにしている is a habit you keep; this announces a one-time change from April.
         after: 。
         en: I'd like to let you know that from April I'll be working at our Osaka branch.
       - before: くじ引きで、私が学級委員をする
@@ -282,7 +282,7 @@ sets:
         ok: 開いている | te-iru | Just open; the wind did it.
         no:
           - 開けてある | te-aru | Needs a person acting on purpose.
-          - 開けている | te-iru | The window can't open itself.
+          - 開けている | te-iru | 開ける needs someone opening something; the window opened by itself, so 開いている.
         after: 。
         en: The wind has blown the window open.
       - before: 弟は部屋で音楽を
@@ -313,7 +313,7 @@ sets:
         ok: 落ちている | te-iru | Just lying there.
         no:
           - 落としてある | te-aru | A dropped wallet wasn't left on purpose.
-          - 落としている | te-iru | The wallet can't drop itself.
+          - 落としている | te-iru | 落とす needs someone dropping something; the wallet fell by itself, so 落ちている.
         after: 。
         en: Oh, there's a wallet lying in the road.
 
@@ -390,7 +390,7 @@ sets:
   - id: noni-vs-temo
     title: のに or ても
     members: [noni, temo]
-    rule: 'のに: A is real, B is a let-down; no request or plan after it. ても: even if A, B holds.'
+    rule: 'のに: A is real and B goes against what you expected; no request, advice or plan after it. ても: even if or even though A, B still holds, with no complaint.'
     items:
       - before: 明日雨が
         ok: '降っても | temo | Tomorrow: a what-if.'
@@ -401,7 +401,7 @@ sets:
       - before: もう三月
         ok: 'なのに | noni | It really is March: a let-down.'
         no:
-          - でも | temo | "Even if it were March", but it is.
+          - でも | temo | でも just says even in March; the surprise of もう…まだ needs のに.
         after: 、まだ雪が降っている。
         en: It's already March, and yet it's still snowing.
       - before: 今から三人で
@@ -419,25 +419,25 @@ sets:
       - before: 昨日は早く
         ok: 寝たのに | noni | You really did, and you're still sleepy.
         no:
-          - 寝ても | temo | ても makes it a what-if, but 昨日 you really did.
+          - 寝ても | temo | 寝ても sounds like a general rule (even if I go to bed early); for one real night that let you down, use のに.
         after: 、今朝はまだ眠い。
         en: I went to bed early last night, and yet I'm still sleepy this morning.
       - before: このかさ、先週買ったばかり
         ok: 'なのに | noni | You really bought it: a let-down.'
         no:
-          - でも | temo | "Even if", but you know you bought it.
+          - でも | temo | でも doesn't carry your annoyance; のに says a week-old umbrella breaking is a let-down.
         after: 、もう壊れた。
         en: I only bought this umbrella last week, and it's already broken.
       - before: 「絶対行く」って
         ok: '言ったのに | noni | You really said it: a reproach.'
         no:
-          - 言っても | temo | ても makes it a what-if, but you really said it.
+          - 言っても | temo | ても can't carry a complaint; …のに、どうして…？ is how you reproach someone.
         after: 、どうして来なかったの？
         en: You said you'd definitely come, so why didn't you?
       - before: 風邪をひいて
         ok: いるのに | noni | The cold is real; you're annoyed.
         no:
-          - いても | temo | "Even if", but the cold is real.
+          - いても | temo | ても can't carry a complaint; …のに、どうして…？ is how you scold someone.
         after: 、どうして外で遊んでいるの？
         en: You've got a cold, so why are you out playing?
       - before: 少し
@@ -567,7 +567,7 @@ sets:
       - before: 田中さん、顔が青いですよ。気分が
         ok: 悪そうですね | sou-da-look | You can see Tanaka's face.
         no:
-          - 悪いらしいですね | rashii | A conclusion from signs, but you're looking straight at Tanaka.
+          - 悪いらしいですね | rashii | らしい sounds like you heard it or worked it out from a distance; you can see Tanaka's face, so use 悪そう.
           - 悪いそうですね | sou-da-hear | Nobody told you.
         after: 。
         en: You're pale, Tanaka. You look unwell.
@@ -666,7 +666,7 @@ sets:
         ok: 忘れてしまった | te-shimau | An accident you regret.
         no:
           - 忘れておいた | te-oku | You can't forget on purpose.
-          - 忘れてみた | te-miru | You can't try forgetting.
+          - 忘れてみた | te-miru | Leaving it on the train was an accident, not something you tried out.
         after: 。新しいのを買わなきゃ。
         en: I left my umbrella on the train. I'll have to buy a new one.
       - before: ケーキ、全部

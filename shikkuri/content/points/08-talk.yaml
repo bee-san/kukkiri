@@ -439,7 +439,7 @@ points:
         answers: [変更したいんですが]
         also: [変更したいのですが, 変えたいんですが, 変えたいのですが, 変更したいんですけど, 変えたいんですけど, 変更したいのですけど, 変えたいのですけど, 変更したいんですけれど, 変更したいんですけれども, 変えたいんですけれど, 変えたいんですけれども, 変更させていただきたいんですが, 変更させていただきたいのですが]
         close:
-          - 変更したいです | Fine, but んですが sets up the request more softly.
+          - 変更したいです | Grammatical but blunt; んですが explains your situation and leads softly into the request.
           - 変更したいんだけど | Right grammar, but the cue asks for polite.
           - 変えたいんだけど | Right grammar, but the cue asks for polite.
         after: ……。

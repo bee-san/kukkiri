@@ -1080,9 +1080,7 @@ points:
       - cue: Apparently Ken's dad used to be a cook. (Ken told me.)
         before: ケンのお父さんは昔、コック
         answers: [だったそうだ]
-        also: [だったそうです, だったそうだよ, だったんだって, だったって, だったそうですよ, だったんですって]
-        close:
-          - 'だったらしい | らしい is vaguer; Ken told you directly, so そうだ.'
+        also: [だったそうです, だったそうだよ, だったんだって, だったって, だったそうですよ, だったんですって, だったらしい, だったらしいよ]
         after: 。
         why: 'Noun ＋ だった ＋ そうだ: a past fact Ken told you.'
       - cue: I hear this year's exam was really difficult.
@@ -1283,7 +1281,7 @@ points:
       - cue: There's nobody here. It seems the shop is closed today.
         before: 誰もいないね。この店、今日は
         answers: [休みらしい]
-        also: [休みらしいね, '休みみたいだ | みたい is the casual way to say it.', '休みみたい | みたい is the casual way to say it.', '休みみたいだね | みたい is the casual way to say it.', '休みのようだ | ようだ is the more formal way to say it.', 閉まっているらしい, 閉まってるらしい]
+        also: [休みらしいね, '休みみたいだ | みたい: also a guess from what you see, the casual form of ようだ.', '休みみたい | みたい: also a guess from what you see, the casual form of ようだ.', '休みみたいだね | みたい: also a guess from what you see, the casual form of ようだ.', '休みのようだ | ようだ: also a guess from what you see, a bit more formal.', 閉まっているらしい, 閉まってるらしい]
         close:
           - '休みに違いない | Must be: a conviction.'
           - '休みかもしれない | Might be: only possible.'
@@ -1297,7 +1295,7 @@ points:
       - cue: (It's April.) What a lovely, typically spring-like day.
         before: 今日はとても
         answers: [春らしい]
-        also: [春っぽい]
+        also: [春らしくて, 春っぽい]
         close:
           - 春のような | "Like spring", as if it weren't spring.
           - 春みたいな | "Like spring", as if it weren't spring.

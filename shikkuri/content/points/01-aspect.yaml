@@ -851,10 +851,10 @@ points:
         answers: [予約しておきました]
         also: [予約しておいた, 予約しといた, 予約しときました]
         close:
-          - 予約してあります | Says the booking is in place, not that you did it ahead.
+          - 予約してあります | Says the booking is in place now; the cue tells what you did last week, so use ておいた / ておきました.
           - 予約しました | Just booked; ておく adds "in advance".
           - 予約した | Just booked; ておく adds "in advance".
-          - 予約してある | Says the booking is in place, not that you did it ahead.
+          - 予約してある | Says the booking is in place now; the cue tells what you did last week, so use ておいた / ておきました.
         after: 。
         why: 'ておく: done ahead.'
       - cue: Please read these papers before the meeting. (polite)

@@ -610,7 +610,6 @@ points:
         answers: [見に来てもらいたい]
         also: [見に来てもらいたいです, '見に来てほしい | てほしい is commoner in speech.', '見に来てほしいです | てほしい is commoner in speech.', '観に来てほしい | てほしい is commoner in speech.', 観に来てもらいたい]
         close:
-          - 見に来たい | "I want to come and watch".
           - '見てもらいたい | Natural, but drops "come and": 見に来てもらいたい.'
           - '見てほしい | Natural, but drops "come and": 見に来てもらいたい.'
         after: 。
