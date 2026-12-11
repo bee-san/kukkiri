@@ -92,10 +92,13 @@ Every option must make a whole sentence that is clearly wrong or clearly differe
 
 NINJAL sentences carry their own readings. For deck-written sentences, run `make readings`. It tags each new sentence once with UniDic and stores the result in `content/readings.json` (one sentence per line, so diffs are readable). It never overwrites an entry, so **check new lines by eye** and fix any wrong reading in place. `READING_FIXES` in `shikkuri/furigana.py` sets the learner-friendly reading for words the tagger reads formally (私 → わたし, 日本 → にほん, 明日 → あした).
 
+Tapping a word on a card shows its JMdict entry. `make words` finds the words in each new sentence and stores them in `content/words.json` (it downloads JMdict to `data/` the first time). Like readings, it never overwrites an entry, so check new lines and fix or delete a wrong match. Grammar words are left out on purpose.
+
 ## Checklist
 
 ```sh
 make readings   # if you wrote new deck sentences
+make words      # the same, for tap-to-look-up
 make check      # every error names the file, point and item
 make test
 make deck       # optional: build and re-import

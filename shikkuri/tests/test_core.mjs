@@ -61,3 +61,19 @@ test("Tell apart shows two different items a day", () => {
   }
   assert.equal(SK.contrastSetup([item], { key: "set" }, 3).length, 1);
 });
+
+test("segs makes dictionary words tappable, but not the ones that give the answer away", () => {
+  const segs = [["猫", "ねこ"], ["が", ""], ["寝ている", ""]];
+  const words = [[0, 1, "猫", "ねこ", "cat"], [2, 3, "寝る", "ねる", "to sleep"]];
+  const all = SK.segs(segs, null, words);
+  assert.equal((all.match(/class="sk-w"/g) || []).length, 2);
+  assert.ok(all.includes("to sleep"));
+  const front = SK.segs(segs, [2, 6], words, 0, [2, 6]);
+  assert.ok(!front.includes("to sleep") && front.includes("cat"));
+  // The part after a gap starts later in the sentence.
+  const after = SK.segs([["寝ている", ""]], null, words, 2);
+  assert.ok(after.startsWith('<span class="sk-w"') && after.includes("to sleep"));
+  // A word that runs into the gap stays plain.
+  assert.ok(!SK.segs([["猫が寝", ""]], null, [[2, 4, "寝る", "ねる", "to sleep"]]).includes("sk-w"));
+  assert.equal(SK.segs(segs, [2, 4]), SK.segs(segs, [2, 4], []).replace(/<\/?span[^>]*>/g, ""));
+});

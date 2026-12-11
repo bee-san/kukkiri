@@ -56,23 +56,86 @@ var SK = (function () {
   };
 
   // Segments are [text, reading] pairs. hl = [start, end) in the plain text, or null.
-  SK.segs = function (segs, hl) {
-    var out = "", pos = 0, h0 = hl ? hl[0] : -1, h1 = hl ? hl[1] : -1;
+  // words: [[start, end, headword, reading, gloss]] in the whole sentence; off: where segs start
+  // in it; hide: words inside this range are not tappable (they would give the answer away).
+  SK.segs = function (segs, hl, words, off, hide) {
+    off = off || 0;
+    var units = [], pos = 0, h0 = hl ? hl[0] : -1, h1 = hl ? hl[1] : -1, cuts = {};
+    var ws = [], len = 0;
+    for (var j = 0; j < segs.length; j++) len += segs[j][0].length;
+    (words || []).forEach(function (w) {
+      if (w[0] < off || w[1] > off + len) return;
+      if (hide && w[0] >= hide[0] && w[1] <= hide[1]) return;
+      ws.push(w);
+      cuts[w[0] - off] = 1;
+      cuts[w[1] - off] = 1;
+    });
+    cuts[h0] = 1;
+    cuts[h1] = 1;
     for (var i = 0; i < segs.length; i++) {
       var text = segs[i][0], rd = segs[i][1], s = pos, e = pos + text.length;
       pos = e;
       if (rd) {
-        var piece = "<ruby>" + SK.esc(text) + "<rt>" + SK.esc(rd) + "</rt></ruby>";
-        out += h0 < e && s < h1 ? "<mark>" + piece + "</mark>" : piece;
-      } else {
-        var a = Math.min(Math.max(h0 - s, 0), text.length), b = Math.min(Math.max(h1 - s, 0), text.length);
-        out += SK.esc(text.slice(0, a));
-        if (b > a) out += "<mark>" + SK.esc(text.slice(a, b)) + "</mark>";
-        out += SK.esc(text.slice(b));
+        units.push({ s: s, m: h0 < e && s < h1, h: "<ruby>" + SK.esc(text) + "<rt>" + SK.esc(rd) + "</rt></ruby>" });
+        continue;
+      }
+      var a = s;
+      for (var c = s + 1; c <= e; c++) {
+        if (c === e || cuts[c]) {
+          units.push({ s: a, m: h0 <= a && a < h1, h: SK.esc(text.slice(a - s, c - s)) });
+          a = c;
+        }
       }
     }
+    var out = "", open = -1;
+    for (var u = 0; u < units.length; u++) {
+      var at = units[u].s + off, wi = -1;
+      for (var k = 0; k < ws.length; k++) if (ws[k][0] <= at && at < ws[k][1]) { wi = k; break; }
+      if (wi !== open) {
+        if (open >= 0) out += "</span>";
+        if (wi >= 0) out += '<span class="sk-w" data-w="' + SK.esc(JSON.stringify(ws[wi].slice(2))) + '">';
+        open = wi;
+      }
+      out += units[u].m ? "<mark>" + units[u].h + "</mark>" : units[u].h;
+    }
+    if (open >= 0) out += "</span>";
     return out;
   };
+
+  // Where the text after the gap starts in a Tell-apart item's right sentence.
+  function okEnd(item) {
+    for (var k = 0; k < item.o.length; k++) if (item.o[k].k) return item.o[k].h[1];
+    return 0;
+  }
+
+  // Tap a word: its dictionary entry. Tap anywhere else: gone.
+  SK.lookup = function (ev) {
+    var old = document.getElementById("sk-pop");
+    var t = ev.target && ev.target.closest ? ev.target.closest(".sk-w") : null;
+    if (old) old.parentNode.removeChild(old);
+    if (!t) return;
+    ev.stopPropagation();
+    if (old && old.getAttribute("data-for") === t.getAttribute("data-w")) return;
+    var w;
+    try { w = JSON.parse(t.getAttribute("data-w")); } catch (e) { return; }
+    var pop = document.createElement("div");
+    pop.id = "sk-pop";
+    pop.className = "sk-pop";
+    pop.setAttribute("data-for", t.getAttribute("data-w"));
+    pop.innerHTML = '<span class="hw">' + SK.esc(w[0]) + "</span>" +
+      (w[1] && w[1] !== w[0] ? '<span class="rd">' + SK.esc(w[1]) + "</span>" : "") +
+      '<div class="gl">' + SK.esc(w[2]) + "</div>";
+    var root = document.getElementById("sk") || document.body;
+    root.appendChild(pop);
+    var r = t.getBoundingClientRect(), b = root.getBoundingClientRect();
+    var left = Math.max(0, Math.min(r.left - b.left, b.width - pop.offsetWidth));
+    pop.style.left = left + "px";
+    pop.style.top = (r.bottom - b.top + 6) + "px";
+  };
+  if (typeof window !== "undefined" && typeof document !== "undefined" && !window.__skLookup) {
+    window.__skLookup = true;
+    document.addEventListener("click", SK.lookup, true);
+  }
 
   SK.plain = function (segs) { var s = ""; for (var i = 0; i < segs.length; i++) s += segs[i][0]; return s; };
 
@@ -154,12 +217,8 @@ var SK = (function () {
     return h + '<span class="sk-right">' + (extra || "") + "</span></div>";
   };
 
-  SK.foot = function (meta, credit) {
-    var h = '<div class="sk-foot">';
-    if (meta.link) h += '<a href="' + SK.esc(meta.link) + '">Every explanation of ' + SK.esc(meta.expression || meta.title) + " in the dictionary</a>";
-    if (credit) h += "<span>" + SK.esc(credit) + "</span>";
-    if (meta.status === "draft") h += "<span>Draft: not yet checked by a person</span>";
-    return h + "</div>";
+  SK.foot = function (meta) {
+    return meta.link ? '<div class="sk-foot"><a href="' + SK.esc(meta.link) + '">Dictionary</a></div>' : "";
   };
 
   function furiToggle(el) {
@@ -204,8 +263,8 @@ var SK = (function () {
     var root = document.getElementById("sk"), pool = SK.json("sk-pool"), meta = SK.json("sk-meta");
     if (!root || !pool || !meta || !pool.length) return;
     var day = SK.day(), st = SK.catchSetup(pool, meta, day), item = st.item;
-    root.innerHTML = SK.chips(meta, "Catch", "sentence " + (st.i + 1) + " of " + pool.length) +
-      '<div class="sk-sent sk-furi-hide" id="sk-s">' + SK.segs(item.s, null) + "</div>" +
+    root.innerHTML = SK.chips(meta, "Catch", (st.i + 1) + " / " + pool.length) +
+      '<div class="sk-sent sk-furi-hide" id="sk-s">' + SK.segs(item.s, null, item.w, 0, item.h) + "</div>" +
       '<div class="sk-q">' + SK.esc(item.q) + "</div>";
     furiToggle(document.getElementById("sk-s"));
     var box = optionButtons(st.order.map(function (k) { return SK.esc(item.o[k].t); }), function (pos, b) {
@@ -214,10 +273,6 @@ var SK = (function () {
       SK.flip();
     });
     root.appendChild(box);
-    var hint = document.createElement("div");
-    hint.className = "sk-hint";
-    hint.textContent = "Tap the sentence for furigana. Pick an answer, then show the answer.";
-    root.appendChild(hint);
   };
 
   SK.catchBack = function () {
@@ -228,27 +283,27 @@ var SK = (function () {
     var pick = saved && saved.i === st.i ? saved.pick : null;
     var right = -1;
     for (var k = 0; k < item.o.length; k++) if (item.o[k].k) right = k;
-    var html = SK.chips(meta, "Catch", "sentence " + (st.i + 1) + " of " + pool.length) +
-      '<div class="sk-sent" id="sk-s">' + SK.segs(item.s, item.h) + SK.audio(item.au) + "</div>" +
+    var html = SK.chips(meta, "Catch", (st.i + 1) + " / " + pool.length) +
+      '<div class="sk-sent" id="sk-s">' + SK.segs(item.s, item.h, item.w) + SK.audio(item.au) + "</div>" +
       '<div class="sk-q">' + SK.esc(item.q) + "</div><div class=\"sk-opts\">";
     st.order.forEach(function (k, pos) {
       var cls = k === right ? " right" : k === pick ? " wrong" : "";
       html += '<div class="sk-opt' + cls + '"><span class="n">' + (pos + 1) + "</span><span>" + SK.esc(item.o[k].t) + "</span></div>";
     });
     html += '</div><div class="sk-back">';
-    if (pick === null) html += '<div class="sk-verdict none">The right answer is in green. Grade yourself honestly.</div>';
-    else if (pick === right) html += '<div class="sk-verdict ok">Right. Press Good.</div>';
-    else html += '<div class="sk-verdict no">Not this time. Press Again.</div>';
+    if (pick === null) html += '<div class="sk-verdict none">Not answered.</div>';
+    else if (pick === right) html += '<div class="sk-verdict ok">Right.</div>';
+    else html += '<div class="sk-verdict no">Wrong.</div>';
     html += '<div class="sk-en">' + SK.esc(item.e) + "</div>";
     if (pick !== null && pick !== right) {
       var chosen = item.o[pick], tw = chosen.w && meta.twins ? meta.twins[chosen.w] : null;
-      if (tw) html += '<div class="sk-trap"><b>Twin trap.</b> That is how you would read <b>' + SK.esc(tw.t) + "</b>." +
+      if (tw) html += '<div class="sk-trap">That\'s <b>' + SK.esc(tw.t) + "</b>." +
         (chosen.y ? " " + SK.esc(chosen.y) : "") + (tw.n ? " " + SK.esc(tw.n) : "") + "</div>";
-      else if (chosen.y) html += '<div class="sk-trap"><b>Why not.</b> ' + SK.esc(chosen.y) + "</div>";
+      else if (chosen.y) html += '<div class="sk-trap">' + SK.esc(chosen.y) + "</div>";
     }
     if (item.y) html += '<div class="sk-rule">' + SK.esc(item.y) + "</div>";
     html += '<div class="sk-shape">' + SK.esc(meta.shape) + '</div><div class="sk-idea" style="font-size:15px;font-weight:500">' + SK.esc(meta.idea) + "</div>";
-    html += SK.foot(meta, item.c) + "</div>";
+    html += SK.foot(meta) + "</div>";
     root.innerHTML = html;
     furiToggle(document.getElementById("sk-s"));
   };
@@ -257,30 +312,27 @@ var SK = (function () {
   SK.meetFront = function () {
     var root = document.getElementById("sk"), pool = SK.json("sk-pool"), meta = SK.json("sk-meta");
     if (!root || !pool || !meta) return;
-    var html = SK.chips(meta, "Meet", "new grammar") + '<div class="sk-ex">';
+    var html = SK.chips(meta, "Meet", "") + '<div class="sk-ex">';
     (meta.meet || []).forEach(function (m) {
-      html += '<div class="sk-sent small">' + SK.segs(m.s, m.h) + "</div>";
+      html += '<div class="sk-sent small">' + SK.segs(m.s, m.h, m.w, 0, m.h) + "</div>";
     });
-    html += '</div><div class="sk-q">First, guess: what does the marked part add to these sentences?</div>' +
-      '<div class="sk-hint">A guess, even a wrong one, makes the explanation stick. Then show the answer.</div>';
+    html += '</div><div class="sk-q">What does the marked part add?</div>';
     root.innerHTML = html;
   };
 
   SK.meetBack = function () {
     var root = document.getElementById("sk"), pool = SK.json("sk-pool"), meta = SK.json("sk-meta");
     if (!root || !pool || !meta) return;
-    var html = SK.chips(meta, "Meet", "new grammar") + '<div class="sk-ex">', credits = [];
+    var html = SK.chips(meta, "Meet", "") + '<div class="sk-ex">';
     (meta.meet || []).forEach(function (m) {
-      html += '<div class="sk-sent small">' + SK.segs(m.s, m.h) + SK.audio(m.au) + '</div><div class="sk-en">' + SK.esc(m.e) + "</div>";
-      if (m.c && credits.indexOf(m.c) < 0) credits.push(m.c);
+      html += '<div class="sk-sent small">' + SK.segs(m.s, m.h, m.w) + SK.audio(m.au) + '</div><div class="sk-en">' + SK.esc(m.e) + "</div>";
     });
     html += '</div><div class="sk-back"><div class="sk-idea">' + SK.esc(meta.idea) + "</div>" +
       '<div class="sk-shape">' + SK.esc(meta.shape) + "</div>";
     if (meta.notes) html += "<div>" + SK.esc(meta.notes) + "</div>";
-    if (meta.english) html += '<div class="sk-gloss"><b>In English, roughly:</b> ' + SK.esc(meta.english) + "</div>";
-    if (meta.misleads) html += '<div class="sk-trap"><b>Where English misleads.</b> ' + SK.esc(meta.misleads) + "</div>";
-    html += '<div class="sk-hint">This is a one-off lesson. Press Easy: it comes back only now and then as a reminder. From tomorrow, its Catch card tests it with new sentences.</div>';
-    html += SK.foot(meta, credits.join(" ・ ")) + "</div>";
+    if (meta.english) html += '<div class="sk-gloss">' + SK.esc(meta.english) + "</div>";
+    if (meta.misleads) html += '<div class="sk-trap">' + SK.esc(meta.misleads) + "</div>";
+    html += SK.foot(meta) + "</div>";
     root.innerHTML = html;
   };
 
@@ -296,9 +348,8 @@ var SK = (function () {
     var day = SK.day(), st = SK.buildSetup(pool, meta, day), item = st.item;
     root.innerHTML = SK.chips(meta, "Build", "output") +
       '<div class="sk-en">' + SK.esc(item.c) + "</div>" +
-      '<div class="sk-sent">' + SK.segs(item.b, null) + '<span class="sk-gap">？</span>' + SK.segs(item.a, null) + "</div>" +
-      '<form class="sk-input" id="sk-f"><input id="sk-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the missing part, then Enter" aria-label="Your answer"></form>' +
-      '<div class="sk-hint">Any natural way to fill the gap counts.</div>';
+      '<div class="sk-sent">' + SK.segs(item.b, null, item.w) + '<span class="sk-gap">？</span>' + SK.segs(item.a, null, item.w, item.h[1]) + "</div>" +
+      '<form class="sk-input" id="sk-f"><input id="sk-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Missing part" aria-label="Your answer"></form>';
     var input = document.getElementById("sk-in");
     document.getElementById("sk-f").addEventListener("submit", function (ev) {
       ev.preventDefault();
@@ -317,18 +368,17 @@ var SK = (function () {
     var typed = saved && saved.i === st.i ? saved.typed : null;
     var g = typed === null ? null : SK.grade(typed, item.ans, item.also, item.cl);
     var html = SK.chips(meta, "Build", "output") + '<div class="sk-en">' + SK.esc(item.c) + "</div>" +
-      '<div class="sk-sent">' + SK.segs(item.f, item.h) + SK.audio(item.au) + '</div><div class="sk-back">';
+      '<div class="sk-sent">' + SK.segs(item.f, item.h, item.w) + SK.audio(item.au) + '</div><div class="sk-back">';
     var accepted = item.ans.concat(item.also || []);
-    if (g === null) html += '<div class="sk-verdict none">Any of 「' + accepted.map(SK.esc).join("」「") + "」 is right. Grade yourself honestly.</div>";
-    else if (g === "ok") html += '<div class="sk-verdict ok">Right: 「' + SK.esc(typed) + "」. Press Good.</div>";
-    else if (g === "alt") html += '<div class="sk-verdict ok">Also right: 「' + SK.esc(typed) + "」. Press Good.</div>" +
-      '<div class="sk-hint">This card\'s pattern is 「' + SK.esc(item.ans[0]) + "」" + (item.n ? ": " + SK.esc(item.n) : ".") + "</div>";
-    else if (g === "close") html += '<div class="sk-verdict close">Natural Japanese, but not quite what the cue says: 「' + SK.esc(typed) + "」. " +
-      SK.esc(SK.closeNote(typed, item.cl)) + " Press Hard.</div>" +
-      '<div class="sk-hint">For this cue: 「' + accepted.map(SK.esc).join("」「") + "」.</div>";
-    else html += '<div class="sk-verdict no">You typed 「' + SK.esc(typed) + "」. Natural answers: 「" + accepted.map(SK.esc).join("」「") + "」. If yours is natural too, press Good and tell us so it can be added.</div>";
+    if (g === null) html += '<div class="sk-verdict none">「' + accepted.map(SK.esc).join("」「") + "」</div>";
+    else if (g === "ok") html += '<div class="sk-verdict ok">Right.</div>';
+    else if (g === "alt") html += '<div class="sk-verdict ok">Right.</div>' +
+      '<div class="sk-hint">Target: 「' + SK.esc(item.ans[0]) + "」" + (item.n ? " " + SK.esc(item.n) : "") + "</div>";
+    else if (g === "close") html += '<div class="sk-verdict close">Close: press Hard.</div><div>' + SK.esc(SK.closeNote(typed, item.cl)) + "</div>" +
+      '<div class="sk-hint">「' + accepted.map(SK.esc).join("」「") + "」</div>";
+    else html += '<div class="sk-verdict no">Wrong.</div><div class="sk-hint">「' + accepted.map(SK.esc).join("」「") + "」</div>";
     if (item.y) html += '<div class="sk-rule">' + SK.esc(item.y) + "</div>";
-    html += '<div class="sk-shape">' + SK.esc(meta.shape) + "</div>" + SK.foot(meta, "") + "</div>";
+    html += '<div class="sk-shape">' + SK.esc(meta.shape) + "</div>" + SK.foot(meta) + "</div>";
     root.innerHTML = html;
   };
 
@@ -348,22 +398,18 @@ var SK = (function () {
     });
   };
 
-  function contrastLabel(pool, st) {
-    return st.map(function (x) { return x.i + 1; }).join(" and ") + " of " + pool.length;
-  }
-
   SK.contrastFront = function () {
     var root = document.getElementById("sk"), pool = SK.json("sk-pool"), meta = SK.json("sk-meta");
     if (!root || !pool || !meta || !pool.length) return;
     var day = SK.day(), st = SK.contrastSetup(pool, meta, day);
     var picks = st.map(function () { return null; }), boxes = [];
-    root.innerHTML = SK.chips(meta, "Tell apart", "items " + contrastLabel(pool, st)) +
-      '<div class="sk-q">Which one fits each sentence?</div>';
+    root.innerHTML = SK.chips(meta, "Tell apart", "") +
+      '<div class="sk-q">Which fits?</div>';
     st.forEach(function (x, slot) {
       var wrap = document.createElement("div");
       wrap.className = "sk-pair";
-      wrap.innerHTML = '<div class="sk-sent sk-furi-hide" id="sk-s' + slot + '">' + SK.segs(x.item.b, null) +
-        '<span class="sk-gap">？</span>' + SK.segs(x.item.a, null) + "</div>";
+      wrap.innerHTML = '<div class="sk-sent sk-furi-hide" id="sk-s' + slot + '">' + SK.segs(x.item.b, null, x.item.w) +
+        '<span class="sk-gap">？</span>' + SK.segs(x.item.a, null, x.item.w, okEnd(x.item)) + "</div>";
       root.appendChild(wrap);
       furiToggle(document.getElementById("sk-s" + slot));
       var box = optionButtons(x.order.map(function (k) { return SK.segs(x.item.o[k].s, null); }), function (pos, b) {
@@ -398,27 +444,23 @@ var SK = (function () {
     });
     var answered = picks.every(function (p) { return p !== null && p !== undefined; });
     var wrong = st.filter(function (x, s) { return picks[s] !== null && picks[s] !== undefined && picks[s] !== rights[s]; }).length;
-    var html = SK.chips(meta, "Tell apart", "items " + contrastLabel(pool, st)) + '<div class="sk-back" style="border-top:0;padding-top:0">';
-    if (!answered) html += '<div class="sk-verdict none">Grade yourself honestly: Good only if you knew both.</div>';
-    else if (!wrong) html += '<div class="sk-verdict ok">Both right. Press Good.</div>';
-    else html += '<div class="sk-verdict no">' + (wrong === st.length && st.length > 1 ? "Neither was right." : "One wasn't right.") + " Press Again.</div>";
+    var html = SK.chips(meta, "Tell apart", "") + '<div class="sk-back" style="border-top:0;padding-top:0">';
+    if (!answered) html += '<div class="sk-verdict none">Not answered.</div>';
+    else if (!wrong) html += '<div class="sk-verdict ok">Right.</div>';
+    else html += '<div class="sk-verdict no">' + (wrong === st.length && st.length > 1 ? "Both wrong." : "One wrong.") + "</div>";
     st.forEach(function (x, s) {
       var item = x.item, right = rights[s], pick = picks[s];
       var mark = pick === null || pick === undefined ? "" : pick === right ? '<span class="sk-mark ok">✓</span>' : '<span class="sk-mark no">✗</span>';
-      html += '<div class="sk-pair">' + mark + '<div class="sk-ox"><span class="o">○</span><span>' + SK.segs(item.o[right].f, item.o[right].h) + "</span>";
+      html += '<div class="sk-pair">' + mark + '<div class="sk-ox"><span class="o">○</span><span>' + SK.segs(item.o[right].f, item.o[right].h, item.o[right].w) + "</span>";
       if (item.o[right].y) html += '<span class="why">' + SK.esc(item.o[right].y) + "</span>";
       for (var j = 0; j < item.o.length; j++) {
         if (j === right) continue;
-        html += '<span class="x">×</span><span>' + SK.segs(item.o[j].f, item.o[j].h) + "</span>";
+        html += '<span class="x">×</span><span>' + SK.segs(item.o[j].f, item.o[j].h, item.o[j].w) + "</span>";
         if (item.o[j].y) html += '<span class="why">' + SK.esc(item.o[j].y) + "</span>";
       }
       html += '</div><div class="sk-en">' + SK.esc(item.e) + SK.audio(item.au) + "</div></div>";
     });
-    html += '<div class="sk-rule"><b>Rule.</b> ' + SK.esc(meta.rule) + "</div>";
-    html += '<div class="sk-foot">';
-    (meta.links || []).forEach(function (l) { html += '<a href="' + SK.esc(l.u) + '">' + SK.esc(l.t) + "</a>"; });
-    if (meta.status === "draft") html += "<span>Draft: not yet checked by a person</span>";
-    html += "</div></div>";
+    html += '<div class="sk-rule">' + SK.esc(meta.rule) + "</div></div>";
     root.innerHTML = html;
   };
 

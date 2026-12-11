@@ -65,10 +65,16 @@ class Sentences:
     readings: dict[str, Segments]
     # sentence text -> media file name, for the sentences that have a recording
     audio: dict[str, str] | None = None
+    # sentence text -> [[start, end, headword, reading, gloss]], for tap-to-look-up
+    words: dict | None = None
 
     def sound(self, ja: str) -> dict:
         name = (self.audio or {}).get(ja)
         return {"au": name} if name else {}
+
+    def look(self, ja: str) -> dict:
+        found = (self.words or {}).get(ja)
+        return {"w": found} if found else {}
 
     def segs(self, src: str, ja: str) -> Segments:
         if src == "deck":
@@ -91,6 +97,7 @@ def _catch_item(item: CatchItem, sents: Sentences) -> dict:
         "q": item.q,
         "o": options,
         **sents.sound(item.ja),
+        **sents.look(item.ja),
     }
     if item.why:
         out["y"] = item.why
@@ -112,7 +119,7 @@ def _sound_refs(*items) -> str:
 
 def _meet_item(item: MeetItem, sents: Sentences) -> dict:
     start = item.ja.index(item.hl)
-    out = {"s": sents.segs(item.src, item.ja), "h": [start, start + len(item.hl)], "e": item.en, **sents.sound(item.ja)}
+    out = {"s": sents.segs(item.src, item.ja), "h": [start, start + len(item.hl)], "e": item.en, **sents.sound(item.ja), **sents.look(item.ja)}
     if CREDITS.get(item.src):
         out["c"] = CREDITS[item.src]
     return out
@@ -133,6 +140,7 @@ def _build_item(item: BuildItem, sents: Sentences) -> dict:
         **({"n": item.note} if item.note else {}),
         **({"cl": [{"t": x.text, "n": x.note} for x in item.close]} if item.close else {}),
         **sents.sound(item.sentence),
+        **sents.look(item.sentence),
     }
 
 
@@ -149,6 +157,7 @@ def _contrast_item(item: ContrastItem, sents: Sentences) -> dict:
             o["m"] = opt.twin
         if opt.why:
             o["y"] = opt.why
+        o.update(sents.look(sentence))
         opts.append(o)
     first_full = sents.readings[item.sentence(item.ok)]
     return {
@@ -157,6 +166,7 @@ def _contrast_item(item: ContrastItem, sents: Sentences) -> dict:
         "o": opts,
         "e": item.en,
         **sents.sound(item.sentence(item.ok)),
+        **sents.look(item.sentence(item.ok)),
     }
 
 

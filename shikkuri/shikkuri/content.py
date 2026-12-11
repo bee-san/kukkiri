@@ -155,6 +155,16 @@ class Content:
                 out += [it.sentence(o) for o in [it.ok, *it.no]]
         return list(dict.fromkeys(out))
 
+    def card_sentences(self) -> list[str]:
+        """Every sentence a card shows whole, which needs an entry in content/words.json."""
+        out: list[str] = []
+        for p in self.points:
+            out += [c.ja for c in [*p.meet_items, *p.catch]]
+            out += [b.sentence for b in p.build]
+        for s in self.sets:
+            out += [it.sentence(it.ok) for it in s.items]
+        return list(dict.fromkeys(out))
+
 
 class ContentError(Exception):
     pass

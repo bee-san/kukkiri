@@ -27,15 +27,9 @@ BUILD_DECK = "Shikkuri::2 Build"
 POINT_MODEL_ID = 1796100430001
 CONTRAST_MODEL_ID = 1796100430002
 
-DESCRIPTION = """<b>Shikkuri (しっくり)</b>: Japanese grammar you can catch in the wild.<br><br>
-Each grammar point is one note. <b>Meet</b> introduces it once. <b>Catch</b> shows a different real sentence
-each review and asks what the grammar does there; the wrong answers are the readings people mix it up with.
-<b>Tell apart</b> cards come a few days after both twins of a look-alike pair. <b>Build</b> (optional, in its
-own subdeck) asks you to type it; any natural answer counts.<br><br>
-Recommended deck options: New card gather order <i>Ascending position</i>; Bury new and review siblings <i>on</i>;
-about 5 new cards a day. Suspend the Build subdeck if you only want to read.<br><br>
-Sentences from NINJAL 日本語文型データベース are CC BY 4.0. Everything else was written for this deck.
-Full explanations: Bee's Ultimate Grammar Dictionary."""
+DESCRIPTION = """<b>Shikkuri (しっくり)</b>: Japanese grammar.<br><br>
+Options: new card gather order <i>Ascending position</i>; bury siblings <i>on</i>; about 5 new a day.<br><br>
+Sentences: NINJAL 日本語文型データベース (CC BY 4.0). Dictionary: JMdict, EDRDG (CC BY-SA 4.0)."""
 
 
 def note_guid(kind: str, key: str) -> str:

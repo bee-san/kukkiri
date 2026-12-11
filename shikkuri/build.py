@@ -3,6 +3,7 @@
 
     python build.py fetch       download the pinned dictionary corpus into data/
     python build.py readings    add furigana for new deck-written sentences to content/readings.json
+    python build.py words       add tap-to-look-up words for new sentences to content/words.json
     python build.py check       validate content against the corpus (no Anki needed)
     python build.py build       check, then write dist/Shikkuri.apkg and re-import it to verify
 
@@ -23,9 +24,11 @@ from shikkuri.content import ContentError, load_content, validate  # noqa: E402
 from shikkuri.corpus import load_corpus  # noqa: E402
 from shikkuri.curriculum import CurriculumError, plan  # noqa: E402
 from shikkuri.furigana import fill_readings, load_readings  # noqa: E402
+from shikkuri.lookup import fill_words, load_words  # noqa: E402
 from shikkuri.source import corpus_path, fetch_corpus  # noqa: E402
 
 READINGS = CONTENT_DIR / "readings.json"
+WORDS = CONTENT_DIR / "words.json"
 
 
 def _content(personal: bool):
@@ -50,11 +53,22 @@ def cmd_readings(args) -> int:
     return 0
 
 
+def cmd_words(args) -> int:
+    content = _content(args.personal)
+    added = fill_words(content.card_sentences(), WORDS, DATA_DIR / "JMdict_e.gz")
+    print(f"Added word lookups for {added} new sentence(s) to content/words.json.")
+    return 0
+
+
 def _checked(args):
     content = _content(args.personal)
     corpus = load_corpus(corpus_path(args.corpus))
     readings = load_readings(READINGS)
     errors, warnings = validate(content, corpus, readings, public=not args.personal)
+    words = load_words(WORDS)
+    unlooked = [x for x in content.card_sentences() if x not in words]
+    if unlooked:
+        errors.append(f"{len(unlooked)} sentence(s) have no word lookups, e.g. 「{unlooked[0]}」; run `make words`")
     p = None
     if not errors:
         try:
@@ -85,7 +99,7 @@ def cmd_build(args) -> int:
     if errors:
         return 1
     out = Path(args.out) if args.out else DIST_DIR / ("Shikkuri-personal.apkg" if args.personal else "Shikkuri.apkg")
-    sents = Sentences(corpus, readings)
+    sents = Sentences(corpus, readings, words=load_words(WORDS))
     media = []
     if args.audio:
         from shikkuri.audio import available
@@ -115,13 +129,14 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("fetch")
     sub.add_parser("readings")
+    sub.add_parser("words")
     sub.add_parser("check")
     b = sub.add_parser("build")
     b.add_argument("--out", help="where to write the .apkg")
     b.add_argument("--audio", help="a folder of recordings from tools/tts_audio.py; sentences that have one get a play button")
     args = ap.parse_args(argv)
     try:
-        return {"fetch": cmd_fetch, "readings": cmd_readings, "check": cmd_check, "build": cmd_build}[args.cmd](args)
+        return {"fetch": cmd_fetch, "readings": cmd_readings, "words": cmd_words, "check": cmd_check, "build": cmd_build}[args.cmd](args)
     except ContentError as e:
         print(f"error: {e}")
         return 1

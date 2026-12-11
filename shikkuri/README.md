@@ -70,6 +70,6 @@ The other sources are commercial books and sites. `make check` refuses them in t
 
 ## Adding grammar
 
-See [docs/AUTHORING.md](docs/AUTHORING.md). In short: one YAML entry per point in `content/points/`, at least four Catch sentences, each wrong option tied to the twin it comes from, then `make readings check test`.
+See [docs/AUTHORING.md](docs/AUTHORING.md). In short: one YAML entry per point in `content/points/`, at least four Catch sentences, each wrong option tied to the twin it comes from, then `make readings words check test`.
 
 `make candidates` writes `reports/candidates.csv`: every headword in the dictionary, with JLPT tags, source counts, NINJAL sentence counts, and whether the deck teaches it yet. `tools/count_frequency.py` counts grammar hits in subtitle files you have. The plan is about 1,000 senses, ordered by how often they appear.
