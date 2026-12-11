@@ -415,11 +415,10 @@ points:
       - cue: She hasn't eaten anything all day. She must be starving.
         before: 一日中何も食べていないから、彼女はお腹が
         answers: [空いているに違いない]
-        also: [空いているに違いありません, 空いてるに違いない, 空いてるに違いありません, 空いているにちがいない, 空いているにちがいありません, ぺこぺこに違いない, ぺこぺこに違いありません, 空いているに決まっている, 空いてるに決まってる]
+        also: [空いているに違いありません, 空いてるに違いない, 空いてるに違いありません, 空いているにちがいない, 空いているにちがいありません, ぺこぺこに違いない, ぺこぺこに違いありません, 空いているに決まっている, 空いてるに決まってる, 空いているはずだ, 空いてるはずだ]
         close:
           - '空いているだろう | Probably: less sure.'
           - '空いているでしょう | Probably: less sure.'
-          - '空いているはずだ | Should be: also works, but "must be" asks for に違いない.'
         after: 。
         why: Not eating all day is the clue; に違いない states a firm conclusion.
       - cue: Her eyes are bright red. She must have been crying.
@@ -1038,7 +1037,9 @@ points:
       - cue: Apparently Ken's dad used to be a cook. (Ken told me.)
         before: ケンのお父さんは昔、コック
         answers: [だったそうだ]
-        also: [だったそうです, だったそうだよ, だったんだって, だったって, だったらしい, だったらしいです]
+        also: [だったそうです, だったそうだよ, だったんだって, だったって]
+        close:
+          - 'だったらしい | らしい is vaguer; Ken told you directly, so そうだ.'
         after: 。
         why: 'Noun ＋ だった ＋ そうだ: a past fact Ken told you.'
       - cue: I hear this year's exam was really difficult.
@@ -1468,12 +1469,11 @@ points:
       - cue: (an economist on TV) Prices will probably go up next year.
         before: 来年は物価が
         answers: [上がるでしょう]
-        also: [上がるだろう, 上がるでしょうね, 上がるだろうね, 上がるだろうと思います, 上がると思います, 上がると思う, 上がるのではないでしょうか, 上がるんじゃないでしょうか]
+        also: [上がるだろう, 上がるでしょうね, 上がるだろうね, 上がるだろうと思います, 上がると思います, 上がると思う, 上がるのではないでしょうか, 上がるんじゃないでしょうか, 上がるのではないかと思います]
         close:
           - '上がるかもしれません | Might: less sure.'
           - '上がるはずです | Should: reckoned, surer.'
           - '上がりそうです | Looks set to: an impression from current signs.'
-          - '上がるのではないかと思います | "I suspect": more hedged.'
         after: 。
         why: 'でしょう: a fair bet, usual for predictions.'
       - cue: That's probably not his umbrella. His is black.
