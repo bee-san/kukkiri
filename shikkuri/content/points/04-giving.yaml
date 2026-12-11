@@ -294,7 +294,7 @@ points:
         q: Who isn't helping whom?
         ok: The husband isn't helping the speaker
         no:
-          - The speaker isn't helping the husband | te-ageru | That would be 夫の家事を手伝ってあげない.
+          - The speaker isn't helping the husband | te-ageru | That would be 夫を手伝ってあげない.
           - 'The husband isn''t helping his parents | te-ageru | That would be あげない. くれない means the speaker misses out.'
       - ja: 大学の先生が、推薦状を書いてくださいました。
         hl: 書いてくださいました

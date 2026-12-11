@@ -30,7 +30,7 @@ points:
         ok: After they arrive
         no:
           - Only if they manage to get there | trap | 着いたら here is "when"; 10分ぐらいで着く says they will get there.
-          - Every time they reach any campsite | to-cond | That would be 着くと, but と can't carry "let's"; 着いたら is this one arrival.
+          - Every time they reach any campsite | to-cond | "Every time" would need 着くと, which can't end in "let's"; 着いたら is this one arrival.
       - ja: 夏休みになったら暇になるなあ。何をしようかな。
         hl: なったら
         en: Once the summer holidays start I'll have time on my hands. What shall I do?
