@@ -772,7 +772,7 @@ points:
         q: What was the situation with luxuries in wartime?
         ok: They were forbidden
         no:
-          - They were discouraged | hou-ga-ii | That would be しないほうがよかった; てはならない is a firm ban.
+          - They were discouraged | hou-ga-ii | That would be しないほうがいいと言われていた; てはならない is a firm ban.
           - They were permitted | te-mo-ii | That would be 贅沢をしてもよかった.
       - ja: 信号が黄色になったら、道を渡り始めてはいけません。
         hl: 渡り始めてはいけません
