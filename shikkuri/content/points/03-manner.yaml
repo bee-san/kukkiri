@@ -11,7 +11,7 @@ points:
       shape: Vます-stem / adj minus い / な-adj ＋ すぎる (いい → よすぎる)
       notes: Inflects like a る-verb; the stem すぎ is a noun (飲みすぎ, "drinking too much").
       english: too, too much
-      misleads: 'Not "very" (as in "you''re too kind"): it has gone past what is good.'
+      misleads: 'Usually a fault: past what is good. Casual praise like かわいすぎる! ("so cute!") is the exception.'
       examples:
         - ja: 気分が悪い。昨日は飲みすぎた。
           hl: 飲みすぎた
@@ -39,16 +39,16 @@ points:
         ok: It's sweeter than it should be
         no:
           - It isn't quite sweet enough | trap | すぎない？ asks "isn't it too sweet?".
-          - It looks a bit too sweet to eat | sou-da-look | That would be 甘そう.
+          - It looks a bit too sweet to eat | sou-da-look | Looking too sweet would be 甘すぎそう; they are talking about the taste.
       - ja: 図書館で勉強する人もいるが、私は静かすぎる場所では、落ち着いて勉強できない。
         hl: 静かすぎる
         en: Some people study in the library, but I can't settle down to study somewhere that's too quiet.
         src: ninjal
         q: Where can't the speaker study well?
-        ok: One that's too quiet
+        ok: Somewhere too quiet
         no:
-          - One that isn't quiet enough | trap | 静かすぎる is too much quiet, not too little.
-          - Any place that's fairly quiet | trap | すぎる means past what suits them, not just quiet.
+          - Somewhere not quiet enough | trap | 静かすぎる is too much quiet, not too little.
+          - Anywhere fairly quiet | trap | すぎる means past what suits them, not just quiet.
       - ja: 花に水をやり過ぎちゃったかな。弱ってきたみたい。
         hl: やり過ぎちゃった
         en: Maybe I overwatered the flowers. They seem to be wilting.
@@ -67,7 +67,7 @@ points:
         ok: It was beyond their level
         no:
           - It was hard, but just right for them | trap | 難し過ぎた is harder than they could manage.
-          - It only looked too hard at first | sou-da-look | That would be 難しそうだった.
+          - It only looked too hard at first | sou-da-look | That would be 難しそうだった; they tried it and it was too hard.
       - ja: 晩ご飯を食べすぎました。おなかが痛いです。
         hl: 食べすぎました
         en: I ate too much at dinner. My stomach hurts.
@@ -166,7 +166,7 @@ points:
         close:
           - 熱くて | Just "hot", not too hot.
         after: 飲めない。
-        why: Adj minus い ＋ すぎる; the て-form leads to the result.
+        why: 熱い minus い ＋ すぎる; the て-form gives the reason you can't drink it.
       - cue: I worked too much this week. (polite)
         before: 今週は
         answers: [働きすぎました]
@@ -189,7 +189,7 @@ points:
           - 簡単でした | Just "easy".
         after: 。
         why: な-adjective ＋ すぎる, with no な.
-      - cue: I slept too much, so I've got a headache. (casual)
+      - cue: I slept too much yesterday, so I've got a headache. (casual)
         before: 昨日
         answers: [寝すぎて]
         also: [寝過ぎて, 寝すぎたから, 寝過ぎたから, 寝すぎたので, 寝過ぎたので, 寝すぎちゃって, 寝すぎたせいで]
@@ -285,14 +285,14 @@ points:
         hl: 着やすければ
         en: Kids' clothes just need to be easy to put on. The brand doesn't matter.
         src: ninjal
-        q: What matters in children's clothes, says the speaker?
+        q: What does the speaker say matters in children's clothes?
         ok: That they're easy to put on
         no:
           - That they're cheap | trap | やすければ after 着 is easy, not 安ければ, cheap.
           - That the child wants to wear them | tai | That would be 着たければ.
       - ja: この眼鏡はとても見やすいので愛用しています。
         hl: 見やすい
-        en: These glasses are really easy to see through, so I wear them all the time.
+        en: I can see really well with these glasses, so I wear them all the time.
         src: ninjal
         q: Why does the speaker love these glasses?
         ok: They can see clearly with them
@@ -301,7 +301,7 @@ points:
           - They look good on the speaker | trap | 見やすい is easy to see with.
       - ja: 誕生日にもらったシャツは、風を通しやすくて気持ちがいい。
         hl: 通しやすくて
-        en: The shirt I got for my birthday lets the air through, so it's nice and comfortable.
+        en: The shirt I got for my birthday lets the air through easily, so it's nice and comfortable.
         src: ninjal
         q: What's nice about the shirt?
         ok: Air gets through it easily
@@ -372,7 +372,7 @@ points:
         answers: [見つけやすかったですか]
         also: [見つけやすかった, わかりやすかったですか, わかりやすかった, 分かりやすかったですか, 分かりやすかった]
         after: ？
-        why: 'Past: やすかった.'
+        why: 見つけ ＋ やすい, past やすかった, ですか for a polite question.
       - cue: Is this chair comfortable to sit on? (casual)
         before: この椅子、
         answers: [座りやすい]
@@ -481,7 +481,7 @@ points:
         ok: Dirt sticks to the screen less
         no:
           - The screen gets dirty more easily | yasui | That would be つきやすくなる.
-          - 'The screen gets hard to clean | trap | にくい goes with つく: dirt sticking becomes hard.'
+          - 'The screen gets hard to clean | trap | にくい goes with つく: dirt is less likely to stick.'
       - ja: 新しく買ったパソコンは、はじめは使いにくかったが、今はすっかり慣れた。
         hl: 使いにくかった
         en: The new computer I bought was awkward to use at first, but I'm completely used to it now.
@@ -534,7 +534,7 @@ points:
         q: What is the speaker's problem?
         ok: It feels awkward to ask
         no:
-          - The teacher is hard to hear | trap | には marks who you'd ask; 聞く here is ask.
+          - The teacher is hard to hear | trap | 先生に聞く is to ask the teacher; hard to hear would be 先生の声が聞きにくい.
           - Asking the teacher isn't allowed | te-wa-ikenai | にくい is about feeling awkward, not a rule.
       - ja: 昨日の試験の問題は、ちょっと答えにくかったです。
         hl: 答えにくかった
@@ -569,13 +569,13 @@ points:
         answers: [言いにくい]
         also: [言いづらい]
         after: んだけど……
-        why: 言い ＋ にくい softens bad news.
+        why: 言い ＋ にくい; 言いにくいんだけど is a set way to lead into bad news.
       - cue: My new phone was hard to use at first. (polite)
         before: 新しいスマホは、最初は
         answers: [使いにくかったです]
         also: [使いにくかった, 使いづらかったです, 使いづらかった]
         after: 。
-        why: 'Past: にくかった.'
+        why: 使い ＋ にくい, past にくかった, with です.
 
   - id: nagara
     title: ながら
@@ -584,11 +584,11 @@ points:
     stage: 1
     register: neutral
     meet:
-      idea: One person doing two things at once; the main action comes second.
+      idea: Doing two things at once; the main action comes second.
       shape: Vます-stem ＋ ながら
-      notes: Same person for both. For one after the other, use てから.
+      notes: The same person (or thing) does both. For one after the other, use てから.
       english: while doing
-      misleads: 'Not "although" here: ながら is "at the same time".'
+      misleads: 'ながら can also mean "although" (知っていながら, 残念ながら), but that is a different use. This one is "at the same time".'
       examples:
         - ja: 久美は今日、泣きながら学校から帰ってきた。
           hl: 泣きながら
@@ -617,7 +617,7 @@ points:
         ok: He had a job at the same time
         no:
           - He worked to save up, then enrolled | trap | That would be 働いてから.
-          - He went once he'd found a job | tara | That would be 働いたら.
+          - He went once he'd found a job | tara | That would be 仕事が見つかったら; ながら is at the same time.
       - ja: 公園で子どもを遊ばせながら、親たちはおしゃべりを楽しんでいた。
         hl: 遊ばせながら
         en: In the park, the parents chatted away while letting their children play.
@@ -662,7 +662,7 @@ points:
         ok: Studying while still in hospital
         no:
           - Studying once out of hospital | tara | That would be 退院したら.
-          - Studying while visiting a patient | trap | ながら keeps one person, the patient.
+          - 'Studying while visiting a patient | trap | ながら keeps one subject: the person in hospital studies.'
       - ja: テレビを見ながら宿題をするのはやめなさい。
         hl: 見ながら
         en: Stop doing your homework in front of the TV.
@@ -719,7 +719,7 @@ points:
           - 'Alone, while the guide talked to others | trap | ながら keeps one person: the speaker listened and looked.'
       - ja: ちょっと待って。メモを取りながら聞くから。
         hl: 取りながら
-        en: Hang on. I'll take notes as you talk.
+        en: Hang on. I'll take notes as I listen.
         src: deck
         q: What will the speaker do?
         ok: Take notes as they listen
@@ -781,10 +781,10 @@ points:
     register: neutral
     meet:
       idea: A state stays unchanged while something else happens.
-      shape: Vた / Vない / adj / noun の ＋ まま
-      notes: With た it is often left as it shouldn't be (つけたまま寝た); with ない it never happened (わからないまま).
+      shape: Vた / Vない / い-adj / な-adj な / noun の ＋ まま
+      notes: After た, the result of an action stays, often when it should have been undone (つけたまま寝た). After ない, something expected never happens (連絡がないまま).
       english: as it is, still, unchanged
-      misleads: 'Only "unchanged", never "even so": 熱いまま = while still hot.'
+      misleads: 'Not "while doing" (that is ながら): まま keeps a state unchanged. 熱いまま = while it is still hot.'
       examples:
         - ja: 化粧をしたまま寝ると肌が荒れるから、しっかり洗顔しないといけない。
           hl: したまま
@@ -911,7 +911,7 @@ points:
         ok: Still not ready enough
         no:
           - Ready at last, just in time | trap | まま says the not-enough state lasted to the day.
-          - Ready, but too nervous | trap | 十分でない is the studying, which stayed so.
+          - Ready, but too nervous | trap | 十分でない says the studying wasn't enough, so they weren't ready.
       - ja: 子どものころから大きな夢を持っていた。夢のまま終わらせたくない。
         hl: 夢のまま
         en: I've had a big dream since I was a child. I don't want it to stay just a dream.
@@ -919,7 +919,7 @@ points:
         q: What does the speaker want?
         ok: To make the dream come true
         no:
-          - To keep dreaming it forever | trap | 夢のまま終わる is staying only a dream.
+          - 'To keep dreaming it forever | trap | 夢のまま終わらせたくない: they don''t want it to stay just a dream.'
           - To give the dream up at last | trap | They won't let it end as a dream.
       - ja: 遺産のことでけんかした状態のまま、兄弟はそれぞれの家に帰ってしまった。
         hl: 状態のまま
@@ -974,7 +974,7 @@ points:
     meet:
       idea: Without (or instead of) doing; a more written ないで.
       shape: Vない minus ない ＋ ずに (する → せずに)
-      notes: ずに never makes a request or ends a sentence.
+      notes: Unlike ないで, it can't take ください. Say 行かないでください, not 行かずにください.
       english: without doing, instead of doing
       examples:
         - ja: 連休だったのに、旅行にも行かずにずっと家にいました。
@@ -1012,7 +1012,7 @@ points:
         ok: No, she asked nobody
         no:
           - Yes, she talked it over first | trap | That would be 相談してから; せずに means without.
-          - Yes, after a quick word | trap | 一言も…せずに is not a single word.
+          - Yes, after a quick word | trap | 一言も…せずに means without a single word.
       - ja: レポートは紙で出さずに、メールに添付して出してください。
         hl: 出さずに
         en: Please don't hand in the report on paper; attach it to an email instead.
@@ -1021,7 +1021,7 @@ points:
         ok: By email, not on paper
         no:
           - On paper, with an email copy | trap | 紙で出さずに rules paper out.
-          - Not at all for now | naide | ずに isn't a "don't"; it leads on to 添付して出して.
+          - Not at all for now | naide | 出さずに isn't "don't hand it in"; it leads on to 添付して出してください.
       - ja: 「お願いです。何も聞かずに100万円貸してください」
         hl: 聞かずに
         en: '"Please, I''m begging you. Lend me a million yen and don''t ask any questions."'
@@ -1029,7 +1029,7 @@ points:
         q: What is the speaker asking for?
         ok: The money, with no questions
         no:
-          - Not to be asked for money | naide | ずに never makes a request; the request is 貸してください.
+          - Just for no questions to be asked | naide | ずに can't be a request on its own; the request is 貸してください.
           - The money, after a few questions | trap | That would be 聞いてから; ずに means without asking.
       - ja: 多くの車は、シートベルトをせずに運転しようとすると警告音が鳴るようになっている。
         hl: せずに
@@ -1101,7 +1101,7 @@ points:
         q: What does the label say about the bread?
         ok: It's good without heating
         no:
-          - It must be warmed up first | nakereba-naranai | そのままでも says it's fine as it is.
+          - It must be warmed up first | nakereba-naranai | That would be 温めなければならない; そのままでも says it's fine as it is.
           - Warm it, then it's good as it is | trap | That would be 温めてから; ずに means without.
       - ja: 何も食べずに寝ると、夜中におなかがすくよ。
         hl: 食べずに

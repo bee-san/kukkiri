@@ -10,8 +10,8 @@ points:
     meet:
       idea: Going on now, a result still in place, or a habit or job.
       shape: Vて ＋ いる
-      notes: 'With change verbs (結婚する, 来る, 知る, 住む, 死ぬ) it is the result: 結婚している = is married. It can also record a past event (3回負けている = has lost three times).'
-      english: is doing, has been doing, does (as a habit), is married
+      notes: 'With change verbs (結婚する, 来る, 行く, 知る, 死ぬ) it is the result: 結婚している = is married. It can also record a past event (3回負けている = has lost three times).'
+      english: is doing, has been doing, does (as a habit or job), is (married, gone, open)
       misleads: 'With change verbs it isn''t "is doing": 来ている = has come, 死んでいる = is dead.'
       examples:
         - ja: この飛行機は今、富士山の上空を飛んでいます。
@@ -48,7 +48,7 @@ points:
         q: How can you spot the grandmother?
         ok: She has a kimono on
         no:
-          - She is in the middle of putting a kimono on | trap | With 着る, ている is wearing it.
+          - She is in the middle of putting a kimono on | trap | 着ている can be either, but you spot someone by what they are wearing.
           - She is about to change into a kimono | trap | ている is never "about to".
       - ja: あれ、ちゃんと電気を消して出たのに、うちの部屋の電気がついている。
         hl: ついている
@@ -121,7 +121,7 @@ points:
         ok: They had it once, as a child
         no:
           - They have had it ever since they were three | trap | ている records a past event, not a lasting illness.
-          - They are ill with it at the moment | trap | ている records a past illness here.
+          - They are ill with it at the moment | trap | 3歳のとき puts it in the past; ている says it still counts now (so immune).
       - ja: 「明日の試合、楽しみだね。原選手は今までこの相手には3回負けているんだけど、明日は勝ってほしいね」
         hl: 負けている
         en: '"Can''t wait for tomorrow''s match. Hara has lost to this opponent three times so far, but I hope he wins tomorrow."'
@@ -205,7 +205,7 @@ points:
         answers: [知っていますか]
         also: [知ってますか, 知ってる, 知っている, 知ってる？, 知っていますか？, ご存じですか, ご存知ですか]
         after: 。
-        why: Knowing is always 知っている; 知る is finding out.
+        why: Knowing is 知っている; plain 知る is coming to know. (The negative is 知らない.)
         note: ご存じですか is very polite.
       - cue: It's been raining since this morning. (polite)
         before: 朝から雨が
@@ -218,7 +218,7 @@ points:
         answers: [働いています]
         also: [働いている, 働いてる, 働いてます]
         close:
-          - 働きます | Sounds like a plan, not his job.
+          - 働きます | Sounds like "will work", not his job now.
         after: 。
         why: A job is ongoing, so ている.
 
@@ -272,7 +272,7 @@ points:
         ok: No, the booking is made
         no:
           - Yes, he is in the middle of booking it | te-iru | That would be 予約しています.
-          - He tried to book it but isn't sure | te-miru | That would be 予約してみました.
+          - Yes, he will book it ahead of time | te-oku | That would be 予約しておきます; てあります says it is done.
       - ja: あそこに置いてあるかばんは早川さんのだと思うけど、早川さん、どこに行ったのかな。
         hl: 置いてある
         en: I think that bag left over there is Hayakawa's, but where has Hayakawa gone?
@@ -280,7 +280,7 @@ points:
         q: How did the bag get there?
         ok: Someone put it there and left it
         no:
-          - It fell there by itself | te-iru | That would be 落ちている, with no one involved.
+          - It fell there by itself | te-iru | 置いてある means someone put it there; a dropped bag would be 落ちている.
           - Someone is putting it down right now | te-iru | That would be 置いている.
       - ja: 教室に入ったら、窓が全部開けてあった。
         hl: 開けてあった
@@ -289,7 +289,7 @@ points:
         q: How did the windows come to be open?
         ok: Someone had opened them and left them so
         no:
-          - The wind had blown them open | te-iru | That would be 開いていた, with no one involved.
+          - The wind had blown them open | te-iru | 開けてあった means a person opened them; 開いていた would only say they were open.
           - Someone was opening them one by one | te-iru | That would be 開けていた, the opening going on.
       - ja: 冷蔵庫にビールが冷やしてあるよ。
         hl: 冷やしてある
@@ -298,7 +298,7 @@ points:
         q: What does the speaker say about the beer?
         ok: It was put in to chill and is ready
         no:
-          - It just happens to be cold already | te-iru | That would be 冷えている, just a state.
+          - It just happens to be cold already | te-iru | 冷やしてある means someone chilled it; 冷えている only says it is cold.
           - Someone is putting it in to chill now | te-iru | That would be 冷やしている.
       - ja: ドアに鍵がかけてあるから、入れないよ。
         hl: かけてある
@@ -307,7 +307,7 @@ points:
         q: Why can't they get in?
         ok: Someone has locked the door
         no:
-          - The door has locked itself | te-iru | That would be 鍵がかかっている, with no one doing it.
+          - The door has locked itself | te-iru | かけてある means someone locked it; 鍵がかかっている only says it is locked.
           - Someone is locking the door this minute | te-iru | That would be 鍵をかけている.
       - ja: テーブルに花が飾ってあるね。
         hl: 飾ってある
@@ -352,7 +352,7 @@ points:
         q: What does the speaker notice?
         ok: Someone has switched the light off
         no:
-          - The light has gone off by itself | te-iru | That would be 消えている, with no one switching it off.
+          - The light has gone off by itself | te-iru | 消してある means someone switched it off; 消えている only says it is off.
           - Someone is switching the light off now | te-iru | That would be 消している.
       - ja: 「この本、大事なところに線が引いてあるね」
         hl: 引いてある
@@ -387,9 +387,9 @@ points:
         answers: [開けてあります]
         also: [開けてある, 開けてあるよ, 開けてありますよ]
         close:
-          - 開いています | Just says they are open.
-          - 開いている | Just says they are open.
-          - 開いてる | Just says they are open.
+          - 開いています | Only says they are open, not that someone opened them.
+          - 開いている | Only says they are open, not that someone opened them.
+          - 開いてる | Only says they are open, not that someone opened them.
         after: 。
         why: 'Transitive 開ける ＋ ある: someone''s action, left in place.'
       - cue: Your name is written on the back of the card. (casual)
@@ -403,9 +403,9 @@ points:
         answers: [買ってあります]
         also: [買ってある, 買ってあるよ, 買ってありますよ]
         close:
-          - 買っておきました | ておく is what you did ahead; てある says they are ready.
-          - 買っておいた | ておく is what you did ahead; てある says they are ready.
-          - 買っといた | とく is what you did ahead; てある says they are ready.
+          - 買っておきました | ておく reports what you did ahead; the cue is about the tickets being ready now, which is てある.
+          - 買っておいた | ておく reports what you did ahead; the cue is about the tickets being ready now, which is てある.
+          - 買っといた | とく reports what you did ahead; the cue is about the tickets being ready now, which is てある.
         after: 。
         why: 'てある: the result is in place, ready.'
       - cue: The plates have already been set out on the table for dinner. (casual)
@@ -413,7 +413,7 @@ points:
         answers: [並べてある]
         also: [並べてあるよ, 並べてあります, 並べてありますよ, 出してある, 出してあるよ, 出してあります, 置いてある, 置いてあるよ, 置いてあります]
         close:
-          - 並んでいる | Just says the plates are in a row.
+          - 並んでいる | Only says the plates are in a row, not that someone set them out.
         after: 。
         why: 'Set out on purpose and ready: 並べる ＋ ある.'
         note: 出してある and 置いてある also work.
@@ -422,7 +422,7 @@ points:
         answers: [止めてあります]
         also: [停めてあります, 止めてある, 停めてある, 止めてありますよ, 停めてありますよ, 置いてあります, 置いてある]
         close:
-          - 止まっています | Just says the car is standing there.
+          - 止まっています | Only says the car is stopped there, not that someone parked it.
         after: 。
         why: 'Parked and left there: 止める ＋ ある.'
 
@@ -478,7 +478,7 @@ points:
           - Whether the wine is being drunk right now | te-iru | ちゃった is a finished action.
       - ja: 「すみません。筆記用具を忘れてしまったんですが、貸していただけませんか」
         hl: 忘れてしまった
-        en: '"Sorry, I''ve forgotten my pen and pencil. Could you lend me some?"'
+        en: '"Sorry, I''ve forgotten to bring anything to write with. Could you lend me something?"'
         src: ninjal
         q: Why does the speaker need to borrow a pen?
         ok: They forgot to bring theirs
@@ -520,7 +520,7 @@ points:
         ok: Sorry that it keeps happening
         no:
           - Glad to clear them out of their head | trap | Here てしまう is regret, not getting a job done.
-          - It's something they choose to do | trap | てしまう marks what happens against your will.
+          - It's something they choose to do | trap | Here てしまう means it happens without meaning to.
       - ja: いつも買っていた豆腐屋が閉店してしまって、とても残念だ。
         hl: 閉店してしまって
         en: The tofu shop I always used to buy from has closed down, which is a real shame.
@@ -528,7 +528,7 @@ points:
         q: What has happened to the tofu shop?
         ok: It has shut for good
         no:
-          - 'It closed for a while and will reopen | trap | てしまって: it has gone for good.'
+          - 'It closed for a while and will reopen | trap | 閉店 here is closing the business; てしまって with 残念 says it is gone.'
           - It is about to close down | trap | てしまって says it has already happened.
       - ja: 「あっ、電車、行っちゃった」
         hl: 行っちゃった
@@ -537,7 +537,7 @@ points:
         q: What has happened?
         ok: The train left before they caught it
         no:
-          - The train is leaving at this moment | te-iru | That would be 行ってる, still going on.
+          - The train is leaving at this moment | trap | ちゃった says it has already gone.
           - The train is about to go | trap | ちゃった is done; the train has already left.
       - ja: この本、面白くて一晩で読んじゃった。
         hl: 読んじゃった
@@ -574,7 +574,7 @@ points:
         ok: Missing the start of the film
         no:
           - 'That the film has already started | trap | ちゃう is non-past here: it will happen.'
-          - That the film is on right now | te-iru | That would be 始まってる.
+          - That they'll be early for the film | trap | 急がないと means "unless we hurry".
     build:
       - cue: I forgot my umbrella on the train. (regret)
         before: 電車に傘を
@@ -595,7 +595,7 @@ points:
         answers: [飲んじゃった]
         also: [飲んでしまった, 飲んじゃいました, 飲んでしまいました]
         after: 。
-        why: 飲んで, so しまう becomes じゃう.
+        why: てしまう admits something done that you're sorry about. After 飲んで, てしまう shortens to じゃう.
       - cue: 'I''ve already got all my homework done and out of the way. (casual)'
         before: 宿題はもう全部
         answers: [やっちゃった]
@@ -676,7 +676,7 @@ points:
         q: What happened to the things after the move?
         ok: They were left in the entrance for days
         no:
-          - Someone kept moving them about the entrance | te-iru | That would be 置いていた, an action going on.
+          - Someone kept moving them about the entrance | te-iru | 置いておいた is leaving them be; nothing is moved.
           - They got dumped there and forgotten | te-shimau | That would be 置いてしまった; おく here is on purpose.
       - ja: けがをした指に、とりあえずばんそうこうを貼っておいた。
         hl: 貼っておいた
@@ -767,7 +767,7 @@ points:
         ok: Get the beer in the fridge for later
         no:
           - Check if the beer is in the fridge | te-aru | That would be 入れてある？
-          - Try the beer in the fridge to see | te-miru | That would be 入れてみて.
+          - Try putting the beer in the fridge to see | te-miru | That would be 入れてみて.
     build:
       - cue: 'I''ll check the train times before we go. (casual)'
         before: 出かける前に電車の時間を
@@ -841,8 +841,8 @@ points:
         q: What will the vet do?
         ok: Examine the dog to find out what's wrong
         no:
-          - Book the dog in to be examined another day | te-oku | That would be 診ておきましょう, done ahead.
-          - Ask the owner to examine the dog at home | te-morau | The vet is the one looking.
+          - Book the dog in to be examined another day | te-oku | 診てみましょう is a look now, to find out what's wrong.
+          - Ask the owner to examine the dog at home | te-morau | 診てみましょう is the vet offering to look; getting someone else to would be 診てもらう.
       - ja: 「部長、企画書を書いてみましたので、ご覧いただけますか」
         hl: 書いてみました
         en: '"I''ve had a go at writing the proposal. Could you take a look?"'
@@ -904,7 +904,7 @@ points:
         q: What does the speaker say about Mt Fuji?
         ok: They'd like to have a go at climbing it
         no:
-          - They have climbed it once before | trap | 一度 is "one day" here.
+          - They have climbed it once before | trap | みたい is a wish for the future; having climbed it would be 登ったことがある.
           - They'd like to see someone climb it | trap | This is てみたい (try), not 見たい.
       - ja: 朝、窓を開けてみたら、雪が積もっていた。
         hl: 開けてみたら
@@ -923,7 +923,7 @@ points:
         ok: Ring and see if anyone answers
         no:
           - Ring it beforehand, just in case | te-oku | That would be かけておいてください.
-          - Keep ringing it until someone answers | te-iru | That would be かけていてください.
+          - Keep ringing it until someone answers | te-iru | てみて is one try; keep ringing would be かけ続けてください.
       - ja: 「辛いのは苦手だけど、ちょっと食べてみようかな」
         hl: 食べてみよう
         en: '"I''m not great with spicy food, but maybe I''ll try a bit."'
@@ -978,7 +978,7 @@ points:
         answers: [着てみました]
         also: [着てみた, 着てみましたよ, 着てみたよ]
         after: 。
-        why: 'てみた: a first try.'
+        why: 'てみた: did it to see what it was like.'
       - cue: Some day I'd like to try making sushi. (polite)
         before: いつかお寿司を
         answers: [作ってみたいです]
@@ -992,4 +992,4 @@ points:
         answers: [電話してみた]
         also: [電話をかけてみた, 電話かけてみた, 電話してみました, 電話をかけてみました, かけてみた, かけてみました, 電話してみたんだ, 電話してみたんです, かけてみたんだ]
         after: けど、出なかった。
-        why: 'てみた: what you did to see.'
+        why: 'てみた: did it to see what would happen (he didn''t answer).'

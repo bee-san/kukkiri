@@ -58,7 +58,7 @@ points:
         ok: The daughter is keen to learn
         no:
           - The parent wants the daughter to learn | trap | That would be 習わせたい.
-          - The daughter already goes to ballet classes | te-iru | ている belongs to たがっている; she hasn't started.
+          - The daughter already goes to ballet classes | te-iru | That would be 習っている; here ている is part of たがっている (keen to).
       - ja: 「カナダに留学されるんですか」「いえ、留学はしたいですが、時間もお金もないので無理だと思います」
         hl: 留学はしたい
         en: '"Are you going to study in Canada?" "No. I''d like to study abroad, but I don''t have the time or the money, so I don''t think I can."'
@@ -111,7 +111,7 @@ points:
         q: Why is the speaker going to Hokkaido?
         ok: His family are keen to go
         no:
-          - His family are already there | te-iru | ている belongs to たがっている here.
+          - His family are already there | te-iru | That would be 行っている; here ている is part of たがっている (keen to).
           - He's keen to go himself | trap | たがる is someone else's wish; here the family's.
       - ja: このアルバイト、全然大変じゃないのに、どうしてみんなやりたがらないのかな。
         hl: やりたがらない
@@ -139,7 +139,7 @@ points:
         ok: What the other fancies
         no:
           - What the other is supposed to eat | nakereba-naranai | That would be 何食べなきゃいけない？
-          - What the other has had to eat | trap | That would be 何食べた？.
+          - What the other has eaten | trap | That would be 何食べた？
       - ja: 先生「卒業後はどうするつもりですか」学生「国へ帰って就職したいと思っています」
         hl: 就職したい
         en: 'Teacher: "What are you planning to do after you graduate?" Student: "I''m hoping to go home and find a job."'
@@ -156,7 +156,7 @@ points:
         q: What has never happened in those five years?
         ok: Longing to go home
         no:
-          - Going back home | trap | They have never even wanted to.
+          - Actually going home | trap | That would be 帰ったことはない; here they have never even wanted to.
           - Having to go home | nakereba-naranai | That would be 帰らなければならなかったことはない.
     build:
       - cue: I'd like to go to Kyoto. (polite)
@@ -185,7 +185,7 @@ points:
         answers: [試着したいんですが]
         also: [試着したいのですが, 試着したいです, 試着したいんですけど, 着てみたいんですが, 着てみたいのですが, 着てみたいんですけど, 着てみたいです]
         close:
-          - 試着してもいいですか | Asks permission; just as natural in a shop.
+          - 試着してもいいですか | Asks permission ("May I?"); natural in a shop, but not a wish.
         after: 。
         why: 'たいんですが states a wish and leaves it open: a polite request.'
       - cue: (to a friend) I wanted to see that film too.
@@ -244,7 +244,7 @@ points:
         q: What about polite language with older people?
         ok: It's a must
         no:
-          - It's optional | te-mo-ii | That would be 丁寧でもいい; なければならない leaves no choice.
+          - It's optional | te-mo-ii | That would be 丁寧でなくてもいい; なければならない leaves no choice.
           - It's advisable | hou-ga-ii | That would be 丁寧なほうがいい, advice; this is a rule.
       - ja: あ、忘れてた。このメールの返事を早く出さなきゃ。
         hl: 出さなきゃ
@@ -323,10 +323,10 @@ points:
         en: '"Careful! You''ll hit someone. Bikes have to go on the left of the road, not on the pavement."'
         src: ninjal
         q: What is the speaker telling the cyclist?
-        ok: Bikes must use it
+        ok: Bikes must ride on the road
         no:
-          - Bikes may use it | te-mo-ii | That would be 通ってもいい.
-          - Bikes are safer on it | hou-ga-ii | That would be 通ったほうがいい, advice.
+          - Bikes may ride on the road | te-mo-ii | That would be 通ってもいい.
+          - Bikes are safer on the road | hou-ga-ii | That would be 通ったほうがいい, advice.
       - ja: 住まいは職場から近くなきゃ。遠かったら通勤の時間がもったいない。
         hl: 近くなきゃ
         en: Where I live has to be near work. If it's far, the commute is a waste of time.
@@ -375,7 +375,7 @@ points:
         answers: [出さなければなりません]
         also: [出さなければいけません, 出さないといけません, 出さなくてはなりません, 出さなくてはいけません, 出さなければならない, 出さなければいけない, 出さないといけない, 出さなくてはならない, 出さなくてはいけない, 出さなきゃ, 出さなくちゃ, 出さなきゃいけない, 出さなきゃいけません, 提出しなければなりません, 提出しなければいけません, 提出しないといけません, 提出しなければならない, 提出しないといけない]
         after: 。
-        why: 'ければなりません: the polite must.'
+        why: 'なければなりません: the polite "must".'
       - cue: (to a friend) Ah, I've got to buy milk on the way home.
         before: あ、帰りに牛乳を
         answers: [買わなきゃ]
@@ -393,7 +393,7 @@ points:
         answers: [働かなければならなかった]
         also: [働かなければいけなかった, 働かないといけなかった, 働かなくてはならなかった, 働かなくてはいけなかった, 働かなきゃいけなかった, 働かなくちゃいけなかった, 働かなきゃならなかった, 働かなければなりませんでした, 働かなければいけませんでした, 働かないといけませんでした, 働かなくてはなりませんでした, 仕事しなければならなかった, 仕事しなきゃいけなかった, 仕事しないといけなかった, 仕事をしなければならなかった, 仕事をしなきゃいけなかった, 仕事をしないといけなかった]
         after: 。
-        why: 'Past: ならなかった.'
+        why: 'Past: なければならなかった.'
 
   - id: te-mo-ii
     title: てもいい
@@ -428,7 +428,7 @@ points:
         ok: Yes, it's allowed
         no:
           - No, it's not allowed | te-wa-ikenai | That would be 使ってはいけない.
-          - Yes, you must use one | nakereba-naranai | It is allowed, not required.
+          - Yes, you must use one | nakereba-naranai | That would be 使わなければならない; てもよい allows, it doesn't require.
       - ja: 「家賃５万円くらいまでで、駅から近いアパートを探しています。狭くてもいいんですが」
         hl: 狭くてもいい
         en: '"I''m looking for a flat near the station, up to about 50,000 yen. It''s fine if it''s small."'
@@ -486,7 +486,7 @@ points:
           - Pricier is always better | hou-ga-ii | That would be 高いほうがいい; てもいい only accepts it.
       - ja: 美容師「いかがですか。後ろの長さ、もう少し短くてもよろしいですか」客「そうですね。お願いします」
         hl: 短くてもよろしい
-        en: 'Hairdresser: "How''s that? Would it be all right a little shorter at the back?" Customer: "Yes, please."'
+        en: 'Hairdresser: "How''s that? Would it be all right to go a little shorter at the back?" Customer: "Yes, please."'
         src: ninjal
         q: What is the hairdresser asking?
         ok: If shorter at the back is OK
@@ -549,7 +549,7 @@ points:
           - The other mustn't touch it | te-wa-ikenai | That would be 食べちゃいけない.
       - ja: 「どなたか役員をお願いできませんか」「私でよろしければ、お引き受けしてもかまいません」
         hl: お引き受けしてもかまいません
-        en: '"Could someone take on the committee role?" "If I''d do, I don''t mind taking it on."'
+        en: '"Could someone take on the committee role?" "If you''ll have me, I don''t mind taking it on."'
         src: ninjal
         q: How does the second person reply?
         ok: They don't mind doing it
@@ -569,12 +569,12 @@ points:
         also: [帰っていい, 帰ってもかまわない, 帰っても構わない, 帰ってもよい, 帰っても大丈夫]
         after: ですよ。
         why: てもいい gives permission.
-      - cue: It's fine if it's a bit old, I just want a cheap car.
+      - cue: It's fine if it's a bit old; I just want a cheap car.
         before: 少し
         answers: [古くてもいい]
         also: [古くていい, 古くてもかまわない, 古くても構わない, 古くてもよい, 古くても大丈夫]
         after: から、安い車が欲しい。
-        why: く ＋ てもいい accepts less than ideal.
+        why: '古い → 古くてもいい: accepts something less than ideal.'
       - cue: (to a friend) You can use my bike if you like.
         before: よかったら、僕の自転車、
         answers: [使ってもいい]
@@ -600,7 +600,7 @@ points:
     meet:
       idea: You must not.
       shape: Vて ＋ はいけない (casual ちゃいけない, ちゃだめ)
-      notes: てはならない is formal and written.
+      notes: てはならない means the same but is formal, mostly written (rules, laws, warnings).
       english: must not, may not
       misleads: Only "mustn't", never "don't have to" (なくてもいい).
       examples:
@@ -666,7 +666,7 @@ points:
         ok: This many is not acceptable
         no:
           - A few more wouldn't matter | te-mo-ii | That would be 多くてもいい.
-          - There are just too many to fix | sugiru | That would be 多すぎる, a comment, not a rule.
+          - There are just too many to fix | sugiru | That would be 多すぎる; 多くちゃいけない says this many is not acceptable.
       - ja: 上司「仕事はあまり遅くてはいけませんが、速くても雑では困りますよ」
         hl: 遅くてはいけません
         en: 'Boss: "Your work mustn''t be too slow, but fast and sloppy is no good either."'
@@ -716,14 +716,14 @@ points:
         hl: 重くてはならない
         en: There's a rule that hand luggage taken on board mustn't weigh 10 kilos or more.
         src: ninjal
-        q: What is the rule for bags of 10 kilos or more?
-        ok: It's not allowed
+        q: What is the rule about the weight of hand luggage?
+        ok: It mustn't reach 10 kilos
         no:
-          - It's required | nakereba-naranai | That would be 重くなければならない.
-          - It's acceptable | te-mo-ii | That would be 重くてもいい.
+          - It must be at least 10 kilos | nakereba-naranai | That would be 重くなければならない.
+          - 10 kilos or more is fine | te-mo-ii | That would be 重くてもいい.
       - ja: 正義のヒーローはどんなときでも臆病であってはならないのだろうか。臆病なヒーローがいてもいいと私は思う。
         hl: 臆病であってはならない
-        en: Must a hero never, ever be a coward? I think a cowardly hero is fine.
+        en: Must a hero never be a coward, no matter what? I think a cowardly hero is fine.
         src: ninjal
         q: What idea is the writer questioning?
         ok: Heroes must never be cowards
@@ -770,7 +770,7 @@ points:
         answers: [短くてはいけない]
         also: [短くてはいけません, 短くちゃいけない, 短くてはだめ, 短くちゃだめ, 短くてはならない, 短くてはなりません, 短すぎてはいけない, 短すぎてはいけません]
         after: 。
-        why: い-adjective く ＋ てはいけない.
+        why: '短い → 短くてはいけない: い-adjectives take くてはいけない.'
       - cue: (teacher to class) You mustn't use your phones during the test.
         before: テスト中は携帯を
         answers: [使ってはいけません]
@@ -784,7 +784,7 @@ points:
         answers: [染めてはいけなかった]
         also: [染めちゃいけなかった, 染めてはだめだった, 染めちゃだめだった, 染めたらだめだった, 染めたらいけなかった, 染めてはいけませんでした, 染めちゃいけませんでした, 染めてはならなかった, 染めてはなりませんでした, 染めてはいけないことになっていた, 染めちゃいけないことになってた]
         after: 。
-        why: 'Past: いけなかった.'
+        why: 'Past: てはいけなかった.'
 
   - id: hou-ga-ii
     title: ほうがいい
@@ -798,7 +798,7 @@ points:
       shape: Vた ＋ ほうがいい; Vない ＋ ほうがいい
       notes: The た is not past.
       english: had better, should
-      misleads: Ordinary friendly advice, not a threat, but blunt to a superior.
+      misleads: Not a threat like English "you'd better" can be; just advice. Said flatly to a superior it sounds pushy; soften with と思います.
       examples:
         - ja: 「体に悪いから、あまりお酒を飲みすぎないほうがいいよ」
           hl: 飲みすぎないほうがいい
@@ -844,7 +844,7 @@ points:
         ok: Avoid screens before bed
         no:
           - Screens before bed are fine | te-mo-ii | That would be 見てもいい.
-          - Screens are banned before bed | te-wa-ikenai | It is advice, and reported advice at that.
+          - Screens are banned before bed | te-wa-ikenai | That would be 見てはいけない; this is advice.
       - ja: 「まだコスト面の問題が十分解決されていませんよね。新商品の発売はしばらく見合わせたほうがいいんじゃないでしょうか」
         hl: 見合わせたほうがいい
         en: '"The cost problems still haven''t really been solved, have they? Shouldn''t we hold off on launching the new product for a while?"'
@@ -862,7 +862,7 @@ points:
         ok: Better not to eat it
         no:
           - It's fine to eat it | te-mo-ii | That would be 食べてもいい.
-          - Eating it is forbidden | te-wa-ikenai | ほうがいいんじゃない is a gentle suggestion.
+          - Eating it is forbidden | te-wa-ikenai | That would be 食べてはいけない; ほうがいいんじゃない is a gentle suggestion.
       - ja: 先生「この部分、言いたいことはわかるけど、ちょっと表現を変えたほうがいいですよ」
         hl: 変えたほうがいい
         en: 'Teacher: "I see what you want to say in this part, but you''d better change the wording a bit."'
@@ -1019,11 +1019,11 @@ points:
         hl: 短くしないで
         en: '"Oh, you''ve had your hair cut." "Hmm. I did tell the hairdresser not to make it too short, though."'
         src: ninjal
-        q: How does the speaker feel about the haircut?
-        ok: It's shorter than she asked for
+        q: What is the speaker hinting about the haircut?
+        ok: It's shorter than they asked for
         no:
-          - It's as short as she wanted | hou-ga-ii | She asked for it not short.
-          - She went without a short cut | trap | ないでって言った is a request she made, not "without".
+          - It's as short as they wanted | trap | They asked for it not to be too short; んだけど says it came out short anyway.
+          - They went without a short cut | trap | ないでって言った reports a request, not "without".
       - ja: 先輩「ちょっと寒気がする」後輩「大丈夫ですか。風邪、ひかないでくださいね」
         hl: ひかないでください
         en: 'Senior: "I feel a bit shivery." Junior: "Are you all right? Don''t go catching a cold."'
@@ -1083,7 +1083,7 @@ points:
         en: Please remember to take your medicine after meals.
         src: ninjal
         q: What is the instruction about the medicine?
-        ok: Remember it after meals
+        ok: Remember to take it after meals
         no:
           - 'Don''t take it after meals | trap | ないで goes with 忘れる: don''t forget it.'
           - Forgetting it is no problem | te-mo-ii | That would be 忘れてもいいです.
@@ -1107,7 +1107,7 @@ points:
           - It got binned by mistake | te-shimau | That would be 捨ててしまった.
       - ja: 朝まで寝ないでずっとゲームをやっていた。
         hl: 寝ないで
-        en: I was up all night playing games until morning, without any sleep.
+        en: I stayed up all night playing games without any sleep.
         src: ninjal
         q: How did the speaker spend the night?
         ok: Gaming, with no sleep
