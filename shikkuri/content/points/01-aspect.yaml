@@ -129,7 +129,7 @@ points:
         q: What do we learn about Hara?
         ok: Hara has lost to them three times
         no:
-          - Hara is three points down right now | trap | ている counts past results; no game is on.
+          - Hara is three points down right now | trap | 3回 is three times, not points, and the match is tomorrow.
           - Hara is tipped to lose to them again | trap | ている records past results; it isn't a forecast.
       - ja: 私が会場に着いたとき、パーティーはもう始まっていた。
         hl: 始まっていた
@@ -166,7 +166,7 @@ points:
         ok: It sounds like Dad's
         no:
           - It is slowly turning into Dad's | trap | That would be 似てきて; 似ている is being alike.
-          - It used to sound like Dad's | trap | That would be 似ていた; 似ていて takes the tense of なる, so it is now.
+          - It used to sound like Dad's | trap | 似ていて takes its tense from the final なる, which is non-past, so it is true now.
       - ja: では、来週水曜日にお会いしましょう。9時に会議室でお待ちしています。
         hl: お待ちしています
         en: Right, let's meet next Wednesday. I'll be waiting for you in the meeting room at nine.
@@ -492,7 +492,7 @@ points:
         q: Why did the student look bored?
         ok: They had already finished every answer
         no:
-          - They had written wrong answers by mistake and given up | trap | Here てしまう is getting it all done.
+          - They had written wrong answers by mistake and given up | trap | あっという間に全部 and 暇そう show they finished fast; てしまう is getting it all done.
           - They had tried a few answers and stopped | te-miru | That would be 書いてみて.
       - ja: 先に段取りを決めてしまえば、あとの作業は楽だ。
         hl: 決めてしまえば
@@ -511,7 +511,7 @@ points:
         ok: To end it for good
         no:
           - To try splitting up and see how it feels | te-miru | That would be 別れてみたい.
-          - To split up, though they know they'll regret it | trap | Here てしまう is getting it over with, not regret.
+          - To split up, though they know they'll regret it | trap | すっきりする shows relief; てしまう here is getting it over with.
       - ja: 私はよく人の名前を忘れてしまう。
         hl: 忘れてしまう
         en: I often forget people's names.
@@ -582,7 +582,7 @@ points:
         also: [忘れちゃった, 忘れてしまいました, 忘れちゃいました, 置き忘れてしまった, 置き忘れちゃった]
         after: 。
         why: てしまう carries the regret.
-      - cue: Let's get the dishes washed before the film starts.
+      - cue: Let's get the dishes done and out of the way before the film starts.
         before: 映画が始まる前に、お皿を
         answers: [洗ってしまおう]
         also: [洗っちゃおう, 洗ってしまいましょう, 洗っちゃいましょう]

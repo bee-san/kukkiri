@@ -666,7 +666,7 @@ points:
         ok: This many is not acceptable
         no:
           - A few more wouldn't matter | te-mo-ii | That would be 多くてもいい.
-          - There are just too many to fix | sugiru | That would be 多すぎる; 多くちゃいけない says this many is not acceptable.
+          - There are just too many to fix | sugiru | He doesn't say they can't be fixed; 多くちゃいけない says this many is not acceptable.
       - ja: 上司「仕事はあまり遅くてはいけませんが、速くても雑では困りますよ」
         hl: 遅くてはいけません
         en: 'Boss: "Your work mustn''t be too slow, but fast and sloppy is no good either."'
@@ -1023,7 +1023,7 @@ points:
         ok: It's shorter than they asked for
         no:
           - It's as short as they wanted | trap | They asked for it not to be too short; んだけど says it came out short anyway.
-          - They didn't have it cut short | trap | ないでって言った reports a request, not "without".
+          - They didn't have it cut short | trap | ないでって言った is only what they asked for; んだけどね hints it was cut short anyway.
       - ja: 先輩「ちょっと寒気がする」後輩「大丈夫ですか。風邪、ひかないでくださいね」
         hl: ひかないでください
         en: 'Senior: "I feel a bit shivery." Junior: "Are you all right? Don''t go catching a cold."'
@@ -1139,7 +1139,7 @@ points:
         q: What did Sato do?
         ok: Talked on, unaware
         no:
-          - Talked on, though they'd noticed | temo | That would be 気づいても.
+          - Talked on, though they'd noticed | noni | That would be 気づいていたのに.
           - Noticed, then talked on | trap | That would be 気づいて; ないで means he didn't notice.
     build:
       - cue: (a sign) Please don't park here.

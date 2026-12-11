@@ -186,7 +186,7 @@ points:
         answers: [見なかったことにする]
         also: [見なかったことにします, 見なかったことにしよう, 見なかったことにしておく, 見なかったことにしとく, 見なかったことにしておきます, 見なかったことにしときます]
         after: 。
-        why: 'Past ＋ ことにする: act as if it were so. 見なかったことにする = act as if you didn''t see it.'
+        why: 'Past ＋ ことにする: act as if it were so.'
       - cue: We've decided not to hold a party this year. (our own choice, polite)
         before: 今年は、パーティーを
         answers: [しないことにしました]

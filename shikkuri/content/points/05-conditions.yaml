@@ -74,7 +74,7 @@ points:
         q: What is the speaker doing?
         ok: Suggesting some medicine
         no:
-          - Asking if the listener has taken any | trap | Rising たら？ is a suggestion.
+          - Asking if the listener has taken any | trap | That would be 飲んだ？; 飲んだら？ suggests.
           - Saying the listener must take some now | nakereba-naranai | That would be 飲まなきゃ; たら？ only suggests.
       - ja: 「疲れているの？ 今日は仕事、休んだら？」
         hl: 休んだら
@@ -92,7 +92,7 @@ points:
         q: How does the second speaker answer?
         ok: With a suggestion
         no:
-          - By asking if the other has already asked | trap | Rising たら？ is a suggestion.
+          - By asking if the other has already asked | trap | That would be 聞いてみた？; 聞いてみたら？ suggests.
           - By guessing the staff might know | kamoshirenai | That would be 知っているかもしれない; たら？ suggests an action.
       - ja: 「診察の順番が来たらお呼びしますので、それまで待合室でお待ちください」
         hl: 来たら
@@ -138,7 +138,7 @@ points:
         ok: Only if they're not pricey
         no:
           - Whatever they cost | temo | That would be 高くても.
-          - Once the price has come down | trap | なかったら is "if it isn't".
+          - Once the price has come down | trap | That would be 安くなったら; 高くなかったら is "if they're not dear".
       - ja: このビデオを見よう。もし面白くなかったら、途中でやめてほかのにしよう。
         hl: 面白くなかったら
         en: Let's watch this video. If it's no good, we'll stop partway and put something else on.
@@ -170,7 +170,7 @@ points:
       - cue: (Parent to child) Once your homework's done, you can watch TV.
         before: 宿題が
         answers: [終わったら]
-        also: [済んだら, 終わってから, 済んでから]
+        also: [済んだら, 終わってから, 済んでから, 終われば, 済めば]
         close:
           - 終わったなら | Takes it as already done, not "once it's done".
         after: 、テレビを見てもいいよ。
@@ -198,7 +198,7 @@ points:
           - 着くなら | "If you're going"; the call would come first.
         after: 、電話して。
         why: Arrive, then ring. A request after it needs たら.
-      - cue: I went to the shop, but it was shut.
+      - cue: I went to the shop and found it shut.
         before: お店に
         answers: [行ったら]
         also: [行くと, 行ってみたら, 行ってみると]
@@ -248,7 +248,7 @@ points:
           - Saying the light might come on | kamoshirenai | と states a sure result.
       - ja: 次の角を右に曲がって少し行くと、スーパーがあります。
         hl: 行くと
-        en: Turn right at the next corner and go a little way, and there's a supermarket.
+        en: Turn right at the next corner, go a little way, and there's a supermarket.
         src: ninjal
         q: What kind of sentence is this?
         ok: Directions to the shop
@@ -307,7 +307,7 @@ points:
         q: What is this sentence?
         ok: What happens without exercise
         no:
-          - A rule that you must exercise | nakereba-naranai | ないと is "if you don't" here, not "must".
+          - A rule that you must exercise | nakereba-naranai | A result follows ないと, so it's "if you don't", not "must".
           - A warning about one lazy week | tara | That would be しなかったら; と is general.
       - ja: 天気がいいと、気持ちが明るくなる。
         hl: いいと
@@ -335,7 +335,7 @@ points:
         ok: Going by car, it's an hour
         no:
           - Even by car, it's a whole hour | temo | That would be 車でも, "even by car".
-          - Driving is the best way to go | nara | That would be 車ならいい, a recommendation; this only gives the time.
+          - Driving is the best way to go | nara | It only gives the time; nothing says driving is best.
       - ja: 睡眠時間が少ないと、健康によくない。
         hl: 少ないと
         en: Not getting enough sleep is bad for your health.
@@ -434,7 +434,7 @@ points:
         ok: Now, if the listener wants
         no:
           - Every time they travel together | to-cond | と can't carry an offer like 代わりますよ.
-          - Even if the listener doesn't mind | temo | That would be よくなくても.
+          - Even if the listener would rather not | temo | That would be よくなくても; なら makes it depend on their wish.
       - ja: このホテルの部屋は１人１泊13,000円で、朝食をつけるなら15,000円です。
         hl: つけるなら
         en: This hotel room is 13,000 yen per person per night, or 15,000 yen if you add breakfast.
@@ -609,7 +609,7 @@ points:
       examples:
         - ja: いくら待っても、彼はきっと来ないでしょう。
           hl: 待っても
-          en: However long you wait, he surely won't come.
+          en: I'm sure he won't come, however long you wait.
           src: ninjal
         - ja: たとえあと2か月あっても、この仕事は終わらないでしょう。
           hl: あっても
@@ -877,7 +877,7 @@ points:
         en: I loved him so much, and now I feel nothing for him.
         src: ninjal
         q: Did the speaker really love him?
-        ok: Yes, and the change surprises them
+        ok: Yes, though now they feel nothing
         no:
           - No, they only thought they might | kamoshirenai | のに looks back at something real.
           - They'd feel nothing even if they had | temo | That would be 好きでも.
@@ -951,7 +951,7 @@ points:
         q: How does the speaker see the change?
         ok: With surprise
         no:
-          - As the reason he works now | noda | That would be んだ; のに sets then against now.
+          - Just explaining how he used to be | noda | That would be 真面目じゃなかったんだ; のに adds surprise at the change.
           - As something that would happen anyway | temo | That would be 真面目じゃなくても.
     build:
       - cue: Although I bought a new car, I'm so scared of accidents I haven't driven it once.
