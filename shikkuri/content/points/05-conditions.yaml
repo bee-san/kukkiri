@@ -200,7 +200,7 @@ points:
         close:
           - 着くなら | "If you're going"; the call would come first.
         after: 、電話して。
-        why: Arrive, then ring. A request after it needs たら.
+        why: Arrive, then ring. A request after it can't take と; use たら.
       - cue: I went to the shop and found it shut.
         before: お店に
         answers: [行ったら]
