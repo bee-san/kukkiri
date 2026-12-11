@@ -188,7 +188,7 @@ points:
         answers: [買ってあげよう]
         also: [買ってあげようよ]
         close:
-          - 買おう | Natural, but drops the treat for her.
+          - 買おう | Natural, but drops the sense of treating her.
           - 買ってあげましょう | Polite; the cue is casual, to your sister.
           - 買ってあげましょうよ | Polite; the cue is casual, to your sister.
         after: 。
