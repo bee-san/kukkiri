@@ -170,7 +170,7 @@ sets:
       - before: すみません。明日からは遅刻しない
         ok: ようにします | you-ni-suru | A promise of effort.
         no:
-          - ようになります | you-ni-naru | A promise needs your effort; ようになる is a change you don't control.
+          - ようになります | you-ni-naru | A promise needs your will; ようになる only reports how things turn out.
         after: 。
         en: I'm sorry. I'll make sure I'm not late from tomorrow.
       - before: 授業中は、スマホの電源を切る

@@ -146,7 +146,7 @@ points:
         ok: They knew the reading but it's slipped
         no:
           - They've never seen this word before | trap | っけ checks something you once knew.
-          - They're asking which reading is better | hou-ga-ii | っけ means they're recalling a reading they once knew.
+          - They're asking which reading is better | trap | っけ means they're recalling a reading they once knew, not weighing which is better.
       - ja: 就職したばかりのときは、よく先輩に怒られたっけ。そんな私が今は指導係かあ。
         hl: 怒られたっけ
         en: When I'd just started work, I was always getting told off by my seniors. And now I'm the one training people.
