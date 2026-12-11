@@ -84,9 +84,11 @@ class Stats:
     sets: int = 0
     cards: int = 0
     build_cards: int = 0
+    audio: int = 0
 
 
-def build_apkg(content: Content, plan: Plan, sents: Sentences, out_path: Path, *, public: bool) -> Stats:
+def build_apkg(content: Content, plan: Plan, sents: Sentences, out_path: Path, *, public: bool,
+               media: list[Path] | None = None) -> Stats:
     from anki.collection import Collection, ExportAnkiPackageOptions
 
     stats = Stats()
@@ -141,10 +143,14 @@ def build_apkg(content: Content, plan: Plan, sents: Sentences, out_path: Path, *
                     stats.cards += 1
                 stats.sets += 1
 
+            for path in media or []:
+                col.media.write_data(path.name, path.read_bytes())
+                stats.audio += 1
+
             col.export_anki_package(
                 out_path=str(out_path),
                 options=ExportAnkiPackageOptions(
-                    with_scheduling=False, with_deck_configs=False, with_media=False, legacy=False,
+                    with_scheduling=False, with_deck_configs=False, with_media=bool(media), legacy=False,
                 ),
                 limit=None,
             )

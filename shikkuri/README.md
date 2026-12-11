@@ -21,10 +21,10 @@ The research behind each choice is in [docs/DESIGN.md](docs/DESIGN.md).
 
 ## The cards
 
-- **Meet** (once): two sentences and a guess about what the marked part does. Then the idea in one line, the shape, and where English misleads.
-- **Catch** (the main card): a real sentence, a question, 2–4 choices. The grammar is not marked on the front, so you have to find it, as you would in the wild. The back shows the grammar, the translation, and, if you picked a twin's reading, what that twin means.
+- **Meet** (once): two sentences of its own and a guess about what the marked part does. Then the idea in one line, the shape, and where English misleads.
+- **Catch** (the main card): one of eight or more real sentences, a question, 3–4 choices. The grammar is not marked on the front, so you have to find it, as you would in the wild. The back shows the grammar, the translation, and, if you picked a twin's reading, what that twin means.
 - **Tell apart**: one sentence frame with two or three look-alike forms. Pick the one that fits; the back shows every version with ○/× and why.
-- **Build** (subdeck `Shikkuri::2 Build`, optional): an English cue and a gap. Type any natural way to fill it.
+- **Build** (subdeck `Shikkuri::2 Build`, optional, one per point): an English cue and a gap, from three or more rotating sentences. Type any natural way to fill it. If what you type is natural but says something else than the cue, the card tells you how it differs.
 
 ## Install
 
@@ -49,6 +49,15 @@ make deck      # dist/Shikkuri.apkg, then re-imported into an empty collection t
 ```
 
 `--corpus PATH` (on `build.py`) reads a local clone of the dictionary instead of `data/`.
+
+Audio (optional, uses your ElevenLabs credits; the key is read from `ELEVENLABS_API_KEY` or Kukkiri's `.env`):
+
+```sh
+pip install elevenlabs python-dotenv
+python tools/tts_audio.py --dry-run          # how many recordings are missing
+python tools/tts_audio.py                    # record them into data/audio/
+python build.py build --audio data/audio     # a ▶ button on every sentence with a recording
+```
 
 ## Licences: what can be published
 

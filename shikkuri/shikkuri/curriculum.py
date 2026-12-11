@@ -23,7 +23,8 @@ class Plan:
     order: list[str]                 # point ids in teaching order
     position: dict[str, int]         # point id -> 1-based position
     level: dict[str, int]            # point id -> level
-    set_position: dict[str, float]   # set id -> position between points (x.5 sorts after point x)
+    set_position: dict[str, float]   # set id -> position between points (x.5 sorts after point x;
+                                     # past the last point, sets follow one per slot)
 
 
 class CurriculumError(Exception):
@@ -61,8 +62,16 @@ def plan(content: Content) -> Plan:
 
     position = {pid: i + 1 for i, pid in enumerate(placed)}
     level = {pid: (i // LEVEL_SIZE) + 1 for i, pid in enumerate(placed)}
+    # Each set wants a slot SET_DELAY points after its last member. Sets never share a slot, and
+    # sets whose last member comes near the end run on past it, one a day, instead of piling up
+    # on the final day.
+    wanted = sorted(
+        ((max(position[m] for m in s.members if m in position) + SET_DELAY, s.id) for s in content.sets),
+    )
     set_position = {}
-    for s in content.sets:
-        last = max(position[m] for m in s.members if m in position)
-        set_position[s.id] = min(last + SET_DELAY, len(placed)) + 0.5
+    taken = 0
+    for want, sid in wanted:
+        slot = max(want, taken + 1)
+        set_position[sid] = slot + 0.5
+        taken = slot
     return Plan(placed, position, level, set_position)

@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Record every card sentence that has no recording yet, with ElevenLabs.
+
+The voice is sent each sentence's furigana in kana, never its kanji, so it can't choose another
+reading. Kana doesn't show pitch accent, so listen to a few. A recording already in --media-dir
+isn't made (or paid for) again. The key is read from ELEVENLABS_API_KEY, which can be in the
+Kukkiri folder's `.env`. Then build with `python build.py build --audio data/audio`.
+
+Needs `elevenlabs` and `python-dotenv`.
+
+    python tools/tts_audio.py [--media-dir data/audio] [--dry-run]
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from shikkuri import CONTENT_DIR, LOCAL_CONTENT_DIR  # noqa: E402
+from shikkuri.audio import MODEL, VOICE, audio_name, spoken_sentences  # noqa: E402
+from shikkuri.content import load_content  # noqa: E402
+from shikkuri.corpus import load_corpus  # noqa: E402
+from shikkuri.furigana import load_readings  # noqa: E402
+from shikkuri.render import Sentences  # noqa: E402
+from shikkuri.source import corpus_path  # noqa: E402
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--media-dir", type=Path, default=ROOT / "data" / "audio")
+    ap.add_argument("--voice", default=VOICE, help="An ElevenLabs voice ID")
+    ap.add_argument("--personal", action="store_true", help="Also record sentences from local/")
+    ap.add_argument("--dry-run", action="store_true", help="Only count what would be made")
+    args = ap.parse_args()
+
+    dirs = [CONTENT_DIR, LOCAL_CONTENT_DIR] if args.personal else [CONTENT_DIR]
+    content = load_content(*dirs)
+    sents = Sentences(load_corpus(corpus_path()), load_readings(CONTENT_DIR / "readings.json"))
+    todo = {}
+    for spoken in spoken_sentences(content, sents, public=not args.personal).values():
+        path = args.media_dir / audio_name(spoken, args.voice)
+        if not path.exists():
+            todo[path] = spoken
+    chars = sum(len(t) for t in todo.values())
+    print(f"{len(todo)} recordings to make ({chars} characters)")
+    if args.dry_run or not todo:
+        return
+
+    from dotenv import load_dotenv
+
+    load_dotenv(ROOT.parent / ".env")
+    from elevenlabs import ElevenLabs
+
+    client = ElevenLabs()
+    args.media_dir.mkdir(parents=True, exist_ok=True)
+    for path, spoken in todo.items():
+        audio = client.text_to_speech.convert(
+            text=spoken, voice_id=args.voice, model_id=MODEL, language_code="ja", output_format="mp3_44100_64",
+        )
+        # Renamed once it's whole, so a recording that was cut off is made again next time.
+        part = path.with_suffix(".part")
+        part.write_bytes(b"".join(audio))
+        part.rename(path)
+        print(f"made {path.name}  {spoken}")
+
+
+if __name__ == "__main__":
+    main()

@@ -85,7 +85,16 @@ def cmd_build(args) -> int:
     if errors:
         return 1
     out = Path(args.out) if args.out else DIST_DIR / ("Shikkuri-personal.apkg" if args.personal else "Shikkuri.apkg")
-    stats = build_apkg(content, p, Sentences(corpus, readings), out, public=not args.personal)
+    sents = Sentences(corpus, readings)
+    media = []
+    if args.audio:
+        from shikkuri.audio import available
+
+        found = available(content, sents, Path(args.audio), public=not args.personal)
+        sents.audio = {ja: path.name for ja, path in found.items()}
+        media = sorted(set(found.values()))
+        print(f"Audio: {len(found)} sentences have a recording in {args.audio}.")
+    stats = build_apkg(content, p, sents, out, public=not args.personal, media=media)
     print(f"Wrote {out}: {stats.points} grammar notes, {stats.sets} contrast notes, "
           f"{stats.cards} cards ({stats.build_cards} Build).")
     problems = verify_apkg(out, stats)
@@ -109,6 +118,7 @@ def main(argv=None) -> int:
     sub.add_parser("check")
     b = sub.add_parser("build")
     b.add_argument("--out", help="where to write the .apkg")
+    b.add_argument("--audio", help="a folder of recordings from tools/tts_audio.py; sentences that have one get a play button")
     args = ap.parse_args(argv)
     try:
         return {"fetch": cmd_fetch, "readings": cmd_readings, "check": cmd_check, "build": cmd_build}[args.cmd](args)

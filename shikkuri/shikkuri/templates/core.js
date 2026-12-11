@@ -112,12 +112,38 @@ var SK = (function () {
 
   // "ok": the pattern this card teaches. "alt": another natural way to say it, which also
   // counts as right: the card never makes you speak one way when Japanese allows several.
-  SK.grade = function (typed, answers, also) {
+  // "close": natural Japanese that means something a little different from the cue (でしょう
+  // for "might"); it isn't a miss, but the back says how it differs.
+  SK.grade = function (typed, answers, also, close) {
     var t = SK.normalize(typed);
     if (!t) return "empty";
     for (var i = 0; i < answers.length; i++) if (SK.normalize(answers[i]) === t) return "ok";
     for (var j = 0; j < (also || []).length; j++) if (SK.normalize(also[j]) === t) return "alt";
+    for (var k = 0; k < (close || []).length; k++) if (SK.normalize(close[k].t) === t) return "close";
     return "no";
+  };
+
+  SK.closeNote = function (typed, close) {
+    var t = SK.normalize(typed);
+    for (var k = 0; k < (close || []).length; k++) {
+      if (SK.normalize(close[k].t) === t) { var n = String(close[k].n || ""); return n.charAt(0).toUpperCase() + n.slice(1); }
+    }
+    return "";
+  };
+
+  // A play button for a sentence's recording, if the deck was built with audio.
+  SK.audio = function (au) {
+    if (!au) return "";
+    return '<button type="button" class="sk-play" aria-label="Play the sentence" onclick="SK.play(\'' +
+      SK.esc(au).replace(/'/g, "") + '\')">▶</button>';
+  };
+
+  SK.play = function (name) {
+    try {
+      if (window.__skAudio) window.__skAudio.pause();
+      window.__skAudio = new Audio(name);
+      window.__skAudio.play();
+    } catch (e) {}
   };
 
   SK.chips = function (meta, kind, extra) {
@@ -203,7 +229,7 @@ var SK = (function () {
     var right = -1;
     for (var k = 0; k < item.o.length; k++) if (item.o[k].k) right = k;
     var html = SK.chips(meta, "Catch", "sentence " + (st.i + 1) + " of " + pool.length) +
-      '<div class="sk-sent" id="sk-s">' + SK.segs(item.s, item.h) + "</div>" +
+      '<div class="sk-sent" id="sk-s">' + SK.segs(item.s, item.h) + SK.audio(item.au) + "</div>" +
       '<div class="sk-q">' + SK.esc(item.q) + "</div><div class=\"sk-opts\">";
     st.order.forEach(function (k, pos) {
       var cls = k === right ? " right" : k === pick ? " wrong" : "";
@@ -214,9 +240,11 @@ var SK = (function () {
     else if (pick === right) html += '<div class="sk-verdict ok">Right. Press Good.</div>';
     else html += '<div class="sk-verdict no">Not this time. Press Again.</div>';
     html += '<div class="sk-en">' + SK.esc(item.e) + "</div>";
-    if (pick !== null && pick !== right && item.o[pick].w && meta.twins && meta.twins[item.o[pick].w]) {
-      var tw = meta.twins[item.o[pick].w];
-      html += '<div class="sk-trap"><b>Twin trap.</b> That is how you would read <b>' + SK.esc(tw.t) + "</b>." + (tw.n ? " " + SK.esc(tw.n) : "") + "</div>";
+    if (pick !== null && pick !== right) {
+      var chosen = item.o[pick], tw = chosen.w && meta.twins ? meta.twins[chosen.w] : null;
+      if (tw) html += '<div class="sk-trap"><b>Twin trap.</b> That is how you would read <b>' + SK.esc(tw.t) + "</b>." +
+        (chosen.y ? " " + SK.esc(chosen.y) : "") + (tw.n ? " " + SK.esc(tw.n) : "") + "</div>";
+      else if (chosen.y) html += '<div class="sk-trap"><b>Why not.</b> ' + SK.esc(chosen.y) + "</div>";
     }
     if (item.y) html += '<div class="sk-rule">' + SK.esc(item.y) + "</div>";
     html += '<div class="sk-shape">' + SK.esc(meta.shape) + '</div><div class="sk-idea" style="font-size:15px;font-weight:500">' + SK.esc(meta.idea) + "</div>";
@@ -230,8 +258,8 @@ var SK = (function () {
     var root = document.getElementById("sk"), pool = SK.json("sk-pool"), meta = SK.json("sk-meta");
     if (!root || !pool || !meta) return;
     var html = SK.chips(meta, "Meet", "new grammar") + '<div class="sk-ex">';
-    (meta.meet || [0, 1]).forEach(function (i) {
-      if (pool[i]) html += '<div class="sk-sent small">' + SK.segs(pool[i].s, pool[i].h) + "</div>";
+    (meta.meet || []).forEach(function (m) {
+      html += '<div class="sk-sent small">' + SK.segs(m.s, m.h) + "</div>";
     });
     html += '</div><div class="sk-q">First, guess: what does the marked part add to these sentences?</div>' +
       '<div class="sk-hint">A guess, even a wrong one, makes the explanation stick. Then show the answer.</div>';
@@ -241,16 +269,18 @@ var SK = (function () {
   SK.meetBack = function () {
     var root = document.getElementById("sk"), pool = SK.json("sk-pool"), meta = SK.json("sk-meta");
     if (!root || !pool || !meta) return;
-    var html = SK.chips(meta, "Meet", "new grammar") + '<div class="sk-ex">';
-    (meta.meet || [0, 1]).forEach(function (i) {
-      if (pool[i]) html += '<div class="sk-sent small">' + SK.segs(pool[i].s, pool[i].h) + '</div><div class="sk-en">' + SK.esc(pool[i].e) + "</div>";
+    var html = SK.chips(meta, "Meet", "new grammar") + '<div class="sk-ex">', credits = [];
+    (meta.meet || []).forEach(function (m) {
+      html += '<div class="sk-sent small">' + SK.segs(m.s, m.h) + SK.audio(m.au) + '</div><div class="sk-en">' + SK.esc(m.e) + "</div>";
+      if (m.c && credits.indexOf(m.c) < 0) credits.push(m.c);
     });
     html += '</div><div class="sk-back"><div class="sk-idea">' + SK.esc(meta.idea) + "</div>" +
       '<div class="sk-shape">' + SK.esc(meta.shape) + "</div>";
     if (meta.notes) html += "<div>" + SK.esc(meta.notes) + "</div>";
-    if (meta.english) html += '<div class="sk-trap"><b>Where English misleads.</b> ' + SK.esc(meta.english) + "</div>";
+    if (meta.english) html += '<div class="sk-gloss"><b>In English, roughly:</b> ' + SK.esc(meta.english) + "</div>";
+    if (meta.misleads) html += '<div class="sk-trap"><b>Where English misleads.</b> ' + SK.esc(meta.misleads) + "</div>";
     html += '<div class="sk-hint">This is a one-off lesson. Press Easy: it comes back only now and then as a reminder. From tomorrow, its Catch card tests it with new sentences.</div>';
-    html += SK.foot(meta, "") + "</div>";
+    html += SK.foot(meta, credits.join(" ・ ")) + "</div>";
     root.innerHTML = html;
   };
 
@@ -272,7 +302,7 @@ var SK = (function () {
     var input = document.getElementById("sk-in");
     document.getElementById("sk-f").addEventListener("submit", function (ev) {
       ev.preventDefault();
-      if (SK.grade(input.value, item.ans, item.also) === "empty") return;
+      if (SK.grade(input.value, item.ans, item.also, item.cl) === "empty") return;
       SK.store.set(storeKey(meta, day, "b"), { i: st.i, typed: input.value });
       SK.flip();
     });
@@ -285,14 +315,17 @@ var SK = (function () {
     var day = SK.day(), st = SK.buildSetup(pool, meta, day), item = st.item;
     var saved = SK.store.get(storeKey(meta, day, "b"));
     var typed = saved && saved.i === st.i ? saved.typed : null;
-    var g = typed === null ? null : SK.grade(typed, item.ans, item.also);
+    var g = typed === null ? null : SK.grade(typed, item.ans, item.also, item.cl);
     var html = SK.chips(meta, "Build", "output") + '<div class="sk-en">' + SK.esc(item.c) + "</div>" +
-      '<div class="sk-sent">' + SK.segs(item.f, item.h) + '</div><div class="sk-back">';
+      '<div class="sk-sent">' + SK.segs(item.f, item.h) + SK.audio(item.au) + '</div><div class="sk-back">';
     var accepted = item.ans.concat(item.also || []);
     if (g === null) html += '<div class="sk-verdict none">Any of 「' + accepted.map(SK.esc).join("」「") + "」 is right. Grade yourself honestly.</div>";
     else if (g === "ok") html += '<div class="sk-verdict ok">Right: 「' + SK.esc(typed) + "」. Press Good.</div>";
     else if (g === "alt") html += '<div class="sk-verdict ok">Also right: 「' + SK.esc(typed) + "」. Press Good.</div>" +
       '<div class="sk-hint">This card\'s pattern is 「' + SK.esc(item.ans[0]) + "」" + (item.n ? ": " + SK.esc(item.n) : ".") + "</div>";
+    else if (g === "close") html += '<div class="sk-verdict close">Natural Japanese, but not quite what the cue says: 「' + SK.esc(typed) + "」. " +
+      SK.esc(SK.closeNote(typed, item.cl)) + " Press Hard.</div>" +
+      '<div class="sk-hint">For this cue: 「' + accepted.map(SK.esc).join("」「") + "」.</div>";
     else html += '<div class="sk-verdict no">You typed 「' + SK.esc(typed) + "」. Natural answers: 「" + accepted.map(SK.esc).join("」「") + "」. If yours is natural too, press Good and tell us so it can be added.</div>";
     if (item.y) html += '<div class="sk-rule">' + SK.esc(item.y) + "</div>";
     html += '<div class="sk-shape">' + SK.esc(meta.shape) + "</div>" + SK.foot(meta, "") + "</div>";
@@ -342,7 +375,7 @@ var SK = (function () {
       html += '<span class="x">×</span><span>' + SK.segs(item.o[j].f, item.o[j].h) + "</span>";
       if (item.o[j].y) html += '<span class="why">' + SK.esc(item.o[j].y) + "</span>";
     }
-    html += '</div><div class="sk-en">' + SK.esc(item.e) + '</div><div class="sk-rule"><b>Rule.</b> ' + SK.esc(meta.rule) + "</div>";
+    html += '</div><div class="sk-en">' + SK.esc(item.e) + SK.audio(item.au) + '</div><div class="sk-rule"><b>Rule.</b> ' + SK.esc(meta.rule) + "</div>";
     html += '<div class="sk-foot">';
     (meta.links || []).forEach(function (l) { html += '<a href="' + SK.esc(l.u) + '">' + SK.esc(l.t) + "</a>"; });
     if (meta.status === "draft") html += "<span>Draft: not yet checked by a person</span>";

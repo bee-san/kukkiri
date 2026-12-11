@@ -15,76 +15,121 @@ def write(tmp_path, text):
     return load_content(d)
 
 
-POINT = """
+def catch_yaml(i, *, q="Did it happen?", ok="Yes", no=("Only maybe | trap | That is a what-if.", "Not yet | trap | It already happened.")):
+    lines = [f"      - ja: 寒いのに外で遊ぶ{i}。", "        hl: のに", "        en: It's cold, yet they play outside.",
+             "        src: deck", f"        q: {q}", f"        ok: {ok}", "        no:"]
+    lines += [f"          - {x}" for x in no]
+    return "\n".join(lines) + "\n"
+
+
+def point_yaml(*, catch=None, build=3, meet_ja=("高いのに買った。", "安いのに買わない。"), extra=""):
+    catch = catch if catch is not None else [catch_yaml(i) for i in range(6)]
+    out = """
 points:
   - id: noni
     title: のに
     expression: のに
     jlpt: N4
-    meet: {idea: although, shape: plain ＋ のに}
-    catch:
-      - ja: 高いのに買った。
-        hl: のに
-        en: It was expensive, but I bought it.
-        src: ninjal
-        q: Was it cheap?
-        ok: No
-        no:
-          - Yes | | It says 高い.
-      - ja: 寒いのに外で遊ぶ。
-        hl: のに
-        en: It's cold, yet they play outside.
-        src: deck
-        q: Is it warm?
-        ok: No
-        no: [Yes]
-    build:
-      - cue: Although it's cold...
+    meet:
+      idea: although
+      shape: plain ＋ のに
+      examples:
+"""
+    for ja in meet_ja:
+        out += f"        - {{ja: {ja}, hl: のに, en: e, src: {'ninjal' if ja == '高いのに買った。' else 'deck'}}}\n"
+    out += "    catch:\n" + "".join(catch)
+    out += "    build:\n"
+    for i in range(build):
+        out += f"""      - cue: Although it's cold {i}...
         before: 寒い
         answers: [のに]
         also: [けど, が]
-        after: 、外で遊ぶ。
+        close: ["ても | ても is even if."]
+        after: 、外で遊ぶ{i}。
         note: けど is plain although.
 """
+    return out + extra
+
+
+def readings_for(content):
+    return {s: [[s, ""]] for s in content.deck_sentences()}
+
+
+tests_corpus_extra = {"安くても買わない。": [["安くても買わない。", ""]]}
 
 
 def test_valid_point_passes(tmp_path, tiny_corpus):
-    c = write(tmp_path, POINT)
-    readings = {"寒いのに外で遊ぶ。": [["寒いのに外で遊ぶ。", ""]], "寒いのに、外で遊ぶ。": []}
-    errors, warnings = validate(c, tiny_corpus, readings, public=True)
+    c = write(tmp_path, point_yaml())
+    errors, warnings = validate(c, tiny_corpus, readings_for(c), public=True)
     assert errors == []
-    assert any("only 2 catch" in w for w in warnings)
+    assert any("only 6 catch" in w for w in warnings)
     b = c.points[0].build[0]
-    assert b.sentence == "寒いのに、外で遊ぶ。" and b.also == ["けど", "が"] and b.note
+    assert b.sentence == "寒いのに、外で遊ぶ0。" and b.also == ["けど", "が"] and b.note
+    assert b.close[0].text == "ても" and b.close[0].note == "ても is even if."
+    assert [m.ja for m in c.points[0].meet_items] == ["高いのに買った。", "安いのに買わない。"]
 
 
 def test_bare_no_key_is_read(tmp_path):
     # YAML 1.1 would turn the key `no:` and the option `Yes` into booleans.
-    c = write(tmp_path, POINT)
-    assert [o.text for o in c.points[0].catch[1].no] == ["Yes"]
+    c = write(tmp_path, point_yaml(catch=[catch_yaml(0, no=("Yes | trap | x", "No | trap | y"))]))
+    assert [o.text for o in c.points[0].catch[0].no] == ["Yes", "No"]
 
 
 def test_missing_reading_and_commercial_source_are_errors(tmp_path, tiny_corpus):
-    text = POINT.replace("src: deck", "src: dojg").replace("寒いのに外で遊ぶ。", "安くても買わない。").replace("hl: のに\n        en: It's cold", "hl: ても\n        en: It's cold")
-    c = write(tmp_path, text)
+    c = write(tmp_path, point_yaml(meet_ja=("高いのに買った。", "安くても買わない。")).replace(
+        "{ja: 安くても買わない。, hl: のに, en: e, src: deck}", "{ja: 安くても買わない。, hl: ても, en: e, src: dojg}"))
     errors, _ = validate(c, tiny_corpus, {}, public=True)
     assert any("cannot ship in the public deck" in e for e in errors)
-    assert any("no furigana" in e for e in errors)  # the build sentence
-    errors, _ = validate(c, tiny_corpus, {"寒いのに、外で遊ぶ。": []}, public=False)
+    assert any("no furigana" in e for e in errors)
+    errors, _ = validate(c, tiny_corpus, readings_for(c), public=False)
     assert errors == []
 
 
-def test_answer_cannot_also_be_also(tmp_path, tiny_corpus):
-    c = write(tmp_path, POINT.replace("also: [けど, が]", "also: [のに, が]"))
-    errors, _ = validate(c, tiny_corpus, {"寒いのに外で遊ぶ。": [], "寒いのに、外で遊ぶ。": []}, public=True)
-    assert any("both an answer and `also`" in e for e in errors)
+def test_answer_cannot_also_be_also_or_close(tmp_path, tiny_corpus):
+    c = write(tmp_path, point_yaml().replace("also: [けど, が]", "also: [のに, ても]"))
+    errors, _ = validate(c, tiny_corpus, readings_for(c), public=True)
+    assert any("listed twice" in e for e in errors)
+    assert any("both right and `close`" in e for e in errors)
 
 
 def test_unknown_headword_and_hl(tmp_path, tiny_corpus):
-    c = write(tmp_path, POINT.replace("expression: のに", "expression: のにover").replace("hl: のに\n        en: It was", "hl: けど\n        en: It was"))
-    errors, _ = validate(c, tiny_corpus, {"寒いのに外で遊ぶ。": [], "寒いのに、外で遊ぶ。": []}, public=True)
+    c = write(tmp_path, point_yaml().replace("expression: のに", "expression: のにover").replace(
+        "{ja: 高いのに買った。, hl: のに", "{ja: 高いのに買った。, hl: けど"))
+    errors, _ = validate(c, tiny_corpus, readings_for(c), public=True)
     assert any("not a headword" in e for e in errors)
     assert any("does not occur" in e for e in errors)
+
+
+def test_leaky_catch_items_are_errors(tmp_path, tiny_corpus):
+    catch = [catch_yaml(i) for i in range(6)]
+    catch[0] = catch_yaml(0, q="What does のに mean here?")
+    catch[1] = catch_yaml(1, no=("They bought nothing | | opposite", "Not yet | trap | x"))
+    catch[2] = catch_yaml(2, ok="Yes, it really did happen, and the speaker is annoyed about it")
+    errors, _ = validate(write(tmp_path, point_yaml(catch=catch, build=1)), tiny_corpus, {}, public=False)
+    assert any("quotes Japanese" in e for e in errors)
+    assert any("names no twin" in e for e in errors)
+    assert any("much longer than the others" in e for e in errors)
+    assert any("needs at least 3 build" in e for e in errors)
+
+
+def test_right_option_may_not_usually_be_longest(tmp_path, tiny_corpus):
+    catch = [catch_yaml(i, ok="Yes, really, it did") for i in range(6)]
+    c = write(tmp_path, point_yaml(catch=catch))
+    errors, _ = validate(c, tiny_corpus, readings_for(c), public=True)
+    assert any("is the longest in 6 of 6" in e for e in errors)
+
+
+def test_meet_sentence_cannot_return_in_catch(tmp_path, tiny_corpus):
+    c = write(tmp_path, point_yaml(meet_ja=("高いのに買った。", "寒いのに外で遊ぶ0。")))
+    errors, _ = validate(c, tiny_corpus, readings_for(c), public=True)
+    assert any("Catch must not reuse them" in e for e in errors)
+
+
+def test_meet_examples_must_be_sentences(tmp_path):
+    from shikkuri.content import ContentError
+
+    with pytest.raises(ContentError):
+        write(tmp_path, point_yaml().replace("      examples:\n", "      examples: [0, 1]\n      old:\n"))
 
 
 def _points(*specs):
@@ -117,6 +162,17 @@ def test_curriculum_cycle_is_an_error(tmp_path):
     c = write(tmp_path, _points(("a", 1, ["b"], {}), ("b", 1, ["a"], {})))
     with pytest.raises(CurriculumError):
         plan(c)
+
+
+def test_contrast_sets_never_share_a_slot(tmp_path):
+    text = _points(*[(x, 1, [], {}) for x in "abcdef"]) + "sets:\n"
+    for sid, members in [("s1", "[e, f]"), ("s2", "[e, f]"), ("s3", "[a, f]")]:
+        text += f"  - {{id: {sid}, title: t, members: {members}, rule: r}}\n"
+    p = plan(write(tmp_path, text))
+    slots = sorted(p.set_position.values())
+    assert len(set(slots)) == 3
+    assert slots[0] >= 6 + 6  # SET_DELAY after the last member
+    assert all(b - a >= 1 for a, b in zip(slots, slots[1:]))
 
 
 @pytest.mark.skipif(real_corpus_path() is None, reason="run `make fetch` first")

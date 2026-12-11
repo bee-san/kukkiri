@@ -19,7 +19,21 @@ ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 REGISTERS = {"neutral", "casual", "formal"}
 STATUSES = {"draft", "audited"}
 MIN_ITEMS = 2
-WANT_ITEMS = 4
+# A point's sentences. Meet shows its own sentences, never ones Catch will ask about later.
+MIN_MEET = 2
+MIN_CATCH = 6
+WANT_CATCH = 8
+MIN_BUILD = 3
+MIN_SET_ITEMS = 5
+# A wrong option tagged `trap` is a known misreading that isn't another point (安い for やすい,
+# a past た in たほうがいい). Every other wrong option must name the point it would mean.
+TRAP = "trap"
+# The right option may be at most this much longer than the longest wrong one, and may be the
+# longest in at most this share of a point's sentences, so length never gives it away.
+LENGTH_SLACK = 1.3
+LENGTH_SLACK_CHARS = 4
+MAX_LONGEST_SHARE = 0.4
+JAPANESE_RE = re.compile(r"[\u3040-\u30ff\u3400-\u9fff]")
 
 
 @dataclass
@@ -43,6 +57,21 @@ class CatchItem:
 
 
 @dataclass
+class MeetItem:
+    ja: str
+    hl: str
+    en: str
+    src: str
+    where: str = ""
+
+
+@dataclass
+class Close:
+    text: str
+    note: str
+
+
+@dataclass
 class BuildItem:
     cue: str
     before: str
@@ -51,6 +80,8 @@ class BuildItem:
     also: list[str]          # other natural answers: they count as right, never as a miss
     why: str = ""
     note: str = ""           # shown when someone answers with an `also` form
+    # natural, but it says something else than the cue: never a miss, shown with its note
+    close: list[Close] = field(default_factory=list)
 
     @property
     def sentence(self) -> str:
@@ -71,7 +102,8 @@ class Point:
     shape: str
     notes: str
     english: str
-    meet_examples: list[int]
+    misleads: str
+    meet_items: list[MeetItem]
     catch: list[CatchItem]
     build: list[BuildItem]
     status: str
@@ -116,7 +148,7 @@ class Content:
         """Every sentence written for the deck, which needs an entry in content/readings.json."""
         out: list[str] = []
         for p in self.points:
-            out += [c.ja for c in p.catch if c.src == "deck"]
+            out += [c.ja for c in [*p.meet_items, *p.catch] if c.src == "deck"]
             out += [b.sentence for b in p.build]
         for s in self.sets:
             for it in s.items:
@@ -151,6 +183,13 @@ def _option(raw, where: str) -> Option:
     return Option(parts[0], parts[1] if len(parts) > 1 else "", parts[2] if len(parts) > 2 else "")
 
 
+def _close(raw, where: str) -> Close:
+    parts = [p.strip() for p in str(raw).split("|", 1)]
+    if not parts[0] or len(parts) < 2 or not parts[1]:
+        raise ContentError(f"{where}: a `close` form is written \"form | how its meaning differs\"")
+    return Close(parts[0], parts[1])
+
+
 def _wrong(d: dict) -> list:
     return d.get("no") or []
 
@@ -182,6 +221,15 @@ def _parse_point(d: dict, where: str) -> Point:
                 where=w,
             )
         )
+    meet_items = []
+    for i, m in enumerate(meet.get("examples") or []):
+        w = f"{where} meet.examples[{i}]"
+        if not isinstance(m, dict):
+            raise ContentError(f"{w}: Meet examples are sentences of their own (ja, hl, en, src), not catch indexes")
+        meet_items.append(
+            MeetItem(ja=_need(m, "ja", w), hl=_need(m, "hl", w), en=_need(m, "en", w),
+                     src=canonical_source(_need(m, "src", w)), where=w)
+        )
     build = []
     for i, b in enumerate(d.get("build") or []):
         w = f"{where} build[{i}]"
@@ -197,6 +245,7 @@ def _parse_point(d: dict, where: str) -> Point:
                 also=[str(a).strip() for a in (b.get("also") or [])],
                 why=str(b.get("why") or "").strip(),
                 note=str(b.get("note") or "").strip(),
+                close=[_close(x, w) for x in (b.get("close") or [])],
             )
         )
     return Point(
@@ -212,7 +261,8 @@ def _parse_point(d: dict, where: str) -> Point:
         shape=_need(meet, "shape", where + " meet"),
         notes=str(meet.get("notes") or "").strip(),
         english=str(meet.get("english") or "").strip(),
-        meet_examples=[int(x) for x in (meet.get("examples") or [0, 1])],
+        misleads=str(meet.get("misleads") or "").strip(),
+        meet_items=meet_items,
         catch=catch,
         build=build,
         status=str(d.get("status") or "draft").strip(),
@@ -306,33 +356,69 @@ def validate(content: Content, corpus, readings: dict, *, public: bool) -> tuple
                 errors.append(f"{w}: twin `{t}` is not a point")
             elif t == p.id:
                 errors.append(f"{w}: a point cannot be its own twin")
-        if len(p.catch) < MIN_ITEMS:
-            errors.append(f"{w}: needs at least {MIN_ITEMS} catch sentences (has {len(p.catch)})")
-        elif len(p.catch) < WANT_ITEMS:
-            warnings.append(f"{w}: only {len(p.catch)} catch sentences; {WANT_ITEMS}+ keeps the card from being memorised")
-        for i in p.meet_examples:
-            if not 0 <= i < len(p.catch):
-                errors.append(f"{w}: meet example {i} is not a catch sentence")
+        if len(p.meet_items) < MIN_MEET:
+            errors.append(f"{w}: needs at least {MIN_MEET} Meet example sentences (has {len(p.meet_items)})")
+        if len(p.catch) < MIN_CATCH:
+            errors.append(f"{w}: needs at least {MIN_CATCH} catch sentences (has {len(p.catch)})")
+        elif len(p.catch) < WANT_CATCH:
+            warnings.append(f"{w}: only {len(p.catch)} catch sentences; {WANT_CATCH}+ keeps the card from being memorised")
         seen = set()
+        for m in p.meet_items:
+            if m.ja in seen:
+                errors.append(f"{m.where}: the same sentence appears twice")
+            seen.add(m.ja)
+            if m.hl not in m.ja:
+                errors.append(f"{m.where}: hl `{m.hl}` does not occur in the sentence")
+            check_source(m.src, m.ja, m.where)
+        longest = 0
         for c in p.catch:
             if c.ja in seen:
-                errors.append(f"{c.where}: the same sentence appears twice")
+                errors.append(f"{c.where}: this sentence is already used (Meet shows its own sentences; Catch must not reuse them)")
             seen.add(c.ja)
             if c.hl not in c.ja:
                 errors.append(f"{c.where}: hl `{c.hl}` does not occur in the sentence")
-            if not 1 <= len(c.no) <= 3:
-                errors.append(f"{c.where}: needs 1 to 3 wrong options")
+            if not 2 <= len(c.no) <= 3:
+                errors.append(f"{c.where}: needs 2 or 3 wrong options")
             texts = [c.ok] + [o.text for o in c.no]
             if len(set(texts)) != len(texts):
                 errors.append(f"{c.where}: two options have the same text")
+            if JAPANESE_RE.search(c.q):
+                errors.append(f"{c.where}: the question quotes Japanese; ask about the meaning, never name the form")
             for o in c.no:
-                if o.twin and o.twin not in known:
+                if not o.twin:
+                    errors.append(f"{c.where}: wrong option `{o.text}` names no twin; give the point it would mean, or `{TRAP}` for a known misreading")
+                elif o.twin != TRAP and o.twin not in known:
                     errors.append(f"{c.where}: option twin `{o.twin}` is not a point")
+                elif o.twin == p.id:
+                    errors.append(f"{c.where}: a wrong option can't be this point's own reading")
+                if not o.why:
+                    errors.append(f"{c.where}: wrong option `{o.text}` has no `why`")
+            if c.no:
+                far = max(len(o.text) for o in c.no)
+                if len(c.ok) > far * LENGTH_SLACK + LENGTH_SLACK_CHARS:
+                    errors.append(f"{c.where}: the right option is much longer than the others, which gives it away")
+                if len(c.ok) > far:
+                    longest += 1
             check_source(c.src, c.ja, c.where)
+        if p.catch and longest / len(p.catch) > MAX_LONGEST_SHARE:
+            errors.append(
+                f"{w}: the right option is the longest in {longest} of {len(p.catch)} sentences; "
+                f"at most {int(MAX_LONGEST_SHARE * 100)}%, so length isn't a clue"
+            )
+        if len(p.build) < MIN_BUILD:
+            errors.append(f"{w}: needs at least {MIN_BUILD} build sentences (has {len(p.build)})")
+        cues = set()
         for i, b in enumerate(p.build):
             bw = f"{w} build[{i}]"
-            if set(b.answers) & set(b.also):
-                errors.append(f"{bw}: a form cannot be both an answer and `also`")
+            if b.cue in cues:
+                errors.append(f"{bw}: the same cue is used twice")
+            cues.add(b.cue)
+            forms = b.answers + b.also
+            if len(set(forms)) != len(forms):
+                errors.append(f"{bw}: a form is listed twice in answers/also")
+            for x in b.close:
+                if x.text in forms:
+                    errors.append(f"{bw}: `{x.text}` cannot be both right and `close`")
             if b.sentence not in readings:
                 errors.append(f"{bw}: no furigana for this sentence; run `make readings`")
 
@@ -345,8 +431,9 @@ def validate(content: Content, corpus, readings: dict, *, public: bool) -> tuple
         for m in s.members:
             if m not in known:
                 errors.append(f"{w}: member `{m}` is not a point")
-        if len(s.items) < MIN_ITEMS:
-            errors.append(f"{w}: needs at least {MIN_ITEMS} items")
+        if len(s.items) < MIN_SET_ITEMS:
+            errors.append(f"{w}: needs at least {MIN_SET_ITEMS} items (has {len(s.items)})")
+
         for i, it in enumerate(s.items):
             iw = f"{w} items[{i}]"
             opts = [it.ok, *it.no]
@@ -361,5 +448,6 @@ def validate(content: Content, corpus, readings: dict, *, public: bool) -> tuple
                     errors.append(f"{iw}: no furigana for 「{it.sentence(o)}」; run `make readings`")
             for o in it.no:
                 if not o.why:
-                    warnings.append(f"{iw}: wrong option `{o.text}` has no `why`")
+                    errors.append(f"{iw}: wrong option `{o.text}` has no `why`")
+
     return errors, warnings

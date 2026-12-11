@@ -19,23 +19,30 @@ points:
       idea: One sentence: what it does.
       shape: Plain form ＋ のに
       notes: Optional extra line.
-      english: although; even though   # the English it maps to (and where that misleads)
-      examples: [0, 1]             # which catch sentences the Meet card shows (default 0 and 1)
-    catch:                         # 4 or more; 2 is the minimum
+      english: although; even though   # the rough English glosses
+      misleads: Optional. Where the English gloss leads learners wrong.
+      examples:                    # 2 or more sentences of its own, shown with translations.
+        - ja: …                     # Never reuse one of these in catch: Catch would then test
+          hl: …                     # a sentence the learner has already seen translated.
+          en: …
+          src: ninjal
+    catch:                         # 6 at least, 8 or more wanted
       - ja: ヒロ君は今日うちに遊びに来るって言ったのに、来なかった。
         hl: 言ったのに               # the grammar, as it appears in the sentence (highlighted on the back)
         en: Hiro said he'd come over to play today, but he didn't.
         src: ninjal                # ninjal (quoted exactly) | deck (written for the deck)
-        q: What is the speaker's tone?
+        q: What is the speaker's tone?   # English only: never quote or name the form
         ok: Let down, a bit hurt
-        no:                        # 1-3 wrong options: "text | twin point id | why it's wrong"
-          - Neutral reporting | | のに adds disappointment.
+        no:                        # 2 or 3 wrong options: "text | twin point id or trap | why it's wrong"
+          - Calmly reporting it | to-cond | …
           - Worried it might happen | temo | のに reports something real.
-    build:                         # optional typed production
+    build:                         # 3 or more; they rotate like catch sentences
       - cue: Although I bought a new car, I'm too scared to drive it.
         before: 新しい車を買った
         answers: [のに]             # the form this card is about (first one is shown in the sentence)
-        also: [けど, が, ものの]     # every other natural answer: these count as right
+        also: [けど, が, ものの]     # every other natural answer with the same meaning: these count as right
+        close:                     # natural, but it means something else than the cue: shown, graded Hard
+          - ても | ても is even if; it can't report something that really happened.
         after: 、事故が怖くて運転していない。
         why: Shown on the back.
         note: Shown when someone types an `also` form, e.g. which register it is.
@@ -44,15 +51,22 @@ points:
 
 ### Rules that make a Catch card work
 
-1. **The question must need the grammar.** If you could answer it from the vocabulary or the translation, rewrite it. Good questions ask who did it, whether it happened, how sure the speaker is, which came first, or what the speaker feels.
-2. **Wrong options are real misreadings.** Each wrong option should be what the sentence would mean with a twin form, and should name that twin. That turns a miss into a lesson: the back shows what the twin means.
-3. **No giveaways.** Keep options about the same length. Don't make only the right one mention the grammar's English gloss.
-4. **Vary the sentences.** Different verbs, persons, tenses, and spoken versus written. The point is to learn the grammar, not four sentences.
-5. **NINJAL sentences are quoted exactly.** `make check` looks each one up in the corpus, so copy it from the dictionary page, including full-width numbers and 「」.
+`make check` enforces the ones it can; the rest are for the author.
+
+1. **The question must need the grammar.** Cover the highlighted part, or swap in its twin: if the right answer would still be obvious, rewrite. Good questions ask who did it, whether it happened, how sure the speaker is, which came first, or what the speaker feels.
+2. **No giveaway words.** If a word elsewhere in the sentence decides the answer (たいてい for a habit, 今 for "right now", もし for a what-if, いくら for ても, によると for hearsay, 危ないから for a ban), either pick another sentence or ask about something that word doesn't settle.
+3. **Don't let another part answer it.** If the answer comes from a reply (Mum's だめ) or another clause (今はすっかり慣れた), the card tests that, not the point.
+4. **Ask in English, about meaning.** The question never quotes Japanese or names the form (checked).
+5. **Every wrong option is a real misreading** (checked): what the sentence would mean with a twin form, tagged with that twin's id, or `trap` for a known misreading that isn't a point (安い "cheap" for やすい; "the た means past" for たほうがいい). Never a plain opposite of the content ("They bought nothing") that vocabulary alone rules out. Every wrong option has a `why`, shown when someone picks it.
+6. **Length is no clue** (checked). The right option is never much longer than the others, and is the longest in at most 40% of a point's sentences. Write the wrong options as fully as the right one.
+7. **Vary the sentences.** Different verbs, persons, tenses, spoken and written, and every use of the point (ている's ongoing *and* result-state readings). The point is to learn the grammar, not eight sentences.
+8. **NINJAL sentences are quoted exactly.** `make check` looks each one up in the corpus. `python tools/sentences.py --point te-iru` lists every NINJAL sentence for a point and which are already used.
 
 ### Build cards: accept what a native speaker would accept
 
-Never mark a natural answer wrong. List in `also` every form that fits the cue and the sentence: casual and polite forms, contractions (なきゃ, ちゃう, とく), and synonyms (けど/が/ものの). Use `note` to say how they differ (register, strength, nuance). The grader ignores spacing, punctuation and katakana/hiragana differences. A learner who types something natural that isn't listed is told to press Good and report it. Add it to `also` when they do.
+Never mark a natural answer wrong. List in `also` every form that fits the cue and the sentence with the same meaning: casual and polite forms, contractions (なきゃ, ちゃう, とく), and synonyms (けど/が/ものの). Use `note` to say how they differ (register, strength). A form that is natural Japanese but says something else than the cue (でしょう "probably" for a cue that says "might") goes in `close` with a line on how it differs: the card tells the learner, and asks them to press Hard. The grader ignores spacing, punctuation and katakana/hiragana differences. A learner who types something natural that isn't listed is told to press Good and report it. Add it when they do.
+
+Write cues that pin the meaning down (who, when, how sure), and vary the sentences the same way as Catch.
 
 ## A tell-apart set
 
@@ -72,7 +86,7 @@ sets:
         en: Please call me when you get to the station.
 ```
 
-Every option must make a whole sentence that is clearly wrong or clearly different from the English, not just less likely. If two forms both fit, leave one out. The card appears a few points after its last member.
+Every option must make a whole sentence that is clearly wrong or clearly different from the English, not just less likely. If two forms both fit, leave one out. A set needs 5 items or more, and every wrong option needs a `why`. Give three options where a third real look-alike fits (開いている beside 開けてある and 開けている); a two-way choice is a coin flip. Decide items by meaning, never by punctuation. The card appears a few points after its last member; sets that would land past the end follow one a day.
 
 ## Furigana
 

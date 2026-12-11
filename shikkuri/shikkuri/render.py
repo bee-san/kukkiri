@@ -5,7 +5,8 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 
-from .content import BuildItem, CatchItem, Content, ContrastItem, ContrastSet, Option, Point
+from .audio import audio_name
+from .content import TRAP, BuildItem, CatchItem, Content, ContrastItem, ContrastSet, MeetItem, Option, Point
 from .corpus import CREDITS, Corpus
 from .curriculum import Plan
 from .ruby import Segments, slice_segments, to_ruby_html
@@ -62,6 +63,12 @@ def contrast_templates() -> list[dict]:
 class Sentences:
     corpus: Corpus
     readings: dict[str, Segments]
+    # sentence text -> media file name, for the sentences that have a recording
+    audio: dict[str, str] | None = None
+
+    def sound(self, ja: str) -> dict:
+        name = (self.audio or {}).get(ja)
+        return {"au": name} if name else {}
 
     def segs(self, src: str, ja: str) -> Segments:
         if src == "deck":
@@ -73,16 +80,39 @@ class Sentences:
 
 def _catch_item(item: CatchItem, sents: Sentences) -> dict:
     start = item.ja.index(item.hl)
-    options = [{"t": item.ok, "k": 1}] + [{"t": o.text, **({"w": o.twin} if o.twin else {})} for o in item.no]
+    options = [{"t": item.ok, "k": 1}] + [
+        {"t": o.text, **({"w": o.twin} if o.twin and o.twin != TRAP else {}), **({"y": o.why} if o.why else {})}
+        for o in item.no
+    ]
     out = {
         "s": sents.segs(item.src, item.ja),
         "h": [start, start + len(item.hl)],
         "e": item.en,
         "q": item.q,
         "o": options,
+        **sents.sound(item.ja),
     }
     if item.why:
         out["y"] = item.why
+    if CREDITS.get(item.src):
+        out["c"] = CREDITS[item.src]
+    return out
+
+
+def _sound_refs(*items) -> str:
+    """[sound:] references for a note's recordings, in a field no card shows. Anki exports and keeps
+    only media that some field refers to, and the card script plays them from the JSON."""
+    names = []
+    for group in items:
+        for it in group:
+            if it.get("au") and it["au"] not in names:
+                names.append(it["au"])
+    return "".join(f"[sound:{n}]" for n in names)
+
+
+def _meet_item(item: MeetItem, sents: Sentences) -> dict:
+    start = item.ja.index(item.hl)
+    out = {"s": sents.segs(item.src, item.ja), "h": [start, start + len(item.hl)], "e": item.en, **sents.sound(item.ja)}
     if CREDITS.get(item.src):
         out["c"] = CREDITS[item.src]
     return out
@@ -101,6 +131,8 @@ def _build_item(item: BuildItem, sents: Sentences) -> dict:
         "also": item.also,
         **({"y": item.why} if item.why else {}),
         **({"n": item.note} if item.note else {}),
+        **({"cl": [{"t": x.text, "n": x.note} for x in item.close]} if item.close else {}),
+        **sents.sound(item.sentence),
     }
 
 
@@ -124,6 +156,7 @@ def _contrast_item(item: ContrastItem, sents: Sentences) -> dict:
         "a": slice_segments(first_full, len(item.before) + len(item.ok.text), len(item.sentence(item.ok))),
         "o": opts,
         "e": item.en,
+        **sents.sound(item.sentence(item.ok)),
     }
 
 
@@ -131,10 +164,11 @@ def point_fields(p: Point, content: Content, plan: Plan, sents: Sentences, *, pu
     from .corpus import PUBLIC_SOURCES
 
     catch = [c for c in p.catch if not public or c.src in PUBLIC_SOURCES]
+    meet = [_meet_item(m, sents) for m in p.meet_items if not public or m.src in PUBLIC_SOURCES]
     pool = [_catch_item(c, sents) for c in catch]
     build = [_build_item(b, sents) for b in p.build]
     twins = {}
-    for t in set(p.twins) | {o.twin for c in catch for o in c.no if o.twin}:
+    for t in sorted(set(p.twins) | {o.twin for c in catch for o in c.no if o.twin and o.twin != TRAP}):
         twins[t] = {"t": content.point(t).title, "n": p.twins.get(t, "")}
     link = grammar_url(p.expression)
     meta = {
@@ -148,12 +182,13 @@ def point_fields(p: Point, content: Content, plan: Plan, sents: Sentences, *, pu
         "shape": p.shape,
         "notes": p.notes,
         "english": p.english,
-        "meet": [i for i in p.meet_examples if i < len(pool)] or [0],
+        "misleads": p.misleads,
+        "meet": meet,
         "twins": twins,
         "link": link,
         "status": p.status,
     }
-    examples = "<br>".join(to_ruby_html(pool[i]["s"]) for i in meta["meet"] if i < len(pool))
+    examples = "<br>".join(to_ruby_html(m["s"]) for m in meet)
     return {
         "Key": p.id,
         "Title": p.title,
@@ -165,7 +200,7 @@ def point_fields(p: Point, content: Content, plan: Plan, sents: Sentences, *, pu
         "Shape": p.shape,
         "Notes": p.notes,
         "English": p.english,
-        "Examples": examples,
+        "Examples": examples + _sound_refs(meet, pool, build),
         "Link": link,
         "Pool": json_field(pool),
         "Build": json_field(build) if build else "",
@@ -182,7 +217,7 @@ def contrast_fields(s: ContrastSet, content: Content, sents: Sentences) -> dict[
         "Title": s.title,
         "Members": " ・ ".join(content.point(m).title for m in s.members),
         "Rule": s.rule,
-        "Links": " ".join(f'<a href="{l["u"]}">{l["t"]}</a>' for l in links),
+        "Links": " ".join(f'<a href="{l["u"]}">{l["t"]}</a>' for l in links) + _sound_refs([{"au": it.get("au")} for it in pool]),
         "Pool": json_field(pool),
         "Meta": json_field(meta),
     }

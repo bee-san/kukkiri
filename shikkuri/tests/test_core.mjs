@@ -37,3 +37,16 @@ test("segs escapes text and marks the highlight", () => {
   assert.ok(html.includes("<rt>たか</rt>"));
   assert.ok(html.includes("<mark>"));
 });
+
+test("grade marks natural forms with another meaning as close, with their note", () => {
+  const ans = ["降るかもしれない"], also = ["降るかも"], close = [{ t: "降るでしょう", n: "でしょう is surer: probably." }];
+  assert.equal(SK.grade("降るかも", ans, also, close), "alt");
+  assert.equal(SK.grade("降るでしょう。", ans, also, close), "close");
+  assert.equal(SK.closeNote("降るでしょう", close), "でしょう is surer: probably.");
+  assert.equal(SK.grade("降る", ans, also, close), "no");
+});
+
+test("audio button only appears for a sentence with a recording", () => {
+  assert.equal(SK.audio(undefined), "");
+  assert.ok(SK.audio("_shikkuri_abc.mp3").includes("SK.play('_shikkuri_abc.mp3')"));
+});
