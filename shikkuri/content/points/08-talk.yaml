@@ -68,7 +68,7 @@ points:
           - They've heard Hirai plays both | sou-da-hear | They're asking which one it is.
       - ja: 上司「次の出張は大阪だったっけ」部下「はい、火曜日に大阪出張です」
         hl: 大阪だったっけ
-        en: 'Boss: "Your next business trip is Osaka, isn''t it?" Staff: "Yes, I''m going to Osaka on Tuesday."'
+        en: 'Boss: "The next business trip is to Osaka, isn''t it?" Staff: "Yes, Osaka on Tuesday."'
         src: ninjal
         q: What is the boss doing?
         ok: Checking something half remembered
@@ -324,7 +324,7 @@ points:
         ok: Asking about something they've noticed
         no:
           - Suggesting the two go out together | trap | That would be どこか行かない？.
-          - Half remembering they had plans | kke | の reacts to what they see now.
+          - Half remembering they had plans | kke | That would be 行くんだっけ; の reacts to what they see now.
       - ja: 「明日、休みなの？」「うん、創立記念日なんだ」
         hl: 休みなの
         en: '"You''ve got tomorrow off?" "Yeah, it''s Founder''s Day."'
@@ -336,7 +336,7 @@ points:
           - They want to take the day off too | tai | That would be 休みたい.
       - ja: どうも着心地が悪いと思った。服が後ろ前逆だったのだ。
         hl: 逆だったのだ
-        en: I thought it felt uncomfortable. I had my clothes on back to front!
+        en: No wonder it felt uncomfortable. I had my clothes on back to front!
         src: ninjal
         q: What has just happened?
         ok: The speaker worked out the cause

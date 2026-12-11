@@ -75,7 +75,7 @@ points:
         q: What did the speaker do?
         ok: Ate more than they should have
         no:
-          - Ate dinner too late in the evening | trap | After a time, 過ぎ is "past"; after a stem, too much.
+          - Ate dinner too late in the evening | trap | すぎ on the stem 食べ is eating too much; too late would be 遅すぎた.
           - Ate up every last bit of dinner | te-shimau | That would be 食べてしまいました; すぎ says too much.
       - ja: バーゲンで服を買いすぎたので、後悔しています。
         hl: 買いすぎた
@@ -234,7 +234,7 @@ points:
         q: What is the father like?
         ok: Easy to talk to
         no:
-          - Someone who talks a lot | trap | やすい is how easy he is to talk to.
+          - Someone who talks a lot | trap | With a verb you do on purpose, やすい means easy, so easy to talk to.
           - Keen to talk to people | tai | That would be 話したい人.
       - ja: ビタミンCは熱で壊れやすい。
         hl: 壊れやすい
@@ -1006,10 +1006,10 @@ points:
           - 'Drink for two weeks without a break | trap | ずに negates 飲む: no drinking at all.'
       - ja: 妹は、親や兄弟に一言も相談せずに結婚を決めた。
         hl: 相談せずに
-        en: My sister decided to marry without saying a word to her parents or siblings.
+        en: My sister decided to get married without consulting her parents or siblings at all.
         src: ninjal
-        q: Did the family know beforehand?
-        ok: No, she asked nobody
+        q: Did she talk it over with her family?
+        ok: No, not with any of them
         no:
           - Yes, she talked it over first | trap | That would be 相談してから; せずに means without.
           - Yes, after a quick word | trap | 一言も…せずに means without a single word.
@@ -1066,7 +1066,7 @@ points:
         ok: They had no umbrella and got wet
         no:
           - They took an umbrella but got wet anyway | trap | 持たずに means without taking one.
-          - They were told not to take an umbrella | naide | ずに isn't a "don't"; it says how.
+          - They were told not to take an umbrella | naide | That would be 持たないでと言われた; 持たずに says how they went out.
       - ja: 健康のために、エレベーターを使わずに階段を使うようにしています。
         hl: 使わずに
         en: For my health, I make a point of taking the stairs instead of the lift.
@@ -1093,7 +1093,7 @@ points:
         ok: On a whim
         no:
           - After thinking it over carefully | trap | That would be よく考えてから; ずに means without.
-          - Because they were told not to think | naide | ずに isn't a "don't"; it says how.
+          - Because they were told not to think | naide | That would be 考えないでと言われた; 考えずに says how they bought it.
       - ja: このパンは温めずに、そのままでもおいしく食べられます。
         hl: 温めずに
         en: This bread is tasty even as it is, without warming it up.

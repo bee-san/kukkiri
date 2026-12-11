@@ -9,7 +9,7 @@ points:
     meet:
       idea: Doing a favour for someone other than the speaker.
       shape: 'Vて ＋ あげる. The receiver keeps the verb''s own particle: 子どもに教える, 美香さんを送る, 妹の服を洗う.'
-      notes: Offered to the listener, it sounds pushy unless you're close equals; avoid it with superiors. てさしあげる is humble; てやる is blunt, for your own family, juniors, animals and plants.
+      notes: Offered to the listener, it can sound patronising unless you're close; avoid it with superiors. てさしあげる is humble; てやる is blunt, for your own family, juniors, animals and plants.
       english: do for (someone)
       examples:
         - ja: 加藤さんは毎晩、寝る前にお子さんに絵本を読んであげているそうです。
@@ -161,6 +161,8 @@ points:
         before: 弟が新しいスマホの使い方がわからなかったので、
         answers: [教えてあげた]
         also: [教えてあげました, 教えてやった]
+        close:
+          - 教えた | Natural, but drops the favour.
         after: 。
         why: 'The favour goes from the speaker to the brother: あげる.'
         note: やった is a blunt あげた, for family and juniors.
@@ -172,10 +174,12 @@ points:
           - 貸す | Natural, but drops the "for you".
         after: よ。
         why: 'A favour from the speaker to the listener: あげる.'
-      - cue: Tanaka took the lost child to the police box.
+      - cue: Tanaka kindly took the lost child to the police box.
         before: 田中さんは迷子の子を交番まで
         answers: [連れていってあげました]
         also: [連れて行ってあげました, 連れていってあげた, 連れて行ってあげた, 連れてってあげました, 連れてってあげた]
+        close:
+          - 連れていきました | True, but drops the kindness.
         after: 。
         why: 'Tanaka does it for the child, and neither is the speaker: あげる. くれる would need the speaker''s side to receive it.'
       - cue: (To your sister) Let's buy Mum some flowers for her birthday.
@@ -190,6 +194,8 @@ points:
         before: 健太はおばあさんの荷物を
         answers: [持ってあげた]
         also: [運んであげた]
+        close:
+          - 持った | True, but drops the "for her".
         after: そうだ。
         why: 'Kenta does it for the old lady, not for the speaker''s side: あげる.'
 
