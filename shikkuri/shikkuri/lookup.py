@@ -21,7 +21,12 @@ from .furigana import READING_FIXES, kata_to_hira, make_tagger
 JMDICT_URL = "https://www.edrdg.org/pub/Nihongo/JMdict_e.gz"
 CONTENT_POS = {"名詞", "代名詞", "動詞", "形容詞", "形状詞", "副詞", "連体詞", "感動詞", "接続詞"}
 # Grammar dressed as a content word: the stems of そう, よう, みたい, and so on.
-GRAMMAR_POS2 = {"助動詞語幹", "数詞"}
+GRAMMAR_POS2 = {"助動詞語幹"}
+# The verbs after て that are the grammar this deck teaches: ている, てある, てしまう, ておく, てみる,
+# てあげる, てくれる, てもらう and their polite forms. Any other verb after て is vocabulary.
+AUX_AFTER_TE = {"居る", "有る", "仕舞う", "置く", "見る", "上げる", "呉れる", "貰う", "差し上げる",
+                "頂く", "下さる", "遣る", "おる"}
+NAME_GLOSS = {"姓": "(surname)", "名": "(given name)"}
 MAX_GLOSS = 60
 
 Word = list  # [start, end, headword, reading, gloss]
@@ -120,7 +125,8 @@ def words(sentence: str, tagger, dic: Dictionary) -> list[Word]:
         for j in range(min(i + 4, len(toks)), i + 1, -1):
             span = toks[i:j]
             text = sentence[span[0][0]:span[-1][1]]
-            if f.pos1 not in CONTENT_POS | COMPOUND_POS or len(text) < 3 or any(
+            short = len(text) < 3 and not (len(text) == 2 and len(_kanji(text)) == 2)
+            if f.pos1 not in CONTENT_POS | COMPOUND_POS or short or any(
                 t[2].feature.pos1 in ("補助記号", "記号") for t in span
             ):
                 continue
@@ -144,18 +150,24 @@ def words(sentence: str, tagger, dic: Dictionary) -> list[Word]:
         else:
             i += 1
             prev = toks[i - 2][2] if i >= 2 else None
-            after_te = prev is not None and prev.surface in ("て", "で") and prev.feature.pos1 == "助詞"
+            after_te = (prev is not None and prev.surface in ("て", "で") and prev.feature.pos2 == "接続助詞"
+                        and (f.lemma or "") in AUX_AFTER_TE)
             kamo = prev is not None and prev.surface == "も" and (f.lemma or "").startswith("知れる")
             # する: the noun before it carries the meaning (パンクする), or it is the grammar (ようにする).
             suru = (f.lemma or "") == "為る"
             # A name is glossed only if the dictionary has it as written (京都), never by its sound.
+            if f.pos2 == "固有名詞" and f.pos3 == "人名" and _kanji(w.surface) and f.kana:
+                out.append([start, end, w.surface, kata_to_hira(f.kana), NAME_GLOSS.get(f.pos4, "(name)")])
+                continue
             if f.pos2 == "固有名詞":
                 hits = dic.by_kanji.get(w.surface) or dic.by_kana.get(w.surface)
                 if hits:
                     e = hits[0]
                     out.append([start, end, w.surface, "" if e["r"][0] == w.surface else e["r"][0], gloss(e)])
                 continue
-            if (f.pos1 not in CONTENT_POS or f.pos1 == "感動詞" or f.pos2 in GRAMMAR_POS2
+            suffix = f.pos1 == "接尾辞" and bool(_kanji(w.surface))
+            number = f.pos2 == "数詞" and not _kanji(w.surface)
+            if ((f.pos1 not in CONTENT_POS and not suffix) or f.pos1 == "感動詞" or f.pos2 in GRAMMAR_POS2 or number
                     or (f.pos1 == "動詞" and after_te) or kamo or suru):
                 continue
             lemma = (f.lemma or w.surface).split("-")[0]
@@ -178,7 +190,7 @@ def words(sentence: str, tagger, dic: Dictionary) -> list[Word]:
             if w.surface == "いけ" and nxt is not None and nxt.surface.startswith("な"):
                 continue
             # A name before さん, ちゃん, 君: never glossed by its sound (りょうちゃん).
-            if nxt is not None and nxt.surface in ("さん", "ちゃん", "くん", "君", "様", "さま"):
+            if nxt is not None and nxt.surface in ("さん", "ちゃん", "くん", "君", "様", "さま") and not _kanji(w.surface):
                 continue
             if lemma == "無い" and not _kanji(w.surface):  # ない, なきゃ: grammar, not vocabulary
                 continue
