@@ -25,7 +25,7 @@ points:
         hl: 届けることにします
         en: '"This is an important document, so I''ll take it to them in person." "I see. Thanks, then."'
         src: ninjal
-        q: Whose idea is it to deliver the papers in person?
+        q: Whose idea is delivering the papers in person?
         ok: The speaker's own
         no:
           - The boss's; he gave the order | koto-ni-naru | That would be 届けることになりました, settled by someone else.
@@ -83,7 +83,7 @@ points:
         ok: A rule they've set themselves
         no:
           - A house rule the family has set | koto-ni-naru | That would be 見ないことになっている, a rule set by others.
-          - A habit that just crept in over time | you-ni-naru | That would be 見なくなった, a change that came about by itself.
+          - A habit that just crept in over time | you-ni-naru | That would be 見なくなった.
       - ja: 「お酒、飲まないんですか」「ええ、平日は飲まないことにしているんです」
         hl: 飲まないことにしている
         en: '"Aren''t you drinking?" "No, I don''t drink on weekdays. It''s a rule of mine."'
@@ -666,7 +666,7 @@ points:
         hl: 食べるようになった
         en: Since coming to Japan, I've started eating breakfast.
         src: deck
-        q: How did breakfast become part of the speaker's day?
+        q: How did breakfast become a daily thing?
         ok: It just came about here
         no:
           - They made themselves eat it each day | you-ni-suru | That would be 食べるようにしている, a deliberate effort.
@@ -711,7 +711,7 @@ points:
         hl: 飲むようになった
         en: I never used to like it, but these days I've started drinking coffee.
         src: deck
-        q: How did coffee become part of the speaker's day?
+        q: How did coffee become a daily thing?
         ok: Their taste just changed
         no:
           - They've been making themselves drink it | you-ni-suru | That would be 飲むようにしている, an effort.
@@ -819,8 +819,8 @@ points:
         q: What is the point of hiding them?
         ok: So children won't touch them
         no:
-          - Because children have touched them before | trap | ように looks ahead to a goal; a reason would be 触ったので.
-          - Because children were told not to touch them | trap | ように here gives the aim of hiding them, not a request.
+          - Because children have touched them before | trap | ように looks ahead to a goal.
+          - Because children were told not to touch them | trap | ように gives the aim, not a request.
       - ja: レタスは、食べやすいように小さくちぎる。
         hl: 食べやすいように
         en: Tear lettuce into small pieces so it's easy to eat.
@@ -837,7 +837,7 @@ points:
         q: What was all the practice for?
         ok: Playing it without slips
         no:
-          - Because they could already play it perfectly | trap | ように looks ahead; a reason would be 弾けたので or 弾けたために.
+          - Because they could already play it perfectly | trap | ように looks ahead, not back.
           - Because they had come to play it well | you-ni-naru | That would be 弾けるようになったので.
       - ja: より多くの人がイベントに来てくれるように、ポスターを作って宣伝した。
         hl: 来てくれるように
@@ -847,7 +847,7 @@ points:
         ok: Hoping more people would come
         no:
           - Because more people had started coming | you-ni-naru | That would be 来るようになったので.
-          - Because lots of people had come before | trap | Past ＋ ために can mean "because"; ように only looks ahead.
+          - Because lots of people had come before | trap | ように only looks ahead.
       - ja: 風邪をひかないように、手洗い、うがいの習慣をつけよう。
         hl: ひかないように
         en: Let's get into the habit of washing our hands and gargling so we don't catch colds.
@@ -855,7 +855,7 @@ points:
         q: What is the habit for?
         ok: Not catching colds
         no:
-          - Getting over a cold they already have | trap | ないように is so it won't happen; getting better would be 治すために.
+          - 'Getting over a cold they already have | trap | ないように: so it won''t happen.'
           - Doing what people with colds do | trap | ように here is "so that", not "like".
       - ja: 仕事から帰った後で、急いで買い物に行かなくてもいいように、休日にまとめ買いをしている。
         hl: 行かなくてもいいように
@@ -882,7 +882,7 @@ points:
         q: Why do the schools hold drills?
         ok: To be ready for any disaster
         no:
-          - To react once a disaster has struck | tara | That would be 起こったら, after the event; ように prepares in advance.
+          - To react once a disaster has struck | tara | That would be 起こったら.
           - Because the schools are already perfectly safe | trap | 大丈夫なように is a goal, so they'll be fine.
       - ja: 下に厚手のセーターを着てもきつくないように、ゆとりのあるサイズのコートを選びました。
         hl: きつくないように
@@ -891,7 +891,7 @@ points:
         q: Why the roomy size?
         ok: So a jumper fits under it
         no:
-          - Because the last one was tight over a jumper | trap | ように looks ahead to a goal; a reason would be きつかったので.
+          - Because the last one was tight over a jumper | trap | ように looks ahead to a goal.
           - Because it looked tight with a jumper | sou-da-look | That would be きつそうだったから; ように gives the aim.
       - ja: イベントの詳細について問い合わせが可能なように、ポスターにメールアドレスを載せた。
         hl: 可能なように
@@ -919,7 +919,7 @@ points:
         ok: So those behind can see
         no:
           - Because those behind can see now | you-ni-naru | That would be 見えるようになったので, a change.
-          - Because those behind asked them to | trap | ように here gives the aim, not a request someone passed on.
+          - Because those behind asked them to | trap | ように gives the aim, not a request.
       - ja: 赤ちゃんが起きないように、そっとドアを閉めた。
         hl: 起きないように
         en: I closed the door quietly so the baby wouldn't wake up.
@@ -927,7 +927,7 @@ points:
         q: Why close the door quietly?
         ok: To keep the baby asleep
         no:
-          - Because the baby hadn't woken up | trap | ように looks ahead to a goal; a reason would be 起きていなかったので.
+          - Because the baby hadn't woken up | trap | ように looks ahead to a goal.
           - In the way the baby likes it | trap | ように here is "so that", not "the way".
       - ja: 試験に合格できるように、毎日三時間勉強している。
         hl: 合格できるように
@@ -945,7 +945,7 @@ points:
         q: Why the umbrella?
         ok: To be ready if it rains
         no:
-          - Because it had started raining | trap | ように looks ahead to a goal; a reason would be 降ってきたので.
+          - Because it had started raining | trap | ように looks ahead to a goal.
           - Even though rain never bothers them | noni | That would be 困らないのに; ように gives the aim.
     build:
       - cue: I set my alarm so that I won't oversleep tomorrow.

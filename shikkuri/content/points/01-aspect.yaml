@@ -54,7 +54,7 @@ points:
         hl: ついている
         en: Huh? I definitely turned the light off when I left, but the light in my room is on.
         src: ninjal
-        q: What does the speaker find when they get back?
+        q: What does the speaker find on returning?
         ok: The light is on
         no:
           - 'The light is coming on as they watch | trap | ついている is the result: the light is on.'
@@ -90,7 +90,7 @@ points:
         hl: 見ていない
         en: '"If no one''s watching, shall I turn the TV off?"'
         src: ninjal
-        q: Why does the speaker offer to turn the TV off?
+        q: Why does the speaker offer to switch off?
         ok: No one is watching it
         no:
           - No one wants to watch it | tai | That would be 見たくない.
@@ -111,7 +111,7 @@ points:
         q: How does the speaker know about banks?
         ok: They had a job at one when young
         no:
-          - They spent one day working at a bank | trap | 働いていた is a job that went on, not one day.
+          - They spent one day working at a bank | trap | 働いていた is a job over time.
           - They tried working at a bank to see | te-miru | That would be 働いてみた.
       - ja: 私は3歳のときにはしかにかかっています。免疫があると思います。
         hl: かかっています
@@ -121,7 +121,7 @@ points:
         ok: They had it once, as a child
         no:
           - They have had it ever since they were three | trap | ている records a past event, not a lasting illness.
-          - They are ill with it at the moment | trap | ている here records the past illness, not one going on now.
+          - They are ill with it at the moment | trap | ている records a past illness here.
       - ja: 「明日の試合、楽しみだね。原選手は今までこの相手には3回負けているんだけど、明日は勝ってほしいね」
         hl: 負けている
         en: '"Can''t wait for tomorrow''s match. Hara has lost to this opponent three times so far, but I hope he wins tomorrow."'
@@ -129,8 +129,8 @@ points:
         q: What do we learn about Hara?
         ok: He has lost to them three times
         no:
-          - He is losing by three points right now | trap | Here ている counts past results; no game is going on.
-          - He is expected to lose to them a third time | trap | ている isn't a forecast; it puts past results on record.
+          - He is losing by three points right now | trap | ている counts past results; no game is on.
+          - He is expected to lose to them a third time | trap | ている records past results; it isn't a forecast.
       - ja: 私が会場に着いたとき、パーティーはもう始まっていた。
         hl: 始まっていた
         en: When I got to the venue, the party had already started.
@@ -138,7 +138,7 @@ points:
         q: What did the speaker find on arriving?
         ok: The party was under way
         no:
-          - The party began the moment they walked in | trap | That would be 始まった; 始まっていた says it had begun before.
+          - The party began the moment they walked in | trap | That would be 始まった.
           - The party was just about to begin | trap | 始まっていた is begun and going, not about to.
       - ja: いよいよ留学だ。明日の今頃は、もう日本に着いているんだなあ。楽しみ。
         hl: 着いている
@@ -156,13 +156,13 @@ points:
         q: What's odd about the shop?
         ok: Its shutters have stayed down
         no:
-          - Its shutters keep going up and down | trap | 閉まっている is the shut state, not closing again and again.
+          - Its shutters keep going up and down | trap | 閉まっている is the shut state.
           - Its shutters are coming down for good | trap | ている is the result, shut, not the closing.
       - ja: 弟は父に声が似ていて、電話だと間違えそうになる。
         hl: 似ていて
         en: My younger brother sounds just like my father, so on the phone I nearly mix them up.
         src: ninjal
-        q: What does the speaker say about the brother's voice?
+        q: What about the brother's voice?
         ok: It sounds like their father's
         no:
           - It is slowly turning into their father's | trap | That would be 似てきて; 似ている is simply being alike.
@@ -280,7 +280,7 @@ points:
         q: How did the bag get there?
         ok: Someone put it there and left it
         no:
-          - It fell there by itself | te-iru | That would be 落ちている, with no one putting it there.
+          - It fell there by itself | te-iru | That would be 落ちている, with no one involved.
           - Someone is putting it down right now | te-iru | That would be 置いている.
       - ja: 教室に入ったら、窓が全部開けてあった。
         hl: 開けてあった
@@ -289,13 +289,13 @@ points:
         q: How did the windows come to be open?
         ok: Someone had opened them and left them so
         no:
-          - The wind had blown them open | te-iru | That would be 開いていた, which says nothing about anyone opening them.
+          - The wind had blown them open | te-iru | That would be 開いていた, with no one involved.
           - Someone was opening them one by one | te-iru | That would be 開けていた, the opening going on.
       - ja: 冷蔵庫にビールが冷やしてあるよ。
         hl: 冷やしてある
         en: There's beer chilling in the fridge.
         src: deck
-        q: What is the speaker telling you about the beer?
+        q: What does the speaker say about the beer?
         ok: It was put in to chill and is ready
         no:
           - It just happens to be cold already | te-iru | That would be 冷えている, just a state.
@@ -316,13 +316,13 @@ points:
         q: What does the speaker notice?
         ok: Someone has put flowers out on show
         no:
-          - Flowers have come into bloom on the table | trap | That would be 咲いている; 飾る needs someone to put them out.
+          - Flowers have come into bloom on the table | trap | That would be 咲いている.
           - Someone is arranging flowers on the table | te-iru | That would be 飾っている.
       - ja: お風呂、もう沸かしてあるよ。
         hl: 沸かしてある
         en: The bath's already been run.
         src: deck
-        q: What is the speaker telling you about the bath?
+        q: What does the speaker say about the bath?
         ok: It's hot and ready to get into
         no:
           - It's heating up now, so wait a bit | te-iru | That would be 沸かしている, still going on.
@@ -380,7 +380,7 @@ points:
         ok: Towels someone had folded
         no:
           - Staff in the middle of folding towels | te-iru | That would be たたんでいた, the folding going on.
-          - A pile of towels waiting to be folded | trap | てあった says the folding is done; the towels were already folded.
+          - A pile of towels waiting to be folded | trap | てあった says the folding is done.
     build:
       - cue: 'The windows have been opened (by someone, on purpose).'
         before: 窓が
@@ -528,7 +528,7 @@ points:
         q: What has happened to the tofu shop?
         ok: It has shut for good
         no:
-          - It closed for a while and will reopen | trap | てしまって is over and done; the shop has gone for good.
+          - 'It closed for a while and will reopen | trap | てしまって: it has gone for good.'
           - It is about to close down | trap | てしまって says it has already happened.
       - ja: 「あっ、電車、行っちゃった」
         hl: 行っちゃった
@@ -573,7 +573,7 @@ points:
         q: What is the speaker worried about?
         ok: Missing the start of the film
         no:
-          - That the film has already started | trap | ちゃう here is non-past; it will happen if they don't hurry.
+          - 'That the film has already started | trap | ちゃう is non-past here: it will happen.'
           - That the film is on right now | te-iru | That would be 始まってる.
     build:
       - cue: I forgot my umbrella on the train. (regret)
@@ -727,7 +727,7 @@ points:
         hl: 笑わせておけば
         en: Some people laugh at my dream of going to the Olympics, but if they want to laugh, I say let them.
         src: ninjal
-        q: What is the speaker's attitude to the people who laugh?
+        q: How does the speaker see the people who laugh?
         ok: Let them laugh; it doesn't matter
         no:
           - Make them laugh along with you | trap | させておく is letting them laugh, not getting them to.
@@ -904,13 +904,13 @@ points:
         q: What does the speaker say about Mt Fuji?
         ok: They'd like to have a go at climbing it
         no:
-          - They have climbed it once before | trap | 一度 here is "one day"; てみたい is wanting to try.
-          - They'd like to see someone climb it | trap | This みたい is てみたい, try; it isn't 見たい, want to see.
+          - They have climbed it once before | trap | 一度 is "one day" here.
+          - They'd like to see someone climb it | trap | This is てみたい (try), not 見たい.
       - ja: 朝、窓を開けてみたら、雪が積もっていた。
         hl: 開けてみたら
         en: In the morning I opened the window, and there was snow on the ground.
         src: deck
-        q: How did the speaker come to see the snow?
+        q: How did the speaker come to see snow?
         ok: They opened the window to see
         no:
           - They had left the window open overnight | te-oku | That would be 開けておいたら.

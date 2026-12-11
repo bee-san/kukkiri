@@ -77,7 +77,7 @@ points:
         hl: 知り合いかもしれません
         en: '"That person sitting over there might be someone I know. I''ll just go and say hello."'
         src: ninjal
-        q: How sure is the speaker that they know the person?
+        q: How sure is the speaker that they know them?
         ok: Not sure; it's only a maybe
         no:
           - Quite sure, from the face | ni-chigainai | That would be 知り合いに違いありません.
@@ -116,10 +116,10 @@ points:
         hl: よくなかったかもしれません
         en: I may have put it badly, but I didn't mean any harm.
         src: ninjal
-        q: What does the speaker admit about how they put it?
+        q: What does the speaker admit about their wording?
         ok: It may have been badly put
         no:
-          - It must have been badly put | ni-chigainai | That would be よくなかったに違いありません; far too sure for an apology.
+          - It must have been badly put | ni-chigainai | Far too sure for an apology.
           - Others say it was badly put | sou-da-hear | That would be よくなかったそうですが.
       - ja: ゆでたじゃがいもの皮をむくのは、調理器具を使うより手でやったほうが簡単かもしれない。
         hl: 簡単かもしれない
@@ -153,7 +153,7 @@ points:
         hl: 違う映画だったかもしれない
         en: Hmm, maybe the one I saw on DVD before wasn't this one but a different film.
         src: ninjal
-        q: What does the speaker now think about the film they saw?
+        q: What does the speaker now think of the film?
         ok: It may have been another one
         no:
           - It must have been another one | ni-chigainai | That would be 違う映画だったに違いない.
@@ -341,7 +341,7 @@ points:
         hl: 火事になっていたに違いありません
         en: If Taro hadn't told the caretaker he could smell burning next door, this building would surely have caught fire.
         src: ninjal
-        q: What does the speaker say would have happened without Taro?
+        q: What would have happened without Taro?
         ok: A fire, without doubt
         no:
           - A fire, quite possibly | kamoshirenai | That would be 火事になっていたかもしれません.
@@ -511,7 +511,7 @@ points:
         hl: 嫌いではないはず
         en: The section manager shouldn't mind a drink. I'll give him some sake to thank him for his help.
         src: ninjal
-        q: How sure is the speaker that the manager likes drink?
+        q: How sure is the speaker that the manager drinks?
         ok: Fairly sure, from what they know
         no:
           - Not sure; it's a gamble | kamoshirenai | That would be 嫌いではないかもしれない.
@@ -539,10 +539,10 @@ points:
         hl: 30歳ではないはず
         en: He can't be thirty yet. He was twenty when I met him seven years ago.
         src: ninjal
-        q: Where does the speaker's view of his age come from?
+        q: What is the speaker's view of his age based on?
         ok: Their own sums
         no:
-          - His young looks | sou-da-look | That would be 30歳ではなさそうだ; はず reckons from facts the speaker knows.
+          - His young looks | sou-da-look | はず reckons from known facts.
           - What he told them | sou-da-hear | That would be 30歳ではないそうだ, passing on a report.
           - A hunch, no more | kamoshirenai | That would be 30歳ではないかもしれない.
       - ja: 「お客様からはご予約を受けておりませんが……」「え！ 1週間前に確かに予約したはずですよ」
@@ -719,7 +719,7 @@ points:
         ok: Seeing how little is left
         no:
           - News of a salt shortage | sou-da-hear | That would be なくなるそうだ, a report.
-          - A vague chance it may run out | kamoshirenai | That would be なくなるかもしれない; they can see it running low.
+          - A vague chance it may run out | kamoshirenai | They can see it running low.
       - ja: このパソコンの修理にはちょっと時間がかかりそうだ。
         hl: かかりそう
         en: Repairing this computer looks like it'll take a while.
@@ -756,24 +756,24 @@ points:
         ok: How she comes across
         no:
           - What others have said | sou-da-hear | That would be 意地悪だそうだ.
-          - Firm proof she's mean | ni-chigainai | That would be 意地悪に違いない; 何だか is far too vague for that.
+          - Firm proof she's mean | ni-chigainai | 何だか is far too vague for that.
       - ja: 昨日、竹下さんのお見舞いに行ったが、思ったより元気そうだった。
         hl: 元気そう
         en: I visited Takeshita in hospital yesterday, and he looked better than I'd expected.
         src: ninjal
-        q: Where does the speaker's view of Takeshita come from?
+        q: What is the view of Takeshita based on?
         ok: Seeing him
         no:
           - What his family told them | sou-da-hear | That would be 元気だそうだ.
-          - Second-hand signs | rashii | That would be 元気らしかった; そう is what you see yourself.
+          - Second-hand signs | rashii | That would be 元気らしかった.
       - ja: 3人の女性が楽しそうにおしゃべりしながら山道を登って行った。
         hl: 楽しそう
         en: Three women went up the mountain path, chatting away happily.
         src: ninjal
-        q: How does the writer know the women were enjoying themselves?
+        q: How does the writer know the women had fun?
         ok: It showed
         no:
-          - The women said so | sou-da-hear | That would be 楽しいそうで; this そう is how they looked.
+          - The women said so | sou-da-hear | This そう is how they looked.
           - The writer decided they must be | ni-chigainai | That would be 楽しいに違いない.
       - ja: きつく叱ったら、息子は今にも泣きだしそうな顔をして私を見た。
         hl: 泣きだしそう
@@ -963,7 +963,7 @@ points:
         q: How does the speaker know the party was fun?
         ok: Others have told them
         no:
-          - It looked fun in the photos | sou-da-look | That would be 楽しそうで; this そう follows the full past form.
+          - It looked fun in the photos | sou-da-look | This そう follows the full past form.
           - They've concluded it must have been | ni-chigainai | That would be 楽しかったに違いなく.
       - ja: 隣のうちのおじいさんが高齢者施設に入った。初めに1000万円必要だったそうだ。
         hl: 必要だったそう
@@ -1120,7 +1120,7 @@ points:
         ok: Something they've gathered
         no:
           - Their own firm conclusion | ni-chigainai | That would be 風邪に違いない.
-          - A guess with nothing behind it | kamoshirenai | That would be 風邪かもしれない; らしい rests on something heard or seen.
+          - A guess with nothing behind it | kamoshirenai | らしい rests on something heard or seen.
       - ja: 「よくかんで食べるほうが太らないらしいよ。」
         hl: 太らないらしい
         en: '"Apparently you don''t put on weight as much if you chew your food well."'
@@ -1155,7 +1155,7 @@ points:
         q: What is the speaker saying to Tanaka?
         ok: Giving up isn't like him
         no:
-          - It seems it wasn't Tanaka who gave up | trap | After a noun, らしい here means typical of, not apparently.
+          - It seems it wasn't Tanaka who gave up | trap | After a noun, らしい is "typical of".
           - Tanaka doesn't look ready to give up | sou-da-look | After a name, らしくない is "not like him".
       - ja: どうやら夜中に雨が降ったらしい。道が濡れている。
         hl: 降ったらしい
@@ -1164,7 +1164,7 @@ points:
         q: What does the speaker think about the rain?
         ok: It fell in the night, it seems
         no:
-          - It looks about to start | sou-da-look | That would be 降りそうだ; らしい here is about what already happened.
+          - It looks about to start | sou-da-look | That would be 降りそうだ.
           - It rained, without a doubt | ni-chigainai | That would be 降ったに違いない; どうやら〜らしい is hedged.
       - ja: 渡辺さんは今とても忙しいらしく、いつ電話しても不在だし、メールを送ってもなかなか返信がありません。
         hl: 忙しいらしく
@@ -1188,7 +1188,7 @@ points:
         hl: よかったらしい
         en: Apparently Professor Nakagawa's lecture was really good. I wish I'd gone.
         src: ninjal
-        q: Where does the speaker's view of the lecture come from?
+        q: What is the view of the lecture based on?
         ok: Talk from others
         no:
           - How it looked on the poster | sou-da-look | That would be よさそうだった.
@@ -1215,11 +1215,11 @@ points:
         hl: ひどいけがではないらしい
         en: '"What, Sayuri''s hurt?" "Yeah, but apparently it''s nothing serious."'
         src: ninjal
-        q: How sure is the second speaker that it isn't serious?
+        q: How sure is the second speaker it isn't serious?
         ok: Fairly; it's what they gather
         no:
           - Completely; it must be minor | ni-chigainai | That would be ではないに違いない.
-          - Hardly; it just might be minor | kamoshirenai | That would be ではないかもしれない; らしい rests on what they've heard.
+          - Hardly; it just might be minor | kamoshirenai | らしい rests on what they've heard.
       - ja: 彼がこの映画のためにデザインした衣装の色使いは、とても彼らしかった。
         hl: 彼らしかった
         en: The colours of the costumes he designed for this film were very him.
@@ -1227,8 +1227,8 @@ points:
         q: What does the writer say about the colours?
         ok: They were typical of him
         no:
-          - They seemed to be his work | trap | After a person, らしい here means typical of, not it seems.
-          - He was said to have chosen them | sou-da-hear | That would be 彼が選んだそうだ; here らしい means typical of him.
+          - They seemed to be his work | trap | After a person, らしい is "typical of".
+          - He was said to have chosen them | sou-da-hear | Here らしい means typical of him.
     build:
       - cue: Apparently Mr Kato is leaving the company. (Everyone in the office is saying so.)
         before: 加藤さんは会社を
@@ -1329,7 +1329,7 @@ points:
         hl: 田中さんではないでしょう
         en: '"That''s Tanaka, isn''t it?" "He''s wearing glasses, so it probably isn''t him."'
         src: ninjal
-        q: How sure is the second speaker that it isn't Tanaka?
+        q: How sure is the second speaker it isn't Tanaka?
         ok: Fairly sure
         no:
           - Only half sure | kamoshirenai | That would be 田中さんではないかもしれません.
@@ -1376,7 +1376,7 @@ points:
         hl: 届いたでしょう
         en: If I'd sent it express, the parcel would probably have arrived by tomorrow.
         src: ninjal
-        q: How does the speaker rate the chance it would have come?
+        q: How likely does the speaker think it was to come?
         ok: A fair bet
         no:
           - Only a slim chance | kamoshirenai | That would be 届いたかもしれません.

@@ -29,7 +29,7 @@ points:
         ok: The son saw Mika home
         no:
           - Mika saw the son home | te-morau | That would be 美香さんに送ってもらいました.
-          - The son and Mika went home together | trap | を marks Mika as the one taken home, not a companion.
+          - The son and Mika went home together | trap | を marks Mika as the one taken home.
       - ja: 夏休みに友達の子どもに英会話を教えてあげたら、とても喜ばれた。
         hl: 教えてあげた
         en: When I taught my friend's child English conversation over the summer, they were really pleased.
@@ -37,8 +37,8 @@ points:
         q: Who taught whom?
         ok: The speaker taught the child
         no:
-          - The child taught the speaker | te-morau | That would be 子どもに教えてもらったら; with もらう, に marks the teacher.
-          - The friend taught the child | trap | 友達の子ども is one person, the friend's child, who got the lessons.
+          - The child taught the speaker | te-morau | That would be 子どもに教えてもらったら.
+          - 'The friend taught the child | trap | 友達の子ども is one person: the friend''s child.'
       - ja: 「もし悩みがあるなら、いつでも聞いてあげるよ」「ほんと？ 頼りにしてるね」
         hl: 聞いてあげる
         en: '"If anything''s worrying you, I''ll always listen." "Really? I''m counting on you."'
@@ -46,7 +46,7 @@ points:
         q: What is the first speaker offering?
         ok: To listen to the other's worries
         no:
-          - To have the other hear their worries | te-morau | That would be 聞いてもらう; the other person would do the listening.
+          - To have the other hear their worries | te-morau | That would be 聞いてもらう.
           - Asking the other to hear them out | te-kureru | That would be 聞いてくれる?, a request to the listener.
       - ja: いい天気だから、妹の服も洗濯しておいてあげよう。
         hl: 洗濯しておいてあげよう
@@ -73,7 +73,7 @@ points:
         q: Who did the cooking?
         ok: The speaker, for Ken
         no:
-          - Ken, for the speaker | te-morau | That would be ケンに作ってもらった; with もらう, に marks the cook.
+          - Ken, for the speaker | te-morau | That would be ケンに作ってもらった.
           - Ken and the speaker together | trap | に marks who got it; "with" would be と.
       - ja: この前の旅行の写真、田中さんにも送ってあげて。
         hl: 送ってあげて
@@ -91,7 +91,7 @@ points:
         q: Who learnt how to make the pickled plums?
         ok: The neighbour
         no:
-          - Mum, from the neighbour | te-morau | That would be 近所の人に教えてもらった; with もらう, に marks the teacher.
+          - Mum, from the neighbour | te-morau | That would be 近所の人に教えてもらった.
           - The speaker, from Mum | te-kureru | That would be 母が教えてくれた.
       - ja: 道に迷っているようだったので、そのおばあさんを駅まで案内してあげました。
         hl: 案内してあげました
@@ -100,7 +100,7 @@ points:
         q: Who was shown the way?
         ok: The old lady
         no:
-          - The speaker, by the old lady | te-kureru | That would be おばあさんが案内してくれました; the favour would come to the speaker.
+          - The speaker, by the old lady | te-kureru | That would be おばあさんが案内してくれました.
           - The speaker, after asking the old lady | te-morau | That would be おばあさんに案内してもらいました.
       - ja: それ、重そうだね。半分持ってあげようか？
         hl: 持ってあげようか
@@ -118,7 +118,7 @@ points:
         q: Whose bike was it, and who fixed it?
         ok: The listener's; the speaker fixed it
         no:
-          - The speaker's; a friend fixed it | te-kureru | That would be 直してくれた; the favour would come to the speaker.
+          - The speaker's; a friend fixed it | te-kureru | That would be 直してくれた.
           - The speaker's; they had a shop fix it | te-morau | That would be 直してもらった.
       - ja: 兄は弟にお菓子を一つも分けてあげなかった。
         hl: 分けてあげなかった
@@ -154,7 +154,7 @@ points:
         q: Who should draw the map?
         ok: The listener, for the customer
         no:
-          - The customer, for the listener | te-morau | That would be お客様に書いていただく; with いただく, に marks who does it.
+          - The customer, for the listener | te-morau | That would be お客様に書いていただく.
           - The customer, for the staff | te-kureru | That would be お客様が書いてくださる.
     build:
       - cue: 'My little brother couldn''t work out his new phone, so I showed him how to use it.'
@@ -241,7 +241,7 @@ points:
         ok: A bit let down that Yumi kept it back
         no:
           - Pleased at keeping the name from Yumi | te-ageru | That would be 教えてあげなかった, the speaker holding back.
-          - Matter-of-fact; Yumi didn't know the name | trap | くれなかった means she wouldn't say; not knowing would be 知らなかった.
+          - 'Matter-of-fact; Yumi didn''t know the name | trap | くれなかった: she wouldn''t say.'
       - ja: 破れてしまったお札は、銀行に持って行くと交換してくれますよ。
         hl: 交換してくれます
         en: If you take torn banknotes to a bank, they'll exchange them for you.
@@ -249,7 +249,7 @@ points:
         q: Who does the exchanging?
         ok: The bank, for you
         no:
-          - You, for the bank | te-ageru | That would be 交換してあげます; a favour going out from you.
+          - You, for the bank | te-ageru | That would be 交換してあげます.
           - You, at the bank | trap | くれる is someone doing it for you.
       - ja: あの厳しい監督が、「差し入れだよ」って、全員にアイスクリームを買ってきてくれたから驚いた。
         hl: 買ってきてくれた
@@ -259,7 +259,7 @@ points:
         ok: The coach, for the team
         no:
           - The team, for the coach | te-ageru | That would be 監督に買ってきてあげた.
-          - The coach, for another team | te-ageru | That would be あげた; くれる brings it to the speaker's side.
+          - The coach, for another team | te-ageru | That would be あげた.
       - ja: 「ちょっと、窓開けてくれる？」
         hl: 開けてくれる
         en: '"Could you open the window a moment?"'
@@ -277,7 +277,7 @@ points:
         ok: Yamada gave Mum some
         no:
           - Mum gave Yamada some | te-ageru | That would be 母が山田さんに分けてあげた.
-          - Yamada gave someone else some | te-ageru | くれる means it came to the speaker's side, here Mum.
+          - 'Yamada gave someone else some | te-ageru | くれる: it came to the speaker''s side.'
       - ja: うちの夫、休みの日も全然家事を手伝ってくれないの。
         hl: 手伝ってくれない
         en: My husband doesn't help with the housework at all, even on his days off.
@@ -286,7 +286,7 @@ points:
         ok: The husband, the speaker
         no:
           - The speaker, the husband | te-ageru | That would be 夫の家事を手伝ってあげない.
-          - The husband, his colleagues | te-ageru | That would be あげない; くれる means help coming to the speaker.
+          - The husband, his colleagues | te-ageru | That would be あげない.
       - ja: 大学の先生が、推薦状を書いてくださいました。
         hl: 書いてくださいました
         en: My university lecturer wrote me a reference.
@@ -295,7 +295,7 @@ points:
         ok: The speaker
         no:
           - The lecturer, written by the speaker | te-ageru | That would be 先生に書いてさしあげました.
-          - Another student | te-ageru | That would be (学生に)書いてあげました; くださる brings it to the speaker.
+          - Another student | te-ageru | That would be 書いてあげました.
       - ja: 駅の階段で転んだとき、高校生が荷物を拾ってくれた。
         hl: 拾ってくれた
         en: When I fell on the station stairs, a high-school kid picked up my things.
@@ -327,10 +327,10 @@ points:
         hl: 包んでくれた
         en: The shop assistant gift-wrapped it nicely for me.
         src: deck
-        q: Who does the speaker see the wrapping as a favour to?
+        q: Who is the wrapping a favour to?
         ok: Themselves, the buyer
         no:
-          - Whoever will get the present | te-ageru | That would be 包んであげた; くれた brings the favour to the speaker.
+          - Whoever will get the present | te-ageru | That would be 包んであげた.
           - Nobody; it's just part of the job | trap | くれた frames it as a kindness.
       - ja: お父さん、明日駅まで迎えに来てくれない？
         hl: 来てくれない
@@ -348,7 +348,7 @@ points:
         q: Who should have sent the email?
         ok: The listener
         no:
-          - The speaker | te-ageru | That would be 知らせてあげればよかった; the speaker would be doing the telling.
+          - The speaker | te-ageru | That would be 知らせてあげればよかった.
           - Someone the listener asked | te-morau | That would be (誰かに)知らせてもらえれば; someone else would do it.
     build:
       - cue: My grandmother knitted me a sweater.
@@ -435,7 +435,7 @@ points:
         ok: Nobody did a thing for the speaker
         no:
           - The speaker did nothing for anyone | te-ageru | That would be 誰にも何もしてあげませんでした.
-          - The speaker wasn't allowed to do anything | te-mo-ii | That would be 何もしてはいけなかった; もらえない is a favour not received.
+          - The speaker wasn't allowed to do anything | te-mo-ii | That would be 何もしてはいけなかった.
       - ja: ミネラルウォーターやビールは、毎月まとめて配達してもらっています。
         hl: 配達してもらっています
         en: I have mineral water and beer delivered in bulk every month.
@@ -444,7 +444,7 @@ points:
         ok: Has them delivered every month
         no:
           - Delivers them to someone every month | te-ageru | That would be 配達してあげています; a favour going out.
-          - Delivers them as a monthly job | te-iru | That would be plain 配達しています, with the speaker doing it.
+          - Delivers them as a monthly job | te-iru | That would be 配達しています.
       - ja: 母に駅まで車で送ってもらった。
         hl: 送ってもらった
         en: Mum drove me to the station.
@@ -453,7 +453,7 @@ points:
         ok: Mum drove the speaker
         no:
           - The speaker drove Mum | te-ageru | That would be 母を駅まで送ってあげた.
-          - The speaker drove to Mum's | trap | に here marks who did the driving, not where to.
+          - The speaker drove to Mum's | trap | に marks the driver, not where to.
       - ja: すみません、この荷物、ちょっと見ていてもらえますか。
         hl: 見ていてもらえますか
         en: Excuse me, could you keep an eye on this bag for a moment?
@@ -471,7 +471,7 @@ points:
         ok: Sato helped Tanaka
         no:
           - Tanaka helped Sato | te-ageru | That would be 佐藤さんの引っ越しを手伝ってあげた.
-          - Tanaka helped the speaker | te-kureru | That would be 手伝ってくれた; it's Tanaka who got the help.
+          - Tanaka helped the speaker | te-kureru | That would be 手伝ってくれた.
       - ja: 姉に髪を切ってもらったら、思ったより短くなってしまった。
         hl: 切ってもらった
         en: My sister cut my hair, and it ended up shorter than I'd expected.
@@ -480,7 +480,7 @@ points:
         ok: The speaker's, by the sister
         no:
           - The sister's, by the speaker | te-ageru | That would be 姉の髪を切ってあげたら.
-          - The sister's, by a hairdresser | trap | That would be 姉が髪を切ってもらった; with 姉に, the sister does the cutting.
+          - The sister's, by a hairdresser | trap | With 姉に, the sister does the cutting.
       - ja: 先生に作文を直していただきました。
         hl: 直していただきました
         en: My teacher corrected my essay.
@@ -507,7 +507,7 @@ points:
         ok: The friend's, to the brother
         no:
           - The brother's, to the friend | te-ageru | That would be 友達に宿題を見せてあげた.
-          - The friend's, to the speaker | te-kureru | That would be 友達が見せてくれた; 弟は says the brother got it.
+          - The friend's, to the speaker | te-kureru | 弟は says the brother got it.
       - ja: 子どもたちには、自分の好きなことを見つけてもらいたい。
         hl: 見つけてもらいたい
         en: I'd like my children to find something they love.
@@ -515,7 +515,7 @@ points:
         q: Who does the speaker want to do the finding?
         ok: The children
         no:
-          - The speaker, for the children | te-ageru | That would be 見つけてあげたい; the speaker would do the finding.
+          - The speaker, for the children | te-ageru | That would be 見つけてあげたい.
           - The speaker, for themselves | tai | That would be plain 見つけたい.
       - ja: 部長に書類をチェックしてもらってから出してください。
         hl: チェックしてもらって
@@ -525,7 +525,7 @@ points:
         ok: The manager
         no:
           - The listener, for the manager | te-ageru | That would be 部長の書類をチェックしてあげて.
-          - The listener, as the manager said | trap | That would be 部長に言われて; もらう means the manager does the checking.
+          - 'The listener, as the manager said | trap | もらう: the manager does the checking.'
       - ja: 何度言っても、大家さんにエアコンを直してもらえない。
         hl: 直してもらえない
         en: However many times I ask, I can't get the landlord to fix the air conditioning.
@@ -534,7 +534,7 @@ points:
         ok: The landlord won't fix it
         no:
           - The speaker won't fix it for the landlord | te-ageru | That would be 直してあげない.
-          - It can't be fixed at all | trap | That would be 直せない; もらえない means the landlord won't do it.
+          - It can't be fixed at all | trap | That would be 直せない.
       - ja: 雨が急に降ってきて、知らない人に駅まで傘に入れてもらった。
         hl: 入れてもらった
         en: It suddenly started raining, and a stranger let me share their umbrella to the station.
@@ -542,7 +542,7 @@ points:
         q: Who shared an umbrella with whom?
         ok: The stranger, with the speaker
         no:
-          - The speaker, with the stranger | te-ageru | That would be 知らない人を傘に入れてあげた; に marks who did the favour.
+          - The speaker, with the stranger | te-ageru | That would be 傘に入れてあげた.
           - Neither; the stranger lent the speaker one | trap | 傘に入れる is sharing your umbrella.
     build:
       - cue: I had a friend look over my essay.

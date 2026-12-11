@@ -47,7 +47,7 @@ points:
         ok: One they half recall for tomorrow
         no:
           - One that was held earlier on | trap | The た isn't past; っけ checks a memory.
-          - One they've heard rumours of | sou-da-hear | That would be あるらしい or あるそうだ; っけ checks their own memory.
+          - One they've heard rumours of | sou-da-hear | っけ checks their own memory.
       - ja: 妻「今日、残業だって言ってたっけ？」夫「うん、今日は残業になると思う」
         hl: 言ってたっけ
         en: 'Wife: "Did you say you''re working late today?" Husband: "Yes, I think I''ll have to."'
@@ -65,7 +65,7 @@ points:
         ok: They knew once but have forgotten
         no:
           - They've never been told what it is | trap | っけ checks something you once knew.
-          - They've heard he plays both of them | sou-da-hear | That would be 弾けるそうだ; っけ is the speaker's own memory.
+          - They've heard he plays both of them | sou-da-hear | っけ is the speaker's own memory.
       - ja: 上司「次の出張は大阪だったっけ」部下「はい、火曜日に大阪出張です」
         hl: 大阪だったっけ
         en: 'Boss: "Your next business trip is Osaka, isn''t it?" Staff: "Yes, I''m going to Osaka on Tuesday."'
@@ -73,13 +73,13 @@ points:
         q: What is the boss doing?
         ok: Checking what he half remembers
         no:
-          - Recalling an old trip to Osaka | trap | The た here isn't past; the trip is still to come.
+          - Recalling an old trip to Osaka | trap | The た isn't past; the trip is ahead.
           - Passing on news of the trip | sou-da-hear | That would be 大阪だそうだ.
       - ja: 「デザート、食べないんですか。甘いもの、苦手でしたっけ」「そうじゃないんですけど、最近ダイエットしているんです」
         hl: 苦手でしたっけ
         en: '"Aren''t you having dessert? You don''t like sweet things, do you?" "It''s not that. I''m on a diet at the moment."'
         src: ninjal
-        q: What does the first speaker think about the listener?
+        q: What does the first speaker think of the listener?
         ok: They seem to recall a dislike of sweets
         no:
           - They used to dislike sweets but not now | trap | でした isn't past here; っけ just checks a memory.
@@ -109,16 +109,16 @@ points:
         q: What is the speaker's problem with the sauce?
         ok: They can't remember if it's hot
         no:
-          - They've heard it's hot and want to check | sou-da-hear | That would be 辛いそうだ; っけ is their own fading memory.
-          - They think it might be hot this time | kamoshirenai | That would be 辛いかもしれない; っけ checks something they once knew.
+          - They've heard it's hot and want to check | sou-da-hear | っけ is their own fading memory.
+          - They think it might be hot this time | kamoshirenai | っけ checks something they once knew.
       - ja: 「来月の忘年会、どのお店にします？ 去年と同じお店にします？」「うーん、あの店、よかったですっけ。値段の割に料理が少なかったですし、料理がくるのも遅かったですし……。今年は違うところにしませんか？」
         hl: よかったですっけ
         en: '"Which restaurant shall we book for next month''s year-end party? The same as last year?" "Hmm, was that place actually any good? There wasn''t much food for the price, and it was slow to come... Shall we try somewhere else this year?"'
         src: ninjal
-        q: What is the second speaker's view of last year's restaurant?
+        q: What is the second speaker's view of last year's place?
         ok: They doubt it was any good
         no:
-          - They're sure it was good | trap | っけ makes it a doubtful "was it, though?", not a statement.
+          - They're sure it was good | trap | っけ makes it a doubtful "was it, though?".
           - They've heard it was good | sou-da-hear | That would be よかったそうです; っけ checks their own memory.
       - ja: 「鈴木先生のレポートってメールで送ってもよかったっけ？」「うん、先生いいって言ってたよ」
         hl: 送ってもよかったっけ
@@ -128,7 +128,7 @@ points:
         ok: Checking what they were told
         no:
           - Asking the friend for permission | te-mo-ii | That would be 送ってもいい？.
-          - Asking if emailing it went well | trap | The た isn't past here; nothing has been sent yet.
+          - Asking if emailing it went well | trap | The た isn't past; nothing is sent yet.
       - ja: 上司「太田さん、英語得意だっけ？ 海外支社から視察のとき、通訳頼めるかな」太田「留学はしていましたけど、ビジネスレベルの英語は自信がないんです」
         hl: 得意だっけ
         en: 'Boss: "Ota, you''re good at English, aren''t you? Could I ask you to interpret when people from the overseas branch visit?" Ota: "I did study abroad, but I''m not confident with business English."'
@@ -146,7 +146,7 @@ points:
         ok: They knew the reading but it's slipped
         no:
           - They've never seen this word before | trap | っけ checks something you once knew.
-          - They're asking which reading is better | hou-ga-ii | That would be どっちのほうがいい; they're trying to recall the right one.
+          - They're asking which reading is better | hou-ga-ii | They're trying to recall the right one.
       - ja: 就職したばかりのときは、よく先輩に怒られたっけ。そんな私が今は指導係かあ。
         hl: 怒られたっけ
         en: When I'd just started work, I was always getting told off by my seniors. And now I'm the one training people.
@@ -154,7 +154,7 @@ points:
         q: Is the speaker unsure about being told off?
         ok: No, they're fondly looking back
         no:
-          - Yes, they can't quite remember it | trap | Here たっけ is fond remembering, not a question; they're sure.
+          - Yes, they can't quite remember it | trap | たっけ here is fond remembering.
           - Yes, they only know it from others | sou-da-hear | That would be 怒られたそうだ; it's their own memory.
       - ja: 子どものころは雷がこわかったっけ。
         hl: こわかったっけ
@@ -250,7 +250,7 @@ points:
         q: How do the two sentences fit together?
         ok: The second says why they were happy
         no:
-          - They're two separate bits of news | trap | のです ties the second sentence to the first as its reason.
+          - They're two separate bits of news | trap | のです makes the second the reason.
           - The second is something they've heard | sou-da-hear | That would be 褒めてくれたそうです.
       - ja: 「あのー、1時間以上前に注文したピザがまだ届いていないのですが……」
         hl: 届いていないのですが
@@ -259,7 +259,7 @@ points:
         q: What is the caller doing?
         ok: Leading up to asking for help
         no:
-          - Just stating a fact about the order | trap | のですが sets up a request; they want the shop to act.
+          - Just stating a fact about the order | trap | のですが sets up a request.
           - Guessing the pizza might be lost | kamoshirenai | That would be 届かないかもしれない; they're explaining a problem.
       - ja: 「11月に20人ぐらいの団体旅行を計画しているのですが、見積もりをお願いできますか」
         hl: 計画しているのですが
@@ -269,7 +269,7 @@ points:
         ok: Setting the scene for the request
         no:
           - 'Contrasting the trip with the request | trap | が isn''t "but": のですが sets up a request.'
-          - Saying the trip may not happen | kamoshirenai | That would be するかもしれない; のです presents the plan as a fact.
+          - Saying the trip may not happen | kamoshirenai | のです presents the plan as fact.
       - ja: あいつは考え方が甘いのだ。世の中いつも自分の思い通りになると思っている。
         hl: 甘いのだ
         en: The thing is, he's naive. He thinks the world always goes his way.
@@ -287,7 +287,7 @@ points:
         ok: Gives the reason for the drinking
         no:
           - Adds a separate memory of that time | trap | のだ ties it to the drinking as its cause.
-          - Guesses at a reason, unsure | deshou | That would be 寂しかったのだろう; のだ on its own states it.
+          - Guesses at a reason, unsure | deshou | That would be 寂しかったのだろう.
       - ja: 私は大学の中でも大きなテニスサークルに入った。たくさん友達がほしかったのだ。
         hl: ほしかったのだ
         en: I joined one of the biggest tennis clubs at university. I wanted to make lots of friends, you see.
@@ -296,7 +296,7 @@ points:
         ok: The speaker's reason for joining
         no:
           - A wish they still have today | trap | The た is past; のだ gives the reason.
-          - Someone else's idea of why they joined | sou-da-hear | That would be ほしかったそうだ; this is the speaker's own reason.
+          - Someone else's idea of why they joined | sou-da-hear | This is the speaker's own reason.
       - ja: 駅の近くでいいマンションを見つけたが、結局、買わなかった。ペットが飼えるマンションではなかったのだ。
         hl: ではなかったのだ
         en: I found a nice flat near the station, but in the end I didn't buy it. It didn't allow pets.
@@ -305,7 +305,7 @@ points:
         ok: It's why the flat wasn't bought
         no:
           - It's a minor point beside the main story | trap | のだ makes it the explanation, not an aside.
-          - It's a guess the speaker can't confirm | deshou | That would be なかったのだろう; のだ on its own is sure.
+          - It's a guess the speaker can't confirm | deshou | That would be なかったのだろう.
           - It's what the estate agent claimed | sou-da-hear | That would be なかったそうだ.
       - ja: 「その大きい荷物、どうしたの？」「実家から野菜が届いたんだ」
         hl: どうしたの
@@ -324,7 +324,7 @@ points:
         ok: Asking about something they've noticed
         no:
           - Suggesting the two go out together | trap | That would be どこか行かない？.
-          - Half remembering they had plans | kke | That would be どこか行くんだっけ; の reacts to what they see now.
+          - Half remembering they had plans | kke | の reacts to what they see now.
       - ja: 「明日、休みなの？」「うん、創立記念日なんだ」
         hl: 休みなの
         en: '"You''ve got tomorrow off?" "Yeah, it''s Founder''s Day."'
@@ -333,7 +333,7 @@ points:
         ok: They've just heard or noticed something
         no:
           - They half remember being told so | kke | That would be 休みだっけ; の reacts to something new.
-          - They want to take the day off too | tai | That would be 休みたい; they're asking about the other's day.
+          - They want to take the day off too | tai | That would be 休みたい.
       - ja: どうも着心地が悪いと思った。服が後ろ前逆だったのだ。
         hl: 逆だったのだ
         en: I thought it felt uncomfortable. I had my clothes on back to front!
@@ -360,7 +360,7 @@ points:
         ok: No, they've only just found out
         no:
           - Yes, they'd been expecting it | hazu | That would be 降っていたはずだ; のだ is a fresh discovery.
-          - Yes, they'd heard it on the news | sou-da-hear | That would be 降っていたそうだ; のだ is what they see for themselves.
+          - Yes, they'd heard it on the news | sou-da-hear | のだ is what they see themselves.
       - ja: そうか、このやり方では効率がよくないのだ。どうして今まで気がつかなかったかな。
         hl: よくないのだ
         en: I see, this way of doing it isn't efficient. Why didn't I notice before?
@@ -407,7 +407,7 @@ points:
         no:
           - A wish they aren't sure of | tai | That would be 医者になりたい; んだ states a resolve.
           - A guess about how life will go | deshou | That would be なるだろう; んだ is determination.
-          - The reason they're studying so hard | trap | No situation is being explained; said firmly, んだ declares a resolve.
+          - The reason they're studying so hard | trap | Said firmly, んだ declares a resolve.
     build:
       - cue: (Explaining why you're late, politely) Sorry, the train was delayed.
         before: すみません、電車が

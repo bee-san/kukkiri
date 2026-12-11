@@ -40,7 +40,7 @@ points:
         ok: They don't feel like eating
         no:
           - They aren't supposed to eat | te-wa-ikenai | That would be 食べちゃいけないから; たくない is not wanting to.
-          - They can't manage to eat | trap | That would be 食べられないから; たくない is about what they want.
+          - They can't manage to eat | trap | That would be 食べられないから.
       - ja: 「本当のことを言うと、彼女とは別れたくなかったんですが……」
         hl: 別れたくなかった
         en: '"To tell the truth, I didn''t want to break up with her, but..."'
@@ -57,16 +57,16 @@ points:
         q: What is the situation?
         ok: The daughter is keen to learn
         no:
-          - The parent wants the daughter to learn | trap | That would be 習わせたい. たがる is the daughter's own wish.
+          - The parent wants the daughter to learn | trap | That would be 習わせたい.
           - The daughter already goes to ballet classes | te-iru | ている belongs to たがっている; she hasn't started.
       - ja: 「カナダに留学されるんですか」「いえ、留学はしたいですが、時間もお金もないので無理だと思います」
         hl: 留学はしたい
         en: '"Are you going to study in Canada?" "No. I''d like to study abroad, but I don''t have the time or the money, so I don''t think I can."'
         src: ninjal
-        q: What does the second speaker say about studying abroad?
+        q: What about studying abroad?
         ok: They'd love to, but can't
         no:
-          - They're meant to, but can't | nakereba-naranai | That would be 留学しなければならないんですが; たい is a wish, not a duty.
+          - They're meant to, but can't | nakereba-naranai | That would be 留学しなければならない; たい is a wish.
           - They're allowed to, but can't | te-mo-ii | That would be 留学してもいいんですが.
       - ja: 田中さんは、子どもの頃、美容師になりたかったそうだ。
         hl: なりたかった
@@ -81,7 +81,7 @@ points:
         hl: 話したがらない
         en: My husband doesn't like talking about work, so I make a point of not asking.
         src: ninjal
-        q: Why doesn't the speaker ask about her husband's work?
+        q: Why doesn't the speaker ask about her husband's job?
         ok: He's reluctant to talk about it
         no:
           - He's forbidden to talk about it | te-wa-ikenai | That would be 話してはいけない.
@@ -103,7 +103,7 @@ points:
         ok: She doesn't want sweet things
         no:
           - She isn't allowed sweet things | te-wa-ikenai | That would be 食べちゃいけないって.
-          - She never eats sweet things | trap | That would be 食べないって; たくない is about wanting, not a habit.
+          - She never eats sweet things | trap | That would be 食べないって.
       - ja: 「夏休みはどうするんですか」「家族が北海道に行きたがっているんで、行ってくるよ。佐藤さんはどうするの？」
         hl: 行きたがっている
         en: '"What are you doing over the summer holidays?" "My family are keen to go to Hokkaido, so I''m off there. What about you, Sato?"'
@@ -111,7 +111,7 @@ points:
         q: Why is the speaker going to Hokkaido?
         ok: His family are keen to go
         no:
-          - His family are already there | te-iru | That would be 行っているんで; here ている is part of たがっている.
+          - His family are already there | te-iru | ている belongs to たがっている here.
           - He's keen to go himself | trap | たがる is someone else's wish; here the family's.
       - ja: このアルバイト、全然大変じゃないのに、どうしてみんなやりたがらないのかな。
         hl: やりたがらない
@@ -139,7 +139,7 @@ points:
         ok: What the other fancies
         no:
           - What the other is supposed to eat | nakereba-naranai | That would be 何食べなきゃいけない？
-          - What the other has had to eat | trap | That would be 何食べた？; たい is a wish, not past.
+          - What the other has had to eat | trap | That would be 何食べた？.
       - ja: 先生「卒業後はどうするつもりですか」学生「国へ帰って就職したいと思っています」
         hl: 就職したい
         en: 'Teacher: "What are you planning to do after you graduate?" Student: "I''m hoping to go home and find a job."'
@@ -156,7 +156,7 @@ points:
         q: What has never happened in those five years?
         ok: Longing to go home
         no:
-          - Going back home | trap | That would be 帰ったことはない; the speaker has never even wanted to.
+          - Going back home | trap | They have never even wanted to.
           - Having to go home | nakereba-naranai | That would be 帰らなければならなかったことはない.
     build:
       - cue: I'd like to go to Kyoto. (polite)
@@ -236,12 +236,12 @@ points:
         no:
           - They'd like to get going | tai | That would be 帰りたい, a wish, not a need.
           - They're free to get going | te-mo-ii | That would be 帰ってもいい.
-          - If they don't go, then... (left unsaid) | trap | なきゃ alone is short for なきゃならない; nothing is left out.
+          - If they don't go, then... (left unsaid) | trap | なきゃ alone is a full "must".
       - ja: 年上の人に話すときは、言葉遣いが丁寧でなければならない。
         hl: 丁寧でなければならない
         en: When you talk to someone older, your language has to be polite.
         src: ninjal
-        q: What does the sentence say about polite language with older people?
+        q: What about polite language with older people?
         ok: It's a must
         no:
           - It's optional | te-mo-ii | That would be 丁寧でもいい; なければならない leaves no choice.
@@ -253,7 +253,7 @@ points:
         q: What does the speaker realise?
         ok: They need to reply soon
         no:
-          - They'd like to reply soon | tai | That would be 出したい, a wish; なきゃ is a need.
+          - They'd like to reply soon | tai | That would be 出したい, a wish.
           - If they don't reply soon... (left unsaid) | trap | なきゃ alone means "must"; it isn't an unfinished "if".
       - ja: 「なぜ勉強しなければならないの」と子どもに聞かれたら、あなたはどう答えますか。
         hl: 勉強しなければならない
@@ -281,7 +281,7 @@ points:
         ok: The sugar should have gone in first
         no:
           - The sugar mustn't go in first | te-wa-ikenai | That would be 入れてはいけなかった.
-          - It's fine to add the sugar first | te-mo-ii | That would be 入れてもいい; this was a must, now missed.
+          - It's fine to add the sugar first | te-mo-ii | That would be 入れてもいい.
       - ja: パスポートの受け取りは本人でなければならない。
         hl: 本人でなければならない
         en: You must collect your passport in person.
@@ -304,7 +304,7 @@ points:
         hl: 黒でなければなりません
         en: The tie you wear to a funeral has to be black.
         src: ninjal
-        q: What does it say about a black tie at a funeral?
+        q: What about a black tie at a funeral?
         ok: Nothing else will do
         no:
           - It's the better choice | hou-ga-ii | That would be 黒のほうがいいです.
@@ -322,11 +322,11 @@ points:
         hl: 通らなきゃ
         en: '"Careful! You''ll hit someone. Bikes have to go on the left of the road, not on the pavement."'
         src: ninjal
-        q: What is the speaker telling the cyclist about the road?
+        q: What is the speaker telling the cyclist?
         ok: Bikes must use it
         no:
           - Bikes may use it | te-mo-ii | That would be 通ってもいい.
-          - Bikes are safer on it | hou-ga-ii | That would be 通ったほうがいい; なきゃ states a rule, not advice.
+          - Bikes are safer on it | hou-ga-ii | That would be 通ったほうがいい, advice.
       - ja: 住まいは職場から近くなきゃ。遠かったら通勤の時間がもったいない。
         hl: 近くなきゃ
         en: Where I live has to be near work. If it's far, the commute is a waste of time.
@@ -340,7 +340,7 @@ points:
         hl: 飲まないといけません
         en: 'Doctor: "You must take your medicine every time, without fail."'
         src: ninjal
-        q: What does the doctor say about taking the medicine every time?
+        q: What does the doctor say about taking it every time?
         ok: It's a must
         no:
           - It's advisable | hou-ga-ii | That would be 飲んだほうがいいですよ.
@@ -524,7 +524,7 @@ points:
         hl: 持ち帰ってもかまいません
         en: You may take the question paper home after the exam.
         src: ninjal
-        q: What is the rule about the question paper after the exam?
+        q: What is the rule about the question paper?
         ok: Taking it home is allowed
         no:
           - Taking it home is required | nakereba-naranai | That would be 持ち帰らなければなりません.
@@ -542,7 +542,7 @@ points:
         hl: 食べていい
         en: '"Oh, aren''t you eating any more?" "No, I''m not very hungry. If you want, you can have mine too."'
         src: ninjal
-        q: What does the second speaker say about their share?
+        q: What about the second speaker's share?
         ok: The other can have it
         no:
           - The other has to finish it | nakereba-naranai | That would be 食べなきゃ.
@@ -716,7 +716,7 @@ points:
         hl: 重くてはならない
         en: There's a rule that hand luggage taken on board mustn't weigh 10 kilos or more.
         src: ninjal
-        q: What does the rule say about hand luggage of 10 kilos or more?
+        q: What is the rule for bags of 10 kilos or more?
         ok: It's not allowed
         no:
           - It's required | nakereba-naranai | That would be 重くなければならない.
@@ -729,7 +729,7 @@ points:
         ok: Heroes must never be cowards
         no:
           - Heroes must always be cowards | nakereba-naranai | That would be 臆病でなければならない.
-          - Heroes are allowed to be cowards | te-mo-ii | That is the writer's own view (いてもいい), not the one questioned.
+          - Heroes are allowed to be cowards | te-mo-ii | That is the writer's own view, not the one questioned.
       - ja: 戦時下では、人々は贅沢をしてはなりませんでした。
         hl: してはなりませんでした
         en: In wartime, people were not allowed any luxuries.
@@ -924,7 +924,7 @@ points:
         q: What does the speaker say about taking flowers?
         ok: Better not to
         no:
-          - His hospital bans them | te-wa-ikenai | That would be 持ち込んではいけない; the speaker only says some places do.
+          - His hospital bans them | te-wa-ikenai | The speaker only says some places do.
           - The plan to take them was dropped | trap | The た in ほうがいい is not past.
       - ja: 「旅行カバン、ある？ あまり大型じゃない方がいいんだけど」
         hl: 大型じゃない方がいい
@@ -939,7 +939,7 @@ points:
         hl: やめたほうがいい
         en: '"The weather''s not great today, so we''d better skip playing in the river, hadn''t we?"'
         src: ninjal
-        q: What does the speaker think about playing in the river?
+        q: What does the speaker think of playing in the river?
         ok: Best to give it a miss
         no:
           - It's been called off | trap | The た in ほうがいい is not past.
@@ -1022,7 +1022,7 @@ points:
         q: How does the speaker feel about the haircut?
         ok: It's shorter than she asked for
         no:
-          - It's as short as she wanted | hou-ga-ii | That would be 短くしたほうがいいって; she asked for it not short.
+          - It's as short as she wanted | hou-ga-ii | She asked for it not short.
           - She went without a short cut | trap | ないでって言った is a request she made, not "without".
       - ja: 先輩「ちょっと寒気がする」後輩「大丈夫ですか。風邪、ひかないでくださいね」
         hl: ひかないでください
@@ -1040,7 +1040,7 @@ points:
         q: How does the speaker get up to the office?
         ok: On foot, not by lift
         no:
-          - By lift, then on foot | trap | That would be 使って. ないで here means without using it.
+          - By lift, then on foot | trap | ないで means without using it.
           - On foot, as the lift is off-limits | te-wa-ikenai | That would be 使ってはいけない; here it is their choice.
       - ja: この頃は疲れている。ご飯も食べないで寝てしまうこともある。
         hl: 食べないで
@@ -1050,7 +1050,7 @@ points:
         ok: They go to bed without eating
         no:
           - They doze off while eating | nagara | That would be 食べながら.
-          - They're told not to eat before bed | trap | Here ないで joins on to 寝る; without eating, they sleep.
+          - 'They''re told not to eat before bed | trap | ないで joins 寝る: they sleep without eating.'
       - ja: 「本棚がうまく組み立てられないよ」「説明書の通りの順番にしたらいいのに。何も見ないで作ろうとするから･･･」
         hl: 見ないで
         en: '"I can''t get this bookcase together." "You should just follow the steps in the instructions. You''re trying to build it without looking at anything..."'
@@ -1085,7 +1085,7 @@ points:
         q: What is the instruction about the medicine?
         ok: Remember it after meals
         no:
-          - Don't take it after meals | trap | ないで goes with 忘れる; you're asked not to forget it.
+          - 'Don''t take it after meals | trap | ないで goes with 忘れる: don''t forget it.'
           - Forgetting it is no problem | te-mo-ii | That would be 忘れてもいいです.
       - ja: 「お約束の時間に遅れてしまって、大変申し訳ありませんでした」「いえいえ、お気になさらないでください」
         hl: お気になさらないでください
@@ -1103,7 +1103,7 @@ points:
         q: What happened to the jam jar?
         ok: It became a vase, not rubbish
         no:
-          - Someone was asked not to bin it | trap | Here ないで joins on to 花びんにした; instead of throwing it away.
+          - Someone was asked not to bin it | trap | ないで here is "instead of throwing it away".
           - It got binned by mistake | te-shimau | That would be 捨ててしまった.
       - ja: 朝まで寝ないでずっとゲームをやっていた。
         hl: 寝ないで
@@ -1130,7 +1130,7 @@ points:
         q: What will the guest do today?
         ok: Rest here instead of going out
         no:
-          - Go out, then rest here | trap | That would be 出かけて; ないで means instead of going out.
+          - Go out, then rest here | trap | ないで means instead of going out.
           - Rest here, as going out is not allowed | te-wa-ikenai | That would be 出かけてはいけない; it's the guest's own choice.
       - ja: 佐藤氏は、誰も真剣に聞いていないことに気づかないで、話し続けた。
         hl: 気づかないで
