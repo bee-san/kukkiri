@@ -137,7 +137,7 @@ sets:
       - before: 健康のために、毎日歩く
         ok: ようにしている | you-ni-suru | An effort, for health.
         no:
-          - ようになっている | you-ni-naru | A change, but 健康のために shows you're doing it on purpose.
+          - ようになっている | you-ni-naru | A change that came about, but "make a point of" is your own ongoing effort.
         after: 。
         en: For my health, I make a point of walking every day.
       - before: 日本に来て一年で、日本語が少し話せる
@@ -526,7 +526,7 @@ sets:
       - before: 部屋の電気が消えている。田中さんはもう
         ok: 帰ったらしい | rashii | A conclusion from the dark room.
         no:
-          - 帰りそうだ | sou-da-look | "About to leave", but もう says it's happened.
+          - 帰りそうだ | sou-da-look | "About to leave", but the lights are already off, so he's gone.
           - 帰ったそうだ | sou-da-hear | Nobody told you.
         after: 。
         en: The lights in the room are off. It seems Tanaka has already gone home.
