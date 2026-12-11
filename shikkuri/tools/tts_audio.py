@@ -8,7 +8,7 @@ Kukkiri folder's `.env`. Then build with `python build.py build --audio data/aud
 
 Needs `elevenlabs` and `python-dotenv`.
 
-    python tools/tts_audio.py [--media-dir data/audio] [--dry-run] [--limit N] [--jobs 4]
+    python tools/tts_audio.py [--media-dir data/audio] [--dry-run] [--limit N] [--jobs 3]
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ def main() -> None:
     ap.add_argument("--personal", action="store_true", help="Also record sentences from local/")
     ap.add_argument("--dry-run", action="store_true", help="Only count what would be made")
     ap.add_argument("--limit", type=int, default=0, help="Make at most this many (a test run)")
-    ap.add_argument("--jobs", type=int, default=4, help="Recordings made at once")
+    ap.add_argument("--jobs", type=int, default=3, help="Recordings made at once (ElevenLabs plans cap this; 3 on most)")
     args = ap.parse_args()
 
     dirs = [CONTENT_DIR, LOCAL_CONTENT_DIR] if args.personal else [CONTENT_DIR]
@@ -55,7 +55,10 @@ def main() -> None:
     from dotenv import load_dotenv
 
     load_dotenv(ROOT.parent / ".env")
+    import time
+
     from elevenlabs import ElevenLabs
+    from elevenlabs.core.api_error import ApiError
 
     client = ElevenLabs()
     args.media_dir.mkdir(parents=True, exist_ok=True)
@@ -63,12 +66,20 @@ def main() -> None:
 
     def record(job):
         path, spoken = job
-        audio = client.text_to_speech.convert(
-            text=spoken, voice_id=args.voice, model_id=MODEL, language_code="ja", output_format="mp3_44100_64",
-        )
+        for attempt in range(6):
+            try:
+                audio = b"".join(client.text_to_speech.convert(
+                    text=spoken, voice_id=args.voice, model_id=MODEL, language_code="ja", output_format="mp3_44100_64",
+                ))
+                break
+            except ApiError as err:
+                # A plan caps how many recordings run at once: wait and try again.
+                if err.status_code != 429 or attempt == 5:
+                    raise
+                time.sleep(2 ** attempt)
         # Renamed once it's whole, so a recording that was cut off is made again next time.
         part = path.with_suffix(".part")
-        part.write_bytes(b"".join(audio))
+        part.write_bytes(audio)
         part.rename(path)
         return f"made {path.name}  {spoken}"
 
