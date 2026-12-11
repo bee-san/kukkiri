@@ -764,9 +764,10 @@ points:
       - cue: My father goes to the office even on Sundays. (polite)
         before: 父は日曜日
         answers: [でも]
-        also: [でさえ, まで]
+        also: [でさえ]
         close:
           - も | Just "on Sundays too".
+          - まで | Reads as "until Sunday"; でも is the clear "even".
         after: 、会社に行きます。
         why: 'Noun ＋ でも: "even".'
       - cue: No matter how tired I am, I always have a bath. (casual)
