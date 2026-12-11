@@ -638,7 +638,7 @@ points:
         ok: A change over time
         no:
           - A deliberate plan to bring it about | you-ni-suru | That would be 占めるようにした.
-          - An outcome somebody officially decided | koto-ni-naru | That would be 占めることになった.
+          - A change still to come | trap | That would be 占めるようになるだろう; なった says it has already happened.
       - ja: 小説を読めば、人の気持ちがもっとよくわかるようになるかもしれない。
         hl: わかるようになる
         en: If you read novels, you might come to understand people's feelings better.
@@ -656,7 +656,7 @@ points:
         ok: Machines gradually taking over the work
         no:
           - People deliberately setting machines up to do it | you-ni-suru | That would be するようにする, a deliberate effort.
-          - An official decision to hand work to robots | koto-ni-naru | That would be することになる.
+          - An official decision to hand work to robots | trap | That would be ロボットやAIに任せることに決まった, a decision someone made.
       - ja: 子どもが生まれてから、夜はあまり出かけなくなった。
         hl: 出かけなくなった
         en: Since the baby was born, I don't go out much at night any more.
