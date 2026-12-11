@@ -177,6 +177,7 @@ points:
           - '降るだろう | Probably: surer.'
           - '降りそうだ | Looks like it: from what you can see now.'
           - '降りそう | Looks like it: from what you can see now.'
+          - '降りそうです | Looks like it: from what you can see now.'
         after: 。
         why: 'Rain is only possible, so かもしれない (maybe).'
       - cue: (to a friend) Sorry, I might be a bit late tonight.

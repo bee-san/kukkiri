@@ -204,7 +204,7 @@ points:
       - cue: I went to the shop and found it shut.
         before: お店に
         answers: [行ったら]
-        also: [行くと, 行ってみたら, 行ってみると, 行ったところ]
+        also: [行くと, 行ってみたら, 行ってみると, 行ったところ, 行ったとき, 行った時]
         after: 、閉まっていた。
         why: 'たら ＋ past: what you found.'
 
@@ -567,13 +567,13 @@ points:
       - cue: If it's sushi you want, the shop in front of the station is good.
         before: お寿司
         answers: [なら]
-        also: [だったら, ならば, でしたら, が食べたいなら, が食べたいんなら, が食べたいのなら, が食べたいんだったら]
+        also: [だったら, ならば, でしたら, が食べたいなら, が食べたいんなら, が食べたいのなら, が食べたいんだったら, を食べたいなら, を食べるなら]
         after: 、駅前のあの店がいいですよ。
         why: Noun ＋ なら comments on the topic.
       - cue: If you're that tired, you'd better go to bed early.
         before: そんなに
         answers: [疲れているなら]
-        also: [疲れてるなら, 疲れているんなら, 疲れてるんなら, 疲れているんだったら, 疲れてるんだったら, 疲れているのなら]
+        also: [疲れてるなら, 疲れているんなら, 疲れてるんなら, 疲れているんだったら, 疲れてるんだったら, 疲れているのなら, 疲れたなら, 疲れたんなら]
         close:
           - 疲れたら | "If you get tired" later; なら reacts to how you are now.
         after: 、早く寝たほうがいいよ。
@@ -1000,7 +1000,7 @@ points:
       - cue: (To a friend who missed the party) It was great fun. You should have come!
         before: すごく楽しかったよ。君も
         answers: [来ればよかったのに]
-        also: [来たらよかったのに, 来れば良かったのに, 来たら良かったのに, 来てくれたらよかったのに, 来てくれればよかったのに]
+        also: [来たらよかったのに, 来れば良かったのに, 来たら良かったのに, 来てくれたらよかったのに, 来てくれればよかったのに, 来てくれたら良かったのに, 来てくれれば良かったのに]
         close:
           - '来ればいいのに | "I wish you''d come": about now, not the party.'
           - 来ればよかった | Fine, but のに adds the "shame you didn't".

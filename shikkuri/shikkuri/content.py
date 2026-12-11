@@ -8,6 +8,7 @@ See docs/AUTHORING.md for the format.
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -183,6 +184,16 @@ _Loader.yaml_implicit_resolvers = {
 _Loader.add_implicit_resolver(
     "tag:yaml.org,2002:bool", re.compile(r"^(?:true|True|TRUE|false|False|FALSE)$"), list("tTfF")
 )
+
+
+_GRADE_DROP = re.compile(r"[\s、。，．,.！？!?「」『』（）()・〜～-]")
+
+
+def grade_key(form: str) -> str:
+    """What the card's grader compares (SK.normalize in core.js): NFKC, katakana as hiragana, no punctuation."""
+    s = unicodedata.normalize("NFKC", form)
+    s = "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in s)
+    return _GRADE_DROP.sub("", s)
 
 
 def _option(raw, where: str) -> Option:
@@ -452,12 +463,12 @@ def validate(content: Content, corpus, readings: dict, *, public: bool) -> tuple
             if b.cue in cues:
                 errors.append(f"{bw}: the same cue is used twice")
             cues.add(b.cue)
-            forms = b.answers + b.also
-            if len(set(forms)) != len(forms):
-                errors.append(f"{bw}: a form is listed twice in answers/also")
-            for x in b.close:
-                if x.text in forms:
-                    errors.append(f"{bw}: `{x.text}` cannot be both right and `close`")
+            seen: dict[str, str] = {}
+            for f in b.answers + b.also + [x.text for x in b.close]:
+                key = grade_key(f)
+                if key in seen:
+                    errors.append(f"{bw}: `{f}` grades the same as `{seen[key]}`; list it once")
+                seen.setdefault(key, f)
             if b.sentence not in readings:
                 errors.append(f"{bw}: no furigana for this sentence; run `make readings`")
 

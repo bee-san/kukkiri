@@ -596,7 +596,7 @@ points:
       - cue: May I open the window?
         before: 窓を
         answers: [開けてもいいですか]
-        also: [開けてもいい, 開けてもいい？, 開けてもよろしいですか, 開けていいですか, 開けてもかまいませんか, 開けても構いませんか, 開けていい？, 開けてもよろしいでしょうか, 開けてもいいでしょうか, 開けても大丈夫ですか, 開けても大丈夫]
+        also: [開けてもいい, 開けてもよろしいですか, 開けていいですか, 開けてもかまいませんか, 開けても構いませんか, 開けていい？, 開けてもよろしいでしょうか, 開けてもいいでしょうか, 開けても大丈夫ですか, 開けても大丈夫]
         close:
           - 開けましょうか | Offers to open it; doesn't ask permission.
         after: 。
@@ -610,13 +610,13 @@ points:
       - cue: It's fine if it's a bit old; I just want a cheap car.
         before: 少し
         answers: [古くてもいい]
-        also: [古くていい, 古くてもかまわない, 古くても構わない, 古くてもよい, 古くても大丈夫]
+        also: [古くていい, 古くてもかまわない, 古くても構わない, 古くてもよい, 古くても大丈夫だ]
         after: から、安い車が欲しい。
         why: '古い → 古くてもいい: accepts something less than ideal.'
       - cue: (to a friend) You can use my bike if you like.
         before: よかったら、僕の自転車、
         answers: [使ってもいい]
-        also: [使っていい, 使ってもかまわない, 使っても構わない, 使っても大丈夫, 乗ってもいい, 乗っていい, 乗っても大丈夫, 乗ってもかまわない, 乗っても構わない]
+        also: [使っていい, 使ってもかまわない, 使っても構わない, 使っても大丈夫, 乗ってもいい, 乗っていい, 乗っても大丈夫, 乗ってもかまわない, 乗っても構わない, 使っても大丈夫だ, 乗っても大丈夫だ]
         close:
           - 使ってもいいです | Right grammar, but the cue asks for casual.
         after: よ。
@@ -627,7 +627,6 @@ points:
         also: [入っていいですか, 入ってもよろしいですか, 入ってもよろしいでしょうか, 入ってもいいでしょうか, 入ってもかまいませんか, 入っても構いませんか, 入っても大丈夫ですか, 入っても大丈夫でしょうか]
         close:
           - 入ったほうがいいですか | Asks for advice, not permission.
-          - 入ってもいい？ | Too casual for a doctor.
           - 入ってもいい | Too casual for a doctor.
           - 入っていい？ | Too casual for a doctor.
         after: 。
@@ -801,7 +800,7 @@ points:
       - cue: (Mum to child) You mustn't eat that, it's dirty!
         before: それ、
         answers: [食べてはいけない]
-        also: [食べちゃいけない, 食べちゃだめ, 食べてはだめ, 食べたらだめ, 食べたらいけない, 食べてはいけません, 食べちゃいけません, 食べちゃだめです]
+        also: [食べちゃいけない, 食べちゃだめ, 食べてはだめ, 食べたらだめ, 食べたらいけない, 食べてはいけません, 食べちゃいけません, 食べちゃだめです, 食べちゃだめだ, 食べてはだめだ]
         close:
           - 食べないで | A request, not a ban.
         after: よ。汚いから。

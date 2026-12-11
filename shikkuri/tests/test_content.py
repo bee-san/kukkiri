@@ -88,8 +88,8 @@ def test_missing_reading_and_commercial_source_are_errors(tmp_path, tiny_corpus)
 def test_answer_cannot_also_be_also_or_close(tmp_path, tiny_corpus):
     c = write(tmp_path, point_yaml().replace("also: [けど, が]", "also: [のに, ても]"))
     errors, _ = validate(c, tiny_corpus, readings_for(c), public=True)
-    assert any("listed twice" in e for e in errors)
-    assert any("both right and `close`" in e for e in errors)
+    assert any("`のに` grades the same as `のに`" in e for e in errors)
+    assert any("`ても` grades the same as `ても`" in e for e in errors)
 
 
 def test_unknown_headword_and_hl(tmp_path, tiny_corpus):
@@ -185,3 +185,10 @@ def test_committed_content_is_valid():
     errors, _ = validate(content, load_corpus(real_corpus_path()), load_readings(CONTENT_DIR / "readings.json"), public=True)
     assert errors == []
     plan(content)
+
+
+def test_grade_key_matches_the_card_grader():
+    from shikkuri.content import grade_key
+    assert grade_key("知っていますか？") == grade_key("知っていますか")
+    assert grade_key("「タベル」、") == "たべる"
+    assert grade_key("コーヒー") == "こーひー"

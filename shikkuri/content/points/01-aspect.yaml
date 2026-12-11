@@ -207,11 +207,10 @@ points:
       - cue: Do you know Mr Tanaka's email address? (polite)
         before: 田中さんのメールアドレスを
         answers: [知っていますか]
-        also: [知ってますか, 知っていますか？, 'ご存じですか | Very polite: ご存じ is the respectful 知っている.', 'ご存知ですか | Very polite: ご存じ is the respectful 知っている.']
+        also: [知ってますか, 'ご存じですか | Very polite: ご存じ is the respectful 知っている.', 'ご存知ですか | Very polite: ご存じ is the respectful 知っている.']
         close:
           - 知ってる | Right grammar, but the cue asks for polite.
           - 知っている | Right grammar, but the cue asks for polite.
-          - 知ってる？ | Right grammar, but the cue asks for polite.
         after: 。
         why: Knowing is 知っている; plain 知る is coming to know. (The negative is 知らない.)
       - cue: It's been raining since this morning. (polite)
@@ -1059,7 +1058,7 @@ points:
       - cue: This cake is good. Try some! (casual)
         before: このケーキ、おいしいよ。
         answers: [食べてみて]
-        also: [食べてみてよ, 食べてみな, 食べてみなよ, 食べてみたら, 食べてみたら？]
+        also: [食べてみてよ, 食べてみな, 食べてみなよ, 食べてみたら]
         close:
           - 食べて | Just "eat it"; てみて is "give it a try".
           - 食べてみてください | Right grammar, but the cue asks for casual.
