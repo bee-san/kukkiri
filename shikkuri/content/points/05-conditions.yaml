@@ -653,7 +653,7 @@ points:
         q: Who can live in the dorm?
         ok: Others as well as international students
         no:
-          - Only people who aren't international students | nara | That would be 留学生じゃないなら, limiting it to them.
+          - Only people who aren't international students | trap | じゃなくても adds others; international students can still live there.
           - Only international students | trap | じゃなくても opens it to others too.
       - ja: このレストランは、平日でも予約が必要です。
         hl: 平日でも
