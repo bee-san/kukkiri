@@ -711,7 +711,7 @@ points:
         q: What is the manager's view of the typos?
         ok: This many is not acceptable
         no:
-          - This many is fine | te-mo-ii | That would be 多くてもいい.
+          - This many is fine | te-mo-ii | That would be こんなに多くてもいい.
           - There are just too many to fix | sugiru | That would be 多すぎて直せない; 多くちゃいけない says this many is not acceptable.
       - ja: 上司「仕事はあまり遅くてはいけませんが、速くても雑では困りますよ」
         hl: 遅くてはいけません
@@ -783,7 +783,7 @@ points:
         q: What is the rule once the lights turn amber?
         ok: Don't start crossing
         no:
-          - They have to start crossing | nakereba-naranai | That would be 渡り始めなければなりません.
+          - You have to start crossing | nakereba-naranai | That would be 渡り始めなければなりません.
           - Starting to cross is fine | te-mo-ii | That would be 渡り始めてもいいです.
     build:
       - cue: (a sign) You must not take photos here.

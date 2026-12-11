@@ -844,7 +844,7 @@ points:
         q: Why didn't the speaker join?
         ok: The sign-up looked a hassle
         no:
-          - They'd heard the sign-up was a hassle | sou-da-hear | That would be 面倒だそうなので, a report; 面倒そう is how it looked.
+          - They'd heard the sign-up was a hassle | sou-da-hear | That would be 面倒だそうだから, a report; 面倒そう is how it looked.
           - The sign-up was bound to be a hassle | ni-chigainai | That would be 面倒に違いなかったので.
     build:
       - cue: This cake looks delicious!

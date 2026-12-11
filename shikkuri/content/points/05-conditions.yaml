@@ -328,7 +328,7 @@ points:
         q: How often does the speaker overeat?
         ok: Whenever a meal is good
         no:
-          - Once, at one good meal | tara | With と, つい…てしまいます is what keeps happening, not one meal.
+          - Once, at one good meal | trap | That would be おいしくて、つい食べすぎてしまった; と with しまいます is what keeps happening.
           - Only at this meal, as it's so good | nara | Nothing limits it to this meal; this と sentence states what always happens.
       - ja: ここから東京駅まで車だと１時間かかります。
         hl: 車だと
@@ -823,7 +823,7 @@ points:
         q: How does the speaker feel?
         ok: Frustrated it hasn't improved
         no:
-          - Resigned; it won't improve however long they stay | temo | That would be 何年いても上手にならない; のに is a let-down about the three real years.
+          - Resigned; it won't improve however long they stay | temo | That would be 何年いても上手にならない; のに is a let-down about three years that have really passed.
           - Calm, just stating the facts | trap | のに adds a let-down; a neutral although is けど.
       - ja: 先週のテストは難しかったのに、みんな点数がよかった。
         hl: 難しかったのに
