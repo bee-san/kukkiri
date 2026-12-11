@@ -171,12 +171,14 @@ points:
         also: [帰ることにしましょう, 帰ることにしない, 帰ることにしませんか, 帰ることにしようか, 帰ることにしようよ, 帰ることにしましょうか]
         close:
           - 帰ろう | Just "let's go home", not a decision.
+          - 帰りましょう | Just "let's go home", not a decision.
+          - 帰ろうか | Just "let's go home", not a decision.
         after: 。
         why: ことにしよう proposes a decision.
       - cue: I make it a rule to walk to the station every morning. (a rule I set myself)
         before: 毎朝、駅まで
         answers: [歩くことにしている]
-        also: [歩くことにしています, 歩くことにしてる, 歩くことにしてます]
+        also: [歩くことにしています, 歩くことにしてる, 歩くことにしてます, 歩いて行くことにしている, 歩いていくことにしている, 歩いて行くことにしています, 歩いていくことにしています]
         close:
           - 歩くようにしている | An effort, not a firm rule.
         after: 。
@@ -190,13 +192,15 @@ points:
       - cue: We've decided not to hold a party this year. (our own choice, polite)
         before: 今年は、パーティーを
         answers: [しないことにしました]
-        also: [やらないことにしました, 開かないことにしました, しないことに決めました]
+        also: [やらないことにしました, 開かないことにしました, しないことに決めました, 開かないことに決めました, やらないことに決めました]
         close:
           - しないことになりました | Sounds settled for you.
           - しないことにした | Right grammar, but the cue asks for polite.
           - やらないことにした | Right grammar, but the cue asks for polite.
           - 開かないことにした | Right grammar, but the cue asks for polite.
           - しないことに決めた | Right grammar, but the cue asks for polite.
+          - 開かないことに決めた | Right grammar, but the cue asks for polite.
+          - やらないことに決めた | Right grammar, but the cue asks for polite.
         after: 。
         why: 'ないことにした: a decision not to.'
 
@@ -965,7 +969,7 @@ points:
       - cue: I set my alarm so that I won't oversleep tomorrow.
         before: 明日
         answers: [寝坊しないように]
-        also: [寝坊しないよう]
+        also: [寝坊しないよう, 朝寝坊しないように, 朝寝坊しないよう]
         close:
           - 寝坊しないために | Natives say it, but ために wants an act you choose; oversleeping isn't one, so ように.
         after: 、目覚ましをかけた。
