@@ -8,7 +8,7 @@ points:
     register: neutral
     meet:
       idea: Decide to do something, by your own choice.
-      shape: 'V plain ＋ ことにする (decided: ことにした)'
+      shape: 'V dictionary or ない form ＋ ことにする (decided: ことにした)'
       notes: 'ことにしている is a rule you have set yourself and keep. After a past form it means act as if it were so: 聞かなかったことにする = pretend you never heard.'
       english: decide to
       examples:
@@ -269,7 +269,7 @@ points:
         en: It's been settled that I'll attend next week's meeting too.
         src: deck
         q: How does the speaker present their attending?
-        ok: As now settled, not stressing who decided
+        ok: As something now settled
         no:
           - As their own choice | koto-ni-suru | That would be 出ることにした, stressing that they chose it.
           - They'll try their best to go | you-ni-suru | That would be 出るようにする.

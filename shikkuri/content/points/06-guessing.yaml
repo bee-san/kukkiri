@@ -1015,7 +1015,7 @@ points:
         ok: No, they're passing it on
         no:
           - Yes, and they're quite sure | ni-chigainai | That would be 一般的ではなかったに違いありません.
-          - No, they've pieced it together themselves | rashii | That would be 一般的ではなかったらしいです; そうです only passes on what was heard.
+          - No, they've pieced it together themselves | trap | That would be 一般的ではなかったようです, their own conclusion; そうです passes on a report as given.
       - ja: 松田さんのお宅では息子さん2人が留学中だそうで、奥さんが寂しがっていた。
         hl: 留学中だそう
         en: The Matsudas' two sons are studying abroad, I hear, and Mrs Matsuda was feeling lonely.
@@ -1023,7 +1023,7 @@ points:
         q: How does the speaker know about the sons?
         ok: They've heard it
         no:
-          - They gathered it from the quiet house | rashii | That would be 留学中らしくて, the speaker's own hedged inference.
+          - They gathered it from the quiet house | trap | That would be 留学中のようで, a guess from clues; だそうで passes on what was heard.
           - They're sure of it without being told | ni-chigainai | That would be 留学中に違いなく.
       - ja: この公園は昔、小学校の校庭だったそうです。
         hl: 校庭だったそう
@@ -1032,7 +1032,7 @@ points:
         q: What is the speaker doing?
         ok: Passing on what they've heard
         no:
-          - Guessing from the layout | rashii | That would be 校庭だったらしいです; そうです passes on a report.
+          - Guessing from the layout | trap | That would be 校庭だったようです, a guess from clues; そうです passes on a report.
           - Insisting it must have been one | ni-chigainai | That would be 校庭だったに違いありません.
       - ja: 明日は雪が降るそうだから、早めに家を出よう。
         hl: 降るそう

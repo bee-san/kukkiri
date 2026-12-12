@@ -233,7 +233,7 @@ sets:
       - before: このたび、四月から大阪支社で働く
         ok: ことになりました | koto-ni-naru | このたび…ことになりました is the set way to announce a posting.
         no:
-          - ことにしています | koto-ni-suru | ことにしている presents it as your own decision; to announce a posting your company made, このたび…ことになりました is the set phrase.
+          - ことにしています | koto-ni-suru | ことにしている is a standing habit, not a one-off posting; to announce a posting, このたび…ことになりました is the set phrase.
         after: 。
         en: I'd like to let you know that from April I'll be working at our Osaka branch.
       - before: くじ引きで、私が学級委員をする
