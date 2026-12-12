@@ -84,7 +84,7 @@ sets:
         ok: 作ってくれた | te-kureru | Mum (が) did it for me.
         no:
           - 作ってあげた | te-ageru | Mum would have made it for someone else, but it's my birthday.
-          - 作ってもらった | te-morau | With もらう the doer takes に.
+          - 作ってもらった | te-morau | With もらう, が marks the receiver, so this says Mum got someone else to make it.
         after: 。
         en: My mum made me a cake for my birthday.
       - before: 道がわからなかったので、駅員さんに
@@ -111,7 +111,7 @@ sets:
         ok: 読んでくれた | te-kureru | The favour comes to my side, to my child.
         no:
           - 読んであげた | te-ageru | Treats my child as outside my side.
-          - 読んでもらった | te-morau | With もらう the neighbour takes に.
+          - 読んでもらった | te-morau | With もらう, が marks the receiver, so this says the neighbour got my child to read to them.
         after: 。
         en: Our neighbour read a picture book to my child.
       - before: 熱があったので、母に病院へ
