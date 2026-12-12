@@ -665,7 +665,7 @@ points:
           - 'Someone at home can shop for you | trap | ながら keeps the same person: you.'
       - ja: 台風12号は依然として強い勢力を保ちながら、日本列島を北上している。
         hl: 保ちながら
-        en: Typhoon No. 12 is still very strong as it moves north up Japan.
+        en: Typhoon No. 12 is moving north up Japan, still keeping its strength.
         src: ninjal
         q: What is the typhoon doing now?
         ok: Moving north, still strong
@@ -692,7 +692,7 @@ points:
           - Doing homework at all | trap | やめなさい targets doing both at once.
       - ja: 母は歌を歌いながら、洗濯物を干していた。
         hl: 歌いながら
-        en: Mum was singing as she hung out the washing.
+        en: Mum was hanging out the washing, singing as she went.
         src: deck
         q: Who was singing?
         ok: Mum
@@ -710,10 +710,10 @@ points:
           - When music is playing next door | trap | ながら means the speaker is the one listening.
       - ja: 父はいつも新聞を読みながら朝ご飯を食べる。
         hl: 読みながら
-        en: Dad always reads the paper while he eats breakfast.
+        en: Dad always eats breakfast while reading the paper.
         src: deck
         q: What does Dad do at breakfast?
-        ok: Reads the paper as he eats
+        ok: Eats breakfast while reading the paper
         no:
           - Reads the paper when he's done eating | trap | That would be 食べてから読む; ながら is at once.
           - 'Eats while someone reads the paper out | trap | ながら keeps one person: Dad reads and eats.'
