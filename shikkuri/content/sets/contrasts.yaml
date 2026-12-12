@@ -332,7 +332,7 @@ sets:
       - before: 京都に
         ok: 行くなら | nara | Advice before you go.
         no:
-          - 行ったら | tara | That makes it once you're there; the English says before you go.
+          - 行ったら | tara | たら puts the buying after you arrive.
           - 行くと | to-cond | と can't be followed by advice.
         after: 、この切符を先に買ったほうがいい。
         en: If you're going to Kyoto, you'd better buy this ticket before you go.
