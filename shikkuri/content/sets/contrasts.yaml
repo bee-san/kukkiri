@@ -425,7 +425,7 @@ sets:
       - before: このかさ、先週買ったばかり
         ok: 'なのに | noni | You really bought it: a let-down.'
         no:
-          - でも | temo | でも doesn't carry your annoyance; のに says a week-old umbrella breaking is a let-down.
+          - でも | temo | ばかりでも would mean "even if it were new"; you really did buy it last week and it broke, so use のに.
         after: 、もう壊れた。
         en: I only bought this umbrella last week, and it's already broken.
       - before: 「絶対行く」って
