@@ -1096,7 +1096,7 @@ points:
         also: [雪だそうだ, 雪だそうですよ, 雪だそうだよ, 雪が降るそうです, 雪が降るそうだ, 雪が降るそうですよ, 雪らしいです, 雪らしい, 雪が降るらしいです, 雪が降るらしい, 雪だって, 雪なんだって, 雪が降るって, 雪が降るんだって, 雪ですって, 雪になるそうです, 雪になるそうだ]
         close:
           - '雪が降りそうです | Looks like snow: your impression.'
-          - '雪でしょう | Probably: your guess.'
+          - '雪でしょう | The forecaster''s own wording; to pass it on, use そうだ.'
         after: 。
         why: Noun ＋ だ ＋ そうです passes on the forecast.
 

@@ -436,7 +436,7 @@ points:
         q: When would the speaker swap seats?
         ok: Now, if the listener wants
         no:
-          - Every time they travel together | to-cond | と can't carry an offer like 代わりますよ.
+          - Every time they travel together | to-cond | Nothing makes it a habit; なら answers this one situation, and と ("every time") can't carry an offer like 代わりますよ.
           - Even if the listener would rather not | temo | That would be 嫌でも; なら makes it depend on their wish.
       - ja: このホテルの部屋は１人１泊13,000円で、朝食をつけるなら15,000円です。
         hl: つけるなら
@@ -481,7 +481,7 @@ points:
         q: What is the speaker responding to?
         ok: How the listener seems right now
         no:
-          - A rule that applies at every meal | to-cond | と can't carry permission like 食べなくてもいい.
+          - A rule that applies at every meal | to-cond | Nothing makes it a rule; なら reacts to how the listener seems now, and と can't carry permission like 食べなくてもいい.
           - Something that might happen at a later meal | tara | なら takes up what the speaker sees now.
       - ja: 「来年は就職活動だから、今やってる家庭教師のアルバイトはもうしないつもりなんだ」「君がしないなら、僕がその家庭教師引き受けようか」
         hl: しないなら

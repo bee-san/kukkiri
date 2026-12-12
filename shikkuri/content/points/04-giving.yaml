@@ -93,7 +93,7 @@ points:
         no:
           - Mum, from the neighbour | te-morau | That would be 近所の人に教えてもらった.
           - The speaker, from Mum | te-kureru | That would be 母が教えてくれた.
-      - ja: 道に迷っているようだったので、そのおばあさんを駅まで案内してあげました。
+      - ja: おばあさんが道に迷っているようだったので、駅まで案内してあげました。
         hl: 案内してあげました
         en: The old lady seemed to be lost, so I showed her the way to the station.
         src: deck
