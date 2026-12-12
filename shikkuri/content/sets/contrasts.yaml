@@ -125,7 +125,7 @@ sets:
         ok: 撮ってもらった | te-morau | We received; に marks the stranger.
         no:
           - 撮ってくれた | te-kureru | With くれる the stranger takes が.
-          - 撮ってあげた | te-ageru | We would have taken the stranger's photo.
+          - 撮ってあげた | te-ageru | あげた would mean we took a photo for the stranger; they took it for us.
         after: 。
         en: We asked a stranger to take this photo while we were travelling.
 
@@ -227,7 +227,7 @@ sets:
       - before: 親は行けと言うけれど、私は大学院には進まない
         ok: ことにした | koto-ni-suru | Your own choice.
         no:
-          - ことになった | koto-ni-naru | Settled for you, but this is your own choice.
+          - ことになった | koto-ni-naru | Sounds settled for you; here the choice is plainly your own.
         after: 。
         en: My parents want me to go, but I've decided not to go on to graduate school.
       - before: このたび、四月から大阪支社で働く
@@ -251,7 +251,7 @@ sets:
       - before: せっかくの休みだから、一人で温泉に行く
         ok: ことにした | koto-ni-suru | Your own plan.
         no:
-          - ことになった | koto-ni-naru | Arranged for you, but this is your own plan.
+          - ことになった | koto-ni-naru | Sounds arranged for you; here the plan is plainly your own.
         after: 。
         en: It's a rare day off, so I've decided to go to a hot spring on my own.
 
@@ -419,13 +419,13 @@ sets:
       - before: 昨日は早く
         ok: 寝たのに | noni | You really did, and you're still sleepy.
         no:
-          - 寝ても | temo | ても marks a real past fact only with a past result (早く寝ても眠かった), and even then has no let-down. For "I did, and yet I'm still sleepy", use のに.
+          - 寝ても | temo | With a one-off past event, ても needs a past result (早く寝ても眠かった), and even then has no let-down. For "I did, and yet I'm still sleepy", use のに.
         after: 、今朝はまだ眠い。
         en: I went to bed early last night, and yet I'm still sleepy this morning.
       - before: このかさ、先週買ったばかり
         ok: 'なのに | noni | You really bought it: a let-down.'
         no:
-          - でも | temo | でも states the clash flatly; the let-down of "only bought it last week and it's already broken" needs のに.
+          - でも | temo | でも about a one-off real event sounds off; the let-down of "only bought it last week and it's already broken" needs のに.
         after: 、もう壊れた。
         en: I only bought this umbrella last week, and it's already broken.
       - before: 「絶対行く」って
