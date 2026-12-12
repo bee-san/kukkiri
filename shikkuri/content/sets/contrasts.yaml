@@ -390,7 +390,7 @@ sets:
   - id: noni-vs-temo
     title: のに or ても
     members: [noni, temo]
-    rule: 'のに: A and B are both real, and B goes against what you expected; nothing uncertain or wished-for after it (no request, advice, decision, wish or だろう). ても: even if or even though A, B still holds.'
+    rule: 'のに: A and B are both real, and B goes against what you expected; B can''t be a guess or your own wish or plan (no request, advice, decision, "I want" or だろう; 欲しがっている is fine). ても: even if or even though A, B still holds.'
     items:
       - before: 明日雨が
         ok: '降っても | temo | Tomorrow: a what-if.'
