@@ -360,7 +360,7 @@ points:
         q: How does the writer see their kanji study?
         ok: Sure it isn't wasted
         no:
-          - Hoping it may not be wasted | kamoshirenai | That would be 無駄ではないかもしれない.
+          - Only that it may not be wasted | kamoshirenai | That would be 無駄ではないかもしれない.
           - Told it isn't wasted | sou-da-hear | That would be 無駄ではないそうだ.
       - ja: 隣のテーブルのあの人たちは、この辺りの人ではないに違いない。聞こえてくるのがこの地方の方言ではない。
         hl: この辺りの人ではないに違いない
