@@ -969,7 +969,7 @@ points:
         answers: [寝坊しないように]
         also: [寝坊しないよう, 朝寝坊しないように, 朝寝坊しないよう]
         close:
-          - 寝坊しないために | Natives say it, but ために wants an act you choose; oversleeping isn't one, so ように.
+          - 寝坊しないために | ために wants an act you choose; oversleeping isn't one, so ように.
         after: 、目覚ましをかけた。
         why: 'ないように: the aim of the alarm.'
       - cue: I sat at the front so I could see the board well.

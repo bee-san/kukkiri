@@ -560,10 +560,8 @@ points:
         before: 北海道に
         answers: [行くなら]
         also: [行くんなら, 行くのなら, 行くんだったら, 行くのだったら, 行くときは, 行く時は]
-        close:
-          - '行ったら | "Once you''re there": too late for the coat.'
         after: 、暖かいコートを持っていきなよ。
-        why: 'Packing comes before the trip: なら.'
+        why: 'Packing comes before the trip, so なら; 行ったら would mean once you''re there.'
       - cue: If it's sushi you want, the shop in front of the station is good.
         before: お寿司
         answers: [なら]
@@ -582,10 +580,8 @@ points:
         before: 車を
         answers: [買うなら]
         also: [買うんなら, 買うのなら, 買うんだったら, 買うのだったら, 買うんでしたら, 買うのでしたら]
-        close:
-          - '買ったら | "Once you''ve bought it": too late.'
         after: 、まずいくつか比べたほうがいいですよ。
-        why: 'Comparing comes before buying: なら.'
+        why: 'Comparing comes before buying, so なら; 買ったら would mean after you''ve bought it.'
       - cue: (Friend says they've already eaten) If you've eaten, I'll just make mine.
         before: もう
         answers: [食べたなら]

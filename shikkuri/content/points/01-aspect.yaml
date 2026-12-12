@@ -622,11 +622,11 @@ points:
         answers: [洗ってしまおう]
         also: [洗っちゃおう, 洗ってしまいましょう, 洗っちゃいましょう]
         close:
-          - 洗っておこう | ておく is preparing for later, not getting it out of the way.
+          - 洗っておこう | ておく stresses doing it in advance; てしまう stresses getting it finished and off your mind.
           - 洗おう | Just "let's wash"; not getting it out of the way.
-          - 洗っとこう | ておく is preparing for later, not getting it out of the way.
+          - 洗っとこう | ておく stresses doing it in advance; てしまう stresses getting it finished and off your mind.
           - 洗いましょう | Just "let's wash"; not getting it out of the way.
-          - 洗っておきましょう | ておく is preparing for later, not getting it out of the way.
+          - 洗っておきましょう | ておく stresses doing it in advance; てしまう stresses getting it finished and off your mind.
         after: 。
         why: 'てしまう: getting a job completely done.'
       - cue: Sorry, I drank your juice. (casual, admitting it)

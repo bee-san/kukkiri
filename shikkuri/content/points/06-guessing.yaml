@@ -257,7 +257,7 @@ points:
         ok: Very sure
         no:
           - Only half sure | kamoshirenai | That would be 戻ったかもしれない.
-          - Fairly sure, but guessing | deshou | That would be 戻っただろう.
+          - Fairly sure, no more than that | deshou | That would be 戻っただろう; に違いない is firmer.
       - ja: 花子が泣きそうな顔をしている。今日の面接がうまくいかなかったに違いない。
         hl: うまくいかなかったに違いない
         en: Hanako looks close to tears. The interview today must have gone badly.

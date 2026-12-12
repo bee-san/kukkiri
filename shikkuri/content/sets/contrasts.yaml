@@ -98,7 +98,7 @@ sets:
         ok: 持ってあげた | te-ageru | I'm doing the old lady a favour.
         no:
           - 持ってくれた | te-kureru | くれる can't have 私 as the doer.
-          - 持ってもらった | te-morau | もらう makes you the one getting help, but you helped her.
+          - 持ってもらった | te-morau | もらう makes me the one getting help, but I helped her.
         after: 。
         en: An old lady had a heavy bag, so I carried it for her.
       - before: 田中さんは山田さんに駅までの道を
@@ -263,7 +263,7 @@ sets:
       - before: 田中さんは今、手紙を
         ok: 書いている | te-iru | A person doing it right now.
         no:
-          - 書いてある | te-aru | てある describes the thing written, not the writer.
+          - 書いてある | te-aru | てある is the state left once the act is done; it can't mean someone is writing right now.
         after: 。
         en: Tanaka is writing a letter right now.
       - before: 壁にカレンダーが
