@@ -303,7 +303,7 @@ points:
         ok: Only the applicant
         no:
           - Ideally the applicant | hou-ga-ii | That would be 本人のほうがいい.
-          - The applicant or anyone else | te-mo-ii | That would be 本人でもいい.
+          - The applicant or anyone else | te-mo-ii | That would be 本人でなくてもいい, "doesn't have to be the applicant".
       - ja: 騎手になるには、小柄で体重が軽くなければならない。
         hl: 軽くなければならない
         en: To be a jockey, you have to be small and light.
@@ -547,8 +547,8 @@ points:
         q: What does the teacher say about looking things up?
         ok: Anything may be looked up
         no:
-          - Everything must be looked up | nakereba-naranai | That would be 調べなければなりません.
-          - Nothing may be looked up | te-wa-ikenai | That would be 調べてはいけません.
+          - Everything must be looked up | nakereba-naranai | That would be 全部調べなければなりません.
+          - Nothing may be looked up | te-wa-ikenai | That would be 何も調べてはいけません.
       - ja: 小さくてもいいから、自分の店を持つのが夢だ。
         hl: 小さくてもいい
         en: My dream is to have a shop of my own, even a small one.

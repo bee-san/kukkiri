@@ -390,7 +390,7 @@ sets:
   - id: noni-vs-temo
     title: のに or ても
     members: [noni, temo]
-    rule: 'のに: A is real and B goes against what you expected; no request, advice or decision after it. ても: even if or even though A, B still holds, with no complaint.'
+    rule: 'のに: A is real and B goes against what you expected; no request, advice or decision after it. ても: even if or even though A, B still holds.'
     items:
       - before: 明日雨が
         ok: '降っても | temo | Tomorrow: a what-if.'
@@ -431,13 +431,13 @@ sets:
       - before: 「絶対行く」って
         ok: '言ったのに | noni | You really said it: a reproach.'
         no:
-          - 言っても | temo | ても can't carry a complaint; …のに、どうして…？ is how you reproach someone.
+          - 言っても | temo | 言っても means "even if you said it"; they really said it and still didn't come, so use のに.
         after: 、どうして来なかったの？
         en: You said you'd definitely come, so why didn't you?
       - before: 風邪をひいて
         ok: いるのに | noni | The cold is real; you're annoyed.
         no:
-          - いても | temo | ても can't carry a complaint; …のに、どうして…？ is how you scold someone.
+          - いても | temo | ひいていても means "even if you have a cold"; the cold is real and you're scolding because of it, so use のに.
         after: 、どうして外で遊んでいるの？
         en: You've got a cold, so why are you out playing?
       - before: 少し
