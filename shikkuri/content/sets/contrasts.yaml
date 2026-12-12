@@ -164,7 +164,7 @@ sets:
       - before: 忘れ物をしないように、前の晩にかばんを準備する
         ok: ようにしている | you-ni-suru | A habit kept on purpose.
         no:
-          - ようになっている | you-ni-naru | Packing is your own effort.
+          - ようになっている | you-ni-naru | That says you've drifted into the habit; "make a point of" is your own effort, so ようにしている.
         after: 。
         en: So I don't forget things, I make a point of packing my bag the night before.
       - before: すみません。明日からは遅刻しない
