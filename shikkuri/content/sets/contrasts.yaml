@@ -326,7 +326,7 @@ sets:
         ok: 着いたら | tara | Arrive, then call.
         no:
           - 着くと | to-cond | と can't take a request.
-          - 着くなら | nara | "If you're going to get there", so you'd call before arriving; this means "once you've got there".
+          - 着くなら | nara | なら = "if you're going to get there", so it reads as calling before you arrive; you mean once you've arrived.
         after: 、電話してください。
         en: Please call me when you get to the station.
       - before: 京都に
