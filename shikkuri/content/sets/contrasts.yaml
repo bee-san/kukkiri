@@ -320,7 +320,7 @@ sets:
   - id: tara-to-nara
     title: たら, と or なら
     members: [tara, to-cond, nara]
-    rule: 'たら: once A happens, B. と: A always brings B (as a rule, a habit, or the sure result here: このままだと遅れる), or (past) you did A and found B; no request, advice, invitation or wish after it. なら: if A is the plan or the case, B (B can happen before A).'
+    rule: 'たら: once A happens, B (or, past, you did A and found B). と: A always brings B (as a rule, a habit, or the sure result here: このままだと遅れる), or (past) you did A and found B; no request, advice, invitation or wish after it. なら: if A is the plan or the case, B (B can happen before A).'
     items:
       - before: 駅に
         ok: 着いたら | tara | Arrive, then call.
