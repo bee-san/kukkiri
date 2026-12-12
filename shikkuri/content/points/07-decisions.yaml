@@ -266,12 +266,12 @@ points:
           - Whether they'd better do it all | hou-ga-ii | That would be やったほうがいい？, asking for advice.
       - ja: 来週の会議には、私も出ることになった。
         hl: 出ることになった
-        en: I've been told to attend next week's meeting too.
+        en: It's been settled that I'll attend next week's meeting too.
         src: deck
-        q: How did the speaker come to attend?
-        ok: It was arranged for them
+        q: How does the speaker present their attending?
+        ok: As now settled, not stressing who decided
         no:
-          - They chose to go along | koto-ni-suru | That would be 出ることにした.
+          - As their own choice | koto-ni-suru | That would be 出ることにした, stressing that they chose it.
           - They'll try their best to go | you-ni-suru | That would be 出るようにする.
       - ja: 部長が急に休んだので、私が代わりに発表することになった。
         hl: 発表することになった
