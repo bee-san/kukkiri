@@ -216,7 +216,7 @@ points:
     register: neutral
     requires: [tara]
     meet:
-      idea: 'Whenever A happens, B follows: natural results, directions, habits. With a one-off past event after it, it reports what happened next or what you found.'
+      idea: 'When A happens, B always follows: natural results, directions, habits, or a sure result here (このままだと遅れるよ). With a one-off past event after it, it reports what happened next or what you found.'
       shape: Plain non-past ＋ と (な-adj / noun ＋ だと)
       notes: The second half can't be a request, wish, plan or advice.
       english: when(ever), if (always)
