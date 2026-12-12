@@ -466,11 +466,11 @@ points:
     register: neutral
     requires: [te-iru]
     meet:
-      idea: Done completely, often with regret, or relief that it's over.
+      idea: Done completely, or done without meaning to; often with regret, or relief that it's over.
       shape: Vて ＋ しまう (casual ちゃう / じゃう)
       notes: 'Context tells regret from completion. In the non-past it can warn: 遅れちゃう = we''ll end up late.'
       english: end up doing, go and do, get it done
-      misleads: 'Not for every "have done": plain た is the norm. てしまう adds "all done", or "and I wish I hadn''t".'
+      misleads: 'Not for every "have done": plain た is the norm. てしまう adds "all done", "I didn''t mean to", or "and I wish I hadn''t".'
       examples:
         - ja: 新しいシャツにコーヒーをこぼしてしまった。
           hl: こぼしてしまった

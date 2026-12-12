@@ -77,7 +77,7 @@ sets:
         ok: 直してもらった | te-morau | I received; に marks the teacher.
         no:
           - 直してくれた | te-kureru | With くれる the teacher takes が.
-          - 直してあげた | te-ageru | I would have corrected the teacher's essay.
+          - 直してあげた | te-ageru | あげる makes me the giver, but the teacher did the favour for me.
         after: 。
         en: I had my teacher correct my essay.
       - before: 母が私の誕生日にケーキを
@@ -118,7 +118,7 @@ sets:
         ok: 連れて行ってもらった | te-morau | I received; に marks Mum.
         no:
           - 連れて行ってくれた | te-kureru | With くれる Mum takes が.
-          - 連れて行ってあげた | te-ageru | I would have taken Mum.
+          - 連れて行ってあげた | te-ageru | あげる makes me the giver, but Mum did the favour for me.
         after: 。
         en: I had a temperature, so my mum took me to the hospital.
       - before: この写真は、旅行中に知らない人に
@@ -419,25 +419,25 @@ sets:
       - before: 昨日は早く
         ok: 寝たのに | noni | You really did, and you're still sleepy.
         no:
-          - 寝ても | temo | With a present 眠い, 寝ても reads as a what-if ("even if I go to bed early"), and ても has no let-down. For "I did, and yet…", use のに.
+          - 寝ても | temo | ても marks a real past fact only with a past result (早く寝ても眠かった), and even then has no let-down. For "I did, and yet I'm still sleepy", use のに.
         after: 、今朝はまだ眠い。
         en: I went to bed early last night, and yet I'm still sleepy this morning.
       - before: このかさ、先週買ったばかり
         ok: 'なのに | noni | You really bought it: a let-down.'
         no:
-          - でも | temo | ばかりでも would mean "even if it were new"; you really did buy it last week and it broke, so use のに.
+          - でも | temo | でも states the clash flatly; the let-down of "only bought it last week and it's already broken" needs のに.
         after: 、もう壊れた。
         en: I only bought this umbrella last week, and it's already broken.
       - before: 「絶対行く」って
         ok: '言ったのに | noni | You really said it: a reproach.'
         no:
-          - 言っても | temo | 言っても means "even if you said it"; they really said it and still didn't come, so use のに.
+          - 言っても | temo | ても carries no reproach; "you said you'd come, so why didn't you?" needs のに.
         after: 、どうして来なかったの？
         en: You said you'd definitely come, so why didn't you?
       - before: 風邪をひいて
         ok: いるのに | noni | The cold is real; you're annoyed.
         no:
-          - いても | temo | ひいていても means "even if you have a cold"; the cold is real and you're scolding because of it, so use のに.
+          - いても | temo | ても carries no reproach; scolding "you've got a cold, so why…?" needs のに.
         after: 、どうして外で遊んでいるの？
         en: You've got a cold, so why are you out playing?
       - before: 少し
@@ -487,7 +487,7 @@ sets:
       - before: 財布はかばんに
         ok: 入れたはずなのに | hazu | You counted on it, and it proved wrong.
         no:
-          - 入れたかもしれないのに | kamoshirenai | のに needs something you counted on.
+          - 入れたかもしれないのに | kamoshirenai | A mere maybe sets up no real clash; のに wants something you were sure of.
         after: 、見つからない。
         en: I'm sure I put my wallet in my bag, but I can't find it.
       - before: 田中さんがそんなひどいことを言う
@@ -560,21 +560,21 @@ sets:
       - before: あ、コップが
         ok: 落ちそう | sou-da-look | You can see it about to go.
         no:
-          - 落ちるらしい | rashii | A distant conclusion, but it's in front of you.
+          - 落ちるらしい | rashii | らしい infers from clues or hearsay; you're watching the glass itself, so 落ちそう.
           - 落ちるそう | sou-da-hear | Nobody told you.
         after: ！ 気をつけて。
         en: That glass looks like it's going to fall! Careful.
       - before: 田中さん、顔が青いですよ。気分が
         ok: 悪そうですね | sou-da-look | You can see Tanaka's face.
         no:
-          - 悪いらしいですね | rashii | らしい sounds like you heard it or worked it out from a distance; you can see Tanaka's face, so use 悪そう.
+          - 悪いらしいですね | rashii | らしい infers from clues or hearsay; you're looking at Tanaka's face, so 悪そう.
           - 悪いそうですね | sou-da-hear | Nobody told you.
         after: 。
         en: You're pale, Tanaka. You look unwell.
       - before: このはしご、ぐらぐらしている。乗ったら
         ok: 壊れそうだ | sou-da-look | You can feel it wobbling.
         no:
-          - 壊れるらしい | rashii | A distant conclusion, but you can feel it.
+          - 壊れるらしい | rashii | らしい infers from clues or hearsay; you're judging the ladder itself, so 壊れそう.
           - 壊れるそうだ | sou-da-hear | Nobody told you.
         after: 。
         en: This ladder is wobbly. It looks like it'd break if I stood on it.

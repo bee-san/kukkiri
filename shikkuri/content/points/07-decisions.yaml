@@ -168,7 +168,7 @@ points:
       - cue: It's late, so let's go home by taxi. (proposing we settle on it)
         before: もう遅いから、タクシーで
         answers: [帰ることにしよう]
-        also: [帰ることにしましょう, 帰ることにしない, 帰ることにしませんか, 帰ることにしようか, 帰ることにしようよ, 帰ることにしましょうか]
+        also: [帰ることにしましょう, 帰ることにしない？, 帰ることにしませんか, 帰ることにしようか, 帰ることにしようよ, 帰ることにしましょうか]
         close:
           - 帰ろう | Just "let's go home", not a decision.
           - 帰りましょう | Just "let's go home", not a decision.

@@ -75,7 +75,7 @@ points:
         ok: Suggesting some medicine
         no:
           - Asking if the listener has taken any | trap | That would be 飲んだ？; 飲んだら？ suggests.
-          - Saying the listener must take some now | nakereba-naranai | That would be 飲まなきゃ; たら？ only suggests.
+          - Saying the listener must take some now | nakereba-naranai | That would be 飲まなきゃ; たら？ suggests or advises, it doesn't say "must".
       - ja: 「疲れているの？ 今日は仕事、休んだら？」
         hl: 休んだら
         en: '"Are you tired? Why don''t you take the day off work?"'

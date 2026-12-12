@@ -393,15 +393,13 @@ points:
       - cue: The lights are off. They must have gone to bed already.
         before: 電気が消えている。もう
         answers: [寝たに違いない]
-        also: [寝たにちがいない, 寝たに決まっている, 寝たに決まってる, 寝てしまったに違いない, 寝ちゃったに違いない, 寝ているに違いない, 寝てるに違いない]
+        also: [寝たにちがいない, 寝たに決まっている, 寝たに決まってる, 寝てしまったに違いない, 寝ちゃったに違いない, 寝ているに違いない, 寝てるに違いない, '寝たはずだ | Also right: はず reasons from the fact; this card practises に違いない.', '寝たはず | Also right: はず reasons from the fact; this card practises に違いない.']
         close:
           - '寝たのだろう | Probably: less sure.'
           - '寝ただろう | Probably: less sure.'
           - '寝たらしい | Apparently: hedged.'
           - '寝たんだろう | Probably: less sure.'
-          - 寝たはずだ | Possible, but はず leans on facts you know (like their routine); a conclusion from a clue is に違いない.
-          - 寝たはず | Possible, but はず leans on facts you know (like their routine); a conclusion from a clue is に違いない.
-          - 寝たはずです | Possible, but はず leans on facts you know (like their routine); a conclusion from a clue is に違いない.
+          - 寝たはずです | Polite; clashes with the plain 消えている.
           - 寝たに違いありません | Polite; clashes with the plain 消えている.
           - 寝たにちがいありません | Polite; clashes with the plain 消えている.
         after: 。
@@ -852,7 +850,7 @@ points:
       - cue: It looks like it's going to rain. Take an umbrella.
         before: 雨が
         answers: [降りそうだ]
-        also: [降りそう, 降りそうだね, 降りそうだよ, 降りそうだから]
+        also: [降りそう, 降りそうだね, 降りそうだよ]
         close:
           - '降るかもしれない | Might: not what you see.'
           - '降るそうだ | I hear: a report.'
