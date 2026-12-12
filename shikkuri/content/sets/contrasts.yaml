@@ -196,7 +196,7 @@ sets:
   - id: koto-ni-suru-vs-naru
     title: ことにする or ことになる
     members: [koto-ni-suru, koto-ni-naru]
-    rule: 'ことにする: I decide (ことにしている: my rule). ことになる: it gets decided (ことになっている: the rule).'
+    rule: 'ことにする: I decide (ことにしている: my rule). ことになる: it gets decided (ことになっている: the rule); also used to play down your own decision when announcing it.'
     items:
       - before: よし、今日からたばこをやめる
         ok: 'ことにする | koto-ni-suru | よし: your resolve, now.'
@@ -248,12 +248,12 @@ sets:
           - ことになる | koto-ni-naru | Settled by others, but you're choosing.
         after: 。
         en: I'm tired, so I'm going to call it a night.
-      - before: せっかくの休みだから、一人で温泉に行く
-        ok: ことにした | koto-ni-suru | Your own plan.
+      - before: よし、せっかくの休みだから、一人で温泉に行く
+        ok: ことにした | koto-ni-suru | Your own plan, made on the spot.
         no:
-          - ことになった | koto-ni-naru | Sounds arranged for you; here the plan is plainly your own.
+          - ことになった | koto-ni-naru | よし shows you're deciding right now; ことになった reports a settled outcome.
         after: 。
-        en: It's a rare day off, so I've decided to go to a hot spring on my own.
+        en: Right, it's a rare day off, so I'm going to a hot spring on my own.
 
   - id: te-iru-vs-te-aru
     title: ている or てある

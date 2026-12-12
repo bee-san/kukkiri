@@ -7,7 +7,7 @@ points:
     stage: 1
     register: neutral
     meet:
-      idea: Doing a favour for someone other than the speaker.
+      idea: Doing a favour for someone, done by you or someone closer to you than the receiver. A favour to you or your side takes てくれる.
       shape: 'Vて ＋ あげる. The receiver keeps the verb''s own particle: 子どもに教える, 美香さんを送る, 妹の服を洗う.'
       notes: Offered to the listener, it can sound patronising unless you're close; avoid it with superiors. てさしあげる is humble; てやる is blunt, for your own family, juniors, animals and plants.
       english: do for (someone)

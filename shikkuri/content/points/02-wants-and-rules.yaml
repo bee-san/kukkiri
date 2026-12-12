@@ -596,7 +596,7 @@ points:
       - cue: May I open the window?
         before: 窓を
         answers: [開けてもいいですか]
-        also: [開けてもいい, 開けてもよろしいですか, 開けていいですか, 開けてもかまいませんか, 開けても構いませんか, 開けていい？, 開けてもよろしいでしょうか, 開けてもいいでしょうか, 開けても大丈夫ですか, 開けても大丈夫]
+        also: [開けてもいい？, 開けてもよろしいですか, 開けていいですか, 開けてもかまいませんか, 開けても構いませんか, 開けていい？, 開けてもよろしいでしょうか, 開けてもいいでしょうか, 開けても大丈夫ですか, 開けても大丈夫？]
         close:
           - 開けましょうか | Offers to open it; doesn't ask permission.
         after: 。
@@ -629,7 +629,7 @@ points:
         also: [入っていいですか, 入ってもよろしいですか, 入ってもよろしいでしょうか, 入ってもいいでしょうか, 入ってもかまいませんか, 入っても構いませんか, 入っても大丈夫ですか, 入っても大丈夫でしょうか]
         close:
           - 入ったほうがいいですか | Asks for advice, not permission.
-          - 入ってもいい | Too casual for a doctor.
+          - 入ってもいい？ | Too casual for a doctor.
           - 入っていい？ | Too casual for a doctor.
         after: 。
         why: てもいいですか asks if it's all right.

@@ -101,7 +101,7 @@ points:
         no:
           - Yes, it has been arranged | koto-ni-naru | That would be 結婚することになったの.
           - Yes, they've made up their mind | koto-ni-suru | That would be 結婚することにしたの.
-          - Not quite, but it's very likely | trap | That would be きっと結婚すると思う; かもしれない is only a maybe.
+          - Not settled, but it's certain to happen | trap | That would be きっと結婚すると思う; かもしれない leaves real doubt.
       - ja: 「すみません。今日はゆっくりお話しする時間が取れないかもしれません」
         hl: 取れないかもしれません
         en: '"Sorry. I may not have time for a proper chat today."'
@@ -422,7 +422,7 @@ points:
           - 'でしょう | Probably: less sure.'
           - 'らしい | Apparently: hedged.'
         after: 。
-        why: A noun takes に違いない directly (or with である), never with だ.
+        why: A noun takes に違いない directly (or with である), never with plain だ (だった is fine).
       - cue: She hasn't eaten anything all day. She must be starving.
         before: 一日中何も食べていないから、彼女はお腹が
         answers: [空いているに違いない]
