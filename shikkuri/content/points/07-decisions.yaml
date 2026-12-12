@@ -281,7 +281,7 @@ points:
         ok: As something that fell to them
         no:
           - As their own choice to step in | koto-ni-suru | That would be 発表することにした, putting the choice up front.
-          - No, and they might not even have to | kamoshirenai | That would be 発表するかもしれない; なった says it's settled.
+          - As something that might not happen | kamoshirenai | That would be 発表するかもしれない; なった says it's settled.
       - ja: 「明日は何時に集合？」「九時に駅の前に集まることになってるよ」
         hl: 集まることになってる
         en: '"What time are we meeting tomorrow?" "We''re meeting in front of the station at nine."'
@@ -362,7 +362,7 @@ points:
         ok: As how things turned out
         no:
           - As their own decision | koto-ni-suru | That would be 働くことにしちゃった, putting the choice up front.
-          - Not yet; they only might | kamoshirenai | That would be 働くかもしれない; なった says it's settled.
+          - As something that only might happen | kamoshirenai | That would be 働くかもしれない; なった says it's settled.
     build:
       - cue: I'm being sent to Fukuoka in April. (the company decided)
         before: 四月から福岡に
