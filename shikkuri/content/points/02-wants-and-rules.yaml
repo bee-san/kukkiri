@@ -802,9 +802,12 @@ points:
       - cue: (Dad to child) You mustn't eat that, it's dirty!
         before: それ、
         answers: [食べてはいけない]
-        also: [食べちゃいけない, 食べちゃだめ, 食べてはだめ, 食べたらだめ, 食べたらいけない, 食べてはいけません, 食べちゃいけません, 食べちゃだめです, 食べちゃだめだ, 食べてはだめだ]
+        also: [食べちゃいけない, 食べたらいけない, 食べてはいけません, 食べちゃいけません, 食べちゃだめです, 食べちゃだめだ, 食べてはだめだ, 食べたらだめだ]
         close:
           - 食べないで | A request, not a ban.
+          - 食べちゃだめ | Add だ; だめよ sounds feminine from Dad.
+          - 食べてはだめ | Add だ; だめよ sounds feminine from Dad.
+          - 食べたらだめ | Add だ; だめよ sounds feminine from Dad.
         after: よ。汚いから。
         why: てはいけない forbids it.
       - cue: Passwords mustn't be short.
