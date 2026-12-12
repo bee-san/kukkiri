@@ -216,7 +216,7 @@ points:
     register: neutral
     requires: [tara]
     meet:
-      idea: 'When A happens, B always follows: natural results, directions, habits, or a sure result here (このままだと遅れるよ). With a one-off past event after it, it reports what you found, or an action done straight after the first (often with すぐ); not just any later event.'
+      idea: 'When A happens, B always follows: natural results, directions, habits, or a sure result here (このままだと遅れるよ). With a one-off past event after it, B is what you found, what A set off (ボタンを押すと、ドアが開いた), or the same person''s next action straight after (often with すぐ); never a separate deliberate act (× 日本に行くと京都を観光した).'
       shape: Plain non-past ＋ と (な-adj / noun ＋ だと)
       notes: The second half can't be a request, wish, plan or advice.
       english: when(ever), if (always)
