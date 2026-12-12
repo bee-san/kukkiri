@@ -277,10 +277,10 @@ points:
         hl: 発表することになった
         en: The manager suddenly took the day off, so I ended up giving the presentation instead.
         src: deck
-        q: Did the speaker volunteer to present?
-        ok: No, it was put on them
+        q: How does the speaker present having to give the talk?
+        ok: As something that fell to them
         no:
-          - Yes, they offered to step in | koto-ni-suru | That would be 発表することにした.
+          - As their own choice to step in | koto-ni-suru | That would be 発表することにした, putting the choice up front.
           - No, and they might not even have to | kamoshirenai | That would be 発表するかもしれない; なった says it's settled.
       - ja: 「明日は何時に集合？」「九時に駅の前に集まることになってるよ」
         hl: 集まることになってる
@@ -358,10 +358,10 @@ points:
         hl: 働くことになっちゃった
         en: So in the end I've got to work on Sunday as well.
         src: deck
-        q: Did the speaker choose to work on Sunday?
-        ok: No, it turned out that way
+        q: How does the speaker present working on Sunday?
+        ok: As how things turned out
         no:
-          - Yes, they decided to | koto-ni-suru | That would be 働くことにしちゃった, their own choice.
+          - As their own decision | koto-ni-suru | That would be 働くことにしちゃった, putting the choice up front.
           - Not yet; they only might | kamoshirenai | That would be 働くかもしれない; なった says it's settled.
     build:
       - cue: I'm being sent to Fukuoka in April. (the company decided)
