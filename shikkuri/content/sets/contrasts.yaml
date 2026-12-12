@@ -638,7 +638,7 @@ sets:
       - before: 傘を
         ok: 持たないで | naide | You didn't take one.
         no:
-          - 持ったまま | mama | With one, you'd stay dry.
+          - 持ったまま | mama | That says you went out holding one; you had none.
           - 持ちながら | nagara | That means carrying one, but you got wet.
         after: 出かけたら、雨に降られてしまった。
         en: I went out without an umbrella and got caught in the rain.
@@ -685,7 +685,6 @@ sets:
       - before: 使ったはさみは、そのまま机の上に
         ok: 置いておいて | te-oku | Leave it; you'll deal with it later.
         no:
-          - 置いてしまって | te-shimau | "Get it done", but そのまま and あとで mean leave it for now.
           - 置いてみて | te-miru | Put down to see what happens.
         after: ください。あとで私が片付けます。
         en: Just leave the scissors on the desk when you've finished. I'll put them away later.
