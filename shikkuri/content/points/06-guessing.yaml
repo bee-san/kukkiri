@@ -192,7 +192,7 @@ points:
           - 遅れるかもしれないです | Polite; the cue is to a friend.
           - 遅くなるかもしれないです | Polite; the cue is to a friend.
         after: 。
-        why: To a friend, かもしれない shortens to かも.
+        why: To a friend, かもしれない often shortens to かも.
       - cue: That woman might be Yamada's older sister.
         before: あの人は山田さんのお姉さん
         answers: [かもしれません]
@@ -237,7 +237,7 @@ points:
     meet:
       idea: It must be so; the speaker is convinced.
       shape: Plain form ＋ に違いない (な-adj / noun drop だ)
-      notes: 'Rather stiff. In conversation, きっと〜と思う or 〜に決まってる is more usual. Polite: に違いありません. Not used for your own actions.'
+      notes: 'Rather stiff. In conversation, きっと〜と思う or 〜に決まってる is more usual. Polite: に違いありません. Not used for your own deliberate actions.'
       english: must be, I'm sure that
       examples:
         - ja: この空模様だと、明日は雨に違いない。

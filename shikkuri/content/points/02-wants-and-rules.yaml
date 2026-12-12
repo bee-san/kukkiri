@@ -265,7 +265,7 @@ points:
         ok: They need to reply soon
         no:
           - They'd like to reply soon | tai | That would be 出したい, a wish.
-          - If they don't reply soon... (left unsaid) | trap | At the end of a sentence, なきゃ is short for なきゃいけない, "must".
+          - If they don't reply soon... (left unsaid) | trap | At the end of a sentence, なきゃ already means "must"; the いけない is just left off.
       - ja: 「なぜ勉強しなければならないの」と子どもに聞かれたら、あなたはどう答えますか。
         hl: 勉強しなければならない
         en: If a child asked you, "Why do I have to study?", what would you say?

@@ -620,6 +620,7 @@ points:
       idea: 'A change: come to be able to do, or come to do.'
       shape: 'V plain or potential ＋ ようになる; for "no longer", Vなくなる is the usual form'
       english: come to, become able to, start to
+      notes: Not with verbs that already mean a change (太る, 増える); just 太った.
       examples:
         - ja: たくさん練習したので、人前でも緊張しないで演奏できるようになりました。
           hl: できるようになりました

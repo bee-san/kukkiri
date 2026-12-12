@@ -154,7 +154,7 @@ points:
         q: What is the speaker doing?
         ok: Remembering how they used to be
         no:
-          - Asking if they were scared as a child | trap | In a childhood memory, たっけ is fond remembering.
+          - Asking if they were scared as a child | trap | Here たっけ is fond remembering, not a question.
           - Saying others told them they were scared | sou-da-hear | That would be こわかったそうだ; っけ is their own memory.
       - ja: 「高校生って髪型こんなに自由でしたっけ。私の頃はもっと厳しかったと思うんですけれど」
         hl: 自由でしたっけ
@@ -212,7 +212,7 @@ points:
         answers: [遊んだっけ]
         also: [遊んでたっけ, 遊んでいたっけ, '遊んだなあ | Also natural for fond memories; っけ is the form this card practises.', '遊んだな | Also natural for fond memories; っけ is the form this card practises.', '遊んだものだ | Also fine, a little more formal; っけ is the form this card practises.', '遊んだもんだ | Also fine; っけ is the form this card practises.']
         after: 。懐かしいなあ。
-        why: About your own past, たっけ is fond remembering.
+        why: Looking back on a fond memory, たっけ means "I remember how...", not a question.
 
   - id: noda
     title: のだ ・ んだ
