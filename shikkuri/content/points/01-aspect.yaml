@@ -933,7 +933,7 @@ points:
         ok: As an attempt, open to comment
         no:
           - As something they regret writing | te-shimau | That would be 書いてしまいました; てみました is a modest attempt.
-          - As simply done and ready, not as an attempt | te-aru | That would be 書いてあります, just a finished result; てみました offers it as an attempt.
+          - As simply finished, not as an attempt | trap | That would be 書きました; てみました offers it modestly, as an attempt.
       - ja: 「駅前にある『さくら井』っていうラーメン屋、知ってますか。おいしいですよ」「そうですか。今度行ってみます」
         hl: 行ってみます
         en: '"Do you know the ramen place by the station called Sakurai? It''s good." "Really? I''ll give it a try."'

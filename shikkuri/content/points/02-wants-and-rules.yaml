@@ -9,10 +9,10 @@ points:
     register: neutral
     meet:
       idea: The speaker wants to do it.
-      shape: Vます-stem ＋ たい (an い-adjective); for others, たがっている
-      notes: Plain たい is for your own wishes, or asking the listener. For someone else, use たがっている or report it (なりたかったそうだ).
+      shape: Vます-stem ＋ たい (an い-adjective); about someone else, usually たがっている
+      notes: Ending a sentence, plain たい is for your own wish or asking the listener. For someone else's wish, use たがっている or report it (行きたいと言っている). Past たかった, explaining たいんです, and mid-sentence たくて or たい人 are fine for anyone.
       english: want to
-      misleads: Plain たい about someone else sounds like mind-reading.
+      misleads: Ending a sentence with plain たい about someone else sounds like mind-reading.
       examples:
         - ja: ああ、のどがかわいた。冷たい水が飲みたい。
           hl: 飲みたい
@@ -186,7 +186,7 @@ points:
         close:
           - 飼いたいそうだ | Adds "I hear"; the cue states it as plain fact, so use たがっている.
           - 飼いたいらしい | Adds "apparently"; the cue states it as plain fact, so use たがっている.
-          - 飼いたい | たい is for your own wish. For someone else, use たがっている.
+          - 飼いたい | Ending a sentence, plain たい is for your own wish. For someone else, use たがっている.
         after: 。
         why: 'Another person''s wish: たがっている.'
       - cue: (in a clothes shop, politely) Excuse me, I'd like to try this on.
@@ -624,7 +624,7 @@ points:
           - '使っても大丈夫 | Add だ: 大丈夫だよ. 大丈夫よ sounds feminine next to 僕.'
           - '乗っても大丈夫 | Add だ: 大丈夫だよ. 大丈夫よ sounds feminine next to 僕.'
         after: よ。
-        why: てもいい, as a friendly offer.
+        why: てもいい gives permission; よかったら makes it friendly.
       - cue: (patient to doctor) Is it all right if I have a bath tonight?
         before: 今夜、お風呂に
         answers: [入ってもいいですか]
@@ -842,7 +842,7 @@ points:
       shape: Vた ＋ ほうがいい; Vない ＋ ほうがいい
       notes: The た is not past. With a noun or adjective it states a preference (黒のほうがいい).
       english: had better, should
-      misleads: 'Milder than English "you''d better", which can sound threatening. Said flatly to a superior it sounds pushy; soften with と思います.'
+      misleads: 'A strong suggestion, often hinting at trouble if ignored. Said flatly to a superior it sounds pushy; soften with と思います.'
       examples:
         - ja: 「体に悪いから、あまりお酒を飲みすぎないほうがいいよ」
           hl: 飲みすぎないほうがいい

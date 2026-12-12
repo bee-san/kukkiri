@@ -30,7 +30,7 @@ points:
         ok: After they arrive
         no:
           - Only if they manage to get there | trap | 着いたら here is "when"; 10分ぐらいで着く says they will get there.
-          - Every time they reach any campsite | to-cond | "Every time" would need 着くと, which can't end in "let's"; 着いたら is this one arrival.
+          - Every time they reach any campsite | to-cond | 10分ぐらいで着く points to this one trip; nothing says every time.
       - ja: 夏休みになったら暇になるなあ。何をしようかな。
         hl: なったら
         en: Once the summer holidays start I'll have time on my hands. What shall I do?
@@ -408,7 +408,7 @@ points:
     meet:
       idea: 'Given that: picks up a topic, plan or what was just said, and gives advice or a comment on it.'
       shape: Plain form ＋ なら; な-adj / noun ＋ なら (no だ)
-      notes: 'The second half can come first in time: 留学するなら、今から準備しよう. After a noun it is "as for".'
+      notes: 'The second half can come first in time: 留学するなら、今から準備しよう. After a noun it can mean "as for" (鍵なら…) or "if it''s" (風邪なら…).'
       english: if (that's the case), if you're going to, as for
       examples:
         - ja: 「おいしいラーメンが食べたいな」「ラーメンなら、このすぐ先にあるところが安くておいしいよ。行ってみる？」
@@ -804,7 +804,7 @@ points:
     meet:
       idea: Although A, B, and the speaker finds that surprising or unfair.
       shape: Plain form ＋ のに (な-adj / noun ＋ なのに)
-      notes: 'It carries surprise or frustration; a neutral "although" is けど. Both halves are real facts, so no plan, request or wish can follow it. At the end of a sentence it regrets: 言ってくれればよかったのに. Never "because" (ので).'
+      notes: 'It carries surprise or frustration; a neutral "although" is けど. Both halves are real facts, so no request, suggestion, plan or wish of your own can follow it (a reported wish like 欲しがっている is fine). At the end of a sentence it regrets: 言ってくれればよかったのに. Never "because" (ので).'
       english: although, and yet, if only
       examples:
         - ja: ヒロ君は今日うちに遊びに来るって言ったのに、来なかった。

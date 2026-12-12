@@ -106,11 +106,11 @@ points:
         hl: 取れないかもしれません
         en: '"Sorry. I may not have time for a proper chat today."'
         src: ninjal
-        q: Has the speaker ruled out a proper chat?
-        ok: No; they just might not have time
+        q: How does the speaker put it?
+        ok: Softly, as a maybe (often a polite no)
         no:
-          - Pretty much; it probably won't happen | deshou | That would be 取れないでしょう, a fair bet.
-          - Yes; their diary says there's no time | hazu | That would be 取れないはずです, reckoned from the facts.
+          - As a fair bet that it won't happen | deshou | That would be 取れないでしょう.
+          - As reckoned from facts, like their diary | hazu | That would be 取れないはずです.
       - ja: 私の言い方がよくなかったかもしれませんが、悪気はなかったんです。
         hl: よくなかったかもしれません
         en: I may have put it badly, but I didn't mean any harm.
@@ -399,9 +399,9 @@ points:
           - '寝ただろう | Probably: less sure.'
           - '寝たらしい | Apparently: hedged.'
           - '寝たんだろう | Probably: less sure.'
-          - 寝たはずだ | はず is "should be"; the cue's "must" asks for the firmer に違いない.
-          - 寝たはず | はず is "should be"; the cue's "must" asks for the firmer に違いない.
-          - 寝たはずです | はず is "should be"; the cue's "must" asks for the firmer に違いない.
+          - 寝たはずだ | Possible, but はず leans on facts you know (like their routine); a conclusion from a clue is に違いない.
+          - 寝たはず | Possible, but はず leans on facts you know (like their routine); a conclusion from a clue is に違いない.
+          - 寝たはずです | Possible, but はず leans on facts you know (like their routine); a conclusion from a clue is に違いない.
           - 寝たに違いありません | Polite; clashes with the plain 消えている.
           - 寝たにちがいありません | Polite; clashes with the plain 消えている.
         after: 。
@@ -409,14 +409,10 @@ points:
       - cue: Their son has passed, so his parents must be overjoyed.
         before: 息子さんが合格したんだから、ご両親は
         answers: [喜んでいるに違いない]
-        also: [喜んでいるに違いありません, 喜んでるに違いない, うれしいに違いない, うれしいに違いありません, 喜んでいるに決まっている, 喜んでるに決まってる, 大喜びしているに違いない, 大喜びに違いない, 喜んでいるにちがいない, 喜んでるにちがいない, 喜んでるに違いありません, 嬉しいに違いない, 嬉しいに違いありません]
+        also: [喜んでいるに違いありません, 喜んでるに違いない, うれしいに違いない, うれしいに違いありません, 喜んでいるに決まっている, 喜んでるに決まってる, 大喜びしているに違いない, 大喜びに違いない, 喜んでいるにちがいない, 喜んでるにちがいない, 喜んでるに違いありません, 嬉しいに違いない, 嬉しいに違いありません, '喜んでいるはずだ | Also right: はず reasons from the fact; this card practises に違いない.', '喜んでるはずだ | Also right: はず reasons from the fact; this card practises に違いない.', '喜んでいるはずです | Also right: はず reasons from the fact; this card practises に違いない.', '喜んでいるはず | Also right: はず reasons from the fact; this card practises に違いない.']
         close:
           - '喜んでいるだろう | Probably: less sure.'
           - '喜んでいるでしょう | Probably: less sure.'
-          - 喜んでいるはずだ | はず is "should be"; the cue's "must be" asks for the firmer に違いない.
-          - 喜んでるはずだ | はず is "should be"; the cue's "must be" asks for the firmer に違いない.
-          - 喜んでいるはずです | はず is "should be"; the cue's "must be" asks for the firmer に違いない.
-          - 喜んでいるはず | はず is "should be"; the cue's "must be" asks for the firmer に違いない.
         after: 。
         why: The pass is the clue; に違いない states your firm conclusion about how they feel.
       - cue: Judging by the accent, that person must be from Osaka.
@@ -432,14 +428,10 @@ points:
       - cue: She hasn't eaten anything all day. She must be starving.
         before: 一日中何も食べていないから、彼女はお腹が
         answers: [空いているに違いない]
-        also: [空いているに違いありません, 空いてるに違いない, 空いてるに違いありません, 空いているにちがいない, 空いているにちがいありません, ぺこぺこに違いない, ぺこぺこに違いありません, 空いているに決まっている, 空いてるに決まってる, すいているに違いない, すいてるに違いない, すいているに違いありません, 空いたに違いない, すいたに違いない, 空いたに違いありません]
+        also: [空いているに違いありません, 空いてるに違いない, 空いてるに違いありません, 空いているにちがいない, 空いているにちがいありません, ぺこぺこに違いない, ぺこぺこに違いありません, 空いているに決まっている, 空いてるに決まってる, すいているに違いない, すいてるに違いない, すいているに違いありません, 空いたに違いない, すいたに違いない, 空いたに違いありません, '空いているはずだ | Also right: はず reasons from the fact; this card practises に違いない.', '空いてるはずだ | Also right: はず reasons from the fact; this card practises に違いない.', '空いているはずです | Also right: はず reasons from the fact; this card practises に違いない.', '空いているはず | Also right: はず reasons from the fact; this card practises に違いない.']
         close:
           - '空いているだろう | Probably: less sure.'
           - '空いているでしょう | Probably: less sure.'
-          - 空いているはずだ | はず is "should be"; the cue's "must be" asks for the firmer に違いない.
-          - 空いてるはずだ | はず is "should be"; the cue's "must be" asks for the firmer に違いない.
-          - 空いているはずです | はず is "should be"; the cue's "must be" asks for the firmer に違いない.
-          - 空いているはず | はず is "should be"; the cue's "must be" asks for the firmer に違いない.
         after: 。
         why: Not eating all day is the clue; に違いない states a firm conclusion.
       - cue: Her eyes are bright red. She must have been crying.
@@ -1544,5 +1536,5 @@ points:
           - 'じゃないかもしれない | Might not be: less sure.'
           - 'じゃないはずだ | Shouldn''t be: reckoned, surer.'
           - 'じゃないに違いない | Surely isn''t: a conviction.'
-        after: 。彼のは黒いから。
+        after: 。彼のは黒いので。
         why: 'Noun ＋ じゃない ＋ でしょう: probably isn''t.'

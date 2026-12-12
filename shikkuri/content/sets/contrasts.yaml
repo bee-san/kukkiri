@@ -5,7 +5,7 @@ sets:
   - id: sou-da-look-vs-hear
     title: そうだ (looks) or そうだ (I hear)
     members: [sou-da-look, sou-da-hear]
-    rule: 'Stem ＋ そう: how it looks to you. Plain form ＋ そう: what you were told.'
+    rule: 'Stem ＋ そう: your own impression (how it looks or sounds to you). Plain form ＋ そう: what you were told.'
     items:
       - before: 空が暗い。雨が
         ok: 降りそうだ | sou-da-look | Your guess from the dark sky.
@@ -34,13 +34,13 @@ sets:
       - before: 兄からメールが来た。兄は来月、仕事でアメリカに
         ok: 行くそうだ | sou-da-hear | Your brother told you.
         no:
-          - 行きそうだ | sou-da-look | A guess from looks, but you were told.
+          - 行きそうだ | sou-da-look | Your own impression; you're passing on what he wrote.
         after: 。
         en: I got an email from my brother. He's going to America for work next month.
       - before: さっき姉から電話があった。来週、赤ちゃんが
         ok: 生まれるそうだ | sou-da-hear | Your sister told you.
         no:
-          - 生まれそうだ | sou-da-look | Means the birth looks close now, but your sister told you.
+          - 生まれそうだ | sou-da-look | Your own impression; you're passing on what your sister said.
         after: 。
         en: My sister rang just now. She says the baby's due next week.
       - before: 山田さん、先月
@@ -326,7 +326,7 @@ sets:
         ok: 着いたら | tara | Arrive, then call.
         no:
           - 着くと | to-cond | と can't take a request.
-          - 着くなら | nara | You'd call before arriving.
+          - 着くなら | nara | "If you're going to the station", not "once you've got there".
         after: 、電話してください。
         en: Please call me when you get to the station.
       - before: 京都に
@@ -419,7 +419,7 @@ sets:
       - before: 昨日は早く
         ok: 寝たのに | noni | You really did, and you're still sleepy.
         no:
-          - 寝ても | temo | 寝ても sounds like a general rule (even if I go to bed early); for one real night that let you down, use のに.
+          - 寝ても | temo | For one real night, 寝ても sounds odd and has no let-down; ても fits "even if" or effort that didn't work (いくら寝ても). For "I did, and yet…", use のに.
         after: 、今朝はまだ眠い。
         en: I went to bed early last night, and yet I'm still sleepy this morning.
       - before: このかさ、先週買ったばかり
@@ -596,12 +596,12 @@ sets:
           - 見たまま | mama | Watching goes on as she folds; まま needs a state left after an action.
         after: 、洗濯物をたたんでいる。
         en: Mum is folding the washing while she watches her favourite drama.
-      - before: 兄は大学に
-        ok: 通いながら | nagara | Both going on in the same period.
+      - before: 兄はコンビニでアルバイトを
+        ok: しながら | nagara | Both going on in the same period.
         no:
-          - 通ったまま | mama | Going to university is ongoing, not a state.
-        after: 、コンビニでアルバイトをしている。
-        en: My older brother works part-time at a convenience store while he's at university.
+          - したまま | mama | Working part-time is ongoing, not a state left after an action.
+        after: 、大学に通っている。
+        en: My older brother goes to university while working part-time at a convenience store.
       - before: 電車が混んでいて、駅に着くまでずっと
         ok: 立ったまま | mama | Stood up and stayed standing.
         no:

@@ -219,12 +219,7 @@ points:
       - cue: (Looking back fondly, as the memories come back) When I was a child, I used to play in this river a lot.
         before: 子どものころ、この川でよく
         answers: [遊んだっけ]
-        also: [遊んでたっけ, 遊んでいたっけ]
-        close:
-          - 遊んだなあ | An exclamation, not a memory surfacing.
-          - 遊んだものだ | ものだ looks back on a past habit in general; っけ shows the memory coming back to you now.
-          - 遊んだな | An exclamation, not a memory surfacing.
-          - 遊んだもんだ | もんだ (casual ものだ) looks back on a past habit in general; っけ shows the memory coming back to you now.
+        also: [遊んでたっけ, 遊んでいたっけ, '遊んだなあ | Also natural for fond memories; っけ is the form this card practises.', '遊んだな | Also natural for fond memories; っけ is the form this card practises.', '遊んだものだ | Also fine, a little more formal; っけ is the form this card practises.', '遊んだもんだ | Also fine; っけ is the form this card practises.']
         after: 。懐かしいなあ。
         why: About your own past, たっけ is fond remembering.
 

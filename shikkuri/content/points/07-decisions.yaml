@@ -838,7 +838,7 @@ points:
         ok: So children won't touch them
         no:
           - Because children have touched them before | trap | ように looks ahead to a goal.
-          - Because children were told not to touch them | trap | With no 言う after it, ように gives the aim, not an order.
+          - Because children were told not to touch them | trap | An action follows ように here, so it gives the aim; reporting an order would need 言う after it.
       - ja: レタスは、食べやすいように小さくちぎる。
         hl: 食べやすいように
         en: Tear lettuce into small pieces so it's easy to eat.
@@ -937,7 +937,7 @@ points:
         ok: So those behind can see
         no:
           - Because those behind can see now | you-ni-naru | That would be 見えるようになったので, a change.
-          - Because those behind asked them to | trap | With no 言う after it, ように gives the aim, not a request.
+          - Because those behind asked them to | trap | An action follows ように here, so it gives the aim; reporting a request would need 頼む or 言う after it.
       - ja: 赤ちゃんが起きないように、そっとドアを閉めた。
         hl: 起きないように
         en: I closed the door quietly so the baby wouldn't wake up.

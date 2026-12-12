@@ -365,7 +365,7 @@ points:
         answers: [編んでくれた]
         also: [編んでくれました]
         close:
-          - 編んだ | True, but drops the "for me".
+          - 編んだ | Without くれる it sounds odd, as if done for someone else, not you.
         after: 。
         why: 'A favour to the speaker: くれる.'
       - cue: (Casually, to a friend) Could you wait a moment?
@@ -384,7 +384,7 @@ points:
         answers: [手伝ってくれませんでした]
         also: [手伝ってくれなかったです, 助けてくれませんでした]
         close:
-          - 手伝いませんでした | True, but drops the "for me".
+          - 手伝いませんでした | Without くれる it sounds odd, as if done for someone else, not you.
           - 手伝ってくれなかった | Right grammar, but the cue asks for polite.
           - 助けてくれなかった | Right grammar, but the cue asks for polite.
         after: 。
