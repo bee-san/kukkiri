@@ -304,10 +304,10 @@ points:
         en: '"What''s with that big box?" "My parents sent me some vegetables."'
         src: deck
         q: What does the first speaker want?
-        ok: The story behind the bag
+        ok: The story behind the box
         no:
-          - To know where to put the bag | trap | どうしたの asks how they came to have it.
-          - To offer to carry the bag for them | te-ageru | That would be 持ってあげようか.
+          - To know where to put the box | trap | どうしたの asks how they came to have it.
+          - To offer to carry the box for them | te-ageru | That would be 持ってあげようか.
       - ja: 「どこか行くの？ そんな格好して」
         hl: 行くの
         en: '"Are you off somewhere? All dressed up like that?"'
@@ -404,11 +404,12 @@ points:
       - cue: (Explaining why you're late, politely) Sorry, the train was delayed.
         before: すみません、電車が
         answers: [遅れたんです]
-        also: [遅れたのです, 遅れてしまったんです, 遅れちゃったんです, 遅れたので, 遅れまして, 遅れて, 遅れてしまって, 遅れてしまいまして, 遅れちゃって, 遅れていたんです, 遅れてたんです, 遅れていまして, 遅れてまして]
+        also: [遅れたのです, 遅れてしまったんです, 遅れちゃったんです, 遅れたので, 遅れまして, 遅れて, 遅れてしまって, 遅れてしまいまして, 遅れていたんです, 遅れてたんです, 遅れていまして, 遅れてまして]
         close:
           - 遅れました | True, but doesn't offer it as the reason.
           - 遅れたんだ | Right grammar, but the cue asks for polite.
           - 遅れちゃったんだ | Right grammar, but the cue asks for polite.
+          - 遅れちゃって | Casual ちゃう with no polite ending; try 遅れてしまって.
         after: 。
         why: んです gives the reason for being late.
       - cue: (Seeing a friend's bandaged arm) What happened to your arm?
