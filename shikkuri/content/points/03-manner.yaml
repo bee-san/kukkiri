@@ -508,7 +508,7 @@ points:
         en: These curtains keep out light and heat, so they're ideal for summer.
         src: ninjal
         q: Why are the curtains good for summer?
-        ok: They block light and heat
+        ok: Little light or heat gets through
         no:
           - They let in plenty of light | yasui | That would be 通しやすくて.
           - They're hard to hang up | trap | にくい goes with 通す, letting through, not with hanging.

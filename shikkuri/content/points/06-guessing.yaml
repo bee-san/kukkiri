@@ -404,7 +404,7 @@ points:
           - 寝たにちがいありません | Polite; clashes with the plain 消えている.
         after: 。
         why: The lights being off is the clue; に違いない states a firm conclusion from it.
-      - cue: Their son has passed, so his parents must be overjoyed.
+      - cue: Their son passed his exam, so his parents must be overjoyed.
         before: 息子さんが合格したんだから、ご両親は
         answers: [喜んでいるに違いない]
         also: [喜んでいるに違いありません, 喜んでるに違いない, うれしいに違いない, うれしいに違いありません, 喜んでいるに決まっている, 喜んでるに決まってる, 大喜びしているに違いない, 大喜びに違いない, 喜んでいるにちがいない, 喜んでるにちがいない, 喜んでるに違いありません, 嬉しいに違いない, 嬉しいに違いありません, '喜んでいるはずだ | Also right: はず reasons from the fact; this card practises に違いない.', '喜んでるはずだ | Also right: はず reasons from the fact; this card practises に違いない.', '喜んでいるはずです | Also right: はず reasons from the fact; this card practises に違いない.', '喜んでいるはず | Also right: はず reasons from the fact; this card practises に違いない.']
@@ -1088,7 +1088,7 @@ points:
         also: [雪だそうだ, 雪だそうですよ, 雪だそうだよ, 雪が降るそうです, 雪が降るそうだ, 雪が降るそうですよ, 雪らしいです, 雪らしい, 雪が降るらしいです, 雪が降るらしい, 雪だって, 雪なんだって, 雪が降るって, 雪が降るんだって, 雪ですって, 雪になるそうです, 雪になるそうだ]
         close:
           - '雪が降りそうです | Looks like snow: your impression.'
-          - '雪でしょう | The forecaster''s own wording; to pass it on, use そうだ.'
+          - '雪でしょう | The forecaster''s own wording; to pass it on, use そうだ (or らしい, って).'
         after: 。
         why: Noun ＋ だ ＋ そうです passes on the forecast.
 

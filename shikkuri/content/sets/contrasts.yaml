@@ -419,7 +419,7 @@ sets:
       - before: 昨日は早く
         ok: 寝たのに | noni | You really did, and you're still sleepy.
         no:
-          - 寝ても | temo | With a one-off past event, ても needs a past result (早く寝ても眠かった), and even then lacks のに's complaint. For "I did, and yet I'm still sleepy", use のに.
+          - '寝ても | temo | 早く寝ても reads as "even if I go to bed early"; for one real night that didn''t help, use のに.'
         after: 、今朝はまだ眠い。
         en: I went to bed early last night, and yet I'm still sleepy this morning.
       - before: このかさ、先週買ったばかり

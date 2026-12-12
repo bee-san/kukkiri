@@ -409,7 +409,7 @@ points:
           - 遅れました | True, but doesn't offer it as the reason.
           - 遅れたんだ | Right grammar, but the cue asks for polite.
           - 遅れちゃったんだ | Right grammar, but the cue asks for polite.
-          - 遅れちゃって | Casual ちゃう with no polite ending; try 遅れてしまって.
+          - 遅れちゃって | Casual ちゃう jars in a polite apology; try 遅れてしまって.
         after: 。
         why: んです gives the reason for being late.
       - cue: (Seeing a friend's bandaged arm) What happened to your arm?
