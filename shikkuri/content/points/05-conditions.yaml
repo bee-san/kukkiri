@@ -428,7 +428,7 @@ points:
         ok: Preparing, before going abroad
         no:
           - Going abroad, then preparing there | tara | That order would be 留学したら.
-          - Neither; it's a general rule for students | to-cond | もし and 今から make it the speaker's own plan, not a rule.
+          - Neither; it's a general rule for students | to-cond | 卒業後はどうしようかな makes it the speaker's own decision, not a rule.
       - ja: 「もし窓側のほうがいいなら、席を代わりますよ」
         hl: いいなら
         en: '"If you''d prefer the window side, I''ll swap seats with you."'

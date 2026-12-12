@@ -418,7 +418,7 @@ points:
     register: neutral
     meet:
       idea: Make an effort to do it, often as a habit; or arrange things so something happens.
-      shape: 'V plain / Vない ＋ ようにする (habit: ようにしている)'
+      shape: 'V dictionary form / Vない ＋ ようにする (habit: ようにしている)'
       english: try to, make sure to, make a habit of, make it so that
       examples:
         - ja: 最近太ってきたので、甘いものはなるべく食べないようにしている。

@@ -427,7 +427,7 @@ points:
           src: ninjal
         - ja: 友達に写真を撮ってもらった。
           hl: 撮ってもらった
-          en: A friend took a photo of me.
+          en: A friend took a photo for me.
           src: deck
     catch:
       - ja: 足をけがして歩けないので、弟に図書館の本を返してきてもらった。

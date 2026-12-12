@@ -685,7 +685,7 @@ points:
       sou-da-hear: Same sound, different job. Stem ＋ そう is what you see; plain form ＋ そう is what you heard.
       rashii: Stem ＋ そう is your direct impression of how something looks. らしい is a conclusion drawn from signs or hearsay, kept at arm's length.
     meet:
-      idea: It looks that way, or looks about to happen, from what the speaker sees.
+      idea: Your own impression of how something is or what's likely, mostly from what you see, but also from what you've just heard or the situation.
       shape: Vます-stem / adj minus い / な-adj ＋ そうだ (いい → よさそう, ない → なさそう)
       notes: 'Before a noun そうな, before a verb そうに. Nouns can''t take it. Not usually for what anyone can plainly see, such as a colour (not 赤そう). "Doesn''t look like it will": 降りそうにない.'
       english: looks, seems, is about to
@@ -987,7 +987,7 @@ points:
         q: Did Lee get home for New Year?
         ok: No, so the speaker has heard
         no:
-          - Lee looks unlikely to manage it | sou-da-look | That would be 帰れなさそうです.
+          - Lee looks unlikely to manage it | sou-da-look | That would be 帰れそうにありません.
           - Maybe not; the speaker is unsure | kamoshirenai | That would be 帰れなかったかもしれません.
       - ja: この前の飲み会、とても楽しかったそうで、よかったですね。私は行けなくて残念でした。
         hl: 楽しかったそう

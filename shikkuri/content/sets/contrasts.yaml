@@ -390,7 +390,7 @@ sets:
   - id: noni-vs-temo
     title: のに or ても
     members: [noni, temo]
-    rule: 'のに: A is real and B goes against what you expected; no request, advice or decision after it. ても: even if or even though A, B still holds.'
+    rule: 'のに: A and B are both real, and B goes against what you expected; nothing uncertain or wished-for after it (no request, advice, decision, wish or だろう). ても: even if or even though A, B still holds.'
     items:
       - before: 明日雨が
         ok: '降っても | temo | Tomorrow: a what-if.'
@@ -407,7 +407,7 @@ sets:
       - before: 今から三人で
         ok: 頑張っても | temo | The effort is still ahead.
         no:
-          - 頑張ったのに | noni | 今から puts the effort ahead; のに here would mean it was already made.
+          - 頑張ったのに | noni | 今から puts the effort ahead, and だろう is only a guess; のに needs both halves to be real.
         after: 、今日中には終わらないだろう。
         en: Even if the three of us work hard from now on, it probably won't be finished today.
       - before: 全部
