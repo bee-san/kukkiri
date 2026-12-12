@@ -51,13 +51,17 @@ var SK = (function () {
     return perm[((day % n) + n) % n];
   };
 
+  // Shown in place of the meaning when the word is the grammar the card is asking about.
+  SK.HIDDEN = "This card's grammar: meaning on the back.";
+
   SK.esc = function (s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   };
 
   // Segments are [text, reading] pairs. hl = [start, end) in the plain text, or null.
   // words: [[start, end, headword, reading, gloss]] in the whole sentence; off: where segs start
-  // in it; hide: indexes of words that are not tappable (the card's own grammar: it would give the answer away).
+  // in it; hide: indexes of words whose meaning would give the answer away (the card's own grammar):
+  // they stay tappable, but show only the word and its reading.
   SK.segs = function (segs, hl, words, off, hide) {
     off = off || 0;
     var units = [], pos = 0, h0 = hl ? hl[0] : -1, h1 = hl ? hl[1] : -1, cuts = {};
@@ -65,7 +69,7 @@ var SK = (function () {
     for (var j = 0; j < segs.length; j++) len += segs[j][0].length;
     (words || []).forEach(function (w, wi) {
       if (w[0] < off || w[1] > off + len) return;
-      if (hide && hide.indexOf(wi) >= 0) return;
+      if (hide && hide.indexOf(wi) >= 0) w = [w[0], w[1], w[2], w[3], SK.HIDDEN];
       ws.push(w);
       cuts[w[0] - off] = 1;
       cuts[w[1] - off] = 1;
