@@ -970,7 +970,7 @@ points:
         ok: No, they've been told about it
         no:
           - Yes, the staff seemed kind | sou-da-look | That would be 親切そうだ.
-          - No, but they're sure it's good | ni-chigainai | That would be 親切に違いない.
+          - No, but they're sure it's helpful | ni-chigainai | That would be 親切に違いない.
       - ja: 今度の台風で、農作物に深刻な被害が出たそうだ。
         hl: 出たそう
         en: Apparently the latest typhoon did serious damage to the crops.

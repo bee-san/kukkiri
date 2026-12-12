@@ -301,7 +301,7 @@ points:
           - It's what the estate agent claimed | sou-da-hear | That would be なかったそうだ.
       - ja: 「その大きい荷物、どうしたの？」「実家から野菜が届いたんだ」
         hl: どうしたの
-        en: '"What''s with that big bag?" "My parents sent me some vegetables."'
+        en: '"What''s with that big box?" "My parents sent me some vegetables."'
         src: deck
         q: What does the first speaker want?
         ok: The story behind the bag
