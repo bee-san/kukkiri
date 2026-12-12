@@ -635,7 +635,7 @@ points:
         ok: By working at the same time
         no:
           - By working to save up first, then enrolling | trap | That would be 働いてから.
-          - By waiting until they'd found a job | tara | That would be 仕事が見つかったら; ながら is at the same time.
+          - By waiting until they'd found a job | tara | That would be 仕事が見つかってから; ながら is at the same time.
       - ja: 公園で子どもを遊ばせながら、親たちはおしゃべりを楽しんでいた。
         hl: 遊ばせながら
         en: In the park, the parents chatted away while letting their children play.
