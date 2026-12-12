@@ -8,7 +8,7 @@ points:
     stage: 2
     register: neutral
     meet:
-      idea: Once (or if) this happens, then the next thing. 〜たら？ suggests. With a past main clause, it reports what happened next or what you found.
+      idea: Once (or if) this happens, then the next thing. 〜たら？ suggests. With a past main clause, it reports what happened to you next or what you found.
       shape: Plain past (た) ＋ ら
       notes: 'The most general "if". Unlike と, it can take a request, plan or wish after it. The た is not past: 着いたら can be tomorrow.'
       english: when, once, if, why not...?
@@ -38,7 +38,7 @@ points:
         q: When will the speaker be free?
         ok: Once the holidays begin
         no:
-          - Every summer, as a general rule | to-cond | That would be なると; 何をしようかな shows it's this summer.
+          - Every summer, as a general rule | to-cond | 何をしようかな shows it's this one summer, not a general rule.
           - Already, as the holidays have begun | trap | The た in たら isn't past.
       - ja: このパソコンが壊れたら、私は仕事ができなくなってしまう。
         hl: 壊れたら

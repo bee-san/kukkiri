@@ -111,15 +111,6 @@ points:
         no:
           - Passing on that it's hot | sou-da-hear | That would be 辛いそうだ; they're asking, not telling.
           - Guessing it might be hot | kamoshirenai | That would be 辛いかもしれない; っけ checks something they once knew.
-      - ja: 「来月の忘年会、どのお店にします？ 去年と同じお店にします？」「うーん、あの店、よかったですっけ。値段の割に料理が少なかったですし、料理がくるのも遅かったですし……。今年は違うところにしませんか？」
-        hl: よかったですっけ
-        en: '"Which restaurant shall we book for next month''s year-end party? The same as last year?" "Hmm, was that place actually any good? There wasn''t much food for the price, and it was slow to come... Shall we try somewhere else this year?"'
-        src: ninjal
-        q: What is the second speaker's view of last year's place?
-        ok: They doubt it was any good
-        no:
-          - They're sure it was good | trap | っけ makes it a doubtful "was it, though?".
-          - They've heard it was good | sou-da-hear | That would be よかったそうです; they went there themselves.
       - ja: 「鈴木先生のレポートってメールで送ってもよかったっけ？」「うん、先生いいって言ってたよ」
         hl: 送ってもよかったっけ
         en: '"Were we allowed to email Professor Suzuki our report?" "Yeah, the professor said that was fine."'
