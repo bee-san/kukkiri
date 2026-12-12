@@ -618,7 +618,7 @@ points:
       you-ni-suru: する is something you do on purpose. なる is a change that comes about.
     meet:
       idea: 'A change: come to be able to do, or come to do.'
-      shape: 'V plain or potential ＋ ようになる; for "no longer" use Vなくなる'
+      shape: 'V plain or potential ＋ ようになる; for "no longer", Vなくなる is the usual form'
       english: come to, become able to, start to
       examples:
         - ja: たくさん練習したので、人前でも緊張しないで演奏できるようになりました。
@@ -783,10 +783,7 @@ points:
       - cue: Lately I can't sleep well at night any more.
         before: 最近、夜よく
         answers: [眠れなくなった]
-        also: [眠れなくなりました, 寝られなくなった, 寝られなくなりました, '寝れなくなった | 寝れる is the casual potential of 寝る.', '寝れなくなりました | 寝れる is the casual potential of 寝る.', 眠れなくなってきた, 眠れなくなってきました]
-        close:
-          - 眠れないようになった | Grammatical, but with a negative, なくなる is the natural form.
-          - 寝られないようになった | Grammatical, but with a negative, なくなる is the natural form.
+        also: [眠れなくなりました, 寝られなくなった, 寝られなくなりました, '寝れなくなった | 寝れる is the casual potential of 寝る.', '寝れなくなりました | 寝れる is the casual potential of 寝る.', 眠れなくなってきた, 眠れなくなってきました, '眠れないようになった | Also correct; なくなる is the more common way to say "no longer".', '寝られないようになった | Also correct; なくなる is the more common way to say "no longer".']
         after: 。
         why: 'なくなった: no longer.'
       - cue: My daughter has started reading books by herself lately.

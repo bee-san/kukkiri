@@ -12,7 +12,7 @@ points:
       shape: Vて ＋ いる
       notes: 'With change verbs (結婚する, 来る, 行く, 知る, 死ぬ) it is the result: 結婚している = is married. It can also record a past event (3回負けている = has lost three times).'
       english: is doing, has been doing, does (as a habit or job), is (married, gone, open)
-      misleads: 'With change verbs it isn''t "is doing": 来ている = has come, 死んでいる = is dead.'
+      misleads: 'With change verbs it usually isn''t "is doing": 来ている = has come, 死んでいる = is dead.'
       examples:
         - ja: この飛行機は今、富士山の上空を飛んでいます。
           hl: 飛んでいます

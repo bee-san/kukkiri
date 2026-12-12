@@ -544,7 +544,7 @@ points:
         q: Why does the second speaker suggest fish?
         ok: Because of the lunch just mentioned
         no:
-          - In case tomorrow's lunch is meat | tara | That would need 明日の昼が肉だったら.
+          - In case tomorrow's lunch is meat | tara | That would need 明日の昼が肉なら; this lunch has already happened.
           - No reason; fish whatever lunch was | temo | That would be 肉でも.
       - ja: 「今度のアルバイト、あまり大変じゃないみたいだ」「大変じゃないなら私にも紹介してよ」
         hl: 大変じゃないなら
@@ -735,7 +735,7 @@ points:
         ok: No, they'll leave anyway
         no:
           - Yes, if it's fun enough | tara | That would be 楽しかったら, letting the fun decide.
-          - No, and they're cross that it's fun | noni | The party hasn't happened yet; いくら…ても is a what-if.
+          - No, and they're cross that it's fun | noni | The party hasn't happened yet; here いくら…ても is a what-if.
       - ja: 書道をやってみませんか。はじめは上手じゃなくても、こつをつかめば、きれいな字が書けるようになりますよ。
         hl: 上手じゃなくても
         en: Why not try calligraphy? Even if you're not good at first, once you get the knack you'll write beautifully.

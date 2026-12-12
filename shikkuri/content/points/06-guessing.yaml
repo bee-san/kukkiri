@@ -418,13 +418,13 @@ points:
       - cue: Judging by the accent, that person must be from Osaka.
         before: あの話し方からすると、あの人は大阪の人
         answers: [に違いない]
-        also: [に違いありません, にちがいない, にちがいありません, に決まっている, に決まってる]
+        also: [に違いありません, にちがいない, にちがいありません, に決まっている, に決まってる, であるに違いない, であるに違いありません]
         close:
           - 'だろう | Probably: less sure.'
           - 'でしょう | Probably: less sure.'
           - 'らしい | Apparently: hedged.'
         after: 。
-        why: A noun takes に違いない with no だ.
+        why: A noun takes に違いない directly (or with である), never with だ.
       - cue: She hasn't eaten anything all day. She must be starving.
         before: 一日中何も食べていないから、彼女はお腹が
         answers: [空いているに違いない]
@@ -652,12 +652,14 @@ points:
       - cue: Oh, it's a public holiday today. No wonder the bank's closed.
         before: 今日は祝日か。道理で銀行が
         answers: [閉まっているはずだ]
-        also: [閉まっているはず, 閉まってるはずだ, 閉まってるはず, '閉まっているわけだ | わけだ also fits: "no wonder".', '閉まってるわけだ | わけだ also fits: "no wonder".', 休みのはずだ, 休みのはず, '休みなわけだ | わけだ also fits: "no wonder".']
+        also: [閉まっているはず, 閉まってるはずだ, 閉まってるはず, '閉まっているわけだ | わけだ also fits: "no wonder".', '閉まってるわけだ | わけだ also fits: "no wonder".', '休みなわけだ | わけだ also fits: "no wonder".']
         close:
           - 閉まっているはずです | Polite; clashes with the plain 祝日か.
           - 閉まってるはずです | Polite; clashes with the plain 祝日か.
           - 閉まっているわけです | Polite; clashes with the plain 祝日か.
-          - 休みのはずです | Polite; clashes with the plain 祝日か.
+          - 休みのはずだ | In the "no wonder" use, はず doesn't follow a noun; use 閉まっているはずだ or 休みなわけだ.
+          - 休みのはず | In the "no wonder" use, はず doesn't follow a noun; use 閉まっているはずだ or 休みなわけだ.
+          - 休みのはずです | In the "no wonder" use, はず doesn't follow a noun; use 閉まっているはずだ or 休みなわけだ.
         after: 。
         why: 'Once you know the reason (a holiday), the result makes sense: はずだ = no wonder.'
       - cue: Tanaka's birthday should be tomorrow. I wrote it in my diary.

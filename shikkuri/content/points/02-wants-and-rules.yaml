@@ -182,11 +182,9 @@ points:
       - cue: My little brother wants to get a dog.
         before: 弟は犬を
         answers: [飼いたがっている]
-        also: [飼いたがっています, 飼いたがってる, 飼いたがってます, 飼いたいと言っている, 飼いたいと言っています, 飼いたいと言ってる, 飼いたいって言ってる, 欲しがっている, 欲しがっています, 欲しがってる, 欲しがってます]
+        also: [飼いたがっています, 飼いたがってる, 飼いたがってます, 飼いたいと言っている, 飼いたいと言っています, 飼いたいと言ってる, 飼いたいって言ってる, 欲しがっている, 欲しがっています, 欲しがってる, 欲しがってます, '飼いたいそうだ | Also right, reported as hearsay ("I hear").', '飼いたいらしい | Also right, reported as a guess ("apparently").']
         close:
-          - 飼いたいそうだ | Adds "I hear"; the cue states it as plain fact, so use たがっている.
-          - 飼いたいらしい | Adds "apparently"; the cue states it as plain fact, so use たがっている.
-          - 飼いたい | Ending a sentence, plain たい is for your own wish. For someone else, use たがっている.
+          - 飼いたい | Ending a sentence, plain たい is for your own wish. For someone else, use たがっている or report it (そうだ, と言っている).
         after: 。
         why: 'Another person''s wish: たがっている.'
       - cue: (in a clothes shop, politely) Excuse me, I'd like to try this on.
@@ -1007,7 +1005,7 @@ points:
           - 飲んではいけない | A rule, stronger than advice.
         after: 。
         why: 'Advice not to: ない-form ＋ ほうがいい, never なかった.'
-      - cue: (to a customer) You should book in advance.
+      - cue: (politely, to a colleague) You should book in advance.
         before: 前もって
         answers: [予約したほうがいい]
         also: [予約した方がいい, 予約しておいたほうがいい, 予約しておいた方がいい, 予約しといたほうがいい, 予約しといた方がいい, 予約なさったほうがいい, 予約なさった方がいい, 予約されたほうがいい, 予約された方がいい]
@@ -1015,7 +1013,7 @@ points:
           - '予約するほうがいい | Heard, but advice usually takes the た-form: 予約したほうがいい.'
           - '予約する方がいい | Heard, but advice usually takes the た-form: 予約したほうがいい.'
         after: ですよ。
-        why: た-form ＋ ほうがいい, with ですよ for a customer.
+        why: た-form ＋ ほうがいい; ですよ keeps it polite.
       - cue: (to a friend) You'd better not tell your mum yet.
         before: まだお母さんには
         answers: [言わないほうがいい]

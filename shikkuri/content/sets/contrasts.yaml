@@ -46,7 +46,7 @@ sets:
       - before: 山田さん、先月
         ok: 結婚したそうです | sou-da-hear | A past event you were told about.
         no:
-          - 結婚しそうです | sou-da-look | 先月 is past; stem ＋ そう is now or about to happen.
+          - 結婚しそうです | sou-da-look | 先月 marks something that already happened; stem ＋ そう is how things look or what seems likely, not a report.
         after: よ。
         en: I hear Yamada got married last month.
       - before: ポスターを見ただけだけど、この映画は
@@ -326,7 +326,7 @@ sets:
         ok: 着いたら | tara | Arrive, then call.
         no:
           - 着くと | to-cond | と can't take a request.
-          - 着くなら | nara | "If you're going to the station", not "once you've got there".
+          - 着くなら | nara | "If you're going to get there", so you'd call before arriving; this means "once you've got there".
         after: 、電話してください。
         en: Please call me when you get to the station.
       - before: 京都に
@@ -419,7 +419,7 @@ sets:
       - before: 昨日は早く
         ok: 寝たのに | noni | You really did, and you're still sleepy.
         no:
-          - 寝ても | temo | For one real night, 寝ても sounds odd and has no let-down; ても fits "even if" or effort that didn't work (いくら寝ても). For "I did, and yet…", use のに.
+          - 寝ても | temo | With a present 眠い, 寝ても reads as a what-if ("even if I go to bed early"), and ても has no let-down. For "I did, and yet…", use のに.
         after: 、今朝はまだ眠い。
         en: I went to bed early last night, and yet I'm still sleepy this morning.
       - before: このかさ、先週買ったばかり

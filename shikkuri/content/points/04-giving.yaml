@@ -23,7 +23,7 @@ points:
     catch:
       - ja: 夜遅くなってしまったので、息子は美香さんを家まで送ってあげました。
         hl: 送ってあげました
-        en: It had got late, so my son walked Mika home.
+        en: It had got late, so my son saw Mika home.
         src: ninjal
         q: Who saw whom home?
         ok: The son saw Mika home
@@ -212,7 +212,7 @@ points:
     meet:
       idea: Someone does a favour for the speaker or their side.
       shape: Vて ＋ くれる (giver ＋ が)
-      notes: 'Leaving it out can sound ungrateful: 手伝った is a fact, 手伝ってくれた says thanks. くれる？ asks a favour; てくださる is respectful.'
+      notes: 'If it was for you, くれる is needed: without it the act reads as done for someone else (誰も教えてくれなかった, not 誰も教えなかった). くれる？ asks a favour; てくださる is respectful.'
       english: (someone) does for me
       examples:
         - ja: 友達が、忙しい中、わざわざ時間を作って引っ越しの手伝いに来てくれました。
