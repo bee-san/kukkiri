@@ -189,7 +189,7 @@ sets:
       - before: 最近は、小学生もスマホを持つ
         ok: ようになった | you-ni-naru | A change over time.
         no:
-          - ようにしている | you-ni-suru | A deliberate habit, but 最近は marks a trend.
+          - ようにしている | you-ni-suru | That says they make a point of it; "have started" reports a change, so ようになった.
         after: 。
         en: These days, even primary school children have started carrying smartphones.
 
