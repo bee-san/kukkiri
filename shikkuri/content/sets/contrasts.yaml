@@ -401,7 +401,7 @@ sets:
       - before: もう三月
         ok: 'なのに | noni | It really is March: a let-down.'
         no:
-          - 'でも | temo | 三月でも just means "even in March"; the surprise of もう…まだ needs のに.'
+          - 'でも | temo | でも has none of のに''s surprise; もう…まだ needs のに.'
         after: 、まだ雪が降っている。
         en: It's already March, and yet it's still snowing.
       - before: 今から三人で
