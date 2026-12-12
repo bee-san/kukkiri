@@ -926,7 +926,7 @@ points:
         answers: [履いたまま]
         also: [はいたまま, 履いたままで, はいたままで]
         close:
-          - 履いて | Sounds like 'put shoes on, then enter'.
+          - 履いて | Can also mean 'put them on, then come in'; 履いたまま is clear.
         after: お入りください。
         why: 'た-form ＋ まま: keep them on.'
       - cue: The window stayed open all night.
