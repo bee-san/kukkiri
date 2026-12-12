@@ -209,7 +209,7 @@ sets:
         ok: ことになった | koto-ni-naru | The company decided.
         no:
           - ことにした | koto-ni-suru | The speaker didn't choose.
-          - ことにしている | koto-ni-suru | Your own rule or plan, but 会社の決定 means the company decided.
+          - ことにしている | koto-ni-suru | Your own standing habit, but 会社の決定 means the company decided.
         after: 。
         en: The company has decided I'm being transferred to Tokyo next year.
       - before: この寮の規則では、夜十時までに帰る
