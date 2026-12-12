@@ -755,7 +755,7 @@ points:
         no:
           - The repair shop told them | sou-da-hear | That would be かかるそうだ.
           - They're certain of it | ni-chigainai | That would be かかるに違いない.
-          - It's only a possibility | kamoshirenai | That would be かかるかもしれない.
+          - They worked it out from the facts | hazu | That would be かかるはずだ.
       - ja: 「弟さん、頭、よさそうね」「え、そう思う？」
         hl: よさそう
         en: '"Your brother looks clever." "Oh, you think so?"'
