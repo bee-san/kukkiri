@@ -320,7 +320,7 @@ sets:
   - id: tara-to-nara
     title: たら, と or なら
     members: [tara, to-cond, nara]
-    rule: 'たら: once A happens, B (or, past, you did A and found B). と: A always brings B (as a rule, a habit, or the sure result here: このままだと遅れる), or (past) you did A and found B; no request, advice, invitation or wish after it. なら: if A is the plan or the case, B (B can happen before A).'
+    rule: 'たら: once A happens, B (or, past, you did A and found B). と: A always brings B (as a rule, a habit, or the sure result here: このままだと遅れる), or (past) you did A and found B; no request, advice, invitation or wish after it. なら: if A is the plan or the case, B, where B is your view, advice or plan (and can come before A).'
     items:
       - before: 駅に
         ok: 着いたら | tara | Arrive, then call.
@@ -339,7 +339,7 @@ sets:
       - before: このボタンを
         ok: 押すと | to-cond | How a machine works.
         no:
-          - 押すなら | nara | Not a plan; how the machine behaves.
+          - 押すなら | nara | After なら comes your view or advice, not a plain result like this.
         after: 、お湯が出ます。
         en: Press this button and hot water comes out.
       - before: 寿司を
@@ -352,19 +352,19 @@ sets:
       - before: 家に
         ok: 帰ったら | tara | Got home, then found Mum.
         no:
-          - 帰るなら | nara | No plan; this is what you found.
+          - 帰るなら | nara | After なら comes your view or advice, not something you found.
         after: 、母が来ていた。
         en: When I got home, I found my mum had come round.
       - before: 春に
         ok: なると | to-cond | Happens every year.
         no:
-          - なるなら | nara | なら takes up a plan or what someone said; this happens every year.
+          - なるなら | nara | Spring comes without fail; なら can't take what's sure to happen.
         after: 、この川沿いに桜が咲きます。
         en: When spring comes, the cherry trees along this river blossom.
       - before: 私はお酒を少しでも
         ok: 飲むと | to-cond | It happens to you every time.
         no:
-          - 飲むなら | nara | No plan; this always happens.
+          - 飲むなら | nara | After なら comes your view or advice, not a plain result like this.
         after: 、すぐ顔が赤くなる。
         en: If I drink even a little alcohol, my face goes red straight away.
       - before: もし宝くじが
