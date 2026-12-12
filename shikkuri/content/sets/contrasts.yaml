@@ -326,7 +326,7 @@ sets:
         ok: 着いたら | tara | Arrive, then call.
         no:
           - 着くと | to-cond | と can't take a request.
-          - 着くなら | nara | なら makes the call hinge on whether you come at all, and lets it come before you arrive; you mean once you've actually arrived.
+          - 着くなら | nara | なら makes the call hinge on whether you arrive at all, and lets it come before you arrive; you mean once you've actually arrived.
         after: 、電話してください。
         en: Please call me when you get to the station.
       - before: 京都に
@@ -425,7 +425,7 @@ sets:
       - before: このかさ、先週買ったばかり
         ok: 'なのに | noni | You really bought it: a let-down.'
         no:
-          - でも | temo | でも about a one-off real event sounds off; the let-down of "only bought it last week and it's already broken" needs のに.
+          - でも | temo | ても has none of のに's let-down; complaining "I only bought it last week and it's already broken" needs のに.
         after: 、もう壊れた。
         en: I only bought this umbrella last week, and it's already broken.
       - before: 「絶対行く」って
