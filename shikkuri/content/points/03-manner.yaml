@@ -1134,7 +1134,7 @@ points:
         also: [行かないで, 行かず]
         after: 、ここで待っていてください。
         why: 行か ＋ ずに.
-      - cue: I came by bike instead of taking the bus. (casual)
+      - cue: I came by bike instead of taking the bus.
         before: バスに
         answers: [乗らずに]
         also: [乗らないで, 乗る代わりに, 乗らず]
