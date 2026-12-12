@@ -1108,7 +1108,7 @@ points:
         ok: Missing work without calling in
         no:
           - Taking any days off at all | trap | ずに is about not calling in.
-          - Calling in only after the day off | trap | せずに means no call at all.
+          - Calling in sick too often | trap | That would be 休みすぎる; せずに is about not letting them know.
     build:
       - cue: I went to school without eating breakfast.
         before: 朝ご飯を

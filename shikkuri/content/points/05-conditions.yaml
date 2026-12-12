@@ -946,7 +946,7 @@ points:
         ok: Yes, and they've left it behind
         no:
           - Only if someone asks for it | tara | That would be 必要だったら.
-          - Not really; they'd forget it anyway | temo | That would be 必要でも; のに says it's needed today.
+          - No; it was needed yesterday | trap | 今日は…必要なのに says it's needed today.
       - ja: この頃、兄はよく働く。前は真面目じゃなかったのに。
         hl: 真面目じゃなかったのに
         en: My brother works hard these days. He never used to be so conscientious.
@@ -986,7 +986,7 @@ points:
         answers: [勉強したのに]
         also: [頑張ったのに, 勉強してたのに, 勉強していたのに, 頑張ってたのに, 頑張っていたのに]
         close:
-          - '勉強しても | "Even if": sounds resigned; のに carries the upset.'
+          - '勉強しても | "Even though": sounds resigned; のに carries the upset.'
           - 勉強したにもかかわらず | Too formal for casual speech.
           - 勉強したけど | Plain 'but'; のに adds the upset tone.
           - 勉強したけれど | Plain 'but'; のに adds the upset tone.
