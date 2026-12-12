@@ -16,7 +16,7 @@ sets:
       - before: 天気予報によると、明日は雨が
         ok: 降るそうだ | sou-da-hear | You're quoting the forecast.
         no:
-          - 降りそうだ | sou-da-look | Your own guess from looks, but this comes from the forecast.
+          - 降りそうだ | sou-da-look | Your own judgement; によると passes on a report.
         after: 。
         en: According to the forecast, it's going to rain tomorrow.
       - before: このケーキ、

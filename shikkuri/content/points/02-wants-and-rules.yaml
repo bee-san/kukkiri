@@ -646,7 +646,7 @@ points:
       shape: Vて ＋ はいけない (adj くてはいけない, noun ではいけない; casual ちゃいけない, ちゃだめ)
       notes: てはならない means the same but is formal, mostly written (rules, laws, warnings).
       english: must not, may not
-      misleads: Only "mustn't", never "don't have to" (なくてもいい).
+      misleads: Means "mustn't" or "not allowed", never "don't have to" (なくてもいい).
       examples:
         - ja: 試験のとき、他の人の答案を見てはいけない。
           hl: 見てはいけない
@@ -799,7 +799,7 @@ points:
           - 撮るな | A blunt order, not a stated rule.
         after: 。
         why: 'てはいけません: not allowed.'
-      - cue: (Mum to child) You mustn't eat that, it's dirty!
+      - cue: (Dad to child) You mustn't eat that, it's dirty!
         before: それ、
         answers: [食べてはいけない]
         also: [食べちゃいけない, 食べちゃだめ, 食べてはだめ, 食べたらだめ, 食べたらいけない, 食べてはいけません, 食べちゃいけません, 食べちゃだめです, 食べちゃだめだ, 食べてはだめだ]
