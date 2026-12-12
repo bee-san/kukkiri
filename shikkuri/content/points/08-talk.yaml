@@ -404,12 +404,11 @@ points:
       - cue: (Explaining why you're late, politely) Sorry, the train was delayed.
         before: すみません、電車が
         answers: [遅れたんです]
-        also: [遅れたのです, 遅れてしまったんです, 遅れちゃったんです, 遅れたので, 遅れまして, 遅れて, 遅れてしまって, 遅れてしまいまして, 遅れていたんです, 遅れてたんです, 遅れていまして, 遅れてまして]
+        also: [遅れたのです, 遅れてしまったんです, 遅れちゃったんです, 遅れたので, 遅れまして, 遅れて, 遅れてしまって, 遅れちゃって, 遅れてしまいまして, 遅れていたんです, 遅れてたんです, 遅れていまして, 遅れてまして]
         close:
           - 遅れました | True, but doesn't offer it as the reason.
           - 遅れたんだ | Right grammar, but the cue asks for polite.
           - 遅れちゃったんだ | Right grammar, but the cue asks for polite.
-          - 遅れちゃって | Casual ちゃう jars in a polite apology; try 遅れてしまって.
         after: 。
         why: んです gives the reason for being late.
       - cue: (Seeing a friend's bandaged arm) What happened to your arm?

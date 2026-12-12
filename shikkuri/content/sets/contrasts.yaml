@@ -556,7 +556,7 @@ sets:
           - 来そうだ | sou-da-look | "About to come", but they're here.
           - 来ているそうだ | sou-da-hear | Nobody told you.
         after: 。
-        en: There are shoes I don't know in the hall. It seems we've got a visitor.
+        en: There are shoes I don't recognise in the hall. It seems we've got a visitor.
       - before: あ、コップが
         ok: 落ちそう | sou-da-look | You can see it about to go.
         no:
