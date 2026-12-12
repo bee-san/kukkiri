@@ -182,11 +182,9 @@ points:
       - cue: My little brother wants to get a dog.
         before: 弟は犬を
         answers: [飼いたがっている]
-        also: [飼いたがっています, 飼いたがってる, 飼いたがってます, 飼いたいと言っている, 飼いたいと言っています, 飼いたいと言ってる, 飼いたいって言ってる, 欲しがっている, 欲しがっています, 欲しがってる, 欲しがってます, '飼いたいそうだ | Also right, reported as hearsay ("I hear").', '飼いたいらしい | Also right, reported as a guess ("apparently").']
-        close:
-          - 飼いたい | Ending a sentence, plain たい is for your own wish. For someone else, use たがっている or report it (そうだ, と言っている).
+        also: [飼いたがっています, 飼いたがってる, 飼いたがってます, 飼いたいと言っている, 飼いたいと言っています, 飼いたいと言ってる, 飼いたいって言ってる, 欲しがっている, 欲しがっています, 欲しがってる, 欲しがってます, '飼いたいそうだ | Also right, reported as hearsay ("I hear").', '飼いたいらしい | Also right, reported as a guess ("apparently").', '飼いたいんです | Also right, explaining (んです).', '飼いたいんだ | Also right, explaining (んだ).']
         after: 。
-        why: 'Another person''s wish: たがっている.'
+        why: 'Another person''s wish: たがっている. Plain 飼いたい at the end only works for your own wish.'
       - cue: (in a clothes shop, politely) Excuse me, I'd like to try this on.
         before: すみません、これを
         answers: [試着したいんですが]

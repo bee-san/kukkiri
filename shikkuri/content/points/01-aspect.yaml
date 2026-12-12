@@ -76,7 +76,7 @@ points:
         ok: Whether the apples are there yet
         no:
           - Whether the apples are on their way now | trap | 届く is arriving; 届いている means they have arrived.
-          - Whether the apples will get there today | trap | ている asks about now, not a forecast.
+          - Whether the apples will get there today | trap | もう届いている？ asks about now; that would be 今日届く？
       - ja: この頃ビタミン剤を飲んでいる。効き目があるかどうかわからないが……。
         hl: 飲んでいる
         en: I've been taking vitamin pills lately. I don't know if they do any good, though.
