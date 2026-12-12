@@ -626,7 +626,7 @@ points:
         q: Does the parents' approval change the plan?
         ok: No, it goes ahead regardless
         no:
-          - Yes, no approval means no marriage | tara | That would be くれなかったら.
+          - Yes, no approval means no marriage | tara | That would be くれなかったら…結婚しない; ても keeps the plan either way.
           - They've already refused, and it still goes ahead | noni | もし…ても is a what-if; they haven't refused yet.
       - ja: 今回の試験は簡単そうだから、勉強しなくてもいい点が取れるかもしれない。
         hl: しなくても
@@ -644,7 +644,7 @@ points:
         q: Is the speaker's family home nearby?
         ok: Yes, but they still rarely go
         no:
-          - No; if it were close, they'd go | tara | That would be 近かったら.
+          - No; if it were close, they'd go | tara | That would be 近かったら帰るのに.
           - No, and that's why they rarely go | trap | It is near; the reason is time.
       - ja: 「この寮には、留学生じゃなくても住めるんですね。知りませんでした」
         hl: 留学生じゃなくても
@@ -734,7 +734,7 @@ points:
         q: Could the fun keep the speaker out late?
         ok: No, they'll leave anyway
         no:
-          - Yes, if it's fun enough | tara | That would be 楽しかったら, letting the fun decide.
+          - Yes, if it's fun enough | tara | That would be 楽しかったら遅くまでいる, letting the fun decide.
           - No, and they're cross that it's fun | noni | The party hasn't happened yet; here いくら…ても is a what-if.
       - ja: 書道をやってみませんか。はじめは上手じゃなくても、こつをつかめば、きれいな字が書けるようになりますよ。
         hl: 上手じゃなくても
