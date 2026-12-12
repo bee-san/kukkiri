@@ -65,7 +65,7 @@ sets:
   - id: ageru-kureru-morau
     title: てあげる, てくれる or てもらう
     members: [te-ageru, te-kureru, te-morau]
-    rule: 'あげる: from me, or between others. くれる: to me or my side; doer ＋ が. もらう: I get it; doer ＋ に.'
+    rule: 'あげる: from me, or between others. くれる: to me or my side; doer ＋ が. もらう: I or my side get it; doer ＋ に.'
     items:
       - before: 私は妹に宿題を
         ok: 教えてあげた | te-ageru | I give; my sister receives.
