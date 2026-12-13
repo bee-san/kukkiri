@@ -283,8 +283,8 @@ var SK = (function () {
     var item = st.item;
     var html = SK.chips(meta, "Read", (st.i + 1) + " / " + n) +
       '<div class="sk-sent" id="sk-s">' + SK.segs(item.s, item.h, item.w) + SK.audio(item.au) + "</div>" +
-      '<div class="sk-back"><div class="sk-en">' + SK.esc(item.e) + "</div>" +
-      '<div class="sk-idea">' + SK.esc(meta.idea) + "</div>" +
+      '<div class="sk-back"><div class="sk-en" style="font-size:18px;color:inherit">' + SK.esc(item.e) + "</div>" +
+      '<div class="sk-idea" style="font-size:15px;font-weight:500">' + SK.esc(meta.idea) + "</div>" +
       '<div class="sk-shape">' + SK.esc(meta.shape) + "</div>";
     if (meta.notes) html += "<div>" + SK.esc(meta.notes) + "</div>";
     html += SK.foot(meta) + "</div>";
