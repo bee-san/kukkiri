@@ -270,10 +270,33 @@ var SK = (function () {
     return { i: i, item: item, order: order };
   };
 
+  // A read sentence (straight from the dictionary, no options): read it, then flip for the meaning.
+  function readFront(root, meta, st, n) {
+    var item = st.item;
+    root.innerHTML = SK.chips(meta, "Read", (st.i + 1) + " / " + n) +
+      '<div class="sk-sent sk-furi-hide" id="sk-s">' + SK.segs(item.s, item.h, item.w, 0, item.x) + "</div>" +
+      '<div class="sk-q">What does it say?</div>';
+    furiToggle(document.getElementById("sk-s"));
+  }
+
+  function readBack(root, meta, st, n) {
+    var item = st.item;
+    var html = SK.chips(meta, "Read", (st.i + 1) + " / " + n) +
+      '<div class="sk-sent" id="sk-s">' + SK.segs(item.s, item.h, item.w) + SK.audio(item.au) + "</div>" +
+      '<div class="sk-back"><div class="sk-en" style="font-size:18px;color:inherit">' + SK.esc(item.e) + "</div>" +
+      '<div class="sk-idea" style="font-size:15px;font-weight:500">' + SK.esc(meta.idea) + "</div>" +
+      '<div class="sk-shape">' + SK.esc(meta.shape) + "</div>";
+    if (meta.notes) html += "<div>" + SK.esc(meta.notes) + "</div>";
+    html += SK.foot(meta) + "</div>";
+    root.innerHTML = html;
+    furiToggle(document.getElementById("sk-s"));
+  }
+
   SK.catchFront = function () {
     var root = document.getElementById("sk"), pool = SK.json("sk-pool"), meta = SK.json("sk-meta");
     if (!root || !pool || !meta || !pool.length) return;
     var day = SK.day(), st = SK.catchSetup(pool, meta, day), item = st.item;
+    if (item.r) return readFront(root, meta, st, pool.length);
     root.innerHTML = SK.chips(meta, "Catch", (st.i + 1) + " / " + pool.length) +
       '<div class="sk-sent sk-furi-hide" id="sk-s">' + SK.segs(item.s, null, item.w, 0, item.x) + "</div>" +
       '<div class="sk-q">' + SK.esc(item.q) + "</div>";
@@ -290,6 +313,7 @@ var SK = (function () {
     var root = document.getElementById("sk"), pool = SK.json("sk-pool"), meta = SK.json("sk-meta");
     if (!root || !pool || !meta || !pool.length) return;
     var day = SK.day(), st = SK.catchSetup(pool, meta, day), item = st.item;
+    if (item.r) return readBack(root, meta, st, pool.length);
     var saved = SK.store.get(storeKey(meta, day, "c"));
     var pick = saved && saved.i === st.i ? saved.pick : null;
     var right = -1;

@@ -14,7 +14,7 @@ from pathlib import Path
 
 import yaml
 
-from .corpus import PUBLIC_SOURCES, REAL_SOURCES, canonical_source
+from .corpus import PUBLIC_SOURCES, REAL_SOURCES, canonical_source, needs_reading
 
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 REGISTERS = {"neutral", "casual", "formal"}
@@ -26,6 +26,10 @@ MIN_CATCH = 6
 WANT_CATCH = 8
 MIN_BUILD = 3
 MIN_SET_ITEMS = 5
+# A `kind: read` point is built straight from the dictionary: its Catch sentences ask nothing,
+# the card shows a real sentence and its real translation, and Build is optional.
+KINDS = {"quiz", "read"}
+MIN_READ = 2
 # A wrong option tagged `trap` is a known misreading that isn't another point (安い for やすい,
 # a past た in たほうがいい). Every other wrong option must name the point it would mean.
 TRAP = "trap"
@@ -110,6 +114,7 @@ class Point:
     build: list[BuildItem]
     status: str
     where: str
+    kind: str = "quiz"
 
 
 @dataclass
@@ -133,18 +138,31 @@ class ContrastSet:
     items: list[ContrastItem]
     status: str
     where: str
+    # Set when the items are a comparison dictionary's own ○/× sentences, not written for the deck:
+    # such a set may be small, and may contrast its point with forms that aren't points.
+    source: str = ""
 
 
 @dataclass
 class Content:
     points: list[Point] = field(default_factory=list)
     sets: list[ContrastSet] = field(default_factory=list)
+    # Teaching order from an `order:` list (point ids), which overrides `stage`. Points it leaves
+    # out follow, by stage.
+    order: list[str] = field(default_factory=list)
 
     def point(self, pid: str) -> Point:
         for p in self.points:
             if p.id == pid:
                 return p
         raise KeyError(pid)
+
+    def quoted_sentences(self) -> list[tuple[str, str]]:
+        """(source, sentence) for every sentence quoted from the dictionary."""
+        out: list[tuple[str, str]] = []
+        for p in self.points:
+            out += [(c.src, c.ja) for c in [*p.meet_items, *p.catch] if c.src != "deck"]
+        return list(dict.fromkeys(out))
 
     def deck_sentences(self) -> list[str]:
         """Every sentence written for the deck, which needs an entry in content/readings.json."""
@@ -249,35 +267,46 @@ def _need(d: dict, key: str, where: str) -> str:
     return str(v).strip()
 
 
-def _parse_point(d: dict, where: str) -> Point:
-    pid = _need(d, "id", where)
-    where = f"{where} [{pid}]"
-    meet = d.get("meet") or {}
+def _parse_catch(raw: list, where: str, read: bool = False) -> list[CatchItem]:
     catch = []
-    for i, c in enumerate(d.get("catch") or []):
+    for i, c in enumerate(raw or []):
         w = f"{where} catch[{i}]"
         catch.append(
             CatchItem(
                 ja=_need(c, "ja", w),
-                hl=_need(c, "hl", w),
+                hl=str(c.get("hl") or "") if read else _need(c, "hl", w),
                 en=_need(c, "en", w),
                 src=canonical_source(_need(c, "src", w)),
-                q=_need(c, "q", w),
-                ok=_need(c, "ok", w),
+                q=str(c.get("q") or "").strip() if read else _need(c, "q", w),
+                ok=str(c.get("ok") or "").strip() if read else _need(c, "ok", w),
                 no=[_option(o, w) for o in _wrong(c)],
                 why=str(c.get("why") or "").strip(),
                 where=w,
             )
         )
+    return catch
+
+
+def _parse_meet(raw: list, where: str, read: bool = False) -> list[MeetItem]:
     meet_items = []
-    for i, m in enumerate(meet.get("examples") or []):
+    for i, m in enumerate(raw or []):
         w = f"{where} meet.examples[{i}]"
         if not isinstance(m, dict):
             raise ContentError(f"{w}: Meet examples are sentences of their own (ja, hl, en, src), not catch indexes")
         meet_items.append(
-            MeetItem(ja=_need(m, "ja", w), hl=_need(m, "hl", w), en=_need(m, "en", w),
+            MeetItem(ja=_need(m, "ja", w), hl=str(m.get("hl") or "") if read else _need(m, "hl", w), en=_need(m, "en", w),
                      src=canonical_source(_need(m, "src", w)), where=w)
         )
+    return meet_items
+
+
+def _parse_point(d: dict, where: str) -> Point:
+    pid = _need(d, "id", where)
+    where = f"{where} [{pid}]"
+    meet = d.get("meet") or {}
+    kind = str(d.get("kind") or "quiz").strip()
+    catch = _parse_catch(d.get("catch"), where, read=kind == "read")
+    meet_items = _parse_meet(meet.get("examples"), where, read=kind == "read")
     build = []
     for i, b in enumerate(d.get("build") or []):
         w = f"{where} build[{i}]"
@@ -317,6 +346,7 @@ def _parse_point(d: dict, where: str) -> Point:
         build=build,
         status=str(d.get("status") or "draft").strip(),
         where=where,
+        kind=kind,
     )
 
 
@@ -344,11 +374,16 @@ def _parse_set(d: dict, where: str) -> ContrastSet:
         items=items,
         status=str(d.get("status") or "draft").strip(),
         where=where,
+        source=canonical_source(str(d.get("source"))) if d.get("source") else "",
     )
 
 
 def load_content(*dirs: Path) -> Content:
+    """Every point and set under `dirs`. A file's `extend:` list adds Catch sentences to a point
+    defined elsewhere (`point: <id>`, then `catch:`), which is how local/ adds sentences from
+    the commercial sources to the public points."""
     content = Content()
+    extends: list[tuple[str, list[CatchItem], str]] = []
     for base in dirs:
         if not base.exists():
             continue
@@ -359,6 +394,16 @@ def load_content(*dirs: Path) -> Content:
                 content.points.append(_parse_point(d, f"{rel} points[{i}]"))
             for i, d in enumerate(data.get("sets") or []):
                 content.sets.append(_parse_set(d, f"{rel} sets[{i}]"))
+            content.order += [str(x) for x in (data.get("order") or [])]
+            for i, d in enumerate(data.get("extend") or []):
+                w = f"{rel} extend[{i}]"
+                pid = _need(d, "point", w)
+                extends.append((pid, _parse_catch(d.get("catch"), f"{w} [{pid}]"), w))
+    for pid, catch, w in extends:
+        try:
+            content.point(pid).catch.extend(catch)
+        except KeyError:
+            raise ContentError(f"{w}: no point `{pid}` to extend") from None
     return content
 
 
@@ -370,6 +415,11 @@ def validate(content: Content, corpus, readings: dict, *, public: bool) -> tuple
     known = set(ids)
     for pid in sorted({x for x in ids if ids.count(x) > 1}):
         errors.append(f"point id `{pid}` is used more than once")
+    for pid in dict.fromkeys(content.order):
+        if pid not in known:
+            errors.append(f"order: `{pid}` is not a point")
+    for pid in sorted({x for x in content.order if content.order.count(x) > 1}):
+        errors.append(f"order: `{pid}` is listed more than once")
     set_ids = [s.id for s in content.sets]
     for sid in sorted({x for x in set_ids if set_ids.count(x) > 1}):
         errors.append(f"set id `{sid}` is used more than once")
@@ -385,6 +435,10 @@ def validate(content: Content, corpus, readings: dict, *, public: bool) -> tuple
                 errors.append(f"{where}: no furigana for this sentence; run `make readings`")
         elif corpus.sentence(src, ja) is None:
             errors.append(f"{where}: not found among {src}'s example sentences in the dictionary")
+        elif ja in corpus.ai_generated.get(src, set()):
+            errors.append(f"{where}: the dictionary marks this sentence as AI-generated; quote a real one")
+        elif needs_reading(corpus.sentence(src, ja)) and ja not in readings:
+            errors.append(f"{where}: {src} gives no furigana for this sentence; run `make readings`")
 
     for p in content.points:
         w = p.where
@@ -396,6 +450,9 @@ def validate(content: Content, corpus, readings: dict, *, public: bool) -> tuple
             errors.append(f"{w}: jlpt must be N1–N5 or empty")
         if p.register not in REGISTERS:
             errors.append(f"{w}: register must be one of {sorted(REGISTERS)}")
+        if p.kind not in KINDS:
+            errors.append(f"{w}: kind must be one of {sorted(KINDS)}")
+        read = p.kind == "read"
         if p.status not in STATUSES:
             errors.append(f"{w}: status must be draft or audited")
         for r in p.requires:
@@ -408,7 +465,10 @@ def validate(content: Content, corpus, readings: dict, *, public: bool) -> tuple
                 errors.append(f"{w}: a point cannot be its own twin")
         if len(p.meet_items) < MIN_MEET:
             errors.append(f"{w}: needs at least {MIN_MEET} Meet example sentences (has {len(p.meet_items)})")
-        if len(p.catch) < MIN_CATCH:
+        if read:
+            if len(p.catch) < MIN_READ:
+                errors.append(f"{w}: needs at least {MIN_READ} sentences to read (has {len(p.catch)})")
+        elif len(p.catch) < MIN_CATCH:
             errors.append(f"{w}: needs at least {MIN_CATCH} catch sentences (has {len(p.catch)})")
         elif len(p.catch) < WANT_CATCH:
             warnings.append(f"{w}: only {len(p.catch)} catch sentences; {WANT_CATCH}+ keeps the card from being memorised")
@@ -427,6 +487,11 @@ def validate(content: Content, corpus, readings: dict, *, public: bool) -> tuple
             seen.add(c.ja)
             if c.hl not in c.ja:
                 errors.append(f"{c.where}: hl `{c.hl}` does not occur in the sentence")
+            if read:
+                if c.ok or c.no:
+                    errors.append(f"{c.where}: a read point's sentences have no options")
+                check_source(c.src, c.ja, c.where)
+                continue
             if not 2 <= len(c.no) <= 3:
                 errors.append(f"{c.where}: needs 2 or 3 wrong options")
             texts = [c.ok] + [o.text for o in c.no]
@@ -455,7 +520,7 @@ def validate(content: Content, corpus, readings: dict, *, public: bool) -> tuple
                 f"{w}: the right option is the longest in {longest} of {len(p.catch)} sentences; "
                 f"at most {int(MAX_LONGEST_SHARE * 100)}%, so length isn't a clue"
             )
-        if len(p.build) < MIN_BUILD:
+        if len(p.build) < MIN_BUILD and not read:
             errors.append(f"{w}: needs at least {MIN_BUILD} build sentences (has {len(p.build)})")
         cues = set()
         for i, b in enumerate(p.build):
@@ -476,12 +541,16 @@ def validate(content: Content, corpus, readings: dict, *, public: bool) -> tuple
         w = s.where
         if not ID_RE.match(s.id):
             errors.append(f"{w}: id must be lowercase words joined by hyphens")
-        if len(s.members) < 2:
+        if s.source and s.source not in REAL_SOURCES:
+            errors.append(f"{w}: unknown source `{s.source}`")
+        if public and s.source and s.source not in PUBLIC_SOURCES:
+            errors.append(f"{w}: `{s.source}` text cannot ship in the public deck; move it to local/")
+        if len(s.members) < (1 if s.source else 2):
             errors.append(f"{w}: a contrast set needs at least two members")
         for m in s.members:
             if m not in known:
                 errors.append(f"{w}: member `{m}` is not a point")
-        if len(s.items) < MIN_SET_ITEMS:
+        if len(s.items) < (MIN_READ if s.source else MIN_SET_ITEMS):
             errors.append(f"{w}: needs at least {MIN_SET_ITEMS} items (has {len(s.items)})")
 
         for i, it in enumerate(s.items):

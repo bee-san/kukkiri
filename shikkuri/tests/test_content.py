@@ -81,8 +81,32 @@ def test_missing_reading_and_commercial_source_are_errors(tmp_path, tiny_corpus)
     errors, _ = validate(c, tiny_corpus, {}, public=True)
     assert any("cannot ship in the public deck" in e for e in errors)
     assert any("no furigana" in e for e in errors)
+    # A personal build may quote it, once it has the furigana its source doesn't give.
     errors, _ = validate(c, tiny_corpus, readings_for(c), public=False)
+    assert any("dojg gives no furigana" in e for e in errors)
+    tagged = {"安くても買わない。": [["安", "やす"], ["くても", ""], ["買", "か"], ["わない。", ""]]}
+    errors, _ = validate(c, tiny_corpus, {**readings_for(c), **tagged}, public=False)
     assert errors == []
+    # Never a sentence the dictionary marks as AI-generated.
+    tiny_corpus.ai_generated["dojg"] = {"安くても買わない。"}
+    errors, _ = validate(c, tiny_corpus, {**readings_for(c), **tagged}, public=False)
+    assert any("AI-generated" in e for e in errors)
+
+
+def test_extend_adds_catch_sentences_to_a_point(tmp_path):
+    from shikkuri.content import ContentError
+
+    write(tmp_path, point_yaml())
+    local = tmp_path / "local"
+    local.mkdir()
+    (local / "more.yaml").write_text(
+        "extend:\n  - point: noni\n    catch:\n" + "\n".join("    " + line for line in catch_yaml(7).splitlines()) + "\n",
+        encoding="utf-8")
+    c = load_content(tmp_path / "points", local)
+    assert len(c.points[0].catch) == 7
+    (local / "more.yaml").write_text("extend:\n  - point: nope\n    catch: []\n", encoding="utf-8")
+    with pytest.raises(ContentError):
+        load_content(tmp_path / "points", local)
 
 
 def test_answer_cannot_also_be_also_or_close(tmp_path, tiny_corpus):
@@ -192,3 +216,47 @@ def test_grade_key_matches_the_card_grader():
     assert grade_key("知っていますか？") == grade_key("知っていますか")
     assert grade_key("「タベル」、") == "たべる"
     assert grade_key("コーヒー") == "こーひー"
+
+
+def test_order_list_overrides_stage(tmp_path):
+    text = _points(("a", 1, [], {}), ("b", 1, [], {}), ("c", 2, [], {}), ("d", 1, ["c"], {}))
+    text += "order: [c, b, d]\n"
+    p = plan(write(tmp_path, text))
+    assert p.order == ["c", "b", "d", "a"]  # listed first, in order; the rest follow by stage
+
+
+def read_yaml(i, *, extra=""):
+    return f"      - {{ja: 寒いのに外で遊ぶ{i}。, hl: のに, en: e, src: deck{extra}}}\n"
+
+
+def test_read_point_needs_no_options_or_build(tmp_path, tiny_corpus):
+    text = point_yaml(catch=[read_yaml(i) for i in range(2)], build=0).replace("    jlpt: N4\n", "    jlpt: N4\n    kind: read\n")
+    c = write(tmp_path, text)
+    errors, _ = validate(c, tiny_corpus, readings_for(c), public=True)
+    assert errors == []
+    assert c.points[0].kind == "read" and c.points[0].catch[0].ok == ""
+
+
+def test_read_point_rejects_options_and_too_few_sentences(tmp_path, tiny_corpus):
+    text = point_yaml(catch=[read_yaml(0, extra=", ok: Yes")], build=0).replace("    jlpt: N4\n", "    jlpt: N4\n    kind: read\n")
+    c = write(tmp_path, text)
+    errors, _ = validate(c, tiny_corpus, readings_for(c), public=True)
+    assert any("no options" in e for e in errors)
+    assert any("at least 2 sentences to read" in e for e in errors)
+
+
+def _source_set(source):
+    items = "".join(f"      - {{before: 寒い, after: 、遊ぶ{i}。, ok: のに, no: ['ても |  | ても is even if.'], en: e}}\n" for i in range(2))
+    return point_yaml() + f"sets:\n  - id: s\n    title: t\n    members: [noni]\n    rule: r\n    source: {source}\n    items:\n" + items
+
+
+def test_dictionary_contrast_set_may_be_small(tmp_path, tiny_corpus):
+    c = write(tmp_path, _source_set("ninjal"))
+    errors, _ = validate(c, tiny_corpus, readings_for(c), public=True)
+    assert errors == []
+
+
+def test_dictionary_contrast_set_from_a_commercial_source_stays_out_of_the_public_deck(tmp_path, tiny_corpus):
+    c = write(tmp_path, _source_set("kurabete"))
+    errors, _ = validate(c, tiny_corpus, readings_for(c), public=True)
+    assert any("cannot ship in the public deck" in e for e in errors)

@@ -7,8 +7,9 @@
     python build.py check       validate content against the corpus (no Anki needed)
     python build.py build       check, then write dist/Shikkuri.apkg and re-import it to verify
 
-`--personal` also reads local/, where sentences from the commercial sources may go. A personal
-build is for your own use only and is written to dist/Shikkuri-personal.apkg.
+`--personal` also reads local/, where sentences from the commercial sources may go, with their
+furigana and word lookups in local/readings.json and local/words.json (never content/). A
+personal build is for your own use only and is written to dist/Shikkuri-personal.apkg.
 """
 
 from __future__ import annotations
@@ -19,16 +20,19 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from shikkuri import CONTENT_DIR, DATA_DIR, DIST_DIR, LOCAL_CONTENT_DIR  # noqa: E402
+from shikkuri import CONTENT_DIR, DATA_DIR, DIST_DIR, LOCAL_CONTENT_DIR, ROOT as ROOT_DIR  # noqa: E402
 from shikkuri.content import ContentError, load_content, validate  # noqa: E402
 from shikkuri.corpus import load_corpus  # noqa: E402
 from shikkuri.curriculum import CurriculumError, plan  # noqa: E402
+from shikkuri.corpus import needs_reading  # noqa: E402
 from shikkuri.furigana import fill_readings, load_readings  # noqa: E402
 from shikkuri.lookup import fill_words, load_words  # noqa: E402
 from shikkuri.source import corpus_path, fetch_corpus  # noqa: E402
 
 READINGS = CONTENT_DIR / "readings.json"
 WORDS = CONTENT_DIR / "words.json"
+LOCAL_READINGS = LOCAL_CONTENT_DIR / "readings.json"
+LOCAL_WORDS = LOCAL_CONTENT_DIR / "words.json"
 
 
 def _content(personal: bool):
@@ -44,10 +48,29 @@ def cmd_fetch(args) -> int:
     return 0
 
 
+def _readings(personal: bool) -> dict:
+    """Furigana for deck-written sentences, and for quoted ones whose source gives none."""
+    if not personal:
+        return load_readings(READINGS)
+    return {**load_readings(LOCAL_READINGS), **load_readings(READINGS)}
+
+
+def _words(personal: bool) -> dict:
+    if not personal:
+        return load_words(WORDS)
+    return {**load_words(LOCAL_WORDS), **load_words(WORDS)}
+
+
 def cmd_readings(args) -> int:
     content = _content(args.personal)
-    added = fill_readings(content.deck_sentences(), READINGS)
-    print(f"Added furigana for {added} new sentence(s) to content/readings.json.")
+    corpus = load_corpus(corpus_path(args.corpus))
+    need = content.deck_sentences() + [ja for src, ja in content.quoted_sentences()
+                                       if needs_reading(corpus.sentence(src, ja))]
+    target = LOCAL_READINGS if args.personal else READINGS
+    known = load_readings(READINGS) if args.personal else None
+    target.parent.mkdir(parents=True, exist_ok=True)
+    added = fill_readings(need, target, known)
+    print(f"Added furigana for {added} new sentence(s) to {target.relative_to(ROOT_DIR)}.")
     if added:
         print("Check the new entries by eye before committing: the tagger is good, not perfect.")
     return 0
@@ -55,17 +78,20 @@ def cmd_readings(args) -> int:
 
 def cmd_words(args) -> int:
     content = _content(args.personal)
-    added = fill_words(content.card_sentences(), WORDS, DATA_DIR / "JMdict_e.gz")
-    print(f"Added word lookups for {added} new sentence(s) to content/words.json.")
+    target = LOCAL_WORDS if args.personal else WORDS
+    known = load_words(WORDS) if args.personal else None
+    target.parent.mkdir(parents=True, exist_ok=True)
+    added = fill_words(content.card_sentences(), target, DATA_DIR / "JMdict_e.gz", known)
+    print(f"Added word lookups for {added} new sentence(s) to {target.relative_to(ROOT_DIR)}.")
     return 0
 
 
 def _checked(args):
     content = _content(args.personal)
     corpus = load_corpus(corpus_path(args.corpus))
-    readings = load_readings(READINGS)
+    readings = _readings(args.personal)
     errors, warnings = validate(content, corpus, readings, public=not args.personal)
-    words = load_words(WORDS)
+    words = _words(args.personal)
     unlooked = [x for x in content.card_sentences() if x not in words]
     if unlooked:
         errors.append(f"{len(unlooked)} sentence(s) have no word lookups, e.g. 「{unlooked[0]}」; run `make words`")
@@ -99,7 +125,7 @@ def cmd_build(args) -> int:
     if errors:
         return 1
     out = Path(args.out) if args.out else DIST_DIR / ("Shikkuri-personal.apkg" if args.personal else "Shikkuri.apkg")
-    sents = Sentences(corpus, readings, words=load_words(WORDS))
+    sents = Sentences(corpus, readings, words=_words(args.personal))
     media = []
     if args.audio:
         from shikkuri.audio import available

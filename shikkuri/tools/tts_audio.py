@@ -41,7 +41,10 @@ def main() -> None:
 
     dirs = [CONTENT_DIR, LOCAL_CONTENT_DIR] if args.personal else [CONTENT_DIR]
     content = load_content(*dirs)
-    sents = Sentences(load_corpus(corpus_path()), load_readings(CONTENT_DIR / "readings.json"))
+    readings = load_readings(CONTENT_DIR / "readings.json")
+    if args.personal:
+        readings = {**load_readings(LOCAL_CONTENT_DIR / "readings.json"), **readings}
+    sents = Sentences(load_corpus(corpus_path()), readings)
     todo = {}
     for spoken in spoken_sentences(content, sents, public=not args.personal).values():
         path = args.media_dir / audio_name(spoken, args.voice)

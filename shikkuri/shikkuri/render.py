@@ -7,7 +7,7 @@ from dataclasses import dataclass
 
 from .audio import audio_name
 from .content import TRAP, BuildItem, CatchItem, Content, ContrastItem, ContrastSet, MeetItem, Option, Point
-from .corpus import CREDITS, Corpus
+from .corpus import Corpus
 from .curriculum import Plan
 from .ruby import Segments, slice_segments, to_ruby_html
 from .source import grammar_url
@@ -103,7 +103,7 @@ def _front_hidden(p: Point, words: list, hl: list[int]) -> list[int]:
 
 def _catch_item(item: CatchItem, sents: Sentences, p: Point) -> dict:
     start = item.ja.index(item.hl)
-    options = [{"t": item.ok, "k": 1}] + [
+    options = [] if not item.ok else [{"t": item.ok, "k": 1}] + [
         {"t": o.text, **({"w": o.twin} if o.twin and o.twin != TRAP else {}), **({"y": o.why} if o.why else {})}
         for o in item.no
     ]
@@ -113,6 +113,7 @@ def _catch_item(item: CatchItem, sents: Sentences, p: Point) -> dict:
         "e": item.en,
         "q": item.q,
         "o": options,
+        **({"r": 1} if not item.ok else {}),
         **sents.sound(item.ja),
         **sents.look(item.ja),
     }
@@ -120,8 +121,8 @@ def _catch_item(item: CatchItem, sents: Sentences, p: Point) -> dict:
         out["x"] = _front_hidden(p, out["w"], out["h"])
     if item.why:
         out["y"] = item.why
-    if CREDITS.get(item.src):
-        out["c"] = CREDITS[item.src]
+    if sents.corpus.credit(item.src):
+        out["c"] = sents.corpus.credit(item.src)
     return out
 
 
@@ -141,8 +142,8 @@ def _meet_item(item: MeetItem, sents: Sentences, p: Point) -> dict:
     out = {"s": sents.segs(item.src, item.ja), "h": [start, start + len(item.hl)], "e": item.en, **sents.sound(item.ja), **sents.look(item.ja)}
     if "w" in out:
         out["x"] = _front_hidden(p, out["w"], out["h"])
-    if CREDITS.get(item.src):
-        out["c"] = CREDITS[item.src]
+    if sents.corpus.credit(item.src):
+        out["c"] = sents.corpus.credit(item.src)
     return out
 
 

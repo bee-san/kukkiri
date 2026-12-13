@@ -2,6 +2,17 @@
 
 Content is YAML under `content/`. The build reads every `*.yaml` there and in `local/` (personal builds only). Each file can hold `points:` and `sets:`.
 
+In `local/`, a file can also hold `extend:`, which adds Catch sentences from the commercial sources to a public point:
+
+```yaml
+extend:
+  - point: te-aru
+    catch:
+      - {ja: ..., hl: ..., en: ..., src: dojg, q: ..., ok: ..., no: [...]}
+```
+
+`python build.py --personal readings` and `--personal words` write furigana and word lookups to `local/readings.json` and `local/words.json`, never to `content/`. Most sources give no furigana, so their sentences need `readings` too. The check refuses sentences the dictionary marks as AI-generated.
+
 ## A grammar point
 
 ```yaml
@@ -68,6 +79,14 @@ Never mark a natural answer wrong. List in `also` every form that fits the cue a
 
 Write cues that pin the meaning down (who, when, how sure), and vary the sentences the same way as Catch.
 
+### Read points: straight from the dictionary
+
+`kind: read` marks a point built only from the dictionary's own text: real sentences, their
+real translations and the dictionary's explanation. Its `catch` sentences carry `ja`, `hl`, `en`
+and `src`, and nothing else: the card shows the sentence with the grammar marked and asks what
+it says; the back shows the translation and the explanation. A read point needs at least 2 of
+them, and Build is optional. Nothing on it is written by the deck, so nothing needs checking.
+
 ## A tell-apart set
 
 ```yaml
@@ -87,6 +106,13 @@ sets:
 ```
 
 Every option must make a whole sentence that is clearly wrong or clearly different from the English, not just less likely. If two forms both fit, leave one out. A set needs 5 items or more, and every wrong option needs a `why`. Give three options where a third real look-alike fits (開いている beside 開けてある and 開けている); a two-way choice is a coin flip. Each review shows two items, so a set needs enough of them to keep pairs fresh. Decide items by meaning, never by punctuation. The card appears a few points after its last member; sets that would land past the end follow one a day.
+
+### Sets from a comparison dictionary
+
+A set with `source: <dictionary>` quotes that dictionary's own ○ (right) and × (wrong) sentence
+pairs: the right form is `ok`, the wrong one is in `no` with the dictionary's reason as its `why`.
+Such a set needs only 2 items and 1 member, since the forms it contrasts needn't all be points.
+A commercial source keeps it in local/.
 
 ## Furigana
 
