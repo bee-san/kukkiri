@@ -119,6 +119,20 @@ def test_one_deck_and_build_gate(tmp_path):
         assert col.get_card(build[1]).queue == 0
         assert col.get_card(build[1]).custom_data == ""
 
+        # Switching Build cards off suspends them all, studied or not; on again restores each.
+        studied = col.get_card(build[1])
+        studied.type, studied.queue, studied.ivl, studied.due = 2, 2, 3, 0
+        col.update_card(studied)
+        off = gate.sync_gate(col, {"build_cards_enabled": False})
+        assert off.build_disabled == len(build) - 1
+        assert all(col.get_card(cid).queue == -1 for cid in build)
+        catch.ivl = 1
+        col.update_card(catch)
+        on = gate.sync_gate(col, {})
+        assert on.build_unlocked_now == 1
+        assert col.get_card(build[1]).queue == 2  # studied: never locked again
+        assert on.build_still_locked == len(build) - 2
+
         # Importing a newer deck keeps the lock, and switching it off frees all but the manual one.
         col.import_anki_package(ImportAnkiPackageRequest(package_path=str(out)))
         assert gate.unlock_all_build(col, {}) == len(build) - 2

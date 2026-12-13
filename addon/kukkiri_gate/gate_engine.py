@@ -27,6 +27,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "auto_sync_on_review_end": True,
     "level60_celebrated": False,
     "shikkuri_deck_name": "Shikkuri",
+    "build_cards_enabled": True,
     "build_lock_enabled": True,
     "build_unlock_days": 21,
 }
@@ -63,6 +64,7 @@ class GateReport:
     build_unlocked_now: int = 0
     build_locked_now: int = 0
     build_still_locked: int = 0
+    build_disabled: int = 0
 
 
 def merge_config(raw: dict[str, Any] | None) -> dict[str, Any]:
@@ -112,15 +114,18 @@ def _set_build_mark(col, card, on: bool) -> None:
 def sync_build(col, cfg: dict[str, Any], report: GateReport) -> None:
     """
     Keep each new Shikkuri Build card suspended until its point's Catch card has a review
-    interval of `build_unlock_days`. Recognise first, then produce.
-      - Only suspends NEW, unsuspended Build cards, and marks them in their custom data.
+    interval of `build_unlock_days`. Recognise first, then produce. With `build_cards_enabled`
+    off, keep every Build card suspended, studied or not.
+      - Marks each card it suspends in the card's custom data.
       - Only unsuspends Build cards carrying that mark (never overrides manual suspends).
+      - A Build card you have already studied is never locked again, only switched off.
     """
     deck = cfg["shikkuri_deck_name"]
     build_cids = col.find_cards(f'deck:"{deck}" card:Build')
     if not build_cids:
         return
     days = int(cfg["build_unlock_days"])
+    cards_on = bool(cfg["build_cards_enabled"])
     enabled = bool(cfg["build_lock_enabled"])
     ready: set[int] = set()
     for cid in col.find_cards(f'deck:"{deck}" card:Catch'):
@@ -133,7 +138,13 @@ def sync_build(col, cfg: dict[str, Any], report: GateReport) -> None:
     for cid in build_cids:
         c = col.get_card(cid)
         marked = BUILD_LOCK_KEY in _custom(c)
-        if not enabled or c.nid in ready:
+        if not cards_on:
+            if c.queue != -1:
+                to_suspend.append(c)
+            elif marked:
+                report.build_disabled += 1
+            continue
+        if not enabled or c.nid in ready or c.type != 0:
             if marked:
                 to_unsuspend.append(c)
         elif c.type == 0 and c.queue == 0:
@@ -145,8 +156,11 @@ def sync_build(col, cfg: dict[str, Any], report: GateReport) -> None:
         col.sched.suspend_cards([c.id for c in to_suspend])
         for c in to_suspend:
             _set_build_mark(col, col.get_card(c.id), True)
-        report.build_locked_now = len(to_suspend)
-        report.build_still_locked += len(to_suspend)
+        if cards_on:
+            report.build_locked_now = len(to_suspend)
+            report.build_still_locked += len(to_suspend)
+        else:
+            report.build_disabled += len(to_suspend)
     if to_unsuspend:
         col.sched.unsuspend_cards([c.id for c in to_unsuspend])
         for c in to_unsuspend:
@@ -157,6 +171,7 @@ def sync_build(col, cfg: dict[str, Any], report: GateReport) -> None:
 def unlock_all_build(col, raw_config: dict[str, Any] | None = None) -> int:
     """Release every Build card Kukkiri Gate suspended."""
     cfg = merge_config(raw_config)
+    cfg["build_cards_enabled"] = True
     cfg["build_lock_enabled"] = False
     report = GateReport()
     sync_build(col, cfg, report)

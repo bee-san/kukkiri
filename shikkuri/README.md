@@ -35,7 +35,8 @@ Recommended deck options (Anki can't ship these inside a deck):
 - New card gather order: **Ascending position**. The deck's order is the curriculum.
 - Bury new siblings and Bury review siblings: **on**. Meet and Catch of the same point then land on different days.
 - New cards/day: **6** is plenty; grammar takes longer to settle than vocabulary.
-- Not interested in production? In the browser, search `deck:Shikkuri card:Build`, select all and suspend. With Kukkiri Gate, use **Tools → Kukkiri Gate → Toggle Shikkuri Build Lock** to switch the wait off instead.
+- Not interested in production? With Kukkiri Gate, use **Tools → Kukkiri Gate → Toggle Shikkuri Build Cards**; the same item turns them back on. Without it, search `deck:Shikkuri card:Build` in the browser, select all and suspend.
+- Want Build cards as soon as the deck order brings them, without the 21-day wait? **Toggle Shikkuri Build Lock**.
 
 ## Build it yourself
 

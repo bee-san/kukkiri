@@ -55,6 +55,8 @@ def run_sync(silent: bool = False) -> None:
             parts.append(f"Unlocked {rep.build_unlocked_now} Build")
         if rep.build_still_locked:
             parts.append(f"Build waiting: {rep.build_still_locked}")
+        if rep.build_disabled:
+            parts.append("Build cards off")
         tooltip("Kukkiri Gate · " + (" | ".join(parts) or "nothing to do"), period=4500)
     elif rep.vocab_unlocked_now or rep.twin_pickers_activated or rep.build_unlocked_now:
         msg = [f"[{rep.vision_rank}]"] if rep.total_kanji_count else []
@@ -90,6 +92,27 @@ def toggle_gate_mode() -> None:
             f"Guru kanji: {rep.guru_kanji_count}/{rep.total_kanji_count}\n"
             f"Locked new vocab waiting on kanji: {rep.vocab_still_locked}\n"
             f"Unlocked right now: {rep.vocab_unlocked_now}"
+        )
+
+
+def toggle_build_cards() -> None:
+    if not mw.col:
+        return
+    cfg = _get_cfg()
+    cfg["build_cards_enabled"] = not cfg["build_cards_enabled"]
+    _save_cfg(cfg)
+    rep = sync_gate(mw.col, cfg)
+    mw.reset()
+    if cfg["build_cards_enabled"]:
+        showInfo(
+            "Shikkuri Build cards are ON.\n\n"
+            f"Turned back on: {rep.build_unlocked_now}\n"
+            f"Waiting for their Catch card: {rep.build_still_locked}"
+        )
+    else:
+        showInfo(
+            "Shikkuri Build cards are OFF.\n\n"
+            f"Suspended {rep.build_disabled} Build cards. Turn them back on from this menu."
         )
 
 
@@ -173,6 +196,10 @@ def _setup_menu() -> None:
     act_toggle = QAction("Toggle Vocab Auto-Lock (On/Off)", mw)
     act_toggle.triggered.connect(toggle_gate_mode)
     menu.addAction(act_toggle)
+
+    act_cards = QAction("Toggle Shikkuri Build Cards (On/Off)", mw)
+    act_cards.triggered.connect(toggle_build_cards)
+    menu.addAction(act_cards)
 
     act_build = QAction("Toggle Shikkuri Build Lock (On/Off)", mw)
     act_build.triggered.connect(toggle_build_gate)

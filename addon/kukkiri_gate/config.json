@@ -10,6 +10,7 @@
   "auto_sync_on_review_end": true,
   "level60_celebrated": false,
   "shikkuri_deck_name": "Shikkuri",
+  "build_cards_enabled": true,
   "build_lock_enabled": true,
   "build_unlock_days": 21
 }
