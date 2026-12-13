@@ -412,13 +412,7 @@ TWIN_PICKER_FRONT = (
   var grid = document.getElementById("kwk-picker-grid");
   var fb = document.getElementById("kwk-picker-fb");
   if (!grid) return;
-  // Anki's RWKV build draws a card with #qa inert, ignores "ans" until the card is on screen, and can draw a front
-  // again while a pick waits. There the pick is kept, and "ans" is asked again until the back comes. Other builds
-  // never ignore "ans", and asking them twice would draw the back twice
-  var qa = document.getElementById("qa");
-  var gated = !!(qa && qa.hasAttribute("inert"));
-  var waiting = gated && window.__kwkTwinPick && window.__kwkTwinPick.card === kanji ? window.__kwkTwinPick : null;
-  window.__kwkTwinPick = waiting;
+  window.__kwkTwinPick = null;
 
   var visTwins = twins.filter(function (x) { return x.kind !== "meaning"; });
   var srcTwins = visTwins.length ? visTwins : twins;
@@ -437,42 +431,25 @@ TWIN_PICKER_FRONT = (
 
   var btns = grid.querySelectorAll(".kwk-picker-btn");
   var solved = false;
-  function turn(btn) {
-    solved = true;
-    btn.classList.add(btn.getAttribute("data-k") === kanji ? "is-correct" : "is-wrong");
-    window.pycmd("ans");
-    if (!gated) return;
-    var again = setInterval(function () {
-      if (!grid.isConnected) clearInterval(again);
-      else if (!qa.hasAttribute("inert")) window.pycmd("ans");
-    }, 100);
-  }
   for (var b = 0; b < btns.length; b++) {
-    if (waiting && btns[b].getAttribute("data-k") === waiting.k) turn(btns[b]);
     btns[b].addEventListener("click", function (ev) {
       if (solved) return;
+      solved = true;
       var btn = ev.currentTarget;
       var pk = btn.getAttribute("data-k");
-      // The first pick counts: hand it to the back, which shows right or wrong, and flip at once
-      var item0 = pool.filter(function (x) { return x.k === pk; })[0] || {};
-      if (!window.__kwkTwinPick) window.__kwkTwinPick = { card: kanji, k: pk, kw: item0.kw || "", r: item0.r || "", note: (item0.twin && item0.twin.note) || "" };
-      if (typeof window.pycmd === "function") {
-        turn(btn);
-        return;
-      }
+      // The first pick counts. Its verdict shows here, and the back shows it again: the card is turned as any other
+      // is, since Anki can ignore a card that asks to be turned
+      var item = pool.filter(function (x) { return x.k === pk; })[0] || {};
+      var note = (item.twin && item.twin.note) || "";
+      window.__kwkTwinPick = { card: kanji, k: pk, kw: item.kw || "", r: item.r || "", note: note };
+      for (var i = 0; i < btns.length; i++) if (btns[i].getAttribute("data-k") === kanji) btns[i].classList.add("is-correct");
       if (pk === kanji) {
-        solved = true;
-        btn.classList.add("is-correct");
-        var chips = K.renderCompChips(comps, "kwk-chip-base kwk-chip-sm");
-        var cHtml = chips ? " = " + chips : "";
-        fb.innerHTML = "<div class=\"tmw-verdict good\"><span class=\"tmw-mark\">✓</span>" + K.esc(kanji) + " (" + K.esc(kw) + ")</div>" +
-          (cHtml ? "<div class=\"kwk-picker-comps\">" + cHtml + "</div>" : "");
+        fb.innerHTML = "<div class=\"tmw-verdict good\"><span class=\"tmw-mark\">✓</span>Correct</div>";
       } else {
         btn.classList.add("is-wrong");
-        var item = pool.filter(function (x) { return x.k === pk; })[0];
-        var hint = item && item.twin && item.twin.note ? "<div class=\"kwk-picker-tip\">" + K.esc(item.twin.note) + "</div>" : "";
-        fb.innerHTML = "<div class=\"tmw-verdict bad\"><span class=\"tmw-mark\">✗</span>That's " +
-          K.esc(pk) + " (" + K.esc(item ? item.kw : "") + " · " + K.esc(item ? item.r : "") + ")</div>" + hint;
+        fb.innerHTML = "<div class=\"tmw-verdict bad\"><span class=\"tmw-mark\">✗</span>Wrong · picked " + K.esc(pk) +
+          " <span class=\"kwk-v-sub\">(" + K.esc(item.kw || "") + " · " + K.esc(item.r || "") + ")</span></div>" +
+          (note ? "<div class=\"kwk-picker-tip\">" + K.esc(note) + "</div>" : "");
       }
     });
   }

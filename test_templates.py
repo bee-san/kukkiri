@@ -348,23 +348,18 @@ for label, html_src in all_tmpls:
     assert not html_src.endswith("\n"), f"Trailing newline in {label} causes AJT Japanese to dirty models on startup!"
 print("THE FRONT SHOWS THE SENTENCE, AND NO READING")
 
-# Twin Picker: Anki's ".isWin button { font-size: 12px }" must not shrink the choices, and the first pick flips to
-# the back, which shows right or wrong
+# Twin Picker: Anki's ".isWin button { font-size: 12px }" must not shrink the choices. The first pick shows right or
+# wrong on the front and again on the back. The front never asks Anki to turn the card: Anki's RWKV build can ignore that
 tp = templates.KIKU_TYPED_KANJI_TEMPLATES[2]
 assert re.search(r"\.kwk-picker-grid \.kwk-picker-btn \{[^}]*font-size: \d+px", templates.KIKU_TYPED_KANJI_CSS), "picker size loses to .isWin button"
-assert "window.__kwkTwinPick" in tp["qfmt"] and 'window.pycmd("ans")' in tp["qfmt"], "a pick doesn't flip the card"
+assert "pycmd" not in tp["qfmt"].rsplit("K.decorateLevelBadges();", 1)[1], "the front asks Anki to turn the card"
+assert "window.__kwkTwinPick = {" in tp["qfmt"] and 'tmw-verdict bad' in tp["qfmt"] and 'tmw-verdict good' in tp["qfmt"], \
+    "the front doesn't show the pick's verdict"
 assert "window.__kwkTwinPick" in tp["afmt"] and 'id="kwk-verdict"' in tp["afmt"], "the back doesn't show the pick's verdict"
 # Each choice is numbered, and number keys pick it
 assert 'class=\\"kwk-picker-num\\">" + (n + 1)' in tp["qfmt"], "the choices aren't numbered"
 assert "window.__kwkPickNumber = function (n)" in tp["qfmt"] and "/^[1-9]$/" in tp["qfmt"], "number keys don't pick"
-# Anki's RWKV build ignores "ans" while it draws a card (#qa inert) and can draw the front again while a pick waits:
-# there the pick is kept and "ans" asked again until the back comes. Elsewhere "ans" goes once
-assert 'var gated = !!(qa && qa.hasAttribute("inert"));' in tp["qfmt"] and "window.__kwkTwinPick = waiting;" in tp["qfmt"], \
-    "a pick is lost when the front is drawn again"
-assert re.search(r'window\.pycmd\("ans"\);\s+if \(!gated\) return;\s+var again = setInterval', tp["qfmt"]), \
-    "a pick Anki ignored never flips the card"
-assert "window.__kwkTwinPick = null;" not in tp["qfmt"], "the front throws away a pick that is still waiting"
-print("TWIN PICKER: BIG CHOICES, AND A PICK FLIPS TO A VERDICT")
+print("TWIN PICKER: BIG CHOICES, AND A PICK SHOWS ITS VERDICT")
 
 # Anki's ".isWin button" (font size), "button:hover" (background), ".fancy button" (shadow) and reviewer "button"
 # (margin) rules outrank a one-class button rule; card button rules carry ".card " so they win
