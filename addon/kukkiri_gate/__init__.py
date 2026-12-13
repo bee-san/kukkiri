@@ -629,6 +629,9 @@ def _on_twin_picker_question() -> bool:
     card = getattr(rev, "card", None)
     if not card or getattr(rev, "state", None) != "question":
         return False
+    # Anki's RWKV build takes no input until the card is on screen: a key pressed before then is not a pick
+    if not getattr(rev, "_question_rendered", True):
+        return False
     try:
         return card.note_type()["name"] == "kukkiri_kanji" and card.template()["name"] == "Twin Picker"
     except Exception:

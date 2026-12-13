@@ -357,6 +357,13 @@ assert "window.__kwkTwinPick" in tp["afmt"] and 'id="kwk-verdict"' in tp["afmt"]
 # Each choice is numbered, and number keys pick it
 assert 'class=\\"kwk-picker-num\\">" + (n + 1)' in tp["qfmt"], "the choices aren't numbered"
 assert "window.__kwkPickNumber = function (n)" in tp["qfmt"] and "/^[1-9]$/" in tp["qfmt"], "number keys don't pick"
+# Anki's RWKV build ignores "ans" while it draws a card (#qa inert) and can draw the front again while a pick waits:
+# there the pick is kept and "ans" asked again until the back comes. Elsewhere "ans" goes once
+assert 'var gated = !!(qa && qa.hasAttribute("inert"));' in tp["qfmt"] and "window.__kwkTwinPick = waiting;" in tp["qfmt"], \
+    "a pick is lost when the front is drawn again"
+assert re.search(r'window\.pycmd\("ans"\);\s+if \(!gated\) return;\s+var again = setInterval', tp["qfmt"]), \
+    "a pick Anki ignored never flips the card"
+assert "window.__kwkTwinPick = null;" not in tp["qfmt"], "the front throws away a pick that is still waiting"
 print("TWIN PICKER: BIG CHOICES, AND A PICK FLIPS TO A VERDICT")
 
 # Anki's ".isWin button" (font size), "button:hover" (background), ".fancy button" (shadow) and reviewer "button"

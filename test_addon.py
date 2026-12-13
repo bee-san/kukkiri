@@ -586,6 +586,16 @@ class TestKukkiriGateAddonRealAnki(unittest.TestCase):
         self.assertEqual(answered, ["pause", 1])
         self.assertEqual(sent, [])
 
+        # Anki's RWKV build ignores input until the card is on screen: a key before then must not be a pick, or the
+        # choice turns red and the card never turns
+        self.mw.reviewer.state = "question"
+        self.mw.reviewer._question_rendered = False
+        keys["6"]()
+        self.assertEqual(sent, [])
+        self.mw.reviewer._question_rendered = True
+        keys["6"]()
+        self.assertEqual([js[-2] for js in sent], ["6"])
+
     def test_packaged_ankiaddon_zip_and_no_fonts_fallback(self) -> None:
         # Remove stubbed fonts and install directly from freshly built dist/kukkiri_gate.ankiaddon!
         shutil.rmtree(self.installed_dir)
