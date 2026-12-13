@@ -103,7 +103,7 @@ def _front_hidden(p: Point, words: list, hl: list[int]) -> list[int]:
 
 def _catch_item(item: CatchItem, sents: Sentences, p: Point) -> dict:
     start = item.ja.index(item.hl)
-    options = [{"t": item.ok, "k": 1}] + [
+    options = [] if not item.ok else [{"t": item.ok, "k": 1}] + [
         {"t": o.text, **({"w": o.twin} if o.twin and o.twin != TRAP else {}), **({"y": o.why} if o.why else {})}
         for o in item.no
     ]
@@ -113,6 +113,7 @@ def _catch_item(item: CatchItem, sents: Sentences, p: Point) -> dict:
         "e": item.en,
         "q": item.q,
         "o": options,
+        **({"r": 1} if not item.ok else {}),
         **sents.sound(item.ja),
         **sents.look(item.ja),
     }

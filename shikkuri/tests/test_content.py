@@ -223,3 +223,23 @@ def test_order_list_overrides_stage(tmp_path):
     text += "order: [c, b, d]\n"
     p = plan(write(tmp_path, text))
     assert p.order == ["c", "b", "d", "a"]  # listed first, in order; the rest follow by stage
+
+
+def read_yaml(i, *, extra=""):
+    return f"      - {{ja: 寒いのに外で遊ぶ{i}。, hl: のに, en: e, src: deck{extra}}}\n"
+
+
+def test_read_point_needs_no_options_or_build(tmp_path, tiny_corpus):
+    text = point_yaml(catch=[read_yaml(i) for i in range(2)], build=0).replace("    jlpt: N4\n", "    jlpt: N4\n    kind: read\n")
+    c = write(tmp_path, text)
+    errors, _ = validate(c, tiny_corpus, readings_for(c), public=True)
+    assert errors == []
+    assert c.points[0].kind == "read" and c.points[0].catch[0].ok == ""
+
+
+def test_read_point_rejects_options_and_too_few_sentences(tmp_path, tiny_corpus):
+    text = point_yaml(catch=[read_yaml(0, extra=", ok: Yes")], build=0).replace("    jlpt: N4\n", "    jlpt: N4\n    kind: read\n")
+    c = write(tmp_path, text)
+    errors, _ = validate(c, tiny_corpus, readings_for(c), public=True)
+    assert any("no options" in e for e in errors)
+    assert any("at least 2 sentences to read" in e for e in errors)

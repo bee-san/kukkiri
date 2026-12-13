@@ -26,6 +26,10 @@ MIN_CATCH = 6
 WANT_CATCH = 8
 MIN_BUILD = 3
 MIN_SET_ITEMS = 5
+# A `kind: read` point is built straight from the dictionary: its Catch sentences ask nothing,
+# the card shows a real sentence and its real translation, and Build is optional.
+KINDS = {"quiz", "read"}
+MIN_READ = 2
 # A wrong option tagged `trap` is a known misreading that isn't another point (安い for やすい,
 # a past た in たほうがいい). Every other wrong option must name the point it would mean.
 TRAP = "trap"
@@ -110,6 +114,7 @@ class Point:
     build: list[BuildItem]
     status: str
     where: str
+    kind: str = "quiz"
 
 
 @dataclass
@@ -259,18 +264,18 @@ def _need(d: dict, key: str, where: str) -> str:
     return str(v).strip()
 
 
-def _parse_catch(raw: list, where: str) -> list[CatchItem]:
+def _parse_catch(raw: list, where: str, read: bool = False) -> list[CatchItem]:
     catch = []
     for i, c in enumerate(raw or []):
         w = f"{where} catch[{i}]"
         catch.append(
             CatchItem(
                 ja=_need(c, "ja", w),
-                hl=_need(c, "hl", w),
+                hl=str(c.get("hl") or "") if read else _need(c, "hl", w),
                 en=_need(c, "en", w),
                 src=canonical_source(_need(c, "src", w)),
-                q=_need(c, "q", w),
-                ok=_need(c, "ok", w),
+                q=str(c.get("q") or "").strip() if read else _need(c, "q", w),
+                ok=str(c.get("ok") or "").strip() if read else _need(c, "ok", w),
                 no=[_option(o, w) for o in _wrong(c)],
                 why=str(c.get("why") or "").strip(),
                 where=w,
@@ -279,14 +284,14 @@ def _parse_catch(raw: list, where: str) -> list[CatchItem]:
     return catch
 
 
-def _parse_meet(raw: list, where: str) -> list[MeetItem]:
+def _parse_meet(raw: list, where: str, read: bool = False) -> list[MeetItem]:
     meet_items = []
     for i, m in enumerate(raw or []):
         w = f"{where} meet.examples[{i}]"
         if not isinstance(m, dict):
             raise ContentError(f"{w}: Meet examples are sentences of their own (ja, hl, en, src), not catch indexes")
         meet_items.append(
-            MeetItem(ja=_need(m, "ja", w), hl=_need(m, "hl", w), en=_need(m, "en", w),
+            MeetItem(ja=_need(m, "ja", w), hl=str(m.get("hl") or "") if read else _need(m, "hl", w), en=_need(m, "en", w),
                      src=canonical_source(_need(m, "src", w)), where=w)
         )
     return meet_items
@@ -296,8 +301,9 @@ def _parse_point(d: dict, where: str) -> Point:
     pid = _need(d, "id", where)
     where = f"{where} [{pid}]"
     meet = d.get("meet") or {}
-    catch = _parse_catch(d.get("catch"), where)
-    meet_items = _parse_meet(meet.get("examples"), where)
+    kind = str(d.get("kind") or "quiz").strip()
+    catch = _parse_catch(d.get("catch"), where, read=kind == "read")
+    meet_items = _parse_meet(meet.get("examples"), where, read=kind == "read")
     build = []
     for i, b in enumerate(d.get("build") or []):
         w = f"{where} build[{i}]"
@@ -337,6 +343,7 @@ def _parse_point(d: dict, where: str) -> Point:
         build=build,
         status=str(d.get("status") or "draft").strip(),
         where=where,
+        kind=kind,
     )
 
 
@@ -439,6 +446,9 @@ def validate(content: Content, corpus, readings: dict, *, public: bool) -> tuple
             errors.append(f"{w}: jlpt must be N1–N5 or empty")
         if p.register not in REGISTERS:
             errors.append(f"{w}: register must be one of {sorted(REGISTERS)}")
+        if p.kind not in KINDS:
+            errors.append(f"{w}: kind must be one of {sorted(KINDS)}")
+        read = p.kind == "read"
         if p.status not in STATUSES:
             errors.append(f"{w}: status must be draft or audited")
         for r in p.requires:
@@ -451,7 +461,10 @@ def validate(content: Content, corpus, readings: dict, *, public: bool) -> tuple
                 errors.append(f"{w}: a point cannot be its own twin")
         if len(p.meet_items) < MIN_MEET:
             errors.append(f"{w}: needs at least {MIN_MEET} Meet example sentences (has {len(p.meet_items)})")
-        if len(p.catch) < MIN_CATCH:
+        if read:
+            if len(p.catch) < MIN_READ:
+                errors.append(f"{w}: needs at least {MIN_READ} sentences to read (has {len(p.catch)})")
+        elif len(p.catch) < MIN_CATCH:
             errors.append(f"{w}: needs at least {MIN_CATCH} catch sentences (has {len(p.catch)})")
         elif len(p.catch) < WANT_CATCH:
             warnings.append(f"{w}: only {len(p.catch)} catch sentences; {WANT_CATCH}+ keeps the card from being memorised")
@@ -470,6 +483,11 @@ def validate(content: Content, corpus, readings: dict, *, public: bool) -> tuple
             seen.add(c.ja)
             if c.hl not in c.ja:
                 errors.append(f"{c.where}: hl `{c.hl}` does not occur in the sentence")
+            if read:
+                if c.ok or c.no:
+                    errors.append(f"{c.where}: a read point's sentences have no options")
+                check_source(c.src, c.ja, c.where)
+                continue
             if not 2 <= len(c.no) <= 3:
                 errors.append(f"{c.where}: needs 2 or 3 wrong options")
             texts = [c.ok] + [o.text for o in c.no]
@@ -498,7 +516,7 @@ def validate(content: Content, corpus, readings: dict, *, public: bool) -> tuple
                 f"{w}: the right option is the longest in {longest} of {len(p.catch)} sentences; "
                 f"at most {int(MAX_LONGEST_SHARE * 100)}%, so length isn't a clue"
             )
-        if len(p.build) < MIN_BUILD:
+        if len(p.build) < MIN_BUILD and not read:
             errors.append(f"{w}: needs at least {MIN_BUILD} build sentences (has {len(p.build)})")
         cues = set()
         for i, b in enumerate(p.build):

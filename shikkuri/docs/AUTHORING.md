@@ -79,6 +79,14 @@ Never mark a natural answer wrong. List in `also` every form that fits the cue a
 
 Write cues that pin the meaning down (who, when, how sure), and vary the sentences the same way as Catch.
 
+### Read points: straight from the dictionary
+
+`kind: read` marks a point built only from the dictionary's own text: real sentences, their
+real translations and the dictionary's explanation. Its `catch` sentences carry `ja`, `hl`, `en`
+and `src`, and nothing else: the card shows the sentence with the grammar marked and asks what
+it says; the back shows the translation and the explanation. A read point needs at least 2 of
+them, and Build is optional. Nothing on it is written by the deck, so nothing needs checking.
+
 ## A tell-apart set
 
 ```yaml
