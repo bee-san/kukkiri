@@ -1,0 +1,3 @@
+# Building the deck and running the tests
+anki==25.9.2
+PyYAML>=6.0

@@ -1,0 +1,7 @@
+# Built decks: publish only through a release.
+dist/
+# Your own content with commercial-source sentences. Never commit or share builds made from it.
+local/
+# Generated reports
+reports/*.csv
+.pytest_cache/
