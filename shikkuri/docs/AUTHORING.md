@@ -2,6 +2,17 @@
 
 Content is YAML under `content/`. The build reads every `*.yaml` there and in `local/` (personal builds only). Each file can hold `points:` and `sets:`.
 
+In `local/`, a file can also hold `extend:`, which adds Catch sentences from the commercial sources to a public point:
+
+```yaml
+extend:
+  - point: te-aru
+    catch:
+      - {ja: ..., hl: ..., en: ..., src: dojg, q: ..., ok: ..., no: [...]}
+```
+
+`python build.py --personal readings` and `--personal words` write furigana and word lookups to `local/readings.json` and `local/words.json`, never to `content/`. Most sources give no furigana, so their sentences need `readings` too. The check refuses sentences the dictionary marks as AI-generated.
+
 ## A grammar point
 
 ```yaml

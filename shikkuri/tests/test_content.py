@@ -81,8 +81,32 @@ def test_missing_reading_and_commercial_source_are_errors(tmp_path, tiny_corpus)
     errors, _ = validate(c, tiny_corpus, {}, public=True)
     assert any("cannot ship in the public deck" in e for e in errors)
     assert any("no furigana" in e for e in errors)
+    # A personal build may quote it, once it has the furigana its source doesn't give.
     errors, _ = validate(c, tiny_corpus, readings_for(c), public=False)
+    assert any("dojg gives no furigana" in e for e in errors)
+    tagged = {"安くても買わない。": [["安", "やす"], ["くても", ""], ["買", "か"], ["わない。", ""]]}
+    errors, _ = validate(c, tiny_corpus, {**readings_for(c), **tagged}, public=False)
     assert errors == []
+    # Never a sentence the dictionary marks as AI-generated.
+    tiny_corpus.ai_generated["dojg"] = {"安くても買わない。"}
+    errors, _ = validate(c, tiny_corpus, {**readings_for(c), **tagged}, public=False)
+    assert any("AI-generated" in e for e in errors)
+
+
+def test_extend_adds_catch_sentences_to_a_point(tmp_path):
+    from shikkuri.content import ContentError
+
+    write(tmp_path, point_yaml())
+    local = tmp_path / "local"
+    local.mkdir()
+    (local / "more.yaml").write_text(
+        "extend:\n  - point: noni\n    catch:\n" + "\n".join("    " + line for line in catch_yaml(7).splitlines()) + "\n",
+        encoding="utf-8")
+    c = load_content(tmp_path / "points", local)
+    assert len(c.points[0].catch) == 7
+    (local / "more.yaml").write_text("extend:\n  - point: nope\n    catch: []\n", encoding="utf-8")
+    with pytest.raises(ContentError):
+        load_content(tmp_path / "points", local)
 
 
 def test_answer_cannot_also_be_also_or_close(tmp_path, tiny_corpus):

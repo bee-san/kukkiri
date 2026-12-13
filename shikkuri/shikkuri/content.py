@@ -14,7 +14,7 @@ from pathlib import Path
 
 import yaml
 
-from .corpus import PUBLIC_SOURCES, REAL_SOURCES, canonical_source
+from .corpus import PUBLIC_SOURCES, REAL_SOURCES, canonical_source, needs_reading
 
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 REGISTERS = {"neutral", "casual", "formal"}
@@ -146,6 +146,13 @@ class Content:
                 return p
         raise KeyError(pid)
 
+    def quoted_sentences(self) -> list[tuple[str, str]]:
+        """(source, sentence) for every sentence quoted from the dictionary."""
+        out: list[tuple[str, str]] = []
+        for p in self.points:
+            out += [(c.src, c.ja) for c in [*p.meet_items, *p.catch] if c.src != "deck"]
+        return list(dict.fromkeys(out))
+
     def deck_sentences(self) -> list[str]:
         """Every sentence written for the deck, which needs an entry in content/readings.json."""
         out: list[str] = []
@@ -249,12 +256,9 @@ def _need(d: dict, key: str, where: str) -> str:
     return str(v).strip()
 
 
-def _parse_point(d: dict, where: str) -> Point:
-    pid = _need(d, "id", where)
-    where = f"{where} [{pid}]"
-    meet = d.get("meet") or {}
+def _parse_catch(raw: list, where: str) -> list[CatchItem]:
     catch = []
-    for i, c in enumerate(d.get("catch") or []):
+    for i, c in enumerate(raw or []):
         w = f"{where} catch[{i}]"
         catch.append(
             CatchItem(
@@ -269,8 +273,12 @@ def _parse_point(d: dict, where: str) -> Point:
                 where=w,
             )
         )
+    return catch
+
+
+def _parse_meet(raw: list, where: str) -> list[MeetItem]:
     meet_items = []
-    for i, m in enumerate(meet.get("examples") or []):
+    for i, m in enumerate(raw or []):
         w = f"{where} meet.examples[{i}]"
         if not isinstance(m, dict):
             raise ContentError(f"{w}: Meet examples are sentences of their own (ja, hl, en, src), not catch indexes")
@@ -278,6 +286,15 @@ def _parse_point(d: dict, where: str) -> Point:
             MeetItem(ja=_need(m, "ja", w), hl=_need(m, "hl", w), en=_need(m, "en", w),
                      src=canonical_source(_need(m, "src", w)), where=w)
         )
+    return meet_items
+
+
+def _parse_point(d: dict, where: str) -> Point:
+    pid = _need(d, "id", where)
+    where = f"{where} [{pid}]"
+    meet = d.get("meet") or {}
+    catch = _parse_catch(d.get("catch"), where)
+    meet_items = _parse_meet(meet.get("examples"), where)
     build = []
     for i, b in enumerate(d.get("build") or []):
         w = f"{where} build[{i}]"
@@ -348,7 +365,11 @@ def _parse_set(d: dict, where: str) -> ContrastSet:
 
 
 def load_content(*dirs: Path) -> Content:
+    """Every point and set under `dirs`. A file's `extend:` list adds Catch sentences to a point
+    defined elsewhere (`point: <id>`, then `catch:`), which is how local/ adds sentences from
+    the commercial sources to the public points."""
     content = Content()
+    extends: list[tuple[str, list[CatchItem], str]] = []
     for base in dirs:
         if not base.exists():
             continue
@@ -359,6 +380,15 @@ def load_content(*dirs: Path) -> Content:
                 content.points.append(_parse_point(d, f"{rel} points[{i}]"))
             for i, d in enumerate(data.get("sets") or []):
                 content.sets.append(_parse_set(d, f"{rel} sets[{i}]"))
+            for i, d in enumerate(data.get("extend") or []):
+                w = f"{rel} extend[{i}]"
+                pid = _need(d, "point", w)
+                extends.append((pid, _parse_catch(d.get("catch"), f"{w} [{pid}]"), w))
+    for pid, catch, w in extends:
+        try:
+            content.point(pid).catch.extend(catch)
+        except KeyError:
+            raise ContentError(f"{w}: no point `{pid}` to extend") from None
     return content
 
 
@@ -385,6 +415,10 @@ def validate(content: Content, corpus, readings: dict, *, public: bool) -> tuple
                 errors.append(f"{where}: no furigana for this sentence; run `make readings`")
         elif corpus.sentence(src, ja) is None:
             errors.append(f"{where}: not found among {src}'s example sentences in the dictionary")
+        elif ja in corpus.ai_generated.get(src, set()):
+            errors.append(f"{where}: the dictionary marks this sentence as AI-generated; quote a real one")
+        elif needs_reading(corpus.sentence(src, ja)) and ja not in readings:
+            errors.append(f"{where}: {src} gives no furigana for this sentence; run `make readings`")
 
     for p in content.points:
         w = p.where

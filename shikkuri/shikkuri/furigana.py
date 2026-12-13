@@ -88,9 +88,10 @@ def save_readings(path: Path, readings: dict[str, Segments]) -> None:
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def fill_readings(sentences: list[str], path: Path) -> int:
+def fill_readings(sentences: list[str], path: Path, known: dict | None = None) -> int:
+    """Tag each sentence that has no reading in `path` (or in `known`) and save it to `path`."""
     readings = load_readings(path)
-    missing = [s for s in dict.fromkeys(sentences) if s not in readings]
+    missing = [s for s in dict.fromkeys(sentences) if s not in readings and s not in (known or {})]
     if not missing:
         return 0
     tagger = make_tagger()

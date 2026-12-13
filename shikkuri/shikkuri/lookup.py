@@ -217,9 +217,10 @@ def save_words(path: Path, table: dict[str, list[Word]]) -> None:
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def fill_words(sentences: list[str], path: Path, jmdict: Path) -> int:
+def fill_words(sentences: list[str], path: Path, jmdict: Path, known: dict | None = None) -> int:
+    """Look up the words of each sentence that has none in `path` (or in `known`) and save them to `path`."""
     table = load_words(path)
-    missing = [s for s in dict.fromkeys(sentences) if s not in table]
+    missing = [s for s in dict.fromkeys(sentences) if s not in table and s not in (known or {})]
     if not missing:
         return 0
     tagger, dic = make_tagger(), Dictionary(fetch_jmdict(jmdict))
