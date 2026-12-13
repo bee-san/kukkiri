@@ -139,6 +139,9 @@ class ContrastSet:
 class Content:
     points: list[Point] = field(default_factory=list)
     sets: list[ContrastSet] = field(default_factory=list)
+    # Teaching order from an `order:` list (point ids), which overrides `stage`. Points it leaves
+    # out follow, by stage.
+    order: list[str] = field(default_factory=list)
 
     def point(self, pid: str) -> Point:
         for p in self.points:
@@ -380,6 +383,7 @@ def load_content(*dirs: Path) -> Content:
                 content.points.append(_parse_point(d, f"{rel} points[{i}]"))
             for i, d in enumerate(data.get("sets") or []):
                 content.sets.append(_parse_set(d, f"{rel} sets[{i}]"))
+            content.order += [str(x) for x in (data.get("order") or [])]
             for i, d in enumerate(data.get("extend") or []):
                 w = f"{rel} extend[{i}]"
                 pid = _need(d, "point", w)
@@ -400,6 +404,11 @@ def validate(content: Content, corpus, readings: dict, *, public: bool) -> tuple
     known = set(ids)
     for pid in sorted({x for x in ids if ids.count(x) > 1}):
         errors.append(f"point id `{pid}` is used more than once")
+    for pid in dict.fromkeys(content.order):
+        if pid not in known:
+            errors.append(f"order: `{pid}` is not a point")
+    for pid in sorted({x for x in content.order if content.order.count(x) > 1}):
+        errors.append(f"order: `{pid}` is listed more than once")
     set_ids = [s.id for s in content.sets]
     for sid in sorted({x for x in set_ids if set_ids.count(x) > 1}):
         errors.append(f"set id `{sid}` is used more than once")

@@ -47,19 +47,21 @@ def plan(content: Content) -> Plan:
         for m in s.members:
             twins.setdefault(m, set()).update(x for x in s.members if x != m)
 
+    rank = {pid: i for i, pid in enumerate(content.order)}
     placed: list[str] = []
     remaining = set(points)
     while remaining:
         ready = [pid for pid in remaining if all(r in placed for r in points[pid].requires)]
         if not ready:
             raise CurriculumError(f"prerequisites form a cycle among: {sorted(remaining)}")
-        ready.sort(key=lambda pid: (points[pid].stage, file_rank[pid]))
-        lowest_stage = points[ready[0]].stage
+        ready.sort(key=lambda pid: (rank.get(pid, len(rank)), points[pid].stage, file_rank[pid]))
         recent = set(placed[-TWIN_GAP:])
-        choice = next(
-            (pid for pid in ready if points[pid].stage == lowest_stage and not (twins.get(pid, set()) & recent)),
-            ready[0],
-        )
+        if rank:
+            # An explicit order is kept, except that a twin may wait a few places.
+            window = ready[:TWIN_GAP]
+        else:
+            window = [pid for pid in ready if points[pid].stage == points[ready[0]].stage]
+        choice = next((pid for pid in window if not (twins.get(pid, set()) & recent)), ready[0])
         placed.append(choice)
         remaining.discard(choice)
 

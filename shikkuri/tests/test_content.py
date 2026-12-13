@@ -216,3 +216,10 @@ def test_grade_key_matches_the_card_grader():
     assert grade_key("知っていますか？") == grade_key("知っていますか")
     assert grade_key("「タベル」、") == "たべる"
     assert grade_key("コーヒー") == "こーひー"
+
+
+def test_order_list_overrides_stage(tmp_path):
+    text = _points(("a", 1, [], {}), ("b", 1, [], {}), ("c", 2, [], {}), ("d", 1, ["c"], {}))
+    text += "order: [c, b, d]\n"
+    p = plan(write(tmp_path, text))
+    assert p.order == ["c", "b", "d", "a"]  # listed first, in order; the rest follow by stage
