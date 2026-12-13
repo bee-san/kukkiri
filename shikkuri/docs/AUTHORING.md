@@ -107,6 +107,13 @@ sets:
 
 Every option must make a whole sentence that is clearly wrong or clearly different from the English, not just less likely. If two forms both fit, leave one out. A set needs 5 items or more, and every wrong option needs a `why`. Give three options where a third real look-alike fits (開いている beside 開けてある and 開けている); a two-way choice is a coin flip. Each review shows two items, so a set needs enough of them to keep pairs fresh. Decide items by meaning, never by punctuation. The card appears a few points after its last member; sets that would land past the end follow one a day.
 
+### Sets from a comparison dictionary
+
+A set with `source: <dictionary>` quotes that dictionary's own ○ (right) and × (wrong) sentence
+pairs: the right form is `ok`, the wrong one is in `no` with the dictionary's reason as its `why`.
+Such a set needs only 2 items and 1 member, since the forms it contrasts needn't all be points.
+A commercial source keeps it in local/.
+
 ## Furigana
 
 NINJAL sentences carry their own readings. For deck-written sentences, run `make readings`. It tags each new sentence once with UniDic and stores the result in `content/readings.json` (one sentence per line, so diffs are readable). It never overwrites an entry, so **check new lines by eye** and fix any wrong reading in place. `READING_FIXES` in `shikkuri/furigana.py` sets the learner-friendly reading for words the tagger reads formally (私 → わたし, 日本 → にほん, 明日 → あした).
