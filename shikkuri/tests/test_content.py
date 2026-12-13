@@ -243,3 +243,20 @@ def test_read_point_rejects_options_and_too_few_sentences(tmp_path, tiny_corpus)
     errors, _ = validate(c, tiny_corpus, readings_for(c), public=True)
     assert any("no options" in e for e in errors)
     assert any("at least 2 sentences to read" in e for e in errors)
+
+
+def _source_set(source):
+    items = "".join(f"      - {{before: 寒い, after: 、遊ぶ{i}。, ok: のに, no: ['ても |  | ても is even if.'], en: e}}\n" for i in range(2))
+    return point_yaml() + f"sets:\n  - id: s\n    title: t\n    members: [noni]\n    rule: r\n    source: {source}\n    items:\n" + items
+
+
+def test_dictionary_contrast_set_may_be_small(tmp_path, tiny_corpus):
+    c = write(tmp_path, _source_set("ninjal"))
+    errors, _ = validate(c, tiny_corpus, readings_for(c), public=True)
+    assert errors == []
+
+
+def test_dictionary_contrast_set_from_a_commercial_source_stays_out_of_the_public_deck(tmp_path, tiny_corpus):
+    c = write(tmp_path, _source_set("kurabete"))
+    errors, _ = validate(c, tiny_corpus, readings_for(c), public=True)
+    assert any("cannot ship in the public deck" in e for e in errors)

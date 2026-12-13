@@ -138,6 +138,9 @@ class ContrastSet:
     items: list[ContrastItem]
     status: str
     where: str
+    # Set when the items are a comparison dictionary's own ○/× sentences, not written for the deck:
+    # such a set may be small, and may contrast its point with forms that aren't points.
+    source: str = ""
 
 
 @dataclass
@@ -371,6 +374,7 @@ def _parse_set(d: dict, where: str) -> ContrastSet:
         items=items,
         status=str(d.get("status") or "draft").strip(),
         where=where,
+        source=canonical_source(str(d.get("source"))) if d.get("source") else "",
     )
 
 
@@ -537,12 +541,16 @@ def validate(content: Content, corpus, readings: dict, *, public: bool) -> tuple
         w = s.where
         if not ID_RE.match(s.id):
             errors.append(f"{w}: id must be lowercase words joined by hyphens")
-        if len(s.members) < 2:
+        if s.source and s.source not in REAL_SOURCES:
+            errors.append(f"{w}: unknown source `{s.source}`")
+        if public and s.source and s.source not in PUBLIC_SOURCES:
+            errors.append(f"{w}: `{s.source}` text cannot ship in the public deck; move it to local/")
+        if len(s.members) < (1 if s.source else 2):
             errors.append(f"{w}: a contrast set needs at least two members")
         for m in s.members:
             if m not in known:
                 errors.append(f"{w}: member `{m}` is not a point")
-        if len(s.items) < MIN_SET_ITEMS:
+        if len(s.items) < (MIN_READ if s.source else MIN_SET_ITEMS):
             errors.append(f"{w}: needs at least {MIN_SET_ITEMS} items (has {len(s.items)})")
 
         for i, it in enumerate(s.items):
