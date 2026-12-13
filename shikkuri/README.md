@@ -24,7 +24,7 @@ The research behind each choice is in [docs/DESIGN.md](docs/DESIGN.md).
 - **Meet** (once): two sentences of its own and a guess about what the marked part does. Then the idea in one line, the shape, and where English misleads.
 - **Catch** (the main card): one of eight or more real sentences, a question, 3–4 choices. The grammar is not marked on the front, so you have to find it, as you would in the wild. The back shows the grammar, the translation, and, if you picked a twin's reading, what that twin means.
 - **Tell apart**: two sentences from the set, each with a gap and two or three look-alike forms. Pick the one that fits each; the back shows every version with ○/× and why. Good only if both were right.
-- **Build** (subdeck `Shikkuri::2 Build`, optional, one per point): an English cue and a gap, from three or more rotating sentences. Type any natural way to fill it. If what you type is natural but says something else than the cue, the card tells you how it differs.
+- **Build** (optional, one per point): an English cue and a gap, from three or more rotating sentences. Type any natural way to fill it. If what you type is natural but says something else than the cue, the card tells you how it differs. It comes ten points after the point's Catch, so you recognise a form before you produce it. With the [Kukkiri Gate](../README.md#kukkiri-gate-optional-add-on) add-on it waits until that Catch card reaches a 21-day interval.
 
 ## Install
 
@@ -34,8 +34,8 @@ Recommended deck options (Anki can't ship these inside a deck):
 
 - New card gather order: **Ascending position**. The deck's order is the curriculum.
 - Bury new siblings and Bury review siblings: **on**. Meet and Catch of the same point then land on different days.
-- New cards/day: **5** is plenty; grammar takes longer to settle than vocabulary.
-- Not interested in production? Suspend `Shikkuri::2 Build`.
+- New cards/day: **6** is plenty; grammar takes longer to settle than vocabulary.
+- Not interested in production? In the browser, search `deck:Shikkuri card:Build`, select all and suspend. With Kukkiri Gate, use **Tools → Kukkiri Gate → Toggle Shikkuri Build Lock** to switch the wait off instead.
 
 ## Build it yourself
 

@@ -8,5 +8,8 @@
   "auto_enable_twin_picker_on_lapses": true,
   "twin_picker_lapse_threshold": 2,
   "auto_sync_on_review_end": true,
-  "level60_celebrated": false
+  "level60_celebrated": false,
+  "shikkuri_deck_name": "Shikkuri",
+  "build_lock_enabled": true,
+  "build_unlock_days": 21
 }

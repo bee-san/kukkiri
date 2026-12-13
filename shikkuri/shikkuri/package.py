@@ -14,21 +14,20 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .content import Content
-from .curriculum import Plan
+from .curriculum import BUILD_DELAY, Plan
 from .render import (
     CONTRAST_FIELDS, CONTRAST_MODEL, POINT_FIELDS, POINT_MODEL, Sentences, contrast_fields,
     contrast_templates, css, point_fields, point_templates,
 )
 
 DECK = "Shikkuri"
-READ_DECK = "Shikkuri::1 Read"
-BUILD_DECK = "Shikkuri::2 Build"
 # Fixed, in the same range as Kukkiri's notetypes (1796100420001-3) but never the same.
 POINT_MODEL_ID = 1796100430001
 CONTRAST_MODEL_ID = 1796100430002
 
 DESCRIPTION = """<b>Shikkuri (しっくり)</b>: Japanese grammar.<br><br>
-Options: new card gather order <i>Ascending position</i>; bury siblings <i>on</i>; about 5 new a day.<br><br>
+Options: new card gather order <i>Ascending position</i>; bury siblings <i>on</i>; about 6 new a day.<br>
+Skip typing: suspend <i>deck:Shikkuri card:Build</i>.<br><br>
 Sentences: NINJAL 日本語文型データベース (CC BY 4.0). Dictionary: JMdict, EDRDG (CC BY-SA 4.0)."""
 
 
@@ -93,15 +92,14 @@ def build_apkg(content: Content, plan: Plan, sents: Sentences, out_path: Path, *
             style = css()
             point_model = _add_notetype(col, POINT_MODEL, POINT_MODEL_ID, POINT_FIELDS, point_templates(), style)
             contrast_model = _add_notetype(col, CONTRAST_MODEL, CONTRAST_MODEL_ID, CONTRAST_FIELDS, contrast_templates(), style)
-            root = col.decks.id(DECK)
-            deck = col.decks.get(root)
+            did = col.decks.id(DECK)
+            deck = col.decks.get(did)
             deck["desc"] = DESCRIPTION
             col.decks.save(deck)
-            read_did = col.decks.id(READ_DECK)
-            build_did = col.decks.id(BUILD_DECK)
 
-            # Due numbers: each point owns a block of ten, so Meet, Catch and Build sort together
-            # and a contrast set (position x.5) lands between two points.
+            # Due numbers: each point owns a block of ten, so Meet and Catch sort together and a
+            # contrast set (position x.5) lands between two points. Build sits BUILD_DELAY points
+            # later, in slot 2 of that block.
             for pid in plan.order:
                 p = content.point(pid)
                 pos = plan.position[pid]
@@ -113,12 +111,11 @@ def build_apkg(content: Content, plan: Plan, sents: Sentences, out_path: Path, *
                     "shikkuri", f"shikkuri::level::{plan.level[pid]:02d}", f"shikkuri::{p.status}",
                     *([f"shikkuri::jlpt::{p.jlpt}"] if p.jlpt else []),
                 ]
-                col.add_note(note, read_did)
+                col.add_note(note, did)
                 for card in note.cards():
                     name = card.template()["name"]
-                    card.due = pos * 10 + {"Meet": 0, "Catch": 1, "Build": 2}[name]
+                    card.due = {"Meet": pos * 10, "Catch": pos * 10 + 1, "Build": (pos + BUILD_DELAY) * 10 + 2}[name]
                     if name == "Build":
-                        card.did = build_did
                         stats.build_cards += 1
                     col.update_card(card)
                     stats.cards += 1
@@ -130,7 +127,7 @@ def build_apkg(content: Content, plan: Plan, sents: Sentences, out_path: Path, *
                 for k, v in contrast_fields(s, content, sents).items():
                     note[k] = v
                 note.tags = ["shikkuri", "shikkuri::contrast", f"shikkuri::{s.status}"]
-                col.add_note(note, read_did)
+                col.add_note(note, did)
                 for card in note.cards():
                     card.due = int(plan.set_position[s.id] * 10)
                     col.update_card(card)
@@ -172,10 +169,12 @@ def verify_apkg(path: Path, expect: Stats) -> list[str]:
                 problems.append(f"{notes} notes imported, expected {expect.points + expect.sets}")
             if cards != expect.cards:
                 problems.append(f"{cards} cards imported, expected {expect.cards}")
-            build_did = col.decks.id_for_name(BUILD_DECK)
-            in_build = col.db.scalar("SELECT COUNT(*) FROM cards WHERE did=?", build_did) if build_did else 0
+            decks = sorted(d.name for d in col.decks.all_names_and_ids() if d.name != "Default")
+            if decks != [DECK]:
+                problems.append(f"decks {decks}, expected only {DECK}")
+            in_build = len(col.find_cards(f"deck:{DECK} card:Build"))
             if in_build != expect.build_cards:
-                problems.append(f"{in_build} cards in {BUILD_DECK}, expected {expect.build_cards}")
+                problems.append(f"{in_build} Build cards, expected {expect.build_cards}")
             for cid in col.find_cards("deck:Shikkuri"):
                 card = col.get_card(cid)
                 q = card.question()

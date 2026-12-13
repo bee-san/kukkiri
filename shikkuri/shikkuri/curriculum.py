@@ -16,6 +16,9 @@ TWIN_GAP = 4
 # A contrast set's card comes this many grammar points after its last member, so that member
 # has had a few days alone first.
 SET_DELAY = 6
+# A point's Build card comes this many grammar points after its Catch, so you have caught it for
+# several days before you produce it. With Kukkiri Gate it waits for a 21-day Catch instead.
+BUILD_DELAY = 10
 
 
 @dataclass

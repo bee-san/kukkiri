@@ -3,10 +3,10 @@ name: Shikkuri
 on:
   push:
     branches: [main]
-    paths: ["shikkuri/**", ".github/workflows/shikkuri.yml"]
+    paths: ["shikkuri/**", "addon/kukkiri_gate/**", ".github/workflows/shikkuri.yml"]
     tags: ["shikkuri-v*"]
   pull_request:
-    paths: ["shikkuri/**", ".github/workflows/shikkuri.yml"]
+    paths: ["shikkuri/**", "addon/kukkiri_gate/**", ".github/workflows/shikkuri.yml"]
   workflow_dispatch:
 
 permissions:

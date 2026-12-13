@@ -194,6 +194,7 @@ Why install the optional **Kukkiri Gate** Desktop add-on? In WaniKani, vocab doe
 - **Kanji-to-vocab gating:** Keeps unseen vocab suspended until all of its kanji reach a 5-day interval (configurable). Because unlocks are ordinary Anki card states, they sync to AnkiDroid and AnkiMobile automatically through AnkiWeb.
 - **Automatic Twin Picker drills:** When a kanji with lookalikes lapses twice, Kukkiri Gate activates its **Twin Picker** card and puts it near the front of your queue.
 - **Cross-device pace & ETA:** Adds **Tools → Kukkiri Gate → View Level Pace & ETA** using your synced review history.
+- **Shikkuri Build unlock:** If you also study the [Shikkuri](shikkuri/) grammar deck, each typing (Build) card stays suspended until you have caught that grammar point for 21 days (configurable). Recognise first, then produce.
 - **Optional credit for kanji you already know:** If you already have mature Japanese cards in other decks, you can enable `count_mature_other_decks` so you don't have to wait to unlock vocab for kanji you already know.
 - **Safe & reversible:** It never touches your manual suspends, never locks intro or level-complete cards, and can be switched off in one click (**Tools → Kukkiri Gate → Toggle Vocab Auto-Lock**).
 

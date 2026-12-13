@@ -1,7 +1,9 @@
-"""Pure Anki Collection engine for Kukkiri Gate (Kanji->Vocab unlock & Twin Picker remediation)."""
+"""Pure Anki Collection engine for Kukkiri Gate (Kanji->Vocab unlock, Twin Picker remediation,
+and Shikkuri Build unlock)."""
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass
 from typing import Any
@@ -9,6 +11,9 @@ from typing import Any
 KANJI_RE = re.compile(r"[\u4e00-\u9fff\u3400-\u4dbf]")
 LOCK_TAG = "kukkiri::locked"
 TWIN_REM_TAG = "kukkiri::twin_remediation"
+# Marks a Shikkuri Build card the gate suspended. It lives in the card's custom data, not in a note
+# tag, because importing a newer Shikkuri replaces note tags and would strand the card suspended.
+BUILD_LOCK_KEY = "kg"
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "deck_name": "Kukkiri",
@@ -21,6 +26,9 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "twin_picker_lapse_threshold": 2,
     "auto_sync_on_review_end": True,
     "level60_celebrated": False,
+    "shikkuri_deck_name": "Shikkuri",
+    "build_lock_enabled": True,
+    "build_unlock_days": 21,
 }
 
 
@@ -52,6 +60,9 @@ class GateReport:
     twin_pickers_activated: int = 0
     vision_rank: str = "ぼんやり (L01–10)"
     level60_complete: bool = False
+    build_unlocked_now: int = 0
+    build_locked_now: int = 0
+    build_still_locked: int = 0
 
 
 def merge_config(raw: dict[str, Any] | None) -> dict[str, Any]:
@@ -80,6 +91,78 @@ def _collect_mature_other_kanji(col, deck_name: str, mature_days: int) -> set[st
     return known
 
 
+def _custom(card) -> dict[str, Any]:
+    try:
+        data = json.loads(card.custom_data or "{}")
+    except ValueError:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _set_build_mark(col, card, on: bool) -> None:
+    data = _custom(card)
+    if on:
+        data[BUILD_LOCK_KEY] = 1
+    else:
+        data.pop(BUILD_LOCK_KEY, None)
+    card.custom_data = json.dumps(data, separators=(",", ":")) if data else ""
+    col.update_card(card)
+
+
+def sync_build(col, cfg: dict[str, Any], report: GateReport) -> None:
+    """
+    Keep each new Shikkuri Build card suspended until its point's Catch card has a review
+    interval of `build_unlock_days`. Recognise first, then produce.
+      - Only suspends NEW, unsuspended Build cards, and marks them in their custom data.
+      - Only unsuspends Build cards carrying that mark (never overrides manual suspends).
+    """
+    deck = cfg["shikkuri_deck_name"]
+    build_cids = col.find_cards(f'deck:"{deck}" card:Build')
+    if not build_cids:
+        return
+    days = int(cfg["build_unlock_days"])
+    enabled = bool(cfg["build_lock_enabled"])
+    ready: set[int] = set()
+    for cid in col.find_cards(f'deck:"{deck}" card:Catch'):
+        c = col.get_card(cid)
+        if c.type == 2 and c.ivl >= days:
+            ready.add(c.nid)
+
+    to_suspend = []
+    to_unsuspend = []
+    for cid in build_cids:
+        c = col.get_card(cid)
+        marked = BUILD_LOCK_KEY in _custom(c)
+        if not enabled or c.nid in ready:
+            if marked:
+                to_unsuspend.append(c)
+        elif c.type == 0 and c.queue == 0:
+            to_suspend.append(c)
+        elif marked and c.queue == -1:
+            report.build_still_locked += 1
+
+    if to_suspend:
+        col.sched.suspend_cards([c.id for c in to_suspend])
+        for c in to_suspend:
+            _set_build_mark(col, col.get_card(c.id), True)
+        report.build_locked_now = len(to_suspend)
+        report.build_still_locked += len(to_suspend)
+    if to_unsuspend:
+        col.sched.unsuspend_cards([c.id for c in to_unsuspend])
+        for c in to_unsuspend:
+            _set_build_mark(col, col.get_card(c.id), False)
+        report.build_unlocked_now = len(to_unsuspend)
+
+
+def unlock_all_build(col, raw_config: dict[str, Any] | None = None) -> int:
+    """Release every Build card Kukkiri Gate suspended."""
+    cfg = merge_config(raw_config)
+    cfg["build_lock_enabled"] = False
+    report = GateReport()
+    sync_build(col, cfg, report)
+    return report.build_unlocked_now
+
+
 def sync_gate(col, raw_config: dict[str, Any] | None = None) -> GateReport:
     """
     Synchronize WaniKani-style kanji->vocab locks and lapse-triggered Twin Picker remediation.
@@ -88,9 +171,11 @@ def sync_gate(col, raw_config: dict[str, Any] | None = None) -> GateReport:
       - Only suspends NEW (type == 0) vocab cards, tagging them with `kukkiri::locked`.
       - Only unsuspends vocab cards carrying `kukkiri::locked` (never overrides manual suspends).
       - Automatically sets `EnableTwinPicker = 1` on kanji notes with lapses >= threshold.
+      - Gates Shikkuri Build cards (see `sync_build`), with or without the Kukkiri deck.
     """
     cfg = merge_config(raw_config)
     report = GateReport()
+    sync_build(col, cfg, report)
     deck_name = cfg["deck_name"]
     guru_ivl = int(cfg["guru_interval_days"])
     req_both = bool(cfg["require_both_meaning_and_reading"])

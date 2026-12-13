@@ -8,7 +8,7 @@ from aqt import gui_hooks, mw
 from aqt.qt import QAction, QMenu
 from aqt.utils import showInfo, tooltip
 
-from .gate_engine import compute_level_pace, merge_config, sync_gate, unlock_all_vocab
+from .gate_engine import compute_level_pace, merge_config, sync_gate, unlock_all_build, unlock_all_vocab
 
 
 def _get_cfg() -> dict:
@@ -24,7 +24,8 @@ def run_sync(silent: bool = False) -> None:
         return
     cfg = _get_cfg()
     rep = sync_gate(mw.col, cfg)
-    if rep.vocab_unlocked_now or rep.vocab_locked_now or rep.twin_pickers_activated:
+    if (rep.vocab_unlocked_now or rep.vocab_locked_now or rep.twin_pickers_activated
+            or rep.build_unlocked_now or rep.build_locked_now):
         mw.reset()
 
     if rep.level60_complete and not cfg.get("level60_celebrated", False):
@@ -40,21 +41,29 @@ def run_sync(silent: bool = False) -> None:
         )
 
     if not silent:
-        parts = [f"[{rep.vision_rank}] Guru: {rep.guru_kanji_count}/{rep.total_kanji_count}"]
-        if rep.vocab_unlocked_now:
-            parts.append(f"Unlocked {rep.vocab_unlocked_now} vocab")
-        if rep.vocab_locked_now:
-            parts.append(f"Locked {rep.vocab_locked_now} new vocab")
-        if rep.twin_pickers_activated:
-            parts.append(f"Activated {rep.twin_pickers_activated} Twin Picker cards")
-        parts.append(f"Locked remaining: {rep.vocab_still_locked}")
-        tooltip("Kukkiri Gate · " + " | ".join(parts), period=4500)
-    elif rep.vocab_unlocked_now or rep.twin_pickers_activated:
-        msg = [f"[{rep.vision_rank}]"]
+        parts = []
+        if rep.total_kanji_count:
+            parts.append(f"[{rep.vision_rank}] Guru: {rep.guru_kanji_count}/{rep.total_kanji_count}")
+            if rep.vocab_unlocked_now:
+                parts.append(f"Unlocked {rep.vocab_unlocked_now} vocab")
+            if rep.vocab_locked_now:
+                parts.append(f"Locked {rep.vocab_locked_now} new vocab")
+            if rep.twin_pickers_activated:
+                parts.append(f"Activated {rep.twin_pickers_activated} Twin Picker cards")
+            parts.append(f"Locked remaining: {rep.vocab_still_locked}")
+        if rep.build_unlocked_now:
+            parts.append(f"Unlocked {rep.build_unlocked_now} Build")
+        if rep.build_still_locked:
+            parts.append(f"Build waiting: {rep.build_still_locked}")
+        tooltip("Kukkiri Gate · " + (" | ".join(parts) or "nothing to do"), period=4500)
+    elif rep.vocab_unlocked_now or rep.twin_pickers_activated or rep.build_unlocked_now:
+        msg = [f"[{rep.vision_rank}]"] if rep.total_kanji_count else []
         if rep.vocab_unlocked_now:
             msg.append(f"Unlocked {rep.vocab_unlocked_now} vocab cards")
         if rep.twin_pickers_activated:
             msg.append(f"Activated {rep.twin_pickers_activated} Twin Picker cards")
+        if rep.build_unlocked_now:
+            msg.append(f"Unlocked {rep.build_unlocked_now} Shikkuri Build cards")
         tooltip("Kukkiri Gate · " + " · ".join(msg), period=4000)
 
 
@@ -81,6 +90,29 @@ def toggle_gate_mode() -> None:
             f"Guru kanji: {rep.guru_kanji_count}/{rep.total_kanji_count}\n"
             f"Locked new vocab waiting on kanji: {rep.vocab_still_locked}\n"
             f"Unlocked right now: {rep.vocab_unlocked_now}"
+        )
+
+
+def toggle_build_gate() -> None:
+    if not mw.col:
+        return
+    cfg = _get_cfg()
+    cfg["build_lock_enabled"] = not cfg["build_lock_enabled"]
+    _save_cfg(cfg)
+    if cfg["build_lock_enabled"]:
+        rep = sync_gate(mw.col, cfg)
+        mw.reset()
+        showInfo(
+            "Shikkuri Build lock is now ON.\n\n"
+            f"Each Build card waits until its Catch card reaches a {cfg['build_unlock_days']}-day interval.\n"
+            f"Waiting now: {rep.build_still_locked}"
+        )
+    else:
+        n = unlock_all_build(mw.col, cfg)
+        mw.reset()
+        showInfo(
+            "Shikkuri Build lock is now OFF.\n\n"
+            f"Unsuspended {n} Build cards (falling back to deck order)."
         )
 
 
@@ -130,7 +162,7 @@ def show_level_pace() -> None:
 
 def _setup_menu() -> None:
     menu = QMenu("Kukkiri Gate", mw)
-    act_sync = QAction("Sync Kanji Unlocks Now", mw)
+    act_sync = QAction("Sync Unlocks Now", mw)
     act_sync.triggered.connect(lambda: run_sync(silent=False))
     menu.addAction(act_sync)
 
@@ -141,6 +173,10 @@ def _setup_menu() -> None:
     act_toggle = QAction("Toggle Vocab Auto-Lock (On/Off)", mw)
     act_toggle.triggered.connect(toggle_gate_mode)
     menu.addAction(act_toggle)
+
+    act_build = QAction("Toggle Shikkuri Build Lock (On/Off)", mw)
+    act_build.triggered.connect(toggle_build_gate)
+    menu.addAction(act_build)
 
     mw.form.menuTools.addMenu(menu)
 
