@@ -170,7 +170,7 @@ points:
       - cue: (Parent to child) Once your homework's done, you can watch TV.
         before: 宿題が
         answers: [終わったら]
-        also: [済んだら, 終わってから, 済んでから, 終われば, 済めば]
+        also: [済んだら, 終わってから, 済んでから, '終われば | Fine, though たら is more usual before てもいい.', '済めば | Fine, though たら is more usual before てもいい.']
         close:
           - 終わったなら | Takes it as already done, not "once it's done".
         after: 、テレビを見てもいいよ。
@@ -186,7 +186,7 @@ points:
       - cue: (To a friend who looks worn out) Why don't you go home early today?
         before: 今日は早く
         answers: [帰ったら]
-        also: [帰ったらどう, 帰れば, 帰ったらどうかな]
+        also: [帰ったらどう, '帰れば | Fine, but ば can sound a bit offhand.', 帰ったらどうかな]
         close:
           - '帰ったほうがいい | With ？ this asks "Should I go home?"; to advise, say 帰ったほうがいいよ.'
           - 帰ったらどうですか | Polite; the cue is casual, to a friend.

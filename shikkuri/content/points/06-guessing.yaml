@@ -1506,13 +1506,14 @@ points:
       - cue: (talking to yourself) He probably won't come today.
         before: 彼は今日は
         answers: [来ないだろう]
-        also: [来ないだろうな, 来ないだろうね, こないだろう]
+        also: [来ないだろうな, こないだろう]
         close:
           - '来ないかもしれない | Might not: less sure.'
           - '来ないはずだ | Shouldn''t: reckoned, surer.'
           - '来ないに違いない | Surely won''t: a conviction.'
           - 来ないでしょう | でしょう is for a listener; to yourself, use だろう.
           - 来ないでしょうね | でしょう is for a listener; to yourself, use だろう.
+          - 来ないだろうね | ね reaches out to a listener; to yourself, だろうな.
         after: 。
         why: 'だろう: casual でしょう, the form for thinking aloud.'
       - cue: (an economist on TV) Prices will probably go up next year.

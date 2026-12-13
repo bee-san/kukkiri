@@ -969,7 +969,7 @@ points:
         q: What is the speaker asking?
         ok: Press it and see what happens
         no:
-          - Keep the button held down | te-iru | That would be 押していて.
+          - Keep the button held down | mama | That would be 押したままにして.
           - Just look at the button | trap | This みて is てみる, try; it isn't 見て, look.
       - ja: 「ちょっと味見してみて。どう？」
         hl: 味見してみて
@@ -994,7 +994,7 @@ points:
         en: In the morning I opened the window, and there was snow on the ground.
         src: deck
         q: How did the speaker come to see snow?
-        ok: They opened the window to see
+        ok: They opened the window and found it
         no:
           - They had left the window open overnight | te-oku | That would be 開けておいたら.
           - They opened the window by mistake | te-shimau | That would be 開けてしまったら.
