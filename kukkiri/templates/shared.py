@@ -293,11 +293,13 @@ SHARED_TYPEANS_JS = r"""/*__KWK_LIB_START:typeans__*/
         if (input.__tmw && window.__tmwKana) {
           input.value = window.__tmwKana(input.value, true);
         }
-        if (typeof window.pycmd === "function") {
-          ev.preventDefault();
-          ev.stopPropagation();
-          window.pycmd("ans");
-        }
+        // Enter marks the answer here and the card is turned as any other is: Anki can ignore a card that asks to
+        // be turned. The box is locked, so the back marks the same answer
+        ev.preventDefault();
+        ev.stopPropagation();
+        input.readOnly = true;
+        input.blur();
+        if (window.__kwkFrontVerdict) window.__kwkFrontVerdict(input.value);
         return;
       }
       ev.stopPropagation();

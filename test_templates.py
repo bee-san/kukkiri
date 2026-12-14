@@ -332,7 +332,9 @@ print(f"VERIFIED JS SYNTAX OF ALL {script_count} TEMPLATE SCRIPTS!")
 # The word card's front shows the sentence with its word in bold, and nothing that gives the reading away
 front = templates.KUKKIRI_VOCAB_TEMPLATES[0]["qfmt"]
 assert "{{Sentence}}" in front, "the front has no sentence"
-assert not re.search(r"\{\{[^}]*(?:Furigana|Audio|Reading)\}\}", front.replace("{{type:ExpressionReading}}", "")), "the front gives the reading away"
+# (the hidden fields the front marks a typed answer against are not shown)
+shown = re.sub(r'<div style="display:none" id="kv-d-[a-z]+">[^<]*</div>', "", front.replace("{{type:ExpressionReading}}", ""))
+assert not re.search(r"\{\{[^}]*(?:Furigana|Audio|Reading)\}\}", shown), "the front gives the reading away"
 
 # Clean UI assertions: no twins pill on kanji fronts, no verbose "this card asks for" copy, Font: prefix
 for t in templates.KIKU_TYPED_KANJI_TEMPLATES[:2]:
@@ -360,6 +362,15 @@ assert "window.__kwkTwinPick" in tp["afmt"] and 'id="kwk-verdict"' in tp["afmt"]
 assert 'class=\\"kwk-picker-num\\">" + (n + 1)' in tp["qfmt"], "the choices aren't numbered"
 assert "window.__kwkPickNumber = function (n)" in tp["qfmt"] and "/^[1-9]$/" in tp["qfmt"], "number keys don't pick"
 print("TWIN PICKER: BIG CHOICES, AND A PICK SHOWS ITS VERDICT")
+
+# Typed cards: Enter marks the answer on the front and locks the box. No card asks Anki to turn it
+for label, html_src in all_tmpls:
+    assert 'pycmd("ans")' not in html_src, f"{label} asks Anki to turn the card"
+assert "input.readOnly = true;" in templates.SHARED_TYPEANS_JS and "window.__kwkFrontVerdict(input.value)" in templates.SHARED_TYPEANS_JS
+for t in (*templates.KIKU_TYPED_KANJI_TEMPLATES[:2], templates.KUKKIRI_VOCAB_TEMPLATES[0]):
+    assert "window.__kwkFrontVerdict = function (typed)" in t["qfmt"] and 'front-verdict"></div>' in t["qfmt"], \
+        f"{t['name']} front doesn't mark a typed answer"
+print("TYPED CARDS: ENTER MARKS THE ANSWER ON THE FRONT")
 
 # Anki's ".isWin button" (font size), "button:hover" (background), ".fancy button" (shadow) and reviewer "button"
 # (margin) rules outrank a one-class button rule; card button rules carry ".card " so they win

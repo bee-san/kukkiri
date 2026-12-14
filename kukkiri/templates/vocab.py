@@ -46,15 +46,45 @@ VOCAB_FRONT = (
     <!-- The sentence, with the word in bold, but no readings or audio: they'd give the answer away -->
     {{#Sentence}}<div class="kv-front-sent" id="kv-front-sent">{{Sentence}}</div>{{/Sentence}}
     <div class="kv-type-wrap">{{type:ExpressionReading}}</div>
+    <div class="kv-front-verdict" id="kv-front-verdict"></div>
   </div>
 </div>
+
+<textarea style="display:none" hidden aria-hidden="true" id="kv-j-confs">{{ConfusablesJson}}</textarea>
+<div style="display:none" id="kv-d-rdg">{{ExpressionReading}}</div>
+<div style="display:none" id="kv-d-acc">{{AcceptedReadings}}</div>
+<div style="display:none" id="kv-d-def">{{MainDefinition}}</div>
 
 <script>
 """
     + SHARED_KANA_JS
     + "\n"
     + SHARED_FONT_JS
+    + "\n"
+    + SHARED_VOCAB_JS
     + r"""
+// Marks the typed reading here, as the back will: right, wrong, or none
+window.__kwkFrontVerdict = function (typed) {
+  var V = window.__kwkVocab;
+  var box = document.getElementById("kv-front-verdict");
+  if (!V || !box) return;
+  var accepted = [];
+  var primary = V.toHira((document.getElementById("kv-d-rdg").textContent || "").trim());
+  if (primary) accepted.push(primary);
+  (document.getElementById("kv-d-acc").textContent || "").split(/[\/／、,，・;；|]+/).forEach(function (x) {
+    var r = V.toHira(x.replace(/[\s　]+/g, ""));
+    if (r && accepted.indexOf(r) < 0) accepted.push(r);
+  });
+  var mainDef = (document.getElementById("kv-d-def").textContent || "").trim();
+  var res = V.gradeVocab(typed, accepted, mainDef, V.readJson("kv-j-confs", []), window.__kwkLastRaw || "");
+  if (res.status === "good") {
+    box.innerHTML = '<span class="kv-verdict is-good">✓ Correct</span>';
+  } else if (res.status === "none") {
+    box.innerHTML = '<span class="kv-verdict is-none">No answer</span>';
+  } else {
+    box.innerHTML = '<span class="kv-verdict is-bad">✗ Wrong · <s>' + V.esc(typed) + "</s></span>";
+  }
+};
 (function () {
   var lvlEl = document.getElementById("kv-lvl-lbl");
   if (lvlEl && lvlEl.textContent) {

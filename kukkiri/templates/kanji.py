@@ -71,6 +71,38 @@ _KANJI_BACK_DATA_HTML = """<textarea style="display:none" hidden aria-hidden="tr
 <div style="display:none" id="kwk-d-accr">{{AcceptedReadings}}</div>
 <div style="display:none" id="kwk-d-pr">{{PrimaryReading}}</div>"""
 
+def _front_verdict_js(mode: str) -> str:
+    """The script that marks a typed answer on a kanji front, as the back will: right, wrong, or none."""
+    grade = (
+        "K.gradeMeaning(typed, accM, accR, twins)"
+        if mode == "meaning"
+        else 'K.gradeReading(typed, accR, accM, twins, window.__kwkLastRaw || "")'
+    )
+    return r"""
+window.__kwkFrontVerdict = function (typed) {
+  var K = window.__kwk;
+  var box = document.getElementById("kwk-front-verdict");
+  if (!K || !box) return;
+  function list(id) {
+    return (document.getElementById(id).textContent || "").split("/").map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+  var accM = list("kwk-d-accm");
+  var accR = list("kwk-d-accr").map(function (x) { return K.toHira(x); });
+  var pr = K.toHira((document.getElementById("kwk-d-pr").textContent || "").trim());
+  if (pr && accR.indexOf(pr) < 0) accR.unshift(pr);
+  var twins = K.readJson("kwk-j-twins", []);
+  var res = __GRADE__;
+  if (res.status === "good") {
+    box.innerHTML = "<div class=\"tmw-verdict good\"><span class=\"tmw-mark\">✓</span>Correct</div>";
+  } else if (res.status === "none") {
+    box.innerHTML = "<div class=\"tmw-verdict none\">No answer</div>";
+  } else {
+    box.innerHTML = "<div class=\"tmw-verdict bad\"><span class=\"tmw-mark\">✗</span>Wrong · <s>" + K.esc(typed) + "</s></div>";
+  }
+};
+""".replace("__GRADE__", grade)
+
+
 # ---------------------------------------------------------------------------
 # Card 1: Kanji Meaning (Typed English)
 # ---------------------------------------------------------------------------
@@ -90,7 +122,13 @@ MEANING_FRONT = (
   <div class="kwk-type-wrap">
     {{type:Keyword}}
   </div>
+  <div class="kwk-front-verdict" id="kwk-front-verdict"></div>
 </div>
+
+<textarea style="display:none" hidden aria-hidden="true" id="kwk-j-twins">{{ConfusablesJson}}</textarea>
+<div style="display:none" id="kwk-d-accm">{{AcceptedMeanings}}</div>
+<div style="display:none" id="kwk-d-accr">{{AcceptedReadings}}</div>
+<div style="display:none" id="kwk-d-pr">{{PrimaryReading}}</div>
 
 <script>
 """
@@ -99,6 +137,11 @@ MEANING_FRONT = (
     + SHARED_FONT_JS
     + "\n"
     + SHARED_TYPEANS_JS
+    + "\n"
+    + SHARED_KANA_JS
+    + "\n"
+    + SHARED_KWK_CORE_JS
+    + _front_verdict_js("meaning")
     + r"""
 (function () {
   if (window.__kwkDecorateLevels) window.__kwkDecorateLevels();
@@ -230,7 +273,13 @@ READING_FRONT = (
   <div class="kwk-type-wrap">
     {{type:PrimaryReading}}
   </div>
+  <div class="kwk-front-verdict" id="kwk-front-verdict"></div>
 </div>
+
+<textarea style="display:none" hidden aria-hidden="true" id="kwk-j-twins">{{ConfusablesJson}}</textarea>
+<div style="display:none" id="kwk-d-accm">{{AcceptedMeanings}}</div>
+<div style="display:none" id="kwk-d-accr">{{AcceptedReadings}}</div>
+<div style="display:none" id="kwk-d-pr">{{PrimaryReading}}</div>
 
 <script>
 """
@@ -239,6 +288,9 @@ READING_FRONT = (
     + SHARED_FONT_JS
     + "\n"
     + SHARED_KANA_JS
+    + "\n"
+    + SHARED_KWK_CORE_JS
+    + _front_verdict_js("reading")
     + r"""
 (function () {
   if (window.__kwkDecorateLevels) window.__kwkDecorateLevels();

@@ -193,6 +193,7 @@ body, .card {
   padding: 6px 0 12px;
 }
 .kwk-type-hidden { display: none; }
+.kwk-front-verdict { text-align: center; }
 
 #typeans {
   width: min(92%, 22rem);

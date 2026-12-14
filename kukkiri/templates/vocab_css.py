@@ -201,6 +201,7 @@ body, .card {
 }
 .kv-front-sent b { color: var(--kv-accent); font-weight: 600; }
 .kv-type-wrap { width: 100%; text-align: center; }
+.kv-front-verdict { text-align: center; margin-top: 10px; }
 .kv-type-hidden { display: none; }
 #typeans {
   width: min(92%, 18.5rem);
